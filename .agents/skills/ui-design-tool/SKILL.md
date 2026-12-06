@@ -22,6 +22,8 @@ Read `UX/design-tool.json` (format: `harness/templates/design-tool-config-templa
 - A request that names a design file of the other tool's format (for example a `.fig` while the
   project is on pen.dev) is a tool switch: confirm with the user before using it.
 - Load only the selected adapter. Never call one tool's commands on the other tool's file.
+- Read `docs/product/design_system.md` before creating or editing a frame. Use its colors and design
+  tokens; an off-system value needs the user's approval, recorded in the report.
 
 ## 2. Contract every adapter honors
 

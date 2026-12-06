@@ -15,7 +15,7 @@ PEN = {"version": "2.21", "children": [
     {"type": "frame", "id": "screen", "name": "Screen", "width": 200, "height": 300, "layout": "vertical",
      "gap": 12, "padding": 8, "children": [
          {"type": "text", "id": "title", "name": "Title", "content": "Hello", "fontSize": 24, "fontFamily": "Inter"},
-         {"type": "frame", "id": "box", "name": "Box", "width": 50, "height": 40}]}]}
+         {"type": "frame", "id": "box", "name": "Box", "width": 50, "height": 40, "fill": "#6E7BFF", "cornerRadius": 12}]}]}
 
 
 class OpenPencilLayoutTest(unittest.TestCase):
@@ -52,6 +52,14 @@ class OpenPencilLayoutTest(unittest.TestCase):
         self.assertEqual(nodes["Title"]["text"]["fontSize"], 24)
         # Child offsets accumulate: 8 padding + title height + 12 gap.
         self.assertEqual(nodes["Box"]["y"], 8 + nodes["Title"]["height"] + 12)
+
+    def test_extracts_colors_radius_and_text_color(self):
+        self.assertEqual(self.extract(self.screen).returncode, 0)
+        nodes = {node["name"]: node for node in json.loads((self.root / "layout.json").read_text())["nodes"]}
+        self.assertEqual(nodes["Box"]["style"]["fills"], [{"type": "SOLID", "color": "#6E7BFF", "opacity": 1}])
+        self.assertEqual(nodes["Box"]["style"]["cornerRadius"], 12)
+        self.assertEqual(nodes["Title"]["text"]["color"][0]["type"], "SOLID")
+        self.assertRegex(nodes["Title"]["text"]["color"][0]["color"], r"^#[0-9A-F]{6}$")
 
     def test_rejects_unknown_and_non_top_level_nodes(self):
         missing = self.extract("no-such-node")

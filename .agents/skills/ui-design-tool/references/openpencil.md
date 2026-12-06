@@ -99,7 +99,9 @@ python3 harness/scripts/design_adapters/openpencil_layout.py --source <source.fi
 
 Read-only; fails if the CLI is missing or the node is not a top-level frame. Text box widths of
 auto-width text may be stale in the source (see Verify → Normalize first); use text size, line
-height, gaps, and paddings.
+height, gaps, and paddings. Each node's `style` holds its resolved fills, strokes, corner radius,
+opacity, and shadows; a text node's `text.color`, letter spacing, and alignment. Values are hex and
+numbers; map them to the design system.
 
 ## Promote after approval
 

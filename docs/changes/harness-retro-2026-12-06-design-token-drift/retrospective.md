@@ -88,3 +88,12 @@ document's card radius (12) and scale are not what the approved frames or the ap
 of these values, so the same classification applies: `WORKFLOW_GAP` / `TEST_EVIDENCE_GAP`, with the document as `SPEC_GAP`.
 The `check-design-tokens.py` gate in the proposal should cover these families once their values are decided: a scale
 (spacing, radii, type sizes) and a `Typography`/`Metrics` file per app.
+
+## Addendum — 2026-12-06 (final approach)
+
+The token JSON and `check-design-tokens.py` were removed at the user's direction. `docs/product/design_system.md` is the
+single source of colors and tokens (rewritten from the recolored `UX/NotesApp.fig`: 17 colors); the design skills read it.
+Instead of a gate, `design_adapters/openpencil_layout.py` now writes each node's `style` (fills, strokes, radius, opacity,
+shadows) and text color into the `.layout.json`, so implementations take colors from the extracted layout and map them to
+the design system. Approved skill edits: `ui-design-tool` (SKILL.md, `references/openpencil.md`) and `design-to-ui`.
+The app color constants were aligned separately (`.scratch/2026-12-06-align-app-colors/`, not yet committed).

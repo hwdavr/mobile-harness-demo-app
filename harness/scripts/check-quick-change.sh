@@ -2,7 +2,8 @@
 # Validate a fast-mode (quick-change) or standard-mode (standard-change) intent.md record and, in fast
 # mode, the diff scope it covers. Run once per affected app; the record's **Platforms** must name it.
 # Usage: check-quick-change.sh --platform <android|ios> <change-dir> [--complete] [--base <ref>]
-#   **Mode**: fast (legacy: **Lane**: quick-change) — kind limits and diff scope below; behavior/screen
+#   **Mode**: fast (legacy: **Lane**: quick-change) — kind layers, scenario counts, and diff scope below
+#               (no changed-file cap; config: version bumps and existing values in CONFIG_FILES only); behavior/screen
 #               need Status Approved, other kinds Approved or 'Requested by user'; headings follow
 #               standard-change (Acceptance Criteria, Decisions, Verification mapping every cited AC-###;
 #               legacy records: Scenario Affected, Approach, Tests, without the mapping check)
@@ -40,12 +41,11 @@ import harness_platform  # noqa: E402
 ADAPTER = harness_platform.load(os.environ["HARNESS_PLATFORM"])
 QC = ADAPTER.QUICK_CHANGE
 LANGUAGE = ADAPTER.LANGUAGE
-MAX_PROD_KT = 5            # production source files: refactor, bug-fix, appearance
-MAX_PROD_KT_BEHAVIOR = 12  # behavior (may touch existing screens)
-MAX_PROD_KT_SCREEN = 15    # screen (a low-risk new screen)
+# Fast mode is bounded by kind, layers, scenario counts, and the router's risk triggers, never by a
+# changed-file count.
 MAX_NEW_ACS = 3
 MAX_NEW_ACS_SCREEN = 5
-ENTRY_ITEMS = 6
+ENTRY_ITEMS = 5
 RULE_IDS = ("ARCH", "IMPL", "TEST", "SUI", "L10N", "NAV", "API", "OBS", "ANL", "SEC")
 NEVER_REQUIRED = ("NAV", "API", "SEC")
 HEADINGS = ["## Intent", "## Entry Check", "## Acceptance Criteria", "## Verification", "## Result"]
@@ -57,7 +57,13 @@ ALLOWED = QC.ALLOWED + [
     re.compile(r"^docs/product/requirements/[^/]+\.md$"),
 ]
 EXTRA_ALLOWED = QC.EXTRA_ALLOWED
-KINDS = ("refactor", "behavior", "bug-fix", "test-only", "appearance", "screen")
+KINDS = ("refactor", "behavior", "bug-fix", "test-only", "appearance", "screen", "config")
+NO_AC_KINDS = ("refactor", "test-only", "appearance", "config")  # Acceptance Criteria: None — <kind>
+# config: a dependency patch/minor bump or a change to an existing config value, in the adapter's
+# QUICK_CHANGE.CONFIG_FILES only; each changed line must match the file's allowed-line patterns and the
+# keys (dependency coordinates, plugin ids, config keys) must be the same before and after.
+CONFIG_FILES = getattr(QC, "CONFIG_FILES", None)
+COMMENT_LINE = re.compile(r"^\s*(?://|#\s|#$)")
 SPEC_KINDS = ("behavior", "screen")      # one specs/ delta, Decisions, Rule Applicability
 VISUAL_KINDS = ("appearance", "screen")  # design source, ui_verification.json at close
 SCREEN = {name: getattr(QC, name, None) for name in
@@ -162,6 +168,25 @@ if MODE == "standard":
         fail("an Approved standard record has open questions; resolve them first")
     if not re.search(r"\bAC-\d+", section(text, "## Acceptance Criteria") or ""):
         fail("Acceptance Criteria must cite AC-### (specs/ delta or existing <capability>.md#AC-###)")
+    # Impact comes from impact-analysis before approval; records archived before it existed are exempt.
+    impact = section(text, "## Impact")
+    if not status.startswith("Archived") or impact is not None:
+        if impact is None:
+            fail("intent.md is missing '## Impact' (run the impact-analysis skill before approval)")
+        else:
+            def impact_line(label):
+                m = re.search(rf"^\s*-\s*\*\*{label}[^*]*\*\*:\s*(.*)$", impact, re.M)
+                return m.group(1).strip() if m else None
+            code_line, req_line = impact_line("Code"), impact_line("Related requirements")
+            if code_line is None or req_line is None:
+                fail("'## Impact' needs '- **Code**:' and '- **Related requirements …**:' lines (impact-analysis output)")
+            else:
+                if "<" in code_line or not (re.search(r"[\w.-]+/[\w/.-]*\w\.\w+", code_line)
+                                            or code_line.startswith("none —")):
+                    fail("'## Impact' Code must cite at least one source path, or 'none — <reason>'")
+                if "<" in req_line or not (re.search(r"[\w-]+\.md#(?:AC|FR)-\d+", req_line)
+                                           or req_line.startswith("none —")):
+                    fail("'## Impact' Related requirements must cite <capability>.md#AC-###, or 'none — <reason>'")
     verification = section(text, "## Verification") or ""
     std_specs = sorted((change_dir / "specs").glob("*.md")) if (change_dir / "specs").is_dir() else []
     for p in std_specs:
@@ -183,6 +208,16 @@ if MODE == "standard":
             fail("Result must record 'Review: <self-review | independent: <path>> — …'")
         if not re.search(r"Self-check:\s*pass\b", result, re.I):
             fail("Result must record 'Self-check: pass'")
+        tasks_file = change_dir / "tasks.md"
+        if tasks_file.is_file():
+            task_lines = re.findall(r"^\s*-\s*\[([ xX])\]\s*(T\d+)\b(.*)$", tasks_file.read_text(), re.M)
+            if not task_lines:
+                fail("tasks.md has no '- [ ] T### …' tasks (standard-tasks-template.md)")
+            for box, tid, rest in task_lines:
+                if box == " ":
+                    fail(f"tasks.md: {tid} is unchecked; finish it or move it out of the approved scope with the user")
+                elif not re.search(r"\b[0-9a-f]{7,40}\b", rest):
+                    fail(f"tasks.md: {tid} is checked without a commit hash")
         if sec_required:
             m = re.search(r"Review:\s*independent:\s*`?([^`\s]+)`?", result)
             if not m or not (change_dir / m.group(1)).is_file() and not (std_root / m.group(1)).is_file():
@@ -260,7 +295,7 @@ specs = sorted((change_dir / "specs").glob("*.md")) if (change_dir / "specs").is
 tests = fast_section("## Verification") or ""
 if not scenario or scenario.startswith("<"):
     fail("Acceptance Criteria is not filled in")
-elif kind in ("refactor", "test-only", "appearance"):
+elif kind in NO_AC_KINDS:
     if not re.match(r"None\b", scenario):
         fail(f"a {kind} must declare 'Acceptance Criteria: None — {kind}'")
     if specs:
@@ -413,9 +448,46 @@ def new_matches(pattern, path, src):
             grown.append(m.group(0))
     return grown
 
+def config_line_violations(path, patterns):
+    """Changed lines of a config file that are not allowed, plus added or removed keys."""
+    diff = git("diff", "-U0", mb, "--", path).stdout
+    added_keys, removed_keys, bad = [], [], []
+    for line in diff.splitlines():
+        if line.startswith(("+++", "---")) or not line.startswith(("+", "-")):
+            continue
+        body = line[1:]
+        if not body.strip() or COMMENT_LINE.match(body):
+            continue
+        m = next((m for m in (p.search(body) for p in patterns) if m), None)
+        if m is None:
+            bad.append(body.strip())
+            continue
+        key = m.groupdict().get("key")
+        if key:
+            (added_keys if line.startswith("+") else removed_keys).append(key)
+    if bad:
+        return [f"{path}: '{bad[0]}' is not a version or existing-value change"]
+    if sorted(added_keys) != sorted(removed_keys):
+        new = sorted(set(added_keys) - set(removed_keys)) or sorted(set(removed_keys) - set(added_keys))
+        return [f"{path}: adds or removes {new[0]}; a config change bumps or edits existing entries only"]
+    return []
+
+if kind == "config" and CONFIG_FILES is None:
+    fail(f"the {PLATFORM} adapter has no config-kind support (QUICK_CHANGE.CONFIG_FILES); use standard-change")
+config_changed = []
 prod_kt = []
 ui_files = []
 for path in sorted(changed):
+    if kind == "config" and CONFIG_FILES:
+        patterns = next((lines for pat, lines in CONFIG_FILES if pat.search(path)), None)
+        if patterns is not None:
+            if not on_base(path):
+                fail(f"{path}: new config file; a config change edits existing files only")
+            else:
+                for v in config_line_violations(path, patterns):
+                    fail(v)
+            config_changed.append(path)
+            continue
     if any(p.search(path) for p in EXTRA_ALLOWED.get(kind, [])):
         continue
     if kind == "screen" and path == "docs/product/journey-registry.yaml":
@@ -464,11 +536,10 @@ for path in sorted(changed):
             hits = [h for h in hits if not SCREEN["SCREEN_NAV_CODE"].search(h)]  # existing host; additions checked above
         if hits:
             fail(f"{path}: contains {hits[0]}; {QC.CONTRACT_CODE_SCOPE}")
-if kind == "test-only" and prod_kt:
-    fail(f"a test-only change must not modify production code ({len(prod_kt)} file(s))")
-limit = {"behavior": MAX_PROD_KT_BEHAVIOR, "screen": MAX_PROD_KT_SCREEN}.get(kind, MAX_PROD_KT)
-if len(prod_kt) > limit:
-    fail(f"{len(prod_kt)} production {LANGUAGE} files changed (limit {limit})")
+if kind in ("test-only", "config") and prod_kt:
+    fail(f"a {kind} change must not modify production code ({len(prod_kt)} file(s))")
+if kind == "config" and CONFIG_FILES is not None and not config_changed:
+    fail("a config change must edit at least one config file (QUICK_CHANGE.CONFIG_FILES)")
 if ui_files and not re.search(r"structur", tests, re.I):
     fail(f"existing-screen UI changes need a {QC.STRUCTURAL_TEST} listed under Verification")
 if kind == "behavior" and ui_files:
@@ -482,5 +553,6 @@ if errors:
         print(f"FAIL: {e}", file=sys.stderr)
     sys.exit(1)
 mode = "complete" if complete else "scope"
-print(f"PASS: quick-change {change_dir.name} (fast, {kind}, {PLATFORM}, {mode}; {len(prod_kt)} production {LANGUAGE} file(s) vs {base})")
+print(f"PASS: quick-change {change_dir.name} (fast, {kind}, {PLATFORM}, {mode}; {len(prod_kt)} production {LANGUAGE} file(s)"
+      f"{f', {len(config_changed)} config file(s)' if config_changed else ''} vs {base})")
 PY

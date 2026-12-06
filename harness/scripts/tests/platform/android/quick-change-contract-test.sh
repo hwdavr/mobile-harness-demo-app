@@ -42,7 +42,6 @@ Change the rule.
 - [x] Scenario rule
 - [x] UI components
 - [x] Bug reproduction
-- [x] File limit
 $RA
 ## Acceptance Criteria
 
@@ -193,8 +192,9 @@ rm -r "$R/app/src/main/res"
 printf '@Composable\nfun Screen() {}\n' > "$R/app/src/main/java/a/ui/Screen.kt"
 expect_fail "@Composable" "$C" --base main
 rm "$R/app/src/main/java/a/ui/Screen.kt"
+# Fast mode has no changed-file cap: six production files pass when the kind's layers hold.
 for i in 1 2 3 4 5 6; do echo "class U$i" > "$R/app/src/main/java/a/ui/U$i.kt"; done
-expect_fail "limit 5" "$C" --base main
+expect_pass "$C" --base main
 
 # 4. data-layer logic passes; DAO, entity, migration, Retrofit, and DTO changes fail
 R="$(new_repo data)"; C="$R/.scratch/2026-11-15-qc-1"
@@ -320,7 +320,7 @@ printf 'fun Graph() { NavHost(x) }\n' > "$R/app/src/main/java/a/ui/Nav.kt"
 expect_fail "NavHost" "$C" --base main
 rm "$R/app/src/main/java/a/ui/Nav.kt"
 for i in $(seq 1 12); do echo "class V$i" > "$R/app/src/main/java/a/ui/V$i.kt"; done
-expect_fail "limit 12" "$C" --base main
+expect_pass "$C" --base main
 rm "$R"/app/src/main/java/a/ui/V*.kt
 rm -r "$C/specs" "$R/app/src/main/res"
 write_intent "$C" "$OK" refactor "None — refactor" "[x]"
@@ -444,11 +444,44 @@ added "$C/specs/drawing.md" 1 6
 expect_fail "limit 5" "$C" --base main
 added "$C/specs/drawing.md" 1 4
 for i in $(seq 1 13); do echo "class S$i" > "$R/app/src/main/java/a/ui/S$i.kt"; done
-expect_fail "limit 15" "$C" --base main
+expect_pass "$C" --base main
 rm "$R"/app/src/main/java/a/ui/S*.kt
 expect_pass "$C" --base main
 printf 'Self-check: pass\n' >> "$C/intent.md"
 sed -i.bak 's/^\*\*Status\*\*:.*/**Status**: Archived — 2026-12-04/' "$C/intent.md"
 expect_fail "screen change needs ui_verification.json" "$C" --base main --complete
 
-echo "PASS: quick-change contract (refactor, behavior incl. existing-screen UI, low-risk new screen, appearance, bug-fix, test-only, and data-logic changes accepted; record, scope, contract-code, file-cap, delta, scenario-count, Rule Applicability, Decisions, AC-to-Verification mapping, legacy headings, design-source, Differences, logic-file, theme-approval, ui_verification, central-spec merge, structural-test, RED/GREEN, and test-only violations rejected)."
+# 11. config: dependency/plugin version bumps and existing values pass; a new dependency or property,
+#     a non-version line, production code, a new config file, no config file, or an AC fail
+R="$(new_repo config)"; C="$R/.scratch/2026-11-15-qc-1"
+git -C "$R" checkout -q main
+BUILD_BASE='plugins {\n    id("com.android.application") version "8.5.2" apply false\n}\n'
+APP_BASE='android {\n    defaultConfig {\n        versionCode = 1\n    }\n}\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n}\n'
+printf "$BUILD_BASE" > "$R/build.gradle.kts"; mkdir -p "$R/app"; printf "$APP_BASE" > "$R/app/build.gradle.kts"
+printf 'org.gradle.jvmargs=-Xmx2g\n' > "$R/gradle.properties"
+git -C "$R" add -A; git -C "$R" commit -qm config-base; git -C "$R" checkout -q work; git -C "$R" reset -q --hard main
+write_intent "$C" "Requested by user — 2026-12-06" config "None — config" "[x]"
+expect_fail "at least one config file" "$C" --base main
+printf "${BUILD_BASE/8.5.2/8.5.3}" > "$R/build.gradle.kts"
+printf "${APP_BASE/1.13.1/1.13.2}" | sed 's/versionCode = 1/versionCode = 2/' > "$R/app/build.gradle.kts"
+printf 'org.gradle.jvmargs=-Xmx4g\n' > "$R/gradle.properties"
+expect_pass "$C" --base main
+printf 'android {\n    defaultConfig {\n        versionCode = 1\n    }\n}\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n    implementation("androidx.tracing:tracing:1.2.0")\n}\n' > "$R/app/build.gradle.kts"
+expect_fail "adds or removes androidx.tracing:tracing" "$C" --base main
+printf 'android {\n    defaultConfig {\n        versionCode = 1\n        minSdk = 26\n    }\n}\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n}\n' > "$R/app/build.gradle.kts"
+expect_fail "is not a version or existing-value change" "$C" --base main
+printf "$APP_BASE" > "$R/app/build.gradle.kts"
+printf 'org.gradle.jvmargs=-Xmx4g\nandroid.useAndroidX=true\n' > "$R/gradle.properties"
+expect_fail "adds or removes android.useAndroidX" "$C" --base main
+printf 'org.gradle.jvmargs=-Xmx4g\n' > "$R/gradle.properties"
+mkdir -p "$R/gradle/wrapper"; printf 'distributionUrl=x\n' > "$R/gradle/wrapper/gradle-wrapper.properties"
+expect_fail "new config file" "$C" --base main
+rm -r "$R/gradle"
+echo "class EditorViewModel { val x = 1 }" > "$R/app/src/main/java/a/ui/EditorViewModel.kt"
+expect_fail "config change must not modify production code" "$C" --base main
+git -C "$R" checkout -q -- app/src/main/java/a/ui/EditorViewModel.kt
+expect_pass "$C" --base main
+write_intent "$C" "Requested by user — 2026-12-06" config "drawing.md#AC-004" "[x]"
+expect_fail "None — config" "$C" --base main
+
+echo "PASS: quick-change contract (refactor, behavior incl. existing-screen UI, low-risk new screen, appearance, bug-fix, test-only, config, and data-logic changes accepted; no changed-file cap; record, scope, contract-code, delta, scenario-count, Rule Applicability, Decisions, AC-to-Verification mapping, legacy headings, design-source, Differences, logic-file, theme-approval, ui_verification, central-spec merge, structural-test, RED/GREEN, test-only, and config (new dependency/key, non-version line, new file, production code) violations rejected)."

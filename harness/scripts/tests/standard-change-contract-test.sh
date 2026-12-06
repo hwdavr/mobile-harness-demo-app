@@ -58,7 +58,6 @@ Add missing tests on both apps.
 - [x] Scenario rule
 - [x] UI components
 - [x] Bug reproduction
-- [x] File limit
 
 ## Acceptance Criteria
 
@@ -121,6 +120,16 @@ navigation trigger.
 
 - In: pin and unpin from the list
 - Non-goals: sync of pins
+
+## Impact
+
+- **Anchors**: notes list, pin action, Note.pinned
+- **Code**: android: app/src/main/java/a/ui/NotesViewModel.kt — list state; ios: NotesTakingAppiOS/ViewModels/NotesViewModel.swift
+- **Related requirements (must not regress)**: notes.md#AC-001
+- **Contracts**: none — local only
+- **Existing tests**: NotesViewModelTest — list order; gaps: pinning
+- **Platform differences**: none
+- **Knowledge**: none found
 
 ## Acceptance Criteria
 
@@ -193,6 +202,21 @@ printf '**Mode override**: standard — approved by user, 2026-12-05\n' > "$C/ov
 sed -i.bak "/^\*\*Input\*\*/r $C/override" "$C/intent.md"
 expect_pass "$C"
 
+# Impact (impact-analysis) is required before approval: present, filled, citing code and requirements.
+write_std "$C" "$OK"; sed -i.bak '/^## Impact/,/^- \*\*Knowledge/d' "$C/intent.md"
+expect_fail "missing '## Impact'" "$C"
+write_std "$C" "$OK"; sed -i.bak 's/^- \*\*Code\*\*:.*/- **Code**: <android: path — role>/' "$C/intent.md"
+expect_fail "Code must cite at least one source path" "$C"
+write_std "$C" "$OK"; sed -i.bak 's/^- \*\*Related requirements (must not regress)\*\*:.*/- **Related requirements (must not regress)**: the list/' "$C/intent.md"
+expect_fail "Related requirements must cite" "$C"
+write_std "$C" "$OK"; sed -i.bak 's/^- \*\*Related requirements (must not regress)\*\*:.*/- **Related requirements (must not regress)**: none — no other capability shows pins/' "$C/intent.md"
+expect_pass "$C"
+write_std "$C" "$OK"; sed -i.bak '/^- \*\*Code\*\*:/d' "$C/intent.md"
+expect_fail "needs '- \*\*Code\*\*:'" "$C"
+# A record archived before impact-analysis existed is not re-checked for it.
+write_std "$C" "Archived — 2026-12-01"; sed -i.bak '/^## Impact/,/^- \*\*Knowledge/d' "$C/intent.md"
+expect_pass "$C"
+
 # --complete: archive-change.py, Review, Self-check, ui_verification, and the override's review file
 R="$(new_repo complete)"; C="$R/.scratch/2026-12-05-std-1"
 write_std "$C" "$OK"
@@ -222,6 +246,15 @@ sed -i.bak 's/Review: self-review — 0 blocking/Review: independent: review.md 
 expect_fail "independent review report" "$C" --complete
 echo "# review" > "$C/review.md"
 expect_pass "$C" --complete
+# tasks.md (large change): every task checked with its commit before --complete passes.
+printf '# Tasks — std-1\n\n- [x] T001 Pin a note (AC-010) — commit `a1b2c3d` · gates green\n- [ ] T002 Pinned notes first (AC-011)\n' > "$C/tasks.md"
+expect_fail "T002 is unchecked" "$C" --complete
+printf '# Tasks — std-1\n\n- [x] T001 Pin a note (AC-010) — commit `a1b2c3d` · gates green\n- [x] T002 Pinned notes first (AC-011) — gates green\n' > "$C/tasks.md"
+expect_fail "T002 is checked without a commit hash" "$C" --complete
+printf '# Tasks — std-1\n\nNothing here yet.\n' > "$C/tasks.md"
+expect_fail "tasks.md has no" "$C" --complete
+printf '# Tasks — std-1\n\n- [x] T001 Pin a note (AC-010) — commit `a1b2c3d` · gates green\n- [x] T002 Pinned notes first (AC-011) — commit `e4f5a6b` · gates green\n' > "$C/tasks.md"
+expect_pass "$C" --complete
 
 # No behavior change, so no specs/ delta: archive-change.py archives the record and --complete accepts it.
 R="$(new_repo no-delta)"; C="$R/.scratch/2026-12-05-std-1"
@@ -249,4 +282,4 @@ if (cd "$L" && bash check.sh >/dev/null 2>&1); then fail "a Complete standard ro
 printf '**Mode**: standard\n**Status**: Archived — 2026-12-05\n' > "$L/.scratch/2026-12-05-a/intent.md"
 (cd "$L" && bash check.sh >/dev/null 2>&1) || { (cd "$L" && bash check.sh) || true; fail "a Complete standard row with an Archived intent.md must pass"; }
 
-echo "PASS: execution modes (fast on one or both apps with requested or approved records; standard record, SEC override, AC-to-test mapping, open questions, design source, and completion checklist; rigorous rejected; standard lifecycle and concurrent In Progress rows)."
+echo "PASS: execution modes (fast on one or both apps with requested or approved records; standard record, SEC override, AC-to-test mapping, open questions, design source, Impact, tasks.md, and completion checklist; rigorous rejected; standard lifecycle and concurrent In Progress rows)."

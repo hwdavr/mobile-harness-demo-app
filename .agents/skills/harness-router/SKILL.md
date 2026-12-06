@@ -60,7 +60,8 @@ work, reuse the recorded scope instead of repeating discovery.
 | Verification | What observable result proves success, and which test/runtime boundaries are involved? |
 
 1. **Facts first.** Mark each scope fact known (with its source) or open. Settle technical facts by
-   inspecting the requirements and code (a read-only subagent for a broad search), never by asking the
+   inspecting the requirements and code (a read-only subagent for a broad search; the
+   [`impact-analysis`](../impact-analysis/SKILL.md) skill is the full sweep), never by asking the
    user. Ask the user only for product decisions: outcome, scope, behavior, priorities. Do not ask
    them to estimate file counts, architecture, or complexity.
 2. **Ask in rounds.** Each round asks every open decision whose prerequisites are settled, numbered
@@ -87,31 +88,43 @@ the idea first, explore options with them and start a mode only when they want t
 
 ## Choose the mode
 
-Modes are chosen by risk and uncertainty, never by changed-file count or the number of apps.
-For a UI request, inspect current-state evidence (the screen and its code) first:
-an unexpected defect is a bug, not an `appearance` change. After [Clarify](#clarify), apply these in order and stop at
-the first match:
+Modes are chosen by risk and uncertainty — behavioral, architectural, security and privacy impact,
+reversibility, cross-app dependencies, and existing test coverage — never by changed-file count or
+the number of apps. Defects go through the same checks as other work. For a UI request, inspect
+current-state evidence (the screen and its code) first, to tell a defect from a wanted change. After
+[Clarify](#clarify), apply these in order and stop at the first match:
 
-1. **Defect needing a device to reproduce** — observed behavior contradicts an existing requirement
-   and reproducing it needs a device, UI, navigation, IME, lifecycle, or Exploratory QA →
-   `bug-fixing`.
-2. **Rigorous** → `harness-planning` (planning, then the sliced lane; a defect → `bug-fixing`):
+1. **Rigorous** → `harness-planning` (planning, then the sliced lane; a defect → `bug-fixing`):
    - rule `SEC` would be `Required`: authentication or authorization, session or token handling,
-     sensitive storage, exported components or IPC, network/TLS, WebView, AI/model, or an SDK;
-   - a destructive or data-rewriting database migration, or a breaking API or public contract change;
-   - root, auth-gating, or start-destination navigation, a new navigation host, or a deep link;
+     sensitive storage, exported components or IPC, network/TLS, WebView, AI/model, or a new SDK
+     that handles network, auth, analytics, or user data or runs at app start;
+   - a change a plain revert cannot undo: a destructive or data-rewriting database migration, a
+     migration of user data, or a breaking API, public, or server-side contract change;
+   - auth-gating navigation or a deep link (an external entry point);
    - complex concurrency, or a major architecture change;
-   - two or more independently deliverable user stories, or product behavior still too uncertain to
-     write acceptance criteria for.
+   - product behavior still too uncertain to write acceptance criteria for. Size alone is never
+     Rigorous.
+2. **Defect with an unknown root cause** — observed behavior contradicts an existing requirement
+   and investigation has not found the cause → `bug-fixing`, which reproduces it first.
 3. **Standard** → `standard-change`: new or changed product behavior beyond the fast limits below —
-   a new screen or route (`NAV`), an API integration (`API`), an additive database change, a
-   permission, platform service, dependency, build configuration, or new analytics event, a new
-   reusable design-system component or token, or a medium bug fix.
+   a new screen or route (`NAV`), a new navigation host or start-destination change, an API
+   integration (`API`), an additive database change, a permission, platform service, any other new
+   dependency or a major version bump, a new build setting, or new analytics event, a new reusable
+   design-system component or token, a large feature (one or more user stories, delivered together through `tasks.md` or shipped as a
+   chain of standard changes), a bug with a
+   known cause whose reproduction needs a UI or device test, or a refactor of code no existing test
+   exercises.
 4. **Fast** → `quick-change` with exactly one kind from its
    [Kinds table](../../workflows/quick-change.md#kinds): `refactor`, `behavior`, `bug-fix` (a
-   logic defect an off-device unit test reproduces), `test-only`, `appearance`, or `screen`. A fast
-   change may touch one app or both apps for the same bounded change (each app within the kind's
-   limits). If it exceeds the kind's layer, scenario, or file limits, it is Standard.
+   logic defect an off-device unit test reproduces), `test-only`, `appearance` (also a purely visual
+   defect: spacing, alignment, size, color, with no state or logic cause), `screen`, or `config` (a
+   patch or minor bump of an existing dependency, or a new value for an existing config key). A fast
+   change may touch one app or both apps for the same bounded change, and is undone by reverting it.
+   If it exceeds the kind's layer or scenario limits, it is Standard.
+
+**Dependencies, one definition**: a new SDK of the kind named under Rigorous is Rigorous; any other
+new library or a major version bump is Standard; a patch or minor bump of an existing dependency is
+Fast `config`.
 
 A **low-risk new screen** is reached by exactly one forward route from an existing screen, with
 standard back; uses only registered design-system components and tokens; reads and writes only
@@ -144,7 +157,7 @@ requires a handoff. Apply the root `AGENTS.md` if this map becomes stale.
 
 | Intent | Workflow or direct skill to read in full |
 |---|---|
-| App bug, crash, regression, or unexpected behavior (unless [Choose the mode](#choose-the-mode) picks a fast `bug-fix` or Standard) | `.agents/skills/bug-fixing/SKILL.md` |
+| App bug, crash, regression, or unexpected behavior with a Rigorous trigger or an unknown root cause ([Choose the mode](#choose-the-mode); other bugs go to Fast or Standard) | `.agents/skills/bug-fixing/SKILL.md` |
 | [Choose the mode](#choose-the-mode) picks Fast | `.agents/workflows/quick-change.md` (one record, gates; single agent; every visible UI change ends with the `ui-verification` conformance review; `design-to-ui` handles a frame) |
 | [Choose the mode](#choose-the-mode) picks Standard | `.agents/workflows/standard-change.md` (one approved `intent.md`, autonomous implementation, completion checklist) |
 | [Choose the mode](#choose-the-mode) picks Rigorous | `.agents/workflows/harness-planning.md` (one slice per story) |

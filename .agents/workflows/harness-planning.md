@@ -13,10 +13,10 @@ requirement file is the specification; plans and evidence live in the dated work
 ## When to use
 
 A feature or enhancement that [`harness-router`](../skills/harness-router/SKILL.md#choose-the-mode)
-routes to Rigorous mode (security, destructive migration, breaking contract, root navigation,
-complex concurrency or architecture, several user stories, or unresolved behavior), or one escalated
-here from `quick-change` or `standard-change`, reusing its `intent.md` and deltas. Ordinary features
-use `standard-change`; bugs use `bug-fixing`.
+routes to Rigorous mode (security, a change a revert cannot undo, auth-gating navigation or a deep
+link, complex concurrency or architecture, or unresolved behavior; size alone never qualifies), or one
+escalated here from `quick-change` or `standard-change`, reusing its `intent.md` and deltas. Ordinary
+features, large ones included, use `standard-change`; bugs use `bug-fixing`.
 
 This workflow writes no application code. It ends at approval and hands off to
 [`sliced-lane-generator`](sliced-lane-generator.md).

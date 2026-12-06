@@ -1,7 +1,7 @@
 # Home Tab
 
 **Capability ID**: `home-tab`
-**Updated**: 2026-12-05
+**Updated**: 2026-12-06
 
 > Reconstructed from the current Android implementation. Runtime verification has not been rerun for this specification.
 
@@ -33,6 +33,21 @@ The app SHALL offer All Notes, Favorites, Shared and available folder filters.
 #### Scenario: AC-004 Select a filter
 - **WHEN** the user selects Shared, Favorites or a folder
 - **THEN** Home displays the matching notes according to [Note Management FR-002](note-management.md).
+
+#### Scenario: AC-026 Selected folder card border
+- **GIVEN** Home shows All Notes and the folder cards
+- **WHEN** All Notes or a folder card is selected
+- **THEN** only the selected card shows a green border in addition to its selected fill.
+
+#### Scenario: AC-027 Heading names the selected folder
+- **GIVEN** Home shows All Notes and the folder cards
+- **WHEN** the user selects a folder card
+- **THEN** the heading above the notes reads “Notes in <folder name>”, including when the folder has no notes.
+- **AND** a name too long for one line is truncated.
+
+#### Scenario: AC-028 Heading for All Notes
+- **WHEN** All Notes is selected, on opening Home or after selecting its card
+- **THEN** the heading above the notes reads “Notes”.
 
 ### Requirement: FR-003 Search displayed notes
 The app SHALL filter the selected Home list by title or displayed preview, ignoring case.
@@ -114,7 +129,7 @@ The Android and iOS apps SHALL show the current account's available notes as rea
 
 #### Scenario: AC-017 Display note previews
 - **WHEN** notes are available for the current account
-- **THEN** Home shows all available account notes under “Notes” as cards with each actual title and a body excerpt.
+- **THEN** with All Notes selected, Home shows all available account notes under “Notes” as cards with each actual title and a body excerpt.
 - **AND** cards do not include folder names or update times.
 
 #### Scenario: AC-018 No notes

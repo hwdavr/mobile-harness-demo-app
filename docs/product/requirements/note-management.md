@@ -23,7 +23,7 @@ The app SHALL filter Home notes as described below.
 
 #### Scenario: AC-002 Filter Home notes
 - **WHEN** All Notes, Shared, Favorites or a folder is selected
-- **THEN** All Notes includes active and shared notes, Shared includes shared notes, Favorites includes favorited active notes, and a folder shows active notes assigned to it.
+- **THEN** All Notes includes active and shared notes, Shared includes shared notes, Favorites includes favorited active notes, and a folder shows the active notes assigned to it or to any of its subfolders.
 
 ### Requirement: FR-003 Search note titles and bodies
 The app SHALL search note titles and bodies as described below.

@@ -53,10 +53,13 @@ def gate_commands(platform: str, stage: str) -> list[list[str]]:
     if platform == "ios":
         import harness_platform  # noqa: E402  (lib/ on sys.path)
         adapter = harness_platform.load("ios")
+        # Fail in seconds, before xcodebuild, when the destination is not the 390 x 844 pt design viewport.
+        simulator = ["python3", "harness/scripts/check-test-simulator.py",
+                     adapter.XCODEBUILD_DESTINATION[adapter.XCODEBUILD_DESTINATION.index("-destination") + 1]]
         if stage == BASELINE:
-            return [SOURCE_RULES, ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "test",
-                                   f"-only-testing:{adapter.UNIT_TEST_TARGET}"]]
-        return [["swiftlint", "lint", "--quiet"], SOURCE_RULES,
+            return [SOURCE_RULES, simulator, ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "test",
+                                              f"-only-testing:{adapter.UNIT_TEST_TARGET}"]]
+        return [["swiftlint", "lint", "--quiet"], SOURCE_RULES, simulator,
                 ["rm", "-rf", IOS_COVERAGE_BUNDLE],  # xcodebuild refuses an existing result bundle
                 ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "test", "-enableCodeCoverage", "YES",
                  "-resultBundlePath", IOS_COVERAGE_BUNDLE],

@@ -122,6 +122,14 @@ current-state evidence (the screen and its code) first, to tell a defect from a 
    change may touch one app or both apps for the same bounded change, and is undone by reverting it.
    If it exceeds the kind's layer or scenario limits, it is Standard.
 
+**Visual behavior on an existing screen.** Before choosing Fast `behavior`, identify the existing
+approved design reference that covers each new or changed visible state, including a modal or sheet.
+Check that the reference covers the agreed controls and their enabled or disabled states, and can
+support the required conformance review. Record the reference per state in the intent. A generic
+design-system citation does not establish coverage when it leaves the state unspecified. If a state
+needs a new or revised design frame to cover the agreed behavior, route to Standard for design before
+approval. Apply this rule to `behavior`; the other Fast kinds keep their own entry limits.
+
 **Dependencies, one definition**: a new SDK of the kind named under Rigorous is Rigorous; any other
 new library or a major version bump is Standard; a patch or minor bump of an existing dependency is
 Fast `config`.

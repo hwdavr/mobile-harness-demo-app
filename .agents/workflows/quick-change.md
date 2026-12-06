@@ -60,6 +60,9 @@ otherwise stop and return to `harness-router` with the failing item:
       user names, an approved `UI_contract.md` state, or `docs/product/design_system.md`; theme or
       shared-component edits only when the user wants every consumer to change
       (`**Shared change**: Approved — …`). An approved design-system exception is listed in the record.
+- [ ] Visible `behavior`: record the design reference for each affected state under `**Design source**:`
+      before approval. Check coverage using the router's [visual behavior rule](../skills/harness-router/SKILL.md#choose-the-mode).
+      If a state needs a new or revised design frame, return to the router before implementation.
 - [ ] The kind's Acceptance Criteria rule above holds.
 - [ ] Bug fixes only: a JVM unit test reproduces the defect. Refactors only: existing tests exercise the
       code being restructured (code no test covers is a Standard refactor).

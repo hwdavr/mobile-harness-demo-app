@@ -9,6 +9,9 @@ For each `specs/<capability>.md` in the workspace:
 
 Then it updates each capability's **Updated** date and sets intent.md **Status** to `Archived — <date>`. The workspace stays where it is.
 
+A standard-mode record (`**Mode**: standard`) with no specs/ delta changes no requirement: only intent.md is
+archived. Every other record without a delta is refused.
+
 Every merge is computed and validated before any file is written; one failure writes nothing.
 MODIFIED and REMOVED need the capability file in capability-spec-template.md format.
 
@@ -112,8 +115,10 @@ def archive(workspace: Path, root: Path, date: str, dry_run: bool) -> int:
     if "Approved" not in status:
         raise ArchiveError(f"intent.md **Status** must be Approved before archiving (found '{status or 'none'}')")
     paths = sc.delta_files(workspace)
-    if not paths:
-        raise ArchiveError(f"{workspace.name}/specs/ has no requirement delta to archive")
+    standard = re.search(r"^\*\*Mode\*\*:\s*standard\b", intent.read_text(encoding="utf-8"), re.M)
+    if not paths and not standard:
+        raise ArchiveError(f"{workspace.name}/specs/ has no requirement delta to archive "
+                           f"(only a '**Mode**: standard' record archives without one)")
     deltas = [sc.parse_delta(p) for p in paths]
     errors = [e for d in deltas for e in d.errors]
     if errors:
@@ -151,7 +156,8 @@ def archive(workspace: Path, root: Path, date: str, dry_run: bool) -> int:
     for path, text in writes.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
-    print(f"OK: merged {len(deltas)} delta file(s); intent.md is Archived — {date}.")
+    merged_note = f"merged {len(deltas)} delta file(s)" if deltas else "no specs/ delta, requirements unchanged"
+    print(f"OK: {merged_note}; intent.md is Archived — {date}.")
     for name in created:
         print(f"NEXT: add requirements/{name} to docs/product/product.md, then run check-product-docs.py.")
     return 0

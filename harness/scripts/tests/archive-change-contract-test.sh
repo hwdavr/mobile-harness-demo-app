@@ -138,4 +138,32 @@ printf '%s\n' '## ADDED Requirements' '' '### Requirement: FR-001 Presets' 'The 
 run >/dev/null || fail_test "ADDED into a legacy table capability failed"
 grep -Fq "| Pen | Done |" "$REQ/drawing.md" || fail_test "legacy table was dropped"
 
-echo "PASS: archive-change merges ADDED/MODIFIED/REMOVED atomically and archives the intent."
+# No delta: a standard record archives intent.md only; any other record is refused and left untouched.
+no_delta() {
+  setup; rm -rf "$W/specs"
+  printf '%s\n' '# brush-presets — Brush presets' '' "$@" > "$W/intent.md"
+}
+STANDARD='**Mode**: standard'; APPROVED='**Status**: Approved — user, 2026-11-20'
+
+no_delta "$STANDARD" "$APPROVED"; before=$(cat "$REQ/drawing.md"); intent_before=$(cat "$W/intent.md")
+run --dry-run >/dev/null || fail_test "dry run of a standard change without a delta failed"
+[ "$(cat "$W/intent.md")" = "$intent_before" ] || fail_test "dry run archived the intent"
+run >/dev/null || fail_test "archive rejected a standard change without a delta"
+grep -Fxq '**Status**: Archived — 2026-11-21' "$W/intent.md" || fail_test "no-delta intent not archived"
+[ "$(cat "$REQ/drawing.md")" = "$before" ] && [ "$(ls "$REQ")" = "drawing.md" ] || fail_test "no-delta archive touched requirements"
+expect_failure "is already archived"
+
+# An empty specs/ directory is the same as none.
+no_delta "$STANDARD" "$APPROVED"; mkdir "$W/specs"
+run >/dev/null || fail_test "archive rejected a standard change with an empty specs/"
+
+no_delta "$STANDARD" '**Status**: Draft'
+expect_failure "must be Approved before archiving"
+
+for mode in '**Mode**: fast' '**Mode**: rigorous' '**Mode override**: standard — approved by user, 2026-11-20' ''; do
+  no_delta "$mode" "$APPROVED"; intent_before=$(cat "$W/intent.md")
+  expect_failure "has no requirement delta to archive"
+  [ "$(cat "$W/intent.md")" = "$intent_before" ] || fail_test "refused archive changed the intent (${mode:-no mode})"
+done
+
+echo "PASS: archive-change merges ADDED/MODIFIED/REMOVED atomically, archives the intent, and needs a delta outside standard mode."

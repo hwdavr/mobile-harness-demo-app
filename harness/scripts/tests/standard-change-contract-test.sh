@@ -223,6 +223,17 @@ expect_fail "independent review report" "$C" --complete
 echo "# review" > "$C/review.md"
 expect_pass "$C" --complete
 
+# No behavior change, so no specs/ delta: archive-change.py archives the record and --complete accepts it.
+R="$(new_repo no-delta)"; C="$R/.scratch/2026-12-05-std-1"
+write_std "$C" "$OK"; rm -rf "$C/specs"
+sed -i.bak 's/^- `specs\/notes.md`.*/- With no behavior change, `notes.md#AC-001` must keep passing/' "$C/intent.md"
+sed -i.bak 's/^<filled before close>$/- Review: self-review — 0 blocking\n- Self-check: pass/' "$C/intent.md"
+printf '{"state_results": [{"state_id": "pinned", "review_decision": "approved", "result": "PASS"}]}' > "$C/ui_verification.json"
+expect_fail "Archived" "$C" --complete
+python3 "$ARCHIVE" "$C" --project-root "$R" >/dev/null 2>&1 || { python3 "$ARCHIVE" "$C" --project-root "$R" || true; fail "archive-change.py refused a standard record without a delta"; }
+for PLATFORM in android ios; do expect_pass "$C" --complete; done
+PLATFORM=android
+
 # --- lifecycle: a Complete standard row needs an Archived intent.md; several rows may be In Progress
 L="$TMP/lifecycle"; mkdir -p "$L/docs/product" "$L/.scratch/2026-12-05-a" "$L/.scratch/2026-12-05-b"
 cp "$COMMON_ROOT/harness/scripts/check-feature-lifecycle.sh" "$L/check.sh"

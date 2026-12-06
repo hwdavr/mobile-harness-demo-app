@@ -77,7 +77,8 @@ screenshot without assertions meets nothing.
    record its report path as `Review: independent: <path> — …`. If no separate agent is available,
    the change is Blocked; self-review never substitutes for it.
 6. **Product docs**: `python3 harness/scripts/archive-change.py "$CHANGE_DIR"` merges the deltas into
-   the living requirements and archives `intent.md`.
+   the living requirements and archives `intent.md`. With no `specs/` delta, the same command only
+   archives `intent.md`.
 7. **Install**: a change to a screen is installed on each affected platform (Android
    `./gradlew installDebug`; iOS `xcrun simctl install booted <App.app>`), device IDs recorded; no
    device → Blocked.

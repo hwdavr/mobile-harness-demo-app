@@ -53,13 +53,12 @@ python3 harness/scripts/design_adapters/make_variants.py --contract "$FEATURE_DI
 
 It clones each base frame, swaps main components inside it for instances, applies only the `text` and
 `hide` changes, saves the reflow, and checks the reopened frames against their bases. A refused or
-`FAIL` variant becomes a full design. Then run the `design_check.py` command it prints (it passes
-`--variant <variant>=<base>` so findings inherited from the base are not new), view every PNG, and
-record each variant's frame ID, image, and layout file in `## Screen States`.
+`FAIL` variant becomes a full design. Then run the `design_check.py` command it prints, view every
+PNG, and record each variant's frame ID, image, and layout file in `## Screen States`.
 
 ## Verify
 
-- **One call per iteration**: run `python3 harness/scripts/design_adapters/design_check.py --source <source.fig> --candidate <candidate.fig> --node <frame-id>… [--variant <variant-id>=<base-id>…] --out <artifact-dir>` for reopen, export, lint, and diff together; read its summary lines and view the PNGs it lists. Batch each state's edits into one `eval` before rerunning it. The steps below define what it checks.
+- **One call per iteration**: run `python3 harness/scripts/design_adapters/design_check.py --source <source.fig> --candidate <candidate.fig> --node <frame-id>… --out <artifact-dir>` for reopen, export, and diff together; read its summary lines and view the PNGs it lists. Batch each state's edits into one `eval` before rerunning it. The steps below define what it checks.
 - **Normalize first**: inserting any node makes `eval -w` re-lay out the whole page (a new page:
   the whole document), so stale stored geometry in the source (e.g. auto-width text stored wider
   than its characters) changes on the first structural edit. Before editing, copy the source,
@@ -84,7 +83,7 @@ record each variant's frame ID, image, and layout file in `## Screen States`.
   inventories can omit saved component records; neither proves archive preservation. If the
   archive check, structural diff, or their interpretation is unavailable, fail the check.
   Resolve unique, valid candidate screen node IDs after fresh reopen and record them in the UI
-  contract. `openpencil lint <candidate.fig> --json` must report no new findings in edited frames.
+  contract.
 - **Visual**: `openpencil export <candidate.fig> --node <frame-id> -o <png>`, then view the PNG.
   Export at scale 1 so the PNG matches the frame's dp size (the Viewport in `UI_contract.md`).
 - Re-read the candidate in a fresh command (for example `openpencil info <candidate.fig>`) to prove

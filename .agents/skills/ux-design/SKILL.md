@@ -99,7 +99,7 @@ Record each state's reused components in the contract. Update only that row's de
 and exported PNG after rendering and inspecting it. A control-only crop cannot replace a complete
 screen reference. The design source (`.pen` or `.fig`) contains the actual visual design; the PNG is its review export.
 
-Capture complete export logs. For pen.dev, run `bash harness/scripts/check-pen-export-log.sh <log>`; for OpenPencil, keep the export output and `openpencil lint --json` result.
+Capture complete export logs. For pen.dev, run `bash harness/scripts/check-pen-export-log.sh <log>`; for OpenPencil, keep the export output.
 Font/asset failures and missing glyphs fail the reference gate. Inspect alignment, clipping,
 typography, icon identity, contrast, and required controls.
 

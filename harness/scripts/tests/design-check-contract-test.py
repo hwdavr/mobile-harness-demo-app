@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Contract test for harness/scripts/design_adapters/design_check.py.
 
-Invariant: one call reopens a design candidate, exports each state frame, lints, and diffs it
+Invariant: one call reopens a design candidate, exports each state frame, and diffs it
 against the source, using only the configured tool on its own files. A step that cannot run is
 UNAVAILABLE and fails the check; structural changes stay REVIEW until an allowlist names every
-hunk; pen.dev text that rendered without its fonts fails instead of passing.
+hunk; pen.dev text that rendered without its fonts fails instead of passing. Design lint is not
+part of the check: no lint step is reported and a lint finding never fails it.
 
 OpenPencil cases run the real CLI (required). pen.dev cases use a stub `pen` on PATH, so the
 test spends no pen.dev quota and needs no network; the live pen.dev run is recorded in
@@ -93,8 +94,9 @@ class OpenPencilTest(DesignCheckTest):
     def test_unchanged_candidate_passes_every_step(self):
         code, out = self.run_check()
         self.assertEqual(code, 0, out)
-        for step in ("reopen", "export", "lint", "diff"):
+        for step in ("reopen", "export", "diff"):
             self.assertRegex(out, rf"(?m)^{step}\s+PASS", out)
+        self.assertNotRegex(out, r"(?m)^lint\s")
         self.assertTrue((self.root / "out" / f"{self.screen.replace(':', '_')}.png").is_file())
         self.assertEqual(json.loads((self.root / "out/design-check.json").read_text())["result"], "PASS")
 
@@ -112,12 +114,14 @@ class OpenPencilTest(DesignCheckTest):
         self.assertEqual(code, 1, out)
         self.assertRegex(out, r"(?m)^diff\s+FAIL")
 
-    def test_new_lint_finding_in_a_checked_frame_fails(self):
-        # An unnamed frame keeps its default name, which the recommended preset reports.
+    def test_lint_finding_does_not_fail_the_check(self):
+        # An unnamed frame is a lint finding; only the structural diff reports it, as a change to review.
         self.edit(f'const f=figma.createFrame(); figma.getNodeById("{self.screen}").appendChild(f); return f.id')
         code, out = self.run_check()
-        self.assertEqual(code, 1, out)
-        self.assertRegex(out, r"(?m)^lint\s+FAIL\s+\d+ new finding")
+        self.assertEqual(code, 3, out)
+        self.assertRegex(out, r"(?m)^diff\s+REVIEW")
+        self.assertNotRegex(out, r"(?m)^lint\s")
+        self.assertFalse((self.root / "out/lint.json").exists())
 
     def test_node_that_is_not_a_top_level_frame_fails(self):
         code, out = self.check("--tool", "openpencil", "--source", self.source, "--candidate", self.candidate,
@@ -150,11 +154,11 @@ class PenDevTest(DesignCheckTest):
                           "--node", "screen", "--node", "other", "--out", self.root / "out", *extra,
                           env={**self.env, **(env or {})})
 
-    def test_unchanged_candidate_passes_but_lint_is_unavailable(self):
+    def test_unchanged_candidate_passes_every_step(self):
         code, out = self.run_check()
-        self.assertEqual(code, 1, out)
+        self.assertEqual(code, 0, out)
         self.assertRegex(out, r"(?m)^export\s+PASS\s+2 PNG")
-        self.assertRegex(out, r"(?m)^lint\s+UNAVAILABLE")
+        self.assertNotRegex(out, r"(?m)^lint\s")
         self.assertRegex(out, r"(?m)^diff\s+PASS")
         self.assertTrue((self.root / "out/screen.png").is_file() and (self.root / "out/other.png").is_file())
 

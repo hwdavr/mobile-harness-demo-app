@@ -233,11 +233,11 @@ def main(argv: list[str]) -> int:
             failed = True
             print(f"FAIL {s['state']}: " + "; ".join(problems[:5]))
         else:
-            ids.append((reread[s["state"]]["id"], s["base"]))
+            ids.append(reread[s["state"]]["id"])
             print(f"PASS {s['state']}: frame {reread[s['state']]['id']} from {s['baseState']} "
                   f"({len(s['changes'])} change(s))")
     if ids:
-        nodes = " ".join(f"--node {i} --variant {i}={b}" for i, b in ids)
+        nodes = " ".join(f"--node {i}" for i in ids)
         print(f"next: python3 harness/scripts/design_adapters/design_check.py --source <source.fig> "
               f"--candidate {a.candidate} {nodes} --out <artifact-dir>")
     return 1 if failed else 0

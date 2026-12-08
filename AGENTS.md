@@ -41,7 +41,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 | Task type | Read this file first |
 |-----------|----------------------|
 | Feature, enhancement, or UI change | `.agents/skills/harness-router/SKILL.md` → `quick-change` / `standard-change` / `harness-planning` |
-| Bug, crash, regression, or unexpected behavior | `.agents/skills/bug-fixing/SKILL.md` |
+| Bug, crash, regression, unexpected behavior | `harness-router` (`bug-fixing`: Rigorous/unknown cause) |
 | Next slice of an approved sliced-lane feature | `.agents/workflows/sliced-lane-generator.md` |
 | Sliced-lane evaluator findings (`To be fixed`) | `.agents/workflows/harness-fix.md` |
 | Independent review: bug fix, standard, ad-hoc / sliced lane | `.agents/agents/evaluator.md` / `.agents/workflows/harness-evaluation.md` |
@@ -54,7 +54,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 | Port Android behavior or UI to iOS | `.agents/workflows/android-to-ios-migration.md` |
 
 ## Skills Index (`.agents/skills/`; platform skills are listed in each platform index)
-- **Planning & Requirements**: `spec-driven-development`, `feature-specification`, `implementation-plan`
+- **Planning & Requirements**: `impact-analysis`, `spec-driven-development`, `feature-specification`, `implementation-plan`
 - **UX & Design**: `ux-design`, `ui-design-tool`, `design-to-ui`
 - **Implementation**: `api-contract-update` + platform `*-implementation`, `*-ui-layer`
 - **Bug Fixing**: `bug-fixing` (RED reproduction → approved Fix Plan → GREEN verification)

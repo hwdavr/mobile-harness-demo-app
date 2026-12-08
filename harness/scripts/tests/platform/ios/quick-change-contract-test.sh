@@ -48,7 +48,6 @@ Change the rule.
 - [x] Scenario rule
 - [x] UI components
 - [x] Bug reproduction
-- [x] File limit
 $RA
 ## Acceptance Criteria
 
@@ -199,8 +198,9 @@ rm -rf "$R/${APP_TARGET}/Localizable.xcstrings" "$R/${APP_TARGET}/Assets.xcasset
 printf 'struct Screen: View {\n    var body: some View { EmptyView() }\n}\n' > "$R/${APP_TARGET}/Views/Screen.swift"
 expect_fail "contains a SwiftUI view" "$C" --base main
 rm "$R/${APP_TARGET}/Views/Screen.swift"
+# Fast mode has no changed-file cap: six production files pass when the kind's layers hold.
 for i in 1 2 3 4 5 6; do echo "final class U$i" > "$R/${APP_TARGET}/Views/U$i.swift"; done
-expect_fail "limit 5" "$C" --base main
+expect_pass "$C" --base main
 
 # 4. data-layer logic passes; DAO, entity, migration, Retrofit, and DTO changes fail
 R="$(new_repo data)"; C="$R/.scratch/2026-11-15-qc-1"
@@ -326,7 +326,7 @@ printf 'struct Graph: View {\n    var body: some View { NavigationStack { Editor
 expect_fail "NavigationStack" "$C" --base main
 rm "$R/${APP_TARGET}/Views/Nav.swift"
 for i in $(seq 1 12); do echo "final class V$i" > "$R/${APP_TARGET}/Views/V$i.swift"; done
-expect_fail "limit 12" "$C" --base main
+expect_pass "$C" --base main
 rm "$R"/${APP_TARGET}/Views/V*.swift
 rm -rf "$C/specs" "$R/${APP_TARGET}/Localizable.xcstrings" "$R/${APP_TARGET}/Assets.xcassets"
 write_intent "$C" "$OK" refactor "None — refactor" "[x]"
@@ -447,11 +447,48 @@ added "$C/specs/drawing.md" 1 6
 expect_fail "limit 5" "$C" --base main
 added "$C/specs/drawing.md" 1 4
 for i in $(seq 1 13); do echo "final class S$i" > "$R/${APP_TARGET}/Views/S$i.swift"; done
-expect_fail "limit 15" "$C" --base main
+expect_pass "$C" --base main
 rm "$R"/${APP_TARGET}/Views/S*.swift
 expect_pass "$C" --base main
 printf 'Self-check: pass\n' >> "$C/intent.md"
 sed -i.bak 's/^\*\*Status\*\*:.*/**Status**: Archived — 2026-12-04/' "$C/intent.md"
 expect_fail "screen change needs ui_verification.json" "$C" --base main --complete
 
-echo "PASS: quick-change contract (refactor, behavior incl. existing-screen UI, low-risk new screen, appearance, bug-fix, test-only, and data-logic changes accepted; record, scope, contract-code, file-cap, delta, scenario-count, Rule Applicability, Decisions, AC-to-Verification mapping, legacy headings, design-source, Differences, logic-file, theme-approval, ui_verification, central-spec merge, structural-test, RED/GREEN, and test-only violations rejected)."
+# 11. config: package version bumps and existing xcconfig values pass; a new package pin, a new setting,
+#     a non-version pbxproj line, production code, a new config file, no config file, or an AC fail
+R="$(new_repo config)"; C="$R/.scratch/2026-11-15-qc-1"
+git -C "$R" checkout -q main
+RESOLVED="$R/${APP_TARGET}.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+PBX="$R/${APP_TARGET}.xcodeproj/project.pbxproj"
+mkdir -p "$(dirname "$RESOLVED")" "$R/Config"
+PIN='    {\n      "identity" : "auth0.swift",\n      "state" : {\n        "revision" : "aaa",\n        "version" : "3.3.1"\n      }\n    }'
+printf "{\n  \"pins\" : [\n$PIN\n  ]\n}\n" > "$RESOLVED"
+printf '\t\trequirement = {\n\t\t\tkind = upToNextMajorVersion;\n\t\t\tminimumVersion = 3.3.1;\n\t\t};\n' > "$PBX"
+printf 'TENANT_HOST = example.test\n' > "$R/Config/App.xcconfig"
+git -C "$R" add -A; git -C "$R" commit -qm config-base; git -C "$R" checkout -q work; git -C "$R" reset -q --hard main
+write_intent "$C" "Requested by user — 2026-12-06" config "None — config" "[x]"
+expect_fail "at least one config file" "$C" --base main
+PIN2="${PIN/aaa/bbb}"; printf "{\n  \"pins\" : [\n${PIN2/3.3.1/3.3.2}\n  ]\n}\n" > "$RESOLVED"
+printf '\t\trequirement = {\n\t\t\tkind = upToNextMajorVersion;\n\t\t\tminimumVersion = 3.3.2;\n\t\t};\n' > "$PBX"
+printf 'TENANT_HOST = staging.example.test\n' > "$R/Config/App.xcconfig"
+expect_pass "$C" --base main
+printf "{\n  \"pins\" : [\n$PIN,\n${PIN/auth0.swift/new.swift}\n  ]\n}\n" > "$RESOLVED"
+expect_fail "is not a version or existing-value change" "$C" --base main
+git -C "$R" checkout -q -- "${APP_TARGET}.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+printf '\t\trequirement = {\n\t\t\tkind = branch;\n\t\t\tminimumVersion = 3.3.1;\n\t\t};\n' > "$PBX"
+expect_fail "is not a version or existing-value change" "$C" --base main
+git -C "$R" checkout -q -- "${APP_TARGET}.xcodeproj/project.pbxproj"
+printf 'TENANT_HOST = example.test\nNEW_FLAG = YES\n' > "$R/Config/App.xcconfig"
+expect_fail "adds or removes NEW_FLAG" "$C" --base main
+printf 'TENANT_HOST = staging.example.test\n' > "$R/Config/App.xcconfig"
+printf 'A = 1\n' > "$R/Config/Other.xcconfig"
+expect_fail "new config file" "$C" --base main
+rm "$R/Config/Other.xcconfig"
+echo "final class EditorViewModel { let x = 1 }" > "$R/${APP_TARGET}/ViewModels/EditorViewModel.swift"
+expect_fail "config change must not modify production code" "$C" --base main
+git -C "$R" checkout -q -- "${APP_TARGET}/ViewModels/EditorViewModel.swift"
+expect_pass "$C" --base main
+write_intent "$C" "Requested by user — 2026-12-06" config "drawing.md#AC-004" "[x]"
+expect_fail "None — config" "$C" --base main
+
+echo "PASS: quick-change contract (refactor, behavior incl. existing-screen UI, low-risk new screen, appearance, bug-fix, test-only, config, and data-logic changes accepted; no changed-file cap; record, scope, contract-code, delta, scenario-count, Rule Applicability, Decisions, AC-to-Verification mapping, legacy headings, design-source, Differences, logic-file, theme-approval, ui_verification, central-spec merge, structural-test, RED/GREEN, test-only, and config (new dependency/key, non-version line, new file, production code) violations rejected)."

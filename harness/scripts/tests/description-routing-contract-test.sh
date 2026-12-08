@@ -104,7 +104,27 @@ assert_file_not_contains .agents/workflows/standard-change.md '^### Stage [0-9]'
 assert_file_contains AGENTS.md 'standard-change'
 assert_file_contains .agents/skills/harness-router/SKILL.md 'low-risk new screen\*\* is reached'
 assert_file_contains .agents/skills/harness-router/SKILL.md 'current-state evidence'
-assert_file_contains .agents/skills/harness-router/SKILL.md 'unexpected defect is a bug'
+# Defects are routed by risk: a purely visual defect may be appearance; device bugs are not forced into bug-fixing.
+assert_file_contains .agents/skills/harness-router/SKILL.md 'purely visual'
+assert_file_contains .agents/skills/harness-router/SKILL.md 'Defect with an unknown root cause'
+assert_file_not_contains .agents/skills/harness-router/SKILL.md 'Defect needing a device to reproduce'
+# Fast mode has no changed-file cap; dependencies have one definition across the modes.
+assert_file_contains .agents/skills/harness-router/SKILL.md 'never by changed-file count'
+assert_file_not_contains .agents/skills/harness-router/SKILL.md 'or file limits'
+assert_file_not_contains .agents/workflows/quick-change.md 'Prod source files'
+assert_file_contains .agents/skills/harness-router/SKILL.md 'Dependencies, one definition'
+assert_file_contains .agents/workflows/quick-change.md '`config`'
+assert_file_not_contains .agents/skills/harness-router/SKILL.md 'two or more independently deliverable user stories'
+# Impact analysis is one standalone skill; standard-change runs it before the contract and records ## Impact.
+assert_file_contains .agents/skills/impact-analysis/SKILL.md '^name: impact-analysis$'
+assert_file_contains .agents/workflows/standard-change.md 'impact-analysis/SKILL.md'
+assert_file_contains harness/templates/standard-change-intent-template.md '^## Impact$'
+assert_file_contains .agents/skills/harness-router/SKILL.md 'impact-analysis/SKILL.md'
+# Large standard changes use the light tasks.md (or a chain), never Rigorous for size alone.
+assert_file_contains .agents/workflows/standard-change.md 'standard-tasks-template.md'
+assert_file_contains .agents/skills/harness-router/SKILL.md 'Size alone is never'
+assert_file_not_contains .agents/skills/harness-router/SKILL.md 'must ship as ordered slices'
+assert_file_not_contains .agents/workflows/harness-planning.md 'several user stories'
 assert_file_not_contains .agents/workflows/quick-change.md 'low-risk new screen\*\* is reached'
 assert_file_not_contains .agents/workflows/quick-change.md 'router scope check'
 for f in AGENTS.md .agents/workflows/quick-change.md .agents/workflows/harness-planning.md \

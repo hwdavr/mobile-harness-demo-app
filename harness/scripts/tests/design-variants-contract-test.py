@@ -170,7 +170,7 @@ class LiveOpenPencil(unittest.TestCase):
             r = run(good)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("PASS owner-only", r.stdout)
-            self.assertIn("--variant", r.stdout)
+            self.assertNotIn("--variant", r.stdout)
 
             q = subprocess.run(["openpencil", "eval", str(fig), "-c",
                                 "const v=figma.currentPage.children.filter(n=>n.name==='owner-only');"

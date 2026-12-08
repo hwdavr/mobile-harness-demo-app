@@ -1,7 +1,7 @@
 # Sample Tabs
 
 **Capability ID**: `sample-tabs`
-**Updated**: 2026-11-30
+**Updated**: 2026-12-06
 
 ## User goal
 
@@ -9,28 +9,42 @@ Explore the appearance of the app's primary destinations using illustrative cont
 
 ## Requirements
 
-### Requirement: FR-001 Navigate the sample tabs
-The app SHALL provide a temporary sample experience with Home, Folders and Settings tabs on Android and iOS.
+### Requirement: FR-001 Navigate the existing tabs with an active session
+The Android and iOS apps SHALL make the existing Home, Folders, and Settings tabs available to signed-in users.
 
-#### Scenario: AC-001 Launch
-- **WHEN** the app launches while this temporary experience is active
-- **THEN** it displays the sample Home screen with Home selected.
+#### Scenario: AC-001 Open the signed-in tabs
+- **WHEN** the app securely stores a new session or restores an existing session
+- **THEN** it displays the tabs with Home selected.
 
 #### Scenario: AC-002 Select a tab
-- **WHEN** the user selects Home, Folders or Settings
-- **THEN** the corresponding sample screen is displayed and its tab is identified as selected.
+- **GIVEN** the tabs are available
+- **WHEN** the user selects Home, Folders, or Settings
+- **THEN** the corresponding screen is visible and its tab is identified as selected.
 
 #### Scenario: AC-003 Reselect the current tab
+- **GIVEN** the tabs are available
 - **WHEN** the user selects the already selected tab
-- **THEN** that sample screen remains visible.
+- **THEN** that tab and its current screen remain visible.
 
-### Requirement: FR-002 Show illustrative tab content
-The app SHALL show static sample content from the existing tab designs in each sample tab without offering active secondary actions.
+#### Scenario: AC-006 Keep the tabs behind onboarding
+- **WHEN** the user opens the app without a session or completes sign-out
+- **THEN** the app shows onboarding and the tabs are unavailable.
 
-#### Scenario: AC-004 View sample content
-- **WHEN** the user views any sample tab
-- **THEN** it shows illustrative content appropriate to that destination as shown in the existing design.
+### Requirement: FR-002 Retain illustrative content where real actions are outside scope
+The Android and iOS apps SHALL retain the existing illustrative Folders content and unrelated Settings content while using Home and the Settings Account section for the signed-in experience.
 
-#### Scenario: AC-005 Secondary actions
-- **WHEN** the user views a sample tab
-- **THEN** secondary actions do not perform note, folder, account or settings operations.
+#### Scenario: AC-004 View retained illustrative content
+- **WHEN** a signed-in user views Folders or unrelated Settings sections
+- **THEN** the existing illustrative content remains visible in the corresponding tab.
+
+#### Scenario: AC-005 Unrelated secondary actions remain inactive
+- **WHEN** the signed-in user views an illustrative Folders or unrelated Settings control
+- **THEN** that control remains inactive.
+
+#### Scenario: AC-007 Remove signed-out account placeholders
+- **WHEN** a signed-in user selects Settings
+- **THEN** the Account section shows the current session’s available identity or generic signed-in status and the Sign out action.
+
+#### Scenario: AC-008 Remove illustrative Home notes
+- **WHEN** a signed-in user selects Home
+- **THEN** it displays the account-aware Home surface without illustrative sample note titles.

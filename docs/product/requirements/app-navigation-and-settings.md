@@ -1,7 +1,7 @@
 # App Navigation and Settings
 
 **Capability ID**: `app-navigation-and-settings`
-**Updated**: 2026-11-29
+**Updated**: 2026-12-06
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -19,18 +19,28 @@ The app SHALL navigate primary destinations as described below.
 - **THEN** the app opens Notes, Folders or Settings respectively.
 
 ### Requirement: FR-002 Identify the signed-in profile
-The app SHALL identify the signed-in profile as described below.
+The Android and iOS apps SHALL identify the current signed-in account in the Settings Account section.
 
 #### Scenario: AC-002 Identify the signed-in profile
 - **WHEN** the user opens Settings while signed in
-- **THEN** the profile title uses the account email when available.
+- **THEN** the Account row shows the available profile values or the generic signed-in status as defined in [Settings Tab FR-001](settings-tab.md#fr-001-display-account-information).
 
 ### Requirement: FR-003 Sign out from Settings
-The app SHALL sign out from Settings as described below.
+The Android and iOS apps SHALL provide a sign-out action in the Account section of the signed-in Settings tab.
 
 #### Scenario: AC-003 Sign out from Settings
-- **WHEN** sign-out succeeds
+- **WHEN** sign-out succeeds from Settings
 - **THEN** the app returns to onboarding.
+
+#### Scenario: AC-005 Select the Settings tab
+- **GIVEN** the user is signed in on Home
+- **WHEN** the user selects the Settings tab
+- **THEN** Settings is selected and displays the Sign out action in the Account section.
+- **AND** selecting Home returns to the Home tab without changing the session.
+
+#### Scenario: AC-006 Sign-out fails
+- **WHEN** sign-out does not complete
+- **THEN** Settings retains the active account row, shows a recoverable error, and offers another sign-out attempt.
 
 ### Requirement: FR-004 Show voice storage usage
 The app SHALL show voice storage usage as described below.

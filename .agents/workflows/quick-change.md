@@ -1,5 +1,5 @@
 ---
-description: Quick-change (fast mode) for logic-only refactors, bug fixes, test changes, bounded behavior or appearance changes, and low-risk new screens on one or both apps; one record, tests, gates; one agent.
+description: Quick-change (fast mode) for logic-only refactors and bug fixes, tests, bounded behavior or appearance, low-risk new screens, dependency or config bumps; one or both apps; one agent.
 ---
 
 # Workflow: Quick Change (fast mode)
@@ -32,14 +32,15 @@ templates. Skills are capabilities to use when they fit, not stages.
 
 ## Kinds
 
-| `**Kind**` | Use for | Acceptance Criteria | `specs/` | Prod source files |
-|---|---|---|---|---|
-| `refactor` | Restructure without behavior change, logic layers only | `None — refactor` | none | ≤5 |
-| `behavior` | Add or change behavior in one capability; may edit existing screens | `<capability>.md#AC-###` | one delta: ≤1 ADDED requirement, MODIFIED allowed, ≤3 new `AC-###`, no REMOVED | ≤12 |
-| `bug-fix` | Restore an already-specified scenario whose root cause is in logic code | violated `<capability>.md#AC-###` | none | ≤5 |
-| `test-only` | Add or fix tests; no production code | `None — test-only` | none | 0 |
-| `appearance` | Layout, spacing, size, typography, color, icons, display copy, or order of existing elements on an existing screen | `None — appearance` | none | ≤5, existing UI view files (Android `ui/` Composables; iOS `Views/` SwiftUI views) |
-| `screen` | One [low-risk new screen](../skills/harness-router/SKILL.md#choose-the-mode) in one capability | `<capability>.md#AC-###` | one delta: ≤1 ADDED requirement, MODIFIED allowed, ≤5 new `AC-###`, no REMOVED | ≤15, new UI view files allowed |
+| `**Kind**` | Use for | Acceptance Criteria | `specs/` |
+|---|---|---|---|
+| `refactor` | Restructure without behavior change, logic layers only | `None — refactor` | none |
+| `behavior` | Add or change behavior in one capability; may edit existing screens | `<capability>.md#AC-###` | one delta: ≤1 ADDED requirement, MODIFIED allowed, ≤3 new `AC-###`, no REMOVED |
+| `bug-fix` | Restore an already-specified scenario whose root cause is in logic code | violated `<capability>.md#AC-###` | none |
+| `test-only` | Add or fix tests; no production code | `None — test-only` | none |
+| `appearance` | Layout, spacing, size, typography, color, icons, display copy, or order of existing elements on an existing screen, in existing UI view files (Android `ui/` Composables; iOS `Views/` SwiftUI views); also a purely visual defect with no state or logic cause | `None — appearance` | none |
+| `screen` | One [low-risk new screen](../skills/harness-router/SKILL.md#choose-the-mode) in one capability | `<capability>.md#AC-###` | one delta: ≤1 ADDED requirement, MODIFIED allowed, ≤5 new `AC-###`, no REMOVED; new UI view files allowed |
+| `config` | A patch or minor version bump of an existing dependency or plugin, or a new value for an existing config key (Android build files and `gradle.properties`; iOS `Package.resolved`, package version lines, `Config/*.xcconfig`); no new dependency, SDK, key, permission, or production code | `None — config` | none |
 
 ## Entry check
 
@@ -53,16 +54,20 @@ otherwise stop and return to `harness-router` with the failing item:
       SwiftUI views) and string resources (`strings.xml` / String Catalog); UI state may gain fields.
       `appearance` edits only existing UI views (Android `ui/`, iOS `Views/`) and UI resources
       (strings, drawables / asset catalogs, fonts), with no new or changed state, interaction,
-      gesture, callback, or analytics. `screen` adds its one new screen.
+      gesture, callback, or analytics. `screen` adds its one new screen. `config` edits only existing
+      dependency versions and config values, changes no production source, and is undone by reverting it.
 - [ ] UI (`behavior`, `appearance`, `screen`): `appearance` follows its design source: a frame the
       user names, an approved `UI_contract.md` state, or `docs/product/design_system.md`; theme or
       shared-component edits only when the user wants every consumer to change
       (`**Shared change**: Approved — …`). An approved design-system exception is listed in the record.
+- [ ] Visible `behavior`: record the design reference for each affected state under `**Design source**:`
+      before approval. Check coverage using the router's [visual behavior rule](../skills/harness-router/SKILL.md#choose-the-mode).
+      If a state needs a new or revised design frame, return to the router before implementation.
 - [ ] The kind's Acceptance Criteria rule above holds.
-- [ ] Bug fixes only: a JVM unit test reproduces the defect.
-- [ ] The kind's production-file limit above holds in each affected app.
+- [ ] Bug fixes only: a JVM unit test reproduces the defect. Refactors only: existing tests exercise the
+      code being restructured (code no test covers is a Standard refactor).
 
-`harness/scripts/check-quick-change.sh` enforces the mechanical items (paths, file limits, new
+`harness/scripts/check-quick-change.sh` enforces the mechanical items (paths, new
 UI view files, delta shape, Rule Applicability rows; for `screen`, root navigation files, new hosts,
 start-destination and deep-link changes, new data-layer files, and the registered journey); the rest
 are judged here and recorded.
@@ -110,7 +115,8 @@ screenshot without assertions meets nothing.
      returns. `appearance` lists the existing structural test per state (adds a narrow one only when
      none covers it).
    - `refactor`: existing tests stay unchanged and pass before and after. `test-only`: new or fixed
-     tests pass and no production file changes.
+     tests pass and no production file changes. `config`: the full build and unit-test gates below pass
+     on the new versions or values.
    - Rule `IMPL`: no stubs, TODOs, or no-op branches.
 2. **Gates**: `check-quick-change.sh --platform <app>` from this repo root; from each app root
    `bash harness/scripts/check-full-source-rules.sh` plus Android

@@ -7,11 +7,13 @@ Link to living requirements, rules, and design instead of copying them.
 
 `harness/scripts/check-quick-change.sh --platform <app>` validates it (run once per affected app):
 `**Mode**: standard`; an Approved or Archived status; `**Platforms**:` naming the checked app; every
-heading below; all ten Rule Applicability rows (`SEC` `Required` needs a recorded `**Mode override**`);
+heading below; a filled `## Impact` citing at least one code path and one requirement (or
+`none — <reason>`); all ten Rule Applicability rows (`SEC` `Required` needs a recorded `**Mode override**`);
 an `AC-###` under Acceptance Criteria; every `AC-###` of the `specs/` deltas under Verification; no open
 question once Approved; and `**Design source**:` when `SUI` is `Required`. With `--complete`: Archived by
 `archive-change.py`, `## Result` with gate commands, `Review:` and `Self-check: pass`, the review file
-of an override, and an approved `ui_verification.json` when `SUI` is `Required`.
+of an override, and an approved `ui_verification.json` when `SUI` is `Required`; and, when `tasks.md` exists, every task
+checked with its commit ([`standard-tasks-template.md`](standard-tasks-template.md)).
 
 ---
 
@@ -24,6 +26,7 @@ of an override, and an approved `ui_verification.json` when `SUI` is `Required`.
 **Input**: "<the user's request, verbatim>"
 **Design source**: <SUI Required only: `<file>.fig` node `<id>` per state / approved `UI_contract.md` state / design system>
 **Mode override**: <delete unless the user overrode the router: standard — approved by <user, YYYY-MM-DD>>
+**Depends on**: <delete unless this is a later part of a chain: <change-id> it waits for>
 
 ## Intent
 
@@ -37,6 +40,19 @@ of an override, and an approved `ui_verification.json` when `SUI` is `Required`.
 
 - In: <user-visible changes>
 - Non-goals: <explicit exclusions>
+- Chain: <delete unless shipped as parts: the change-ids in order, this one first>
+
+## Impact
+
+<Written by the `impact-analysis` skill (.agents/skills/impact-analysis/SKILL.md); references, not copies.>
+
+- **Anchors**: <screens, routes, entities, strings, APIs, events>
+- **Code**: <android: path — role; other users: path> / <ios: …>
+- **Related requirements (must not regress)**: <capability>.md#AC-###, …
+- **Contracts**: <openapi / journey / analytics / components / strings, or none — reason>
+- **Existing tests**: <TestClass — covers …; gaps: …>
+- **Platform differences**: <or none>
+- **Knowledge**: <docs/knowledge/… — lesson, or none found>
 
 ## Acceptance Criteria
 
@@ -70,6 +86,7 @@ differences belong here. "None." when there are none.>
 | AC / Rule | Android | iOS | Level |
 |---|---|---|---|
 | AC-### | `<TestClass.method>` | `<TestClass.method>` | unit / integration / UI / device |
+| Related AC-### (from Impact) | `<existing test that must stay green>` or `not affected — <why>` | | regression |
 
 - Runtime evidence: <ui-verification states, journey, real-device boundary test, or "none — no runtime change">
 - Triggered gates: <coverage, L10N checker, API contract, analytics validator, journey registry>

@@ -175,6 +175,7 @@ p.write_text(p.read_text().replace("<!-- HARNESS_TRACKER_END -->", row + "<!-- H
 PY
 { printf '# std\n\n**Mode**: standard\n**Status**: Approved — user, 2026-01-02\n**Platforms**: android, ios\n\n'
   for h in Intent "Mode Reason" Scope Decisions; do printf '## %s\n\nFilled.\n\n' "$h"; done
+  printf '## Impact\n\n- **Code**: android: app/src/main/java/a/NotesViewModel.kt — list\n- **Related requirements (must not regress)**: notes.md#AC-001\n\n'
   printf '## Acceptance Criteria\n\n- notes.md#AC-001 keeps passing\n\n## Rule Applicability\n\n| Rule ID | Decision | Reason |\n|---|---|---|\n'
   for r in ARCH IMPL TEST; do printf '| %s | Required | x |\n' "$r"; done
   for r in SUI L10N NAV API OBS ANL SEC; do printf '| %s | Not applicable — none | |\n' "$r"; done

@@ -11,14 +11,15 @@ import sys
 sys.path.insert(0, sys.argv[1])
 import stage_gates
 commands = stage_gates.gate_commands('ios', stage_gates.CODE_QUALITY)
-assert commands[3][commands[3].index('-destination') + 1] == sys.argv[2]
-assert commands[4][-2:] == ['--exclude-target-if-present', 'Auth0']
+assert commands[2][:2] == ['python3', 'harness/scripts/check-test-simulator.py'] and commands[2][2] == sys.argv[2]
+assert commands[4][commands[4].index('-destination') + 1] == sys.argv[2]
+assert commands[5][-2:] == ['--exclude-target-if-present', 'Auth0']
 """
 for destination in (None, "platform=iOS Simulator,id=portable-test-id"):
     env = dict(os.environ)
     env.pop("HARNESS_IOS_DESTINATION", None)
     if destination is not None:
         env["HARNESS_IOS_DESTINATION"] = destination
-    expected = destination or "platform=iOS Simulator,name=iPhone 16"
+    expected = destination or "platform=iOS Simulator,name=iPhone 16e"
     subprocess.run([sys.executable, "-c", program, str(lib), expected], env=env, check=True)
-print("PASS: default and overridden iOS destinations and conditional coverage target are wired to the gate")
+print("PASS: default and overridden iOS destinations and conditional coverage target are wired to the gate, after the simulator size check")

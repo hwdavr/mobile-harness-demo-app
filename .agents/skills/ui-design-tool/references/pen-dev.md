@@ -80,7 +80,7 @@ explicit and limited to this run.
 
 Perform both checks; neither is optional.
 
-Run both checks with one call after saving the candidate: `python3 harness/scripts/design_adapters/design_check.py --source <source.pen> --candidate <candidate.pen> --node <frame-id>… --out <artifact-dir>`; it exports at scale 1, JSON-diffs the node trees, and reports lint as unavailable. Run it outside the sandbox so fonts load.
+Run both checks with one call after saving the candidate: `python3 harness/scripts/design_adapters/design_check.py --source <source.pen> --candidate <candidate.pen> --node <frame-id>… --out <artifact-dir>`; it exports at scale 1 and JSON-diffs the node trees. Run it outside the sandbox so fonts load.
 
 **Visual check:** render the affected screen or component using the documented `TakeScreenshot`
 or `Export` operation. Ensure there is a PNG at a predictable review path (for example,

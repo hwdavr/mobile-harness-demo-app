@@ -1,7 +1,7 @@
 # Note Sharing & Access Control
 
 **Capability ID**: `note-sharing`
-**Updated**: 2026-11-07
+**Updated**: 2026-12-08
 **Status**: Draft — implementation-derived requirements, pending product approval  
 **Scope**: Current Android client behavior for note sharing only  
 **Source scope confirmed by user**: Current code (2026-11-05)
@@ -144,7 +144,7 @@ The app SHALL provide the behavior described below.
 Notes marked `isShared` are available in the Folders Shared section and Home's Shared filter.
 Home's All Notes results combine owned and shared notes. A note mapped to `read_only` is
 non-editable in the Android editor, and a note mapped to `full_access` is editable. Home and
-Folders expose mutation actions only for editable notes. The repository blocks mutations when
+Folders expose enabled mutation actions only for editable notes. The repository blocks mutations when
 either the supplied note or the stored note is read-only. These are client behaviors and do
 not prove server-side authorization.
 
@@ -159,7 +159,7 @@ not prove server-side authorization.
 - **THEN** A read-only note's editor controls are disabled and Share is omitted from the editor top bar and action sheet; a full-access note remains editable.
 #### Scenario: AC-023 NSH-AC-023
 - **WHEN** the described sharing operation or state occurs
-- **THEN** Home and Folders omit favorite, move, rename, and delete actions for read-only shared notes. The repository does not persist mutation changes for those notes.
+- **THEN** Home shows its favorite, move, rename and archive options disabled for read-only shared notes, and Folders omits them. The repository does not persist mutation changes for those notes.
 #### Scenario: AC-024 NSH-AC-024
 - **WHEN** the described sharing operation or state occurs
 - **THEN** When an HTTP response rejects a note mutation, the Android repository does not apply an offline local mutation. An I/O failure without an HTTP response may use the existing local fallback for an editable note.

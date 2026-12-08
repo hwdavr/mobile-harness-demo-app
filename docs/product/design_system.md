@@ -30,7 +30,7 @@ generated mockup.
 
 | Concern | Android (`android/`) | iOS (`ios/`) |
 |---------|----------------------------------------|----------------------------|
-| Semantic colors | `app/src/main/java/com/example/notesapp/ui/theme/AppColors.kt` | `NotesTakingAppiOS/DesignSystem/ThemeColors.swift` |
+| Semantic colors | `app/src/main/java/com/example/notesapp/ui/theme/AppColors.kt` | `NotesTakingAppiOS/DesignSystem/AppColors.swift`, `ThemeColors.swift` |
 | Theme wiring | `app/src/main/java/com/example/notesapp/ui/theme/Theme.kt` | SwiftUI environment / theme provider |
 | Typography | `app/src/main/java/com/example/notesapp/ui/theme/Type.kt` | `NotesTakingAppiOS/DesignSystem/Typography.swift` |
 | Spacing and shapes | Compose modifiers and this document | `NotesTakingAppiOS/DesignSystem/Metrics.swift` |
@@ -43,69 +43,48 @@ UI work, reconcile them explicitly, and update both rather than choosing one sil
 ## Product Visual Modes
 
 - **Light theme is the primary visual identity** and the baseline for all design contracts and mockups.
-- Clean light background (`background` `#F8F7FF`) for home, notes list, folders, and note editor; Settings uses `settingsBackground` (`#F8F8FA`).
+- Clean light background (`background` `#F4F7FF`) for home, notes list, folders, Settings, and note editor.
 - White surfaces (`surface` `#FFFFFF`) for cards, dialogs, floating panels, and bottom sheets.
-- Purple (`primary` `#6A5AE0`) is the brand accent and main action color, supported by lavender (`secondary` `#9B8CFF`).
-- High-contrast dark text (`textPrimary` `#191627`) with subtle borders (`border` `#E7E3F6`) and dividers (`divider` `#E7EBF0`).
+- One blue (`primary` `#6E7BFF`) is the brand accent for buttons, the selected tab, links, and highlights.
+- High-contrast dark text (`textPrimary` `#191627`) with subtle borders (`border` `#E7E3F6`) and fills (`neutralFill` `#E6EAF2`).
 - Dark theme (`#121212` background, `#1E1E1E` surface, `#9B8CFF` primary) follows the system setting on both platforms.
+  Only tokens with a Dark value below are designed for it; the others have no dark design yet.
 
 ## Color Tokens
 
-Every token has a Light and a Dark value and is consumed by name: Android through
-`LocalAppColors.current.<token>`, iOS through the shared `ThemeColors` adaptive colors.
+The design file `UX/NotesApp.fig` uses exactly these 17 distinct colors (`surface` and `onPrimary` share white), and the
+apps' color constants carry the same values. Android reads them through `AppColors`, iOS through `AppColors` and
+`ThemeColors`. A color that is not in these tables needs user approval and a row here first.
 
 ### Primary & Surface Tokens
 
 | Token | Light Hex | Dark Hex | Intended role |
 |-------|-----------|----------|---------------|
-| `primary` | `#6A5AE0` | `#9B8CFF` | Primary actions, selected tabs, floating action buttons, branding. White `onPrimary` text on it is 5.06:1. |
-| `secondary` | `#9B8CFF` | `#7C6CF2` | Supporting interactive elements, secondary chips and badges. |
-| `background` | `#F8F7FF` | `#121212` | Main screen background. |
-| `settingsBackground` | `#F8F8FA` | `#121212` | Settings screen background. |
-| `surface` | `#FFFFFF` | `#1E1E1E` | Cards, dialogs, bottom sheets, elevated elements. |
-| `textPrimary` | `#191627` | `#E1E1E1` | Titles, body text, prominent headers. |
-| `textSecondary` | `#686380` | `#B0B0B0` | Subtitles, metadata, timestamps, supporting labels. At least 4.95:1 on every light surface. |
-| `textTertiary` | `#666C73` | `#808080` | Placeholders, disabled labels, quiet hints. At least 4.61:1 on every light surface. |
+| `primary` | `#6E7BFF` | `#9B8CFF` | Buttons, selected tab, floating action button, links, brand accents. White `onPrimary` on it is 3.54:1: use it for bold or large labels and UI components, not body text. |
 | `onPrimary` | `#FFFFFF` | `#121212` | Content over `primary`. |
-| `border` | `#E7E3F6` | `#333333` | Outlines, card borders, input strokes. |
-| `divider` | `#E7EBF0` | `#2C2C2C` | Separators between list items and sections. |
-| `error` | `#B23A3A` | `#CF6679` | Destructive actions, validation errors, error states. At least 5.13:1 on every light surface. |
+| `background` | `#F4F7FF` | `#121212` | Screen backgrounds and tinted surfaces (tiles, illustration discs, highlighted rows). |
+| `surface` | `#FFFFFF` | `#1E1E1E` | Cards, dialogs, bottom sheets, elevated elements. |
+| `textPrimary` | `#191627` | `#E1E1E1` | Titles, body text, headline ink. 16.5:1 on `background`. |
+| `textSecondary` | `#686380` | `#B0B0B0` | Subtitles, metadata, placeholders, supporting labels and icons. 5.32:1 on `background`, 5.70:1 on `surface`. |
+| `border` | `#E7E3F6` | `#333333` | Outlines, card borders, dividers, input strokes. |
+| `neutralFill` | `#E6EAF2` | — | Search field and neutral card fills, illustration shadows. |
+| `searchIcon` | `#8E959B` | `#B0B0B0` | Search field icon tint, row separators. Decorative: 2.5:1 on `neutralFill`, so it never carries text. |
+| `error` | `#B23A3A` | `#CF6679` | Destructive actions, validation errors, error states. 5.51:1 on `background`. |
 
-### Accents & Highlights
-
-| Token | Light Hex | Dark Hex | Intended role |
-|-------|-----------|----------|---------------|
-| `accentYellow` | `#FFD66B` | `#D4AF37` | Favorites, star ratings, warning indicators. |
-| `accentPink` | `#FFBFD7` | `#D81B60` | Secondary soft accent highlights. |
-| `accentMint` | `#C6F1E7` | `#00897B` | Success states, mint badges, tag chips. |
-| `accentBlue` | `#CFE1FF` | `#1976D2` | Soft blue highlights and informational chips. |
-| `highlight` | `#F0F4FF` | `#2A2A3A` | Active note item highlight and selected background. |
-| `searchBackground` | `#EEEFF1` | `#2C2C2C` | Search field container background. |
-| `searchIcon` | `#8E959B` | `#B0B0B0` | Search field icon tint. |
-
-### Code Syntax Tokens
+### Accents & Icons
 
 | Token | Light Hex | Dark Hex | Intended role |
 |-------|-----------|----------|---------------|
-| `codeKeyword` | `#7C6CF2` | `#C792EA` | Language keywords and literals. |
-| `codeType` | `#00897B` | `#4DB6AC` | Built-in and declared type names. |
-| `codeString` | `#16A34A` | `#A5D6A7` | String and template literals. |
-| `codeComment` | `#6B7280` | `#9E9E9E` | Line and block comments. |
-| `codeNumber` | `#E65100` | `#FFB74D` | Numeric literals. |
-| `codeOperator` | `#7B7694` | `#B0B0B0` | Operators and punctuation. |
+| `accentPurple` | `#E7E4FF` | — | Lavender card and folder fill. |
+| `accentMint` | `#DDF5EC` | — | Mint card and folder fill. |
+| `accentYellow` | `#FFF1CC` | — | Yellow card and Favorites fill. |
+| `selectedOutline` | `#14906A` | — | Selected folder outline and green icons (notes, success). |
+| `avatar` | `#E8C39D` | — | Avatar fill and illustration accents. |
+| `iconStar` | `#D99A00` | — | Star and Favorites icon. |
+| `iconPlane` | `#9A3412` | — | Illustration and Sign out accents. |
+| `iconGlobe` | `#2563EB` | — | Globe and briefcase icons. |
 
-### Gradients & Special Tokens
-
-| Token | Light Hex | Dark Hex | Intended role |
-|-------|-----------|----------|---------------|
-| `proBadgeStart` / `proBadgeEnd` | `#6A5AE0` → `#A6359F` | `#7C6CF2` → `#C569E0` | Pro feature badge gradient. White text is at least 5.06:1. |
-| `heroBannerStart` / `heroBannerEnd` | `#6A5AE0` → `#9C3FBF` | `#5A4EB3` → `#8E4AA3` | Dashboard hero banner gradient. White text is at least 5.06:1. |
-| `roleOwnerBg` / `roleOwnerText` | `#EFF3FF` / `#4C6FFF` | `#1A237E` / `#82B1FF` | Owner role badge in note sharing. |
-| `roleEditorBg` / `roleEditorText` | `#F1EEFF` / `#6E4CFF` | `#311B92` / `#B388FF` | Editor role badge in note sharing. |
-| `roleViewerBg` / `roleViewerText` | `#FFF7ED` / `#F59E0B` | `#F57F17` / `#FFE57F` | Viewer role badge in note sharing. |
-
-`codeKeyword` and `secondary` are not approved as normal-weight text on light surfaces; any new text use
-of them must meet the Color Rules.
+Text on `accentPurple`, `accentMint`, and `accentYellow` is `textPrimary` or `textSecondary` (at least 5.08:1).
 
 ### Color Rules
 
@@ -113,8 +92,8 @@ of them must meet the Color Rules.
   `Color(0x…)` in `@Composable` functions; iOS `Color(red:…)` / hex literals in SwiftUI views).
 - Use `background` for screen backgrounds and `surface` for cards, sheets, and dialogs.
 - Text contrast meets WCAG 2.1 AA: at least 4.5:1 for normal text and 3:1 for large text. Use
-  `textPrimary` for high emphasis, `textSecondary` for medium, `textTertiary` for placeholders and hints.
-  A new token or gradient that carries text must meet the same ratios on every surface it appears on.
+  `textPrimary` for high emphasis, `textSecondary` for medium emphasis, placeholders, and hints. `primary` text and white-on-`primary`
+  labels must be bold or large (3:1). A new token or gradient that carries text must meet the same ratios on every surface it appears on.
 - Disabled content uses 38% opacity on text and icons.
 - Communicate state (selection, errors, roles) with color plus iconography, typography, or shape.
 
@@ -144,7 +123,7 @@ validate final geometry on the target emulator or simulator.
 - Screen horizontal inset: 16 on phones, 24 on tablets unless a surface defines otherwise.
 - Minimum interactive target: 48 × 48, including icon-only actions.
 - Editor tool tile: 78 × 60, 8 corner radius, 6 internal padding, 4 icon/label gap, 22 icon.
-- Corner radii: cards and dialogs 12; bottom-sheet top corners 16; search fields 12 (the shared home/folders search header 8); editor tiles 8.
+- Corner radii: cards and tiles 18; dialogs 12; bottom-sheet top corners 16; search fields 12 (the shared home/folders search header 8); editor tiles 8.
 - Sheet rows: 56 minimum height.
 - Keep flat tool rails and overlays flat; do not turn them into cards or sheets without approval.
 - Respect safe areas, status bars, navigation/home indicators, cutouts, keyboards, and gesture insets.
@@ -201,7 +180,7 @@ feature rebuilds it; register it only once the component exists in the app:
 ### Overlays And Sheets
 
 - Platform bottom sheets for action pickers and folder selectors, on `surface`.
-- 16 top radius for bottom sheets; 12 for cards and dialogs.
+- 16 top radius for bottom sheets; 18 for cards and tiles; 12 for dialogs.
 - Confirm dialogs: two actions; the confirm action uses `error` when destructive.
 
 ## Reference Components

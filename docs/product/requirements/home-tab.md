@@ -1,7 +1,7 @@
 # Home Tab
 
 **Capability ID**: `home-tab`
-**Updated**: 2026-12-05
+**Updated**: 2026-12-08
 
 > Reconstructed from the current Android implementation. Runtime verification has not been rerun for this specification.
 
@@ -33,6 +33,21 @@ The app SHALL offer All Notes, Favorites, Shared and available folder filters.
 #### Scenario: AC-004 Select a filter
 - **WHEN** the user selects Shared, Favorites or a folder
 - **THEN** Home displays the matching notes according to [Note Management FR-002](note-management.md).
+
+#### Scenario: AC-026 Selected folder card border
+- **GIVEN** Home shows All Notes and the folder cards
+- **WHEN** All Notes or a folder card is selected
+- **THEN** only the selected card shows a green border in addition to its selected fill.
+
+#### Scenario: AC-027 Heading names the selected folder
+- **GIVEN** Home shows All Notes and the folder cards
+- **WHEN** the user selects a folder card
+- **THEN** the heading above the notes reads “Notes in <folder name>”, including when the folder has no notes.
+- **AND** a name too long for one line is truncated.
+
+#### Scenario: AC-028 Heading for All Notes
+- **WHEN** All Notes is selected, on opening Home or after selecting its card
+- **THEN** the heading above the notes reads “Notes”.
 
 ### Requirement: FR-003 Search displayed notes
 The app SHALL filter the selected Home list by title or displayed preview, ignoring case.
@@ -114,7 +129,7 @@ The Android and iOS apps SHALL show the current account's available notes as rea
 
 #### Scenario: AC-017 Display note previews
 - **WHEN** notes are available for the current account
-- **THEN** Home shows all available account notes under “Notes” as cards with each actual title and a body excerpt.
+- **THEN** with All Notes selected, Home shows all available account notes under “Notes” as cards with each actual title and a body excerpt.
 - **AND** cards do not include folder names or update times.
 
 #### Scenario: AC-018 No notes
@@ -142,3 +157,32 @@ The Android and iOS apps SHALL show the current account's available notes as rea
 - **GIVEN** Home has loaded account content
 - **WHEN** the user selects another tab and returns within the same session
 - **THEN** the same account’s content remains visible.
+
+### Requirement: FR-009 Show Home note options
+The Android and iOS apps SHALL show a Home note options sheet for each Home note. Add to Favorites, Move to and Rename are disabled. Archive is enabled for an editable note and disabled for a read-only note.
+
+#### Scenario: AC-029 Open and dismiss options
+- **WHEN** the user opens a Home note's options for an editable note
+- **THEN** a modal sheet identifies the note and shows Add to Favorites, Move to and Rename as disabled actions, and Archive as enabled.
+- **AND** dismissing the sheet returns to Home without changing note data.
+
+#### Scenario: AC-032 Read-only note options
+- **GIVEN** the Home note is a read-only shared note
+- **WHEN** the user opens its options
+- **THEN** Add to Favorites, Move to, Rename and Archive are all disabled, and selecting any of them changes nothing.
+
+### Requirement: FR-010 Archive a Home note
+The Android and iOS apps SHALL archive an editable Home note through the server's archive operation when the user selects Archive.
+
+#### Scenario: AC-030 Archive removes the note from Home
+- **GIVEN** an editable note is shown on Home
+- **WHEN** the user selects Archive
+- **THEN** the Archive row shows progress and is disabled, the sheet stays open, and the app sends one archive request for the note.
+- **AND** when the server answers `merged`, the sheet closes and Home stops showing the note in All Notes, Favorites, Shared, folder previews and folder counts.
+
+### Requirement: FR-011 Keep a note when archiving fails
+The Android and iOS apps SHALL keep the note on Home unchanged and show an error dialog when the archive request fails. On both platforms, no local archive is applied unless the server merges the request, including when no HTTP response is received.
+
+#### Scenario: AC-031 Archive failure
+- **WHEN** the request gets an HTTP error, gets no response, or the server answers `conflict`
+- **THEN** the sheet closes, the note remains on Home unchanged, and an error dialog is shown over Home; dismissing it returns to Home, where the user can reopen the options and retry.

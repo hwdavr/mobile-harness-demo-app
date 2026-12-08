@@ -69,7 +69,9 @@ items that apply to them:
 ViewModel, mapper, navigation, and analytics steps are out of scope; record UiState coverage as not
 applicable (no state change).
 
-- Take gaps, paddings, sizes, line heights, and icon identities from `layout.json`. Use the
+- Take colors (`style`, `text.color`), corner radii, shadows, gaps, paddings, sizes, line heights, and icon
+  identities from `layout.json`; map each color to a `docs/product/design_system.md` token or the app's
+  theme constant, with no new color literal in a view. Use the
   matching semantic token; where none is within the contract tolerance (4dp/pt), it is a
   design-system exception the user approves in the record, not a raw value.
 - Preserve test identifiers (`testTag` on Android, `accessibilityIdentifier` on iOS), accessibility

@@ -18,7 +18,8 @@ or new screen lists a structural test under Verification. `screen` also keeps `*
 `ui_verification.json`; a `behavior` record that edits a screen keeps `**Design source**:` and needs
 the same approved `ui_verification.json`. `appearance` keeps `**Design source**:`, a filled
 `## Differences` table, a structural test under Verification, and (at close) an approved
-`ui_verification.json`. Delete the sections your kind does not keep. `archive-change.py` reads the
+`ui_verification.json`. `config` declares `Acceptance Criteria: None — config` and lists the build and
+test commands under Verification. Delete the sections your kind does not keep. `archive-change.py` reads the
 `**Status**` line.
 
 ---
@@ -27,7 +28,7 @@ the same approved `ui_verification.json`. `appearance` keeps `**Design source**:
 # <change-id> — <short title>
 
 **Mode**: fast
-**Kind**: refactor / behavior / bug-fix / test-only / appearance / screen
+**Kind**: refactor / behavior / bug-fix / test-only / appearance / screen / config
 **Platforms**: android / ios / android, ios
 **Status**: Draft / Approved — <user, YYYY-MM-DD> (behavior, screen) / Requested by user — YYYY-MM-DD (other kinds) / Archived — YYYY-MM-DD
 **Input**: "<the user's request, verbatim>"
@@ -37,20 +38,19 @@ the same approved `ui_verification.json`. `appearance` keeps `**Design source**:
 
 ## Intent
 
-<One to three sentences: what changes and why. bug-fix: root cause — triggered when <cond>, causing <behavior>.>
+<One to three sentences: what changes and why. bug-fix: root cause — triggered when <cond>, causing <behavior>. config: each dependency (old → new version, patch or minor) or value (old → new).>
 
 ## Entry Check
 
-- [x] Layers: logic only (refactor, bug-fix, test-only); behavior may also edit existing screens' Composables and `strings.xml`; appearance edits only existing `ui/` Composables and UI resources, with no state, interaction, callback, or navigation change; screen adds one new screen (UI views, a ViewModel, use-case logic) on existing repositories
-- [x] No new screen or route (screen: exactly one forward route from an existing screen), no deep link, start-destination, auth-gating, or back-stack change, Room entity/DAO/migration, DTO/API, permission, platform service, dependency, or new analytics event
+- [x] Layers: logic only (refactor, bug-fix, test-only); behavior may also edit existing screens' Composables and `strings.xml`; appearance edits only existing `ui/` Composables and UI resources, with no state, interaction, callback, or navigation change; screen adds one new screen (UI views, a ViewModel, use-case logic) on existing repositories; config edits only existing dependency versions and config values (no production code)
+- [x] No new screen or route (screen: exactly one forward route from an existing screen), no deep link, start-destination, auth-gating, or back-stack change, Room entity/DAO/migration, DTO/API, permission, platform service, new dependency or SDK, major version bump, or new analytics event; the change is undone by reverting its commit (no user-data rewrite or migration)
 - [x] UI (behavior, appearance): registered design-system components and tokens only (exceptions approved and listed); behavior needs no new frame and contradicts no approved one; appearance follows its design source (otherwise not applicable — tick)
 - [x] The kind's scenario rule holds (behavior: one capability, ≤1 ADDED requirement, ≤3 new `AC-###`; screen: ≤5 new `AC-###`)
-- [x] Bug fixes: a JVM unit test reproduces the defect (otherwise not applicable — tick)
-- [x] Production source files (per affected app): ≤15 (screen), ≤12 (behavior), ≤5 (refactor, bug-fix, appearance), none (test-only)
+- [x] Bug fixes: a JVM unit test reproduces the defect; refactors: existing tests exercise the code being restructured (otherwise not applicable — tick)
 
 ## Acceptance Criteria
 
-<`specs/<capability>.md` — ADDED/MODIFIED FR-### (AC-###) (behavior, screen); the violated `<capability>.md#AC-###` (bug-fix); or `None — refactor` / `None — test-only` / `None — appearance`>
+<`specs/<capability>.md` — ADDED/MODIFIED FR-### (AC-###) (behavior, screen); the violated `<capability>.md#AC-###` (bug-fix); or `None — refactor` / `None — test-only` / `None — appearance` / `None — config`>
 
 ## Rule Applicability
 

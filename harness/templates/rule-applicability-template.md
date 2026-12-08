@@ -3,8 +3,8 @@
 Decision vocabulary and default triggers for the `## Rule Applicability` section of
 `implementation-plan.md`, the single source of truth for planning, implementation, and review.
 Keep all ten rows. Every `Required` row has a planned verification: the plan's `### Rule
-Verification` (sliced lane) or `test-plan.md`, which links `implementation-plan.md#rule-applicability`
-(single-change plan). Neither copies the full matrix.
+Verification` (sliced lane) or, for a bug fix, the row's "Planned work and evidence" cell. Neither
+copies the full matrix.
 
 ## Rule Applicability
 

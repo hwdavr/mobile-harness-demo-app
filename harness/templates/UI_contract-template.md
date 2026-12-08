@@ -111,7 +111,8 @@ Keyboard behavior is exactly one of:
 
 Copy every Plan stage ID into `### UI State Stages` in `implementation-plan.md` (with the same
 reused components). The visual-verification slice writes `### UI State Verification` in its
-`summary.md` section (single-change plan: `test-plan.md`), one review-capture method and one
+`summary.md` section (bug fix: `summary.md` `## UI State Verification`; fast and standard:
+`intent.md` `### UI State Verification`), one review-capture method and one
 structural-check method per state.
 
 ## Verification Quickstart

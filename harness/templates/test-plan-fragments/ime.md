@@ -1,6 +1,6 @@
 # Test-plan fragment — IME production boundary
 
-Append to `test-plan.md` when `UI_contract.md` declares any input under IME State Coverage, even when `NAV` is Not applicable. Heading is gate-checked; keep it verbatim.
+Write in the slice's `summary.md` section (bug fix: `summary.md`, during Testing) when `UI_contract.md` declares any input under IME State Coverage, even when `NAV` is Not applicable. Heading is gate-checked; keep it verbatim.
 
 > **Platform note**: test paths and commands below are Android examples. For iOS work use the iOS
 > app's equivalents (`NotesTakingAppiOSTests/` / XCUITest `NotesTakingAppiOSUITests/`,

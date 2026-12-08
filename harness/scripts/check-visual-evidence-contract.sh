@@ -40,7 +40,15 @@ if [ -f "$FEATURE_DIR/feature_list.json" ] || grep -q '^## Slices' "$FEATURE_DIR
   TEST_PLAN="$CONTRACT"
 else
   FEATURE_JSON="$FEATURE_DIR/feature_list.json"
-  TEST_PLAN="$FEATURE_DIR/test-plan.md"
+  # Where the mode keeps the UI State Verification table: a legacy test-plan.md; a bug fix's
+  # summary.md (single-change plan); otherwise a fast or standard change's intent.md.
+  if [ -f "$FEATURE_DIR/test-plan.md" ]; then
+    TEST_PLAN="$FEATURE_DIR/test-plan.md"
+  elif grep -Eq '^\*\*Lane\*\*:[[:space:]]*`?single' "$FEATURE_DIR/implementation-plan.md" 2>/dev/null; then
+    TEST_PLAN="$FEATURE_DIR/summary.md"
+  else
+    TEST_PLAN="$FEATURE_DIR/intent.md"
+  fi
 fi
 CONTRACT="$FEATURE_DIR/UI_contract.md"
 [ -f "$TEST_PLAN" ] || fail "missing $TEST_PLAN"
@@ -81,7 +89,7 @@ fi
 # a legacy workspace may have ui_verification.<platform>.json.
 REPORT_NAME="ui_verification.json"
 EVIDENCE_ROOT="evidence/ui"
-if grep -Fxq "## UI State Verification — $HARNESS_PLATFORM" "$TEST_PLAN"; then
+if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TEST_PLAN"; then
   EVIDENCE_ROOT="evidence/$HARNESS_PLATFORM/ui"
   [ -f "$FEATURE_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && REPORT_NAME="ui_verification.$HARNESS_PLATFORM.json"
 fi

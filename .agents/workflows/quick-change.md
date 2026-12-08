@@ -88,7 +88,7 @@ are judged here and recorded.
    - `bug-fix`: the root cause (triggered when <cond>, causing <behavior>) under Intent.
    - `appearance`: `**Design source**:` and a `## Differences` table (reference value → current code
      value, file, per state). With a frame, first run the `design-to-ui` design-source steps
-     (resolve the frame, export, extract `layout.json`, minimal `UI_contract.md` and `test-plan.md`)
+     (resolve the frame, export, extract `layout.json`, minimal `UI_contract.md` and the `### UI State Verification` table under Verification)
      with `$CHANGE_DIR` as the workspace and pass `check-ui-contract.py`. States without a frame are
      out of scope; say so.
 2. `behavior`, `screen`: show the user the record and the delta. ⛔ STOP for go-ahead, then set

@@ -1,6 +1,6 @@
 # Test-plan fragment — Ephemeral exploration
 
-Append to `test-plan.md` when `## Layer Selection` includes ephemeral exploration, and use it for `test-design` acceptance plans. Otherwise omit it; `Layer Selection` records why.
+Use it for `test-design` acceptance plans when `## Layer Selection` includes ephemeral exploration (a slice or bug fix writes ephemeral cases in its `summary.md`). Otherwise omit it; `Layer Selection` records why.
 
 ## Ephemeral Test Cases
 

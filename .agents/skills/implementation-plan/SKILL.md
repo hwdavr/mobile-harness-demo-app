@@ -1,6 +1,6 @@
 ---
 name: implementation-plan
-description: Plan an approved change (Spec Kit /plan + /tasks + /analyze) - implementation-plan.md + tasks.md for a feature, + test-plan.md for a bug fix or API update; stop for approval.
+description: Plan an approved change (Spec Kit /plan + /tasks + /analyze) - implementation-plan.md + tasks.md for a feature, implementation-plan.md alone for a bug fix; stop for approval.
 ---
 
 # Skill — Implementation Plan (Plan + Tasks + Analyze)
@@ -10,35 +10,32 @@ description: Plan an approved change (Spec Kit /plan + /tasks + /analyze) - impl
 Produce a reviewable plan before any code is written, in the dated workspace
 `.scratch/<YYYY-MM-DD>-<feature-id>/`:
 
-| Artifact | Single-change plan (bug fix, API contract update) | Sliced lane (every rigorous-mode feature) |
+| Artifact | Bug fix (single lane) | Sliced lane (every rigorous-mode feature) |
 |---|---|---|
-| `implementation-plan.md` — HOW the code changes; canonical Rule Applicability | ✓ | ✓ plus `## Slices`, `## Verification Strategy`, platform contract |
-| `test-plan.md` — every test concern | ✓ (flat acceptance table) | — (tests are written per slice in `summary.md`) |
+| `implementation-plan.md` — HOW the code changes; canonical Rule Applicability | ✓ plus Root Cause & Reproduction, `## Verification` | ✓ plus `## Slices`, `## Verification Strategy`, platform contract |
 | `tasks.md` — outcome tasks per slice, not approved | — | ✓ |
 
-A feature is always sliced (one slice per `intent.md` user story, one or more). The single-change
-plan is only for `bug-fixing` Fix Plans and `api-contract-update`.
+A feature is always sliced (one slice per `intent.md` user story, one or more). The single lane is
+only for `bug-fixing` Fix Plans. No plan writes `test-plan.md`.
 
-Approval covers decisions that stay true while the code is written: what each slice proves and at
-which test layer. Test files, methods, and commands are not known yet; each slice writes them in its
-`summary.md` section during its Test stage, and they change without re-approval.
+Approval covers decisions that stay true while the code is written: what each slice (or the fix)
+proves and at which test layer. Test files, methods, and commands are not known yet; they are
+written in `summary.md` during the Test stage (a slice's section, or a bug fix's `## Tests`), and
+they change without re-approval.
 
 ## Load
 
-- `harness/templates/implementation-plan-template.md` and `harness/templates/tasks-template.md`
-  (sliced lane), or `harness/templates/test-plan-template.md` (single-change plan).
+- `harness/templates/implementation-plan-template.md`, plus `harness/templates/tasks-template.md`
+  (sliced lane).
 - Only the fragments whose trigger holds; skip the rest:
 
   | Trigger | Fragments |
   |---|---|
-  | Bug-fixing lane | `harness/templates/implementation-plan-fragments/bug.md`, `harness/templates/test-plan-fragments/bug.md` |
-  | `NAV` Required (single-change plan) | `harness/templates/test-plan-fragments/nav-journey.md` |
-  | IME State Coverage in `UI_contract.md` | `harness/templates/test-plan-fragments/ime.md` (sliced lane: written in the slice's `summary.md` section) |
-  | Ephemeral exploration in Layer Selection | `harness/templates/test-plan-fragments/ephemeral-qa.md` (sliced lane: written in the slice's `summary.md` section) |
+  | Bug-fixing lane | `harness/templates/implementation-plan-fragments/bug.md` |
   | Platform-bound change | `harness/templates/implementation-plan-fragments/platform.md` |
 - `harness/templates/rule-applicability-template.md` (decision vocabulary and triggers).
-- `intent.md` and the `specs/` deltas in the workspace, or for a bug the plan's Root Cause and the
-  test plan's Reproduction Test. For UI scope, the approved `UI_contract.md`, its Pen references,
+- `intent.md` and the `specs/` deltas in the workspace, or for a bug the plan's Root Cause &
+  Reproduction. For UI scope, the approved `UI_contract.md`, its Pen references,
   and the design-system Component Registry.
 - rule `TEST-PRACTICES`. Load a conditional rule only when its row is `Required`, excepted,
   or newly triggered; rule `RUNTIME-EVIDENCE` only for platform, instrumented,
@@ -56,7 +53,7 @@ Follow the template exactly. In particular:
 - **Rule Applicability** is the rules gate: decide all ten rows before Phase 0 and re-check them
   after Phase 1. A deviation is an `Exception — approved by <user/date>` row stating its boundary.
   Every `Required` row needs planned work and a planned verification (sliced lane: `### Rule
-  Verification`; single-change plan: `test-plan.md`); in the sliced lane also tag a task with the
+  Verification`; bug fix: the row's "Planned work and evidence" cell); in the sliced lane also tag a task with the
   rule ID (`ARCH`, `IMPL`, `TEST` are standing rules, exempt). Do not add analytics events or logs
   only because a row exists.
 - **Phase 0** resolves every `NEEDS RESEARCH` unknown (decision, rationale, alternatives).
@@ -102,21 +99,14 @@ file paths. Shared prerequisites go in the first slice, final checks (quality ga
 Document Update) in the last. `tasks.md` is not approved; tasks may be re-split while the approved
 scope stays the same.
 
-### 2–3. Single-change plan — `test-plan.md`
+### 2–3. Bug fix — `## Verification`
 
-Follow the template exactly. The plan holds planned procedures only — results go to the summary.
-
-- **Rule Applicability Test Mapping** links `implementation-plan.md#rule-applicability` and maps
-  every `Required` row to tests, checks, or review evidence.
-- **Acceptance Test Cases**: one flat table (`TC-01`…), exactly one primary automated test per
-  `AC-###`. Every row names the layer, the real test file and method, shared scenario
-  (`sharedContracts/test-scenarios/…` or `N/A — no API`), assertions, and an exact scoped command.
-- **NAV Required**: declare the real instrumented journey in `## Production Journey Boundary`.
-- **UI scope**: `## UI State Verification` — one review-capture method (rendered at the state's
-  Viewport, i.e. the Pen frame size and density) and one structural-check method per UI state.
-  No screenshot golden, `TC-*-VIS` row, or golden verification command. Android review captures
-  may use the Roborazzi record flag required by the platform `ui-verification` skill; these
-  temporary captures are for conformance review, not screenshot goldens.
+The bug fragment's `## Verification` replaces Slices, Verification Strategy, and `tasks.md`: the
+reproduction test that turns GREEN, related existing tests, each new regression outcome and its
+layer, and, for UI bugs, the `UI_contract.md` states the fix touches. Name no other test files,
+methods, or commands; the Testing stage writes them in `summary.md` (`## Tests`,
+`## UI State Verification`, `## Production Journey Boundary` when `NAV` is Required). No screenshot
+golden or `TC-*-VIS` row.
 
 ### 4. Analyze
 
@@ -138,14 +128,14 @@ Present the package and wait for explicit approval. Do not create or edit source
 - **Two or more stories**: the specification was approved earlier; this review covers
   `implementation-plan.md` (Slices, Verification Strategy, platform contract); `tasks.md` is shown
   but not approved.
-- **Single-change plan** (bug fix, API update): its workflow names what the review covers.
+- **Bug fix**: the Fix Plan (`implementation-plan.md`), as `bug-fixing` describes.
 
 Feedback routing: visual feedback → UX Design (design artifacts only); behavior, scope, data,
 navigation, or state-inventory changes → `feature-specification`; plan-only feedback stays here.
 
 On approval:
 
-1. Set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` (one story, single-change plan) and record
+1. Set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` (one story; a bug fix has no `intent.md`) and record
    each artifact's SHA-256 in Product Requirements (`python3 harness/scripts/tests/change_fixture.py
    "$FEATURE_DIR"` prints the rows); set the plan **Status**. These Status lines and hashes are the
    approval record; write no separate approval file.
@@ -157,6 +147,6 @@ On approval:
 3. Run the post-approval gate:
    `bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> <workflow> implementation-plan .scratch/<YYYY-MM-DD>-<feature-id>`.
 
-**APPROVED →** a single-change plan continues in its own workflow. A feature ends the session: tell the user
+**APPROVED →** a bug fix continues in `bug-fixing`. A feature ends the session: tell the user
 to start the generator (`bash harness/scripts/<agent>-harness-generator.sh`, the scheduled
 launcher, or "Read `.agents/workflows/sliced-lane-generator.md`").

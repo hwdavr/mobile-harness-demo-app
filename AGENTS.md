@@ -56,7 +56,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 ## Skills Index (`.agents/skills/`; platform skills are listed in each platform index)
 - **Planning & Requirements**: `impact-analysis`, `spec-driven-development`, `feature-specification`, `implementation-plan`
 - **UX & Design**: `ux-design`, `ui-design-tool`, `design-to-ui`
-- **Implementation**: `api-contract-update` + platform `*-implementation`, `*-ui-layer`
+- **Implementation**: platform `*-implementation`, `*-ui-layer`
 - **Bug Fixing**: `bug-fixing` (RED reproduction → approved Fix Plan → GREEN verification)
 - **Testing & Verification**: `test-design`, `ui-verification`, `shared-json-scenarios` + platform `*-testing`, `*-unit-test`
 - **Review & Quality**: `code-quality-fix`, `code-review-and-quality` + platform `*-code-review`, `*-test-review`, `*-code-quality-checks`

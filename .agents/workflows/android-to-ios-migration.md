@@ -15,7 +15,7 @@ scripts such as `archive-change.py` also run from the repo root. `$FEATURE_DIR` 
   cases, repository behavior, screen interactions, loading/empty/error states, navigation, visible controls.
 - Preserving the iOS architecture (`View → ViewModel → Domain ← Data`) and the shared design system.
 - For any affected SwiftUI screen, also invoke `android-to-ios-ui-migration` and verify interactions/states.
-- Not for API contract changes (`api-contract-update`) or new behavior with no Android source
+- Not for API contract changes (route them through `harness-router`) or new behavior with no Android source
   (common `harness-planning`).
 
 ## Core Principles

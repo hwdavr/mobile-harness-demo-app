@@ -11,8 +11,8 @@ Rows come from `harness/templates/summary-profiles/<profile>.md`. A feature uses
 `harness-planning` plus `sliced-lane-generator` once per slice in the `implementation-plan.md`
 `## Slices` table (a legacy workspace: `feature_list.json`) (Scope = slice id); before the plan
 has slices it shows only the planning rows. A fix pass adds `harness-fix` rows (Scope = `fix`).
-A bug fix (`**Type**: bugfix` or a `-fix-` workspace) uses `bug-fixing`; an API change (`**Type**:
-api`) uses `api-contract-update`. A workspace with `android_logic_map.md` starts with
+A bug fix (`**Type**: bugfix` or a `-fix-` workspace) uses `bug-fixing`; one written before
+2026-12-09 (it has `test-plan.md`) uses `bug-fixing-legacy`. A workspace with `android_logic_map.md` starts with
 `android-to-ios-migration`.
 
 A row is Complete when every platform seen in this workspace's receipts has a passing receipt
@@ -102,8 +102,6 @@ def workspace_type(ws: Path) -> str:
     kind = m.group(1).strip().lower() if m else ""
     if kind.startswith("bug") or re.match(r"^\d{4}-\d{2}-\d{2}-fix-", ws.name):
         return "bugfix"
-    if kind.startswith("api"):
-        return "api"
     return "feature"
 
 
@@ -157,9 +155,8 @@ def expected_rows(ws: Path, receipts: list[dict]) -> list[tuple[str, str]]:
         rows += [(FEATURE_SCOPE, s) for s in profile_stages("android-to-ios-migration")]
     kind = workspace_type(ws)
     if kind == "bugfix":
-        rows += [(FEATURE_SCOPE, s) for s in profile_stages("bug-fixing")]
-    elif kind == "api":
-        rows += [(FEATURE_SCOPE, s) for s in profile_stages("api-contract-update")]
+        profile = "bug-fixing-legacy" if (ws / "test-plan.md").is_file() else "bug-fixing"
+        rows += [(FEATURE_SCOPE, s) for s in profile_stages(profile)]
     else:
         rows += [(FEATURE_SCOPE, s) for s in profile_stages("harness-planning")]
         for sid in slice_ids(ws):

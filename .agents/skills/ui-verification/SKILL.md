@@ -41,7 +41,7 @@ error to fix. A feature that ships on both platforms runs this review once per p
 ## Load
 
 - `docs/product/design_system.md` (tokens, components, Component Registry).
-- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, the visual slice's `summary.md` `### UI State Verification` (single-change plan: `test-plan.md`),
+- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, the UI State Verification table (rigorous: the visual slice's `summary.md` section; bug fix: `summary.md`; fast and standard: `intent.md` under `## Verification`),
   and `implementation-plan.md` → UI State Stages.
 - rule `RUNTIME-EVIDENCE`; UI-framework, localization, navigation, and security
   rules only when Required, excepted, or diff-triggered.

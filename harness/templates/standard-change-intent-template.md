@@ -92,6 +92,12 @@ differences belong here. "None." when there are none.>
 - Triggered gates: <coverage, L10N checker, API contract, analytics validator, journey registry>
 - Independent review: <no — no trigger / yes — evaluator (Independent review) because <trigger>>
 
+### UI State Verification *(SUI Required; one row per `UI_contract.md` Plan stage)*
+
+| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
+|---|---|---|---|
+| UI-1 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
+
 ## Open Questions
 
 None.

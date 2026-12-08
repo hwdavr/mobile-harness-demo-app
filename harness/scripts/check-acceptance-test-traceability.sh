@@ -59,7 +59,8 @@ case "$FEATURE_DIR" in
 esac
 
 if [ -f "$FEATURE_DIR/implementation-plan.md" ] && grep -Eq '^\*\*Lane\*\*:[[:space:]]*single([[:space:]]|$)' "$FEATURE_DIR/implementation-plan.md"; then
-  [ -f "$FEATURE_DIR/test-plan.md" ] || fail "missing $FEATURE_DIR/test-plan.md"
+  # Bug fix: acceptance rows in summary.md ## Tests (a legacy workspace: test-plan.md).
+  [ -f "$FEATURE_DIR/test-plan.md" ] || [ -f "$FEATURE_DIR/summary.md" ] || fail "missing $FEATURE_DIR/summary.md"
   exec python3 "$SCRIPT_DIR/check-single-lane-traceability.py" "$FEATURE_DIR" "$MODE" "$PROJECT_ROOT"
 fi
 # Sliced lane: tests are written per slice in summary.md (a legacy workspace keeps test-plan.md and

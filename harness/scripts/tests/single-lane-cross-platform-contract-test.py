@@ -33,4 +33,21 @@ class CrossPlatform(unittest.TestCase):
             with patch.object(module.harness_platform, 'pop_platform', return_value=('ios', [folder, '--planning', folder])), patch.object(module.harness_platform, 'load', return_value=Adapter('ios')):
                 with self.assertRaises(SystemExit): module.main([])
 
+    def test_bug_fix_reads_summary_tests(self):
+        """Without test-plan.md a bug fix's acceptance rows are summary.md '## Tests[ — platform]'."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            header = module.HEADER + '\n|---|---|---|---|---|---|---|---|\n'
+            def section(platform):
+                return f'## Tests — {platform}\n\n' + header + f'| TC-01 | AC-001 | UI | {platform}#test | N/A — no API | launch | visible | run |\n'
+            summary = root / 'summary.md'
+            summary.write_text('# Summary\n\n' + section('android') + '\n' + section('ios') + '\n## Test Evidence — android\n')
+            for platform in ('android', 'ios'):
+                with patch.object(module.harness_platform, 'pop_platform', return_value=(platform, [folder, '--planning', folder])), patch.object(module.harness_platform, 'load', return_value=Adapter(platform)):
+                    module.main([])
+            summary.write_text('# Summary\n')
+            with patch.object(module.harness_platform, 'pop_platform', return_value=('ios', [folder, '--planning', folder])), patch.object(module.harness_platform, 'load', return_value=Adapter('ios')):
+                with self.assertRaises(SystemExit) as raised: module.main([])
+            self.assertIn("summary.md is missing the '## Tests' acceptance table", str(raised.exception))
+
 if __name__ == '__main__': unittest.main()

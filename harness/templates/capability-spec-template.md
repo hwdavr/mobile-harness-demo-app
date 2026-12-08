@@ -13,7 +13,7 @@ Writing rules:
   classes, libraries, files, APIs, or test tags.
 - Every requirement has at least one `#### Scenario:` headed `AC-### <name>`, written as
   **GIVEN** (optional) / **WHEN** / **THEN** / **AND** (optional) bullets. Scenarios are the
-  acceptance tests that each slice's tests (or a single-change `test-plan.md`) map to evidence. Cover rejected and edge cases too.
+  acceptance tests that each slice's tests (or a bug fix's `summary.md` `## Tests`) map to evidence. Cover rejected and edge cases too.
 - Behavior owned by another capability is cited (`[layers.md](layers.md#FR-###)`), not restated.
 - Keep the headings exactly; tools parse `### Requirement:` and `#### Scenario:` to merge deltas.
 - No `## Planned changes` section: undelivered scope lives in a change's `specs/` delta until

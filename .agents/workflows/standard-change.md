@@ -20,7 +20,7 @@ both apps; the record lists them and every platform item below applies to each.
 Load once: root `AGENTS.md`, each affected platform `AGENTS.md`, rules `ARCH` and `TEST`, and the
 affected capability files under `docs/product/requirements/`. Load any other rule when its Rule
 Applicability row is `Required`, and the design system and `ui-verification` skill when `SUI` is
-`Required`. Skills (`impact-analysis` before the contract; `*-implementation`, `*-ui-layer`, `*-testing`, `ux-design`, `api-contract-update`,
+`Required`. Skills (`impact-analysis` before the contract; `*-implementation`, `*-ui-layer`, `*-testing`, `ux-design`,
 `*-code-review`, `*-test-review`) are capabilities to use when they fit, not stages; when the runtime
 has no skill tool, read the `SKILL.md` and apply it.
 

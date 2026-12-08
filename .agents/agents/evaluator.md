@@ -13,7 +13,7 @@ Read `AGENTS.md` and follow the assigned review stage. Use a fresh evaluator who
 
 ## Independent review
 
-For a bug fix (`bug-fixing` Stage 7), a standard change whose `standard-change` checklist requires it,
+For a bug fix (`bug-fixing` Stage 6), a standard change whose `standard-change` checklist requires it,
 or an ad-hoc change the user wants reviewed. The workspace is `$CHANGE_DIR` (`$FEATURE_DIR` for a bug fix).
 
 1. Read the baselines the platform review skills name for the change's mode, and the diff.

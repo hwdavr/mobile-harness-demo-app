@@ -4,8 +4,8 @@
 # Usage: bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> <workflow> <stage> <workspace> [feature-id]
 #   workspace: .scratch/<YYYY-MM-DD>-<feature-id>/ (every lane; docs/current/ is retired)
 #   harness-planning:      specify | ui-contract | ux-design | analyze | implementation-plan
-#   api-contract-update:   testing | ui-verification (planning stages map to harness-planning)
-#   bug-fixing:        bug-context | bug-reproduction | analyze | implementation-plan | ui-verification | testing
+#   bug-fixing:        bug-reproduction | analyze | implementation-plan | testing
+#                      (legacy test-plan.md workspaces also: bug-context | ui-verification)
 #   android-to-ios-migration: android-analysis (--platform ios; then the harness-planning stages)
 #
 # Platform facts (test paths, source checker) come from <app>/harness/platform_adapter.py.
@@ -16,11 +16,13 @@
 #                       (intent.md Status and recorded SHA-256 values not yet required)
 # implementation-plan = the same checks after approval, including the approval fields
 #
-# implementation-plan.md owns how the code changes and the Rule Applicability matrix. A single-change
-# plan (bug fix, API contract update) keeps its test material in test-plan.md (Reproduction Test, QA
-# handoff, acceptance test cases, Production Journey, UI state verification). A sliced plan owns its
-# Slices table and Verification Strategy; each slice writes its tests in its summary.md section
-# (harness/scripts/lib/slice_plan.py). A legacy sliced workspace keeps test-plan.md + feature_list.json.
+# implementation-plan.md owns how the code changes and the Rule Applicability matrix. A bug fix's
+# plan also holds Root Cause & Reproduction (### Reproduction Test, ### Exploratory QA Handoff) and
+# ## Verification; its tests (## Tests, ## UI State Verification, ## Production Journey Boundary,
+# ## Test Evidence) are written in summary.md during Testing. A sliced plan owns its Slices table and
+# Verification Strategy; each slice writes its tests in its summary.md section
+# (harness/scripts/lib/slice_plan.py). A workspace written before these layouts keeps test-plan.md
+# (and, sliced, feature_list.json) and is checked as before.
 #   sliced-lane-generator: orient (requires the slice feature-id)
 #
 # The specification is the change workspace (intent.md, specs/<capability>.md deltas)
@@ -45,8 +47,8 @@ FEATURE_ID="${4:-}"
 usage() {
   echo "Usage: $0 --platform <android|ios> <workflow> <stage> <workspace> [feature-id]" >&2
   echo "  harness-planning:      specify | ui-contract | ux-design | analyze | implementation-plan" >&2
-  echo "  api-contract-update:   testing | ui-verification (planning stages map to harness-planning)" >&2
-  echo "  bug-fixing:        bug-context | bug-reproduction | analyze | implementation-plan | ui-verification | testing" >&2
+  echo "  bug-fixing:        bug-reproduction | analyze | implementation-plan | testing" >&2
+  echo "                     (legacy test-plan.md workspaces also: bug-context | ui-verification)" >&2
   echo "  sliced-lane-generator: orient <workspace> <feature-id>" >&2
   echo "  android-to-ios-migration: android-analysis (--platform ios; then the harness-planning stages)" >&2
 }
@@ -55,13 +57,6 @@ if [ -z "$WORKFLOW" ] || [ -z "$STAGE" ] || [ -z "$DOCS_DIR" ]; then
   usage
   exit 2
 fi
-if [ "$WORKFLOW" = "api-contract-update" ]; then
-  case "$STAGE" in
-    testing|ui-verification) ;;
-    *) WORKFLOW="harness-planning" ;;
-  esac
-fi
-
 if ! PROJECT_ROOT="$(cd "$PROJECT_ROOT" 2>/dev/null && pwd -P)"; then
   echo "FAIL: project root does not exist: $PROJECT_ROOT" >&2
   exit 2
@@ -107,6 +102,14 @@ fi
 PLAN="$DOCS_DIR/implementation-plan.md"
 TEST_PLAN="$DOCS_DIR/test-plan.md"
 SUMMARY="$DOCS_DIR/summary.md"
+# Bug fix planned on or after 2026-12-09: no test-plan.md; tests are written in summary.md.
+BUG_LAYOUT=0
+if [ "$WORKFLOW" = "bug-fixing" ] && [ ! -f "$TEST_PLAN" ]; then
+  BUG_LAYOUT=1
+fi
+# The file that holds acceptance tests, UI State Verification, and the Production Journey Boundary.
+TESTS_SRC="$TEST_PLAN"
+[ "$BUG_LAYOUT" -eq 1 ] && TESTS_SRC="$SUMMARY"
 COMPOSED_SPEC="$(mktemp "${TMPDIR:-/tmp}/composed-spec.XXXXXX")"
 trap 'rm -f "$COMPOSED_SPEC"' EXIT
 
@@ -218,8 +221,8 @@ require_planning_contracts() {
     bash "$SCRIPT_DIR/check-acceptance-test-traceability.sh" "$DOCS_DIR" --planning
   fi
   if spec_has_ui "$COMPOSED_SPEC"; then
-    if slice_layout; then
-      # How each state is verified is written per slice during the Test stage, not approved here.
+    if slice_layout || [ "$BUG_LAYOUT" -eq 1 ]; then
+      # How each state is verified is written during the Test stage (slice or summary.md), not approved here.
       require_ui_contract "$COMPOSED_SPEC" --plan "$PLAN"
     else
       require_ui_contract "$COMPOSED_SPEC" --plan "$PLAN" --test-plan "$TEST_PLAN"
@@ -230,16 +233,18 @@ require_planning_contracts() {
 
 require_testing_evidence() {
   require_file "summary.md" "stage evidence record"
-  require_file "test-plan.md" "test plan"
-  require_test_plan_mapping "$1"
+  if [ "$BUG_LAYOUT" -eq 0 ]; then
+    require_file "test-plan.md" "test plan"
+    require_test_plan_mapping "$1"
+  fi
   if sui_is_active "$COMPOSED_SPEC" || ime_is_active "$COMPOSED_SPEC"; then
     require_file "UI_contract.md" "per-state UI and IME design contract"
     python3 "$SCRIPT_DIR/check-ui-contract.py" "$DOCS_DIR/UI_contract.md" --spec "$COMPOSED_SPEC" \
-      --test-plan "$TEST_PLAN" --runtime --project-root "$PROJECT_ROOT"
+      --test-plan "$TESTS_SRC" --runtime --project-root "$PROJECT_ROOT"
   fi
   nav_row="$(grep -E "^[[:space:]]*\|[[:space:]]*NAV[[:space:]]*\|" "$PLAN" | head -n 1 || true)"
   case "$nav_row" in
-    *"| Required |"*) require_production_journey "$TEST_PLAN" ;;
+    *"| Required |"*) require_production_journey "$TESTS_SRC" ;;
   esac
 }
 
@@ -248,7 +253,7 @@ require_ui_verification() {
   # folder per platform; a legacy workspace may have ui_verification.<platform>.json.
   local report_name="ui_verification.json"
   local evidence_root="evidence/ui"
-  if grep -Fxq "## UI State Verification — $HARNESS_PLATFORM" "$TEST_PLAN"; then
+  if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TESTS_SRC"; then
     evidence_root="evidence/$HARNESS_PLATFORM/ui"
     [ -f "$DOCS_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && report_name="ui_verification.$HARNESS_PLATFORM.json"
   fi
@@ -257,7 +262,7 @@ require_ui_verification() {
   bash "$SCRIPT_DIR/check-ui-verification-artifact.sh" "$DOCS_DIR" "$report_name" "$HARNESS_PLATFORM"
   python3 "$SCRIPT_DIR/check-ui-contract.py" "$DOCS_DIR/UI_contract.md" --spec "$COMPOSED_SPEC" \
     --design-system "$(harness_product_root "$WORKSPACE_ROOT")/docs/product/design_system.md" \
-    --plan "$PLAN" --report "$DOCS_DIR/$report_name" --test-plan "$TEST_PLAN" \
+    --plan "$PLAN" --report "$DOCS_DIR/$report_name" --test-plan "$TESTS_SRC" \
     --evidence-root "$evidence_root" \
     --runtime --project-root "$PROJECT_ROOT"
 }
@@ -373,13 +378,15 @@ require_bug_reproduction_evidence() {
     '
   }
 
+  # implementation-plan.md: '### Reproduction Test' under Root Cause & Reproduction
+  # (a legacy test-plan.md: '## Reproduction Test'). The section ends at the next heading of its level or above.
   reproduction_section=$(awk '
-    /^## Reproduction Test/ { in_reproduction = 1 }
-    in_reproduction && /^## / && !/^## Reproduction Test/ { exit }
+    !in_reproduction && /^##(#)? Reproduction Test/ { in_reproduction = 1; level = index($0, " ") - 1; print; next }
+    in_reproduction && /^#+ / && index($0, " ") - 1 <= level { exit }
     in_reproduction { print }
   ' "$spec")
   if [ -z "$reproduction_section" ]; then
-    echo "FAIL: $spec is missing a '## Reproduction Test' section." >&2
+    echo "FAIL: $spec is missing a '## Reproduction Test' section (implementation-plan.md: '### Reproduction Test' under Root Cause & Reproduction)." >&2
     exit 1
   fi
 
@@ -401,7 +408,9 @@ require_bug_reproduction_evidence() {
     exit 1
   fi
 
-  if ! rg -qi '^[[:space:]]*\|[[:space:]]*Bug Reproduction[[:space:]]*\|.*(Complete|RED|FAILED)' "$summary"; then
+  # Legacy workspaces recorded the RED run in a hand-written summary row; the current layout's
+  # gate receipt is that record.
+  if [ "$BUG_LAYOUT" -eq 0 ] && ! rg -qi '^[[:space:]]*\|[[:space:]]*Bug Reproduction[[:space:]]*\|.*(Complete|RED|FAILED)' "$summary"; then
     echo "FAIL: $summary must include a completed Bug Reproduction row." >&2
     exit 1
   fi
@@ -560,13 +569,17 @@ case "$WORKFLOW/$STAGE" in
     if slice_layout; then
       require_file "tasks.md" "slice tasks"
       echo "OK: sliced plan — Verification Strategy in implementation-plan.md; tests are written per slice in summary.md."
+    elif [ "$BUG_LAYOUT" -eq 1 ]; then
+      require_file "summary.md" "stage evidence record"
+      echo "OK: bug Fix Plan — Verification in implementation-plan.md; tests are written in summary.md during Testing."
     else
       require_file "test-plan.md" "test plan"
       require_test_plan_mapping "$WORKFLOW test plan"
     fi
     require_planning_contracts
     ;;
-  api-contract-update/ui-verification|bug-fixing/ui-verification)
+  bug-fixing/ui-verification)
+    # Legacy stage; the current bug layout checks UI conformance inside the testing gate.
     require_file "implementation-plan.md" "implementation plan (Rule Applicability validated at the implementation-plan stage)"
     compose_spec
     if spec_has_ui "$COMPOSED_SPEC"; then
@@ -576,12 +589,19 @@ case "$WORKFLOW/$STAGE" in
       STAGE_NA_REASON="no UI scope; UI verification does not apply"
     fi
     ;;
-  api-contract-update/testing|bug-fixing/testing)
+  bug-fixing/testing)
     require_file "implementation-plan.md" "implementation plan (Rule Applicability validated at the implementation-plan stage)"
     compose_spec
     require_testing_evidence "$WORKFLOW testing"
+    if [ "$BUG_LAYOUT" -eq 1 ] && spec_has_ui "$COMPOSED_SPEC"; then
+      require_ui_verification
+    fi
     ;;
   bug-fixing/bug-context)
+    if [ "$BUG_LAYOUT" -eq 1 ]; then
+      echo "FAIL: bug-context is folded into the bug-reproduction gate; run 'bug-fixing bug-reproduction'." >&2
+      exit 2
+    fi
     require_tracker_row
     require_file "summary.md" "stage evidence record"
     require_plan_rules "bug-fixing bug context"
@@ -595,10 +615,24 @@ case "$WORKFLOW/$STAGE" in
     fi
     ;;
   bug-fixing/bug-reproduction)
-    require_file "summary.md" "stage evidence record"
-    require_file "implementation-plan.md" "bug context (Root Cause & Reproduction)"
-    require_file "test-plan.md" "test plan with the Reproduction Test"
-    require_bug_reproduction_evidence "$TEST_PLAN" "$SUMMARY"
+    if [ "$BUG_LAYOUT" -eq 1 ]; then
+      # Root cause and RED reproduction, both in implementation-plan.md.
+      require_tracker_row
+      require_file "summary.md" "stage evidence record"
+      require_plan_rules "bug-fixing root cause and reproduction"
+      if ! grep -Eq '^## Root Cause & Reproduction' "$PLAN"; then
+        echo "FAIL: $PLAN is missing '## Root Cause & Reproduction'." >&2
+        exit 1
+      fi
+      compose_spec
+      python3 "$HARNESS_COMMON_SCRIPTS/read-qa-bug-context.py" --project-root "$WORKSPACE_ROOT" --spec "$PLAN" --check
+      require_bug_reproduction_evidence "$PLAN" "$SUMMARY"
+    else
+      require_file "summary.md" "stage evidence record"
+      require_file "implementation-plan.md" "bug context (Root Cause & Reproduction)"
+      require_file "test-plan.md" "test plan with the Reproduction Test"
+      require_bug_reproduction_evidence "$TEST_PLAN" "$SUMMARY"
+    fi
     ;;
   *)
     echo "FAIL: unknown workflow/stage '$WORKFLOW/$STAGE'." >&2
@@ -614,12 +648,28 @@ RECEIPT_SCOPE=""
 case "$WORKFLOW/$STAGE" in
   harness-planning/specify) RECEIPT_STAGE="Specify & Clarify" ;;
   harness-planning/ux-design) RECEIPT_STAGE="UX Design" ;;
-  harness-planning/analyze|bug-fixing/analyze) RECEIPT_STAGE="Implementation Plan & Analyze" ;;
-  harness-planning/implementation-plan|bug-fixing/implementation-plan) RECEIPT_STAGE="Approval" ;;
-  api-contract-update/testing|bug-fixing/testing) RECEIPT_STAGE="Testing" ;;
-  api-contract-update/ui-verification|bug-fixing/ui-verification) RECEIPT_STAGE="UI Verification" ;;
-  bug-fixing/bug-context) RECEIPT_STAGE="Bug Context & Root Cause" ;;
-  bug-fixing/bug-reproduction) RECEIPT_STAGE="Bug Reproduction" ;;
+  harness-planning/analyze) RECEIPT_STAGE="Implementation Plan & Analyze" ;;
+  harness-planning/implementation-plan) RECEIPT_STAGE="Approval" ;;
+  bug-fixing/*)
+    # Current bug layout: three gates; analyze and ui-verification record nothing. A legacy
+    # test-plan.md workspace keeps its old stage names (summary profile bug-fixing-legacy).
+    if [ "$BUG_LAYOUT" -eq 1 ]; then
+      case "$STAGE" in
+        bug-reproduction) RECEIPT_STAGE="Root Cause & Reproduction" ;;
+        implementation-plan) RECEIPT_STAGE="Fix Plan Approval" ;;
+        testing) RECEIPT_STAGE="Testing" ;;
+      esac
+    else
+      case "$STAGE" in
+        bug-context) RECEIPT_STAGE="Bug Context & Root Cause" ;;
+        bug-reproduction) RECEIPT_STAGE="Bug Reproduction" ;;
+        analyze) RECEIPT_STAGE="Implementation Plan & Analyze" ;;
+        implementation-plan) RECEIPT_STAGE="Approval" ;;
+        testing) RECEIPT_STAGE="Testing" ;;
+        ui-verification) RECEIPT_STAGE="UI Verification" ;;
+      esac
+    fi
+    ;;
   android-to-ios-migration/android-analysis) RECEIPT_STAGE="Android Analysis" ;;
   sliced-lane-generator/orient) RECEIPT_STAGE="Orient"; RECEIPT_SCOPE="$FEATURE_ID" ;;
 esac

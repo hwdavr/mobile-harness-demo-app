@@ -2,8 +2,8 @@
 
 **Feature ID**: `<feature-id>`
 **Workspace**: `.scratch/<YYYY-MM-DD>-<feature-id>/`
-**Workflow**: harness-planning / bug-fixing / api-contract-update
-**Lane**: single / sliced *(sliced for every feature — one slice per `intent.md` user story; single only for a bug-fix or API single-change plan)*
+**Workflow**: harness-planning / bug-fixing
+**Lane**: single / sliced *(sliced for every feature — one slice per `intent.md` user story; single only for a bug-fix plan)*
 **Date**: YYYY-MM-DD
 **Status**: Draft / Approved — <user, YYYY-MM-DD>
 
@@ -17,11 +17,14 @@ revised in place; do not create `_v<N>` copies. `intent.md` and the `specs/` del
   section during the Test stage, and they change without re-approval. `tasks.md`
   ([`tasks-template.md`](tasks-template.md)) holds the outcome tasks per slice and is not approved.
   Slice status is derived from stage receipts.
-- **Single-change plan** (bug fix, API contract update): `test-plan.md` owns the tests; no `tasks.md`.
+- **Bug fix** (single lane): the plan holds Root Cause & Reproduction (with the RED reproduction
+  test) and `## Verification`; the tests are written in `summary.md` during Testing. No `tasks.md`
+  or `test-plan.md`.
 
 **Conditional fragments** — add only when triggered; copy headings verbatim from
 [`implementation-plan-fragments/`](implementation-plan-fragments/): bug-fixing lane →
-[`bug.md`](implementation-plan-fragments/bug.md) (Root Cause & Reproduction, Screen States);
+[`bug.md`](implementation-plan-fragments/bug.md) (Root Cause & Reproduction, Reproduction Test,
+Screen States, Verification);
 platform-bound change → [`platform.md`](implementation-plan-fragments/platform.md) (real boundary
 tests and the Platform Capability Matrix).
 
@@ -66,7 +69,7 @@ vocabulary, default triggers, and guardrails are in
 `harness/templates/rule-applicability-template.md`. Decide every row before
 Phase 0 and re-check after Phase 1. Every `Required` row states planned work and evidence
 (sliced lane: tag its tasks in `tasks.md` with the rule ID) and has a planned verification
-(sliced lane: `### Rule Verification`; single-change plan: `test-plan.md`).
+(sliced lane: `### Rule Verification`; bug fix: its "Planned work and evidence" cell).
 
 | Rule ID | Rule document | Decision | Feature-specific trigger or reason | Planned work and evidence |
 |---|---|---|---|---|
@@ -134,8 +137,8 @@ States covered: Loading · Content · Empty · Error · Retry · Permission/Auth
 
 Copy each Plan stage ID from `UI_contract.md` and name the registered design-system Composables
 the state reuses. How each state is verified (review capture and structural check) is written in
-the visual slice's `summary.md` `### UI State Verification` (single-change plan: `test-plan.md`
-`## UI State Verification`).
+the visual slice's `summary.md` `### UI State Verification` (bug fix: `## Verification` names the states and `summary.md`
+`## UI State Verification` holds the tests).
 
 | Stage ID | Reused registered components | Implementation |
 |---|---|---|
@@ -160,7 +163,7 @@ accepted on its own through an existing entry point.
 
 ## Verification Strategy
 
-*(Single-change plan: replace this section with "Test design lives in [`test-plan.md`](test-plan.md)".)*
+*(Bug fix: replace this section with the bug fragment's `## Verification`.)*
 
 What is proven, in which slice, at which test layer. Test files, methods, and commands are
 written per slice in `summary.md` (`### Tests`, `### Production Journey`,

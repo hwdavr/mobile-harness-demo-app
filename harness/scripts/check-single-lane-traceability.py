@@ -5,7 +5,9 @@ Usage:
     check-single-lane-traceability.py [--platform <android|ios>] <feature-dir> --planning|--test|--evaluate <project-root>
 
 Normally called by check-acceptance-test-traceability.sh, which passes the platform through
-HARNESS_PLATFORM. Each `## Acceptance Test Cases` row names a test file and method and a
+HARNESS_PLATFORM. A bug fix writes its acceptance rows during Testing in summary.md `## Tests`
+(shared Android and iOS plan: `## Tests — <platform>`); a workspace written before 2026-12-09 keeps
+them in test-plan.md `## Acceptance Test Cases`. Each row names a test file and method and a
 suite-scoped exact command; the platform adapter (<app>/harness/platform_adapter.py) owns the test
 paths, command rules, test-method detection, and result parsing (JUnit XML / xcresult).
 
@@ -71,12 +73,17 @@ def main(argv):
         sys.exit(__doc__)
     adapter = harness_platform.load(platform)
     feature, mode, root = Path(args[0]), args[1], Path(args[2])
-    contract = (feature / "test-plan.md").read_text()
-    platform_sections = re.findall(r"(?m)^## Acceptance Test Cases — (android|ios)\s*$", contract)
-    heading = f"Acceptance Test Cases — {platform}" if platform_sections else "Acceptance Test Cases"
+    legacy = (feature / "test-plan.md").is_file()
+    source = feature / ("test-plan.md" if legacy else "summary.md")
+    if not source.is_file():
+        fail(f"missing {source}")
+    contract = source.read_text()
+    title = "Acceptance Test Cases" if legacy else "Tests"
+    platform_sections = re.findall(r"(?m)^## " + title + r" — (android|ios)\s*$", contract)
+    heading = f"{title} — {platform}" if platform_sections else title
     section = re.search(r"(?ms)^## " + re.escape(heading) + r"\s*$\n(.*?)(?=^## |\Z)", contract)
     if not section:
-        fail("missing Acceptance Test Cases section")
+        fail(f"{source.name} is missing the '## {heading}' acceptance table")
     if HEADER not in section.group(1):
         fail("invalid acceptance table header")
     rows = []

@@ -160,7 +160,8 @@ assert_file_not_contains .agents/skills/context-management/SKILL.md 'create-ui-a
 assert_file_not_contains .agents/skills/bug-fixing/SKILL.md 'create-ui-and-verify'
 assert_contains .agents/skills/ui-verification/SKILL.md 'UI.*visual'
 assert_contains .agents/skills/security-and-hardening/SKILL.md 'Android.*security'
-assert_contains .agents/skills/api-contract-update/SKILL.md 'API.*contract'
+# api-contract-update is retired; API changes route through harness-router like any change.
+[ ! -e "$PROJECT_ROOT/.agents/skills/api-contract-update" ] || fail "api-contract-update should be deleted"
 assert_contains android/.agents/skills/android-test-review/SKILL.md 'test.*review'
 
 echo "PASS: $DESCRIPTION_COUNT descriptions are compact and retain routing distinctions ($TOTAL_CHARS characters)."

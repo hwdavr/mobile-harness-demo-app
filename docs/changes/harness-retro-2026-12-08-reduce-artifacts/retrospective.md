@@ -79,3 +79,41 @@ A workspace that still has `feature_list.json` keeps the legacy path. Bug fixes 
 - **Two evidence tables**: a slice's `### Test Evidence` has four columns, but a single-change `## Test Evidence` has five (Test count and Result report), because the single-lane check reads result reports.
 - **App repository tests**: `visual-comparison-contract-test.sh` (both apps) now expects the updated `ux-design` wording, but still fails because it reads `single-lane-generator.md`, which an earlier commit retired. It failed at that same check before this change. `reference-components` (missing Python `PIL`), iOS `localization-rules` (missing fixture), and `android-instrumented-runner` (fixture build) fail for reasons unrelated to this change.
 - **App repositories**: the Android and iOS instruction and test changes are in those repositories and need their own commits and PRs.
+
+## Follow-up (2026-12-09): bug fixes, `api-contract-update`, UI State Verification
+
+Approved by the user in this session ("Ok, approve"). The invariant is the same: approval covers what stays true during implementation, so test names never sit in an approved file.
+
+- **`api-contract-update` removed.** Removed: the skill, its `.claude/skills` link, the summary profile, the gate alias, and the `**Type**: api` workspace type. Its mentions in `AGENTS.md`, `standard-change`, `android-to-ios-migration`, `implementation-plan`, the platform skills, and the iOS `ci-checks.md` are gone. API changes route through `harness-router` like any other change. The testing-stage contract test is renamed `single-change-testing-stage-contract-test.sh`.
+- **A bug fix writes two files**, `implementation-plan.md` and `summary.md`, and has no `test-plan.md`.
+  - The plan's bug fragment holds Root Cause & Reproduction, with `### Reproduction Test` (RED) and `### Exploratory QA Handoff`. It also holds `## Screen States` and `## Verification`: the reproduction test, related tests, regression outcomes, and the affected `UI_contract.md` states.
+  - `summary.md` takes `## Tests`, `## UI State Verification`, `## Production Journey Boundary`, and `## Test Evidence`, written during Testing.
+  - `bug-fixing` now has six stages and three recording gates:
+    - `bug-reproduction` records Root Cause & Reproduction;
+    - `implementation-plan` records Fix Plan Approval (after `analyze`);
+    - `testing` records Testing and, for UI bugs, includes the conformance review.
+  - The new `bug-fixing` summary profile has six rows. `Code Quality Fix` keeps its name because `run-stage-gate.py` runs it automatically after Testing. The Independent Review decision stays in `summary.md`, as before.
+- **Legacy bug workspaces** (those with `test-plan.md`) keep the old gates (`bug-context`, `ui-verification`), the old receipt names, and the `bug-fixing-legacy` profile. Both Complete fix workspaces still pass `record-stage.py --check`.
+- **UI State Verification placement.** `check-visual-evidence-contract.sh` reads the table from wherever the mode keeps it:
+  - a legacy `test-plan.md`;
+  - a bug fix's `summary.md`;
+  - otherwise `intent.md` `### UI State Verification` (fast and standard, including `design-to-ui`).
+  - `check-ui-contract.py` accepts the heading at level 2 or 3. Both intent templates gained the table, and `design-to-ui` no longer creates `test-plan.md`. This closes the gap the archive-home-note-option change found: its standard change had no `test-plan.md`, so the evaluate gate could not run.
+- **Other readers moved to the plan or summary:**
+  - `check-single-lane-traceability.py` reads `summary.md` `## Tests[ — platform]`;
+  - `read-qa-bug-context.py` reads the handoff from the plan;
+  - the analyze check validates a bug plan's Reproduction Test and `## Verification` instead of a test plan.
+- **Deviation from the approved scope:** `test-plan-template.md` is kept, because `test-design` uses it for feature-acceptance QA plans in `.qa-artifacts/`. Its intro now says no change workspace writes `test-plan.md`. `test-plan-fragments/bug.md` is deleted; its fields moved to the plan's bug fragment. The `nav-journey`, `ime`, and `ephemeral-qa` fragments now say they are written in `summary.md`.
+
+### Verification (follow-up)
+
+- Common suite: 84 pass. The one failure is `platform/android/journey-registry-contract-test.sh` (missing APK `output-metadata.json`), which was failing before this change.
+- New or extended coverage:
+  - the current-layout bug lane in `platform/*/stage-artifacts-lanes-contract-test.sh`: three gates and their receipts, `bug-context` folded into `bug-reproduction`, RED enforcement, a missing `## Verification` rejected, and a legacy `test-plan.md` workspace kept;
+  - `single-change-testing-stage-contract-test.sh`: the current layout, and the journey boundary read from `summary.md`;
+  - `visual-evidence-contract-test.sh`: the table read from `intent.md` or `summary.md`;
+  - `qa-bug-handoff-contract-test.py`: the handoff read from the plan;
+  - `single-lane-cross-platform-contract-test.py`: `summary.md` `## Tests`;
+  - `stage-progress-contract-test.sh`: both bug profiles;
+  - `plan-template-fragments-contract-test.sh`: retired files.
+- App repositories: only tests that were already failing still fail, for the same reasons (`android-instrumented-runner` now passes). `visual-comparison` reads the retired `single-lane-generator.md`; `ui-comparison` and `reference-components` need Pillow; iOS `localization-rules` is missing a fixture. `git diff --check` is clean in all three repositories, and the lifecycle tracker is valid.

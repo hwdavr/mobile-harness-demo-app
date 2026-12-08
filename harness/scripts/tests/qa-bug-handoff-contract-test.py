@@ -186,6 +186,29 @@ class QaBugHandoffContractTest(unittest.TestCase):
         self.assertNotEqual(0, result.returncode)
         self.assertIn("Reproduction Test", result.stdout + result.stderr)
 
+    def use_current_layout(self):
+        """No test-plan.md: the handoff is '### Exploratory QA Handoff' in implementation-plan.md and
+        the bug-reproduction gate reads it."""
+        handoff = self.spec.read_text().split("## Exploratory QA Handoff\n", 1)[1]
+        self.spec.unlink()
+        plan = self.docs / "implementation-plan.md"
+        plan.write_text(plan.read_text().replace(
+            "## Rule Applicability", "### Exploratory QA Handoff\n" + handoff + "\n## Rule Applicability"))
+
+    def test_current_layout_reads_the_handoff_from_the_plan(self):
+        self.use_current_layout()
+        result = self.gate("bug-reproduction")
+        output = result.stdout + result.stderr
+        self.assertNotEqual(0, result.returncode, output)
+        self.assertIn("Reproduction Test", output)  # the handoff passed; the RED test is still required
+
+    def test_current_layout_rejects_a_broken_handoff(self):
+        self.use_current_layout()
+        (self.run / "report.json").unlink()
+        result = self.gate("bug-reproduction")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("missing report", result.stdout + result.stderr)
+
     def test_non_qa_bug_keeps_the_existing_context_path(self):
         self.spec.write_text("# Test Plan\n")
         result = self.gate()

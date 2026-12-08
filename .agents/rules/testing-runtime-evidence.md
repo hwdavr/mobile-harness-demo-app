@@ -54,8 +54,8 @@ the shipped app entry with its shipped configuration, follows the observed route
 waits for the settled software keyboard, and asserts input/panel/result/action bounds in window
 coordinates against the real keyboard top; then dismisses it and asserts restoration. Record the
 open/dismiss methods and the runner report in the `IME Production Boundary` table
-(`harness/templates/test-plan-fragments/ime.md`) of the slice's `summary.md` section (single-change
-plan: `test-plan.md`). A configuration assertion alone is supplemental.
+(`harness/templates/test-plan-fragments/ime.md`) of the slice's `summary.md` section (bug fix:
+`summary.md`). A configuration assertion alone is supplemental.
 
 Static keyboard images and off-device review captures prove deterministic appearance only. Clearing
 focus before capture, a prefilled query, or a generic host fixture cannot establish the shipped IME

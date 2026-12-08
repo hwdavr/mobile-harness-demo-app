@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Analyze gate (Spec Kit /analyze): cross-artifact consistency for one dated feature workspace.
 
-Every feature is sliced (one or more user stories). The single lane remains only for single-change
-plans — bug-fix Fix Plans and API contract updates (summary `**Type**: bugfix|api` or a `-fix-`
-workspace); a feature plan declaring it fails.
+Every feature is sliced (one or more user stories). The single lane remains only for bug-fix Fix
+Plans (summary `**Type**: bugfix` or a `-fix-` workspace); a feature plan declaring it fails.
 
-Single lane (no user stories): the approved change artifacts (intent.md and the
-specs/<capability>.md requirement deltas; a legacy workspace also design.md), implementation-plan.md, and test-plan.md agree — every
-ADDED/MODIFIED AC-### has a primary acceptance test, Rule Applicability is complete.
+Single lane (no user stories): implementation-plan.md holds Root Cause & Reproduction (with its
+### Reproduction Test) and ## Verification, and Rule Applicability is complete with planned work for
+every Required row. Tests are written in summary.md during Testing and are not approved here. A
+workspace written before 2026-12-09 keeps test-plan.md, whose acceptance tests cover every
+ADDED/MODIFIED AC-### of its approved change artifacts.
 
 Every Required rule has planned work and a planned verification. In the sliced lane each Required
 rule other than the standing ARCH/IMPL/TEST also tags at least one task in tasks.md.
@@ -332,10 +333,35 @@ def check_coverage(r: Report, spec: Spec, covers: dict[str, set[str]], exempt: s
             r.fail(f"test-plan.md {tc} cites {ac}, which no listed capability file or delta defines")
 
 
-def check_single(r: Report, spec: Spec, test_plan: str, workspace: Path, decisions: dict[str, str]) -> None:
-    if sp.workspace_type(workspace) not in ("bugfix", "api"):
+def check_single_basics(r: Report, spec: Spec, workspace: Path) -> None:
+    if sp.workspace_type(workspace) != "bugfix":
         r.fail("the single lane is retired for features; plan the change as one slice in the sliced lane "
-               "(one user story, '**Lane**: sliced'). Only bug-fix and API single-change plans use it")
+               "(one user story, '**Lane**: sliced'). Only bug-fix plans use it")
+    if spec.stories:
+        r.fail(f"single lane must not define user stories (found {', '.join(sorted(spec.stories))}); "
+               "use the sliced lane or remove the User Scenarios section")
+    for name in ("tasks.md", "feature_list.json"):
+        if (workspace / name).exists():
+            r.fail(f"single lane does not use {name}; remove it or switch the plan to the sliced lane")
+
+
+def check_single_plan(r: Report, spec: Spec, plan: str, workspace: Path) -> None:
+    """Bug fix planned on or after 2026-12-09: implementation-plan.md and summary.md only."""
+    check_single_basics(r, spec, workspace)
+    root_cause = section(plan, "Root Cause & Reproduction")
+    if not root_cause:
+        r.fail("implementation-plan.md is missing '## Root Cause & Reproduction'")
+    elif not re.search(r"^### Reproduction Test\b", root_cause, re.M):
+        r.fail("implementation-plan.md '## Root Cause & Reproduction' has no '### Reproduction Test'")
+    if not re.search(r"^## Verification[ \t]*$", plan, re.M):
+        r.fail("implementation-plan.md is missing '## Verification' (reproduction test, related tests, "
+               "affected UI_contract.md states); test names are written in summary.md during Testing")
+
+
+def check_single(r: Report, spec: Spec, test_plan: str, workspace: Path, decisions: dict[str, str]) -> None:
+    if sp.workspace_type(workspace) != "bugfix":
+        r.fail("the single lane is retired for features; plan the change as one slice in the sliced lane "
+               "(one user story, '**Lane**: sliced'). Only bug-fix plans use it")
     if spec.stories:
         r.fail(f"single lane must not define user stories (found {', '.join(sorted(spec.stories))}); "
                "use the sliced lane or remove the User Scenarios section")
@@ -657,10 +683,12 @@ def check(workspace: Path, root: Path, pre_approval: bool = False) -> Report:
     plan = plan_path.read_text(encoding="utf-8")
     # Sliced lane planned on or after 2026-12-08: no test-plan.md and no feature_list.json.
     slice_layout = slp.is_sliced(workspace) and not slp.is_legacy(workspace)
-    if not slice_layout and not test_plan_path.is_file():
+    single_plan = (not slice_layout and not test_plan_path.is_file()
+                   and re.search(r"^\*\*Lane\*\*:\s*`?single", plan, re.M) is not None)
+    if not slice_layout and not single_plan and not test_plan_path.is_file():
         r.fail(f"missing {test_plan_path}")
         return r
-    test_plan = "" if slice_layout else test_plan_path.read_text(encoding="utf-8")
+    test_plan = "" if slice_layout or single_plan else test_plan_path.read_text(encoding="utf-8")
 
     m = re.search(r"^\*\*Feature ID\*\*:\s*`?([a-z0-9][a-z0-9-]*)`?\s*$", plan, re.M)
     if not m:
@@ -687,6 +715,9 @@ def check(workspace: Path, root: Path, pre_approval: bool = False) -> Report:
                    "in summary.md slice sections; remove test-plan.md")
         else:
             check_sliced_plan(r, spec, workspace, decisions)
+        return r
+    if single_plan:
+        check_single_plan(r, spec, plan, workspace)
         return r
     check_rule_test_mapping(r, test_plan, decisions)
     (check_single if m.group(1) == "single" else check_sliced)(r, spec, test_plan, workspace, decisions)

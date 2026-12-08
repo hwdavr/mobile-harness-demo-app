@@ -32,11 +32,12 @@ def contained_path(root, reference, label):
 
 def spec_handoff(spec, project_root):
     text = spec.read_text(encoding="utf-8")
-    section = re.search(r"^## Exploratory QA Handoff\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    # implementation-plan.md `### Exploratory QA Handoff` (a legacy test-plan.md: `## …`).
+    section = re.search(r"^(#{2,3}) Exploratory QA Handoff\s*\n(.*?)(?=^#{2,3} |\Z)", text, re.M | re.S)
     if section is None:
         return None
     values = {}
-    for key, value in re.findall(r"^- (Report|Finding):\s*`([^`]+)`\s*$", section[1], re.M):
+    for key, value in re.findall(r"^- (Report|Finding):\s*`([^`]+)`\s*$", section[2], re.M):
         if key in values:
             raise ValueError("duplicate QA handoff %s" % key)
         values[key] = value

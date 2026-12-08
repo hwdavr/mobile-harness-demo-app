@@ -502,15 +502,18 @@ def validate_component_usage(plan, reused_by_stage, project_root):
 def verification_targets(test_plan, stages):
     lines = test_plan.read_text(encoding="utf-8").splitlines()
     heading = f"UI State Verification — {PLATFORM}"
-    has_platform_sections = any(re.fullmatch(r"## UI State Verification — (android|ios)", line.strip()) for line in lines)
-    if has_platform_sections and not any(line.strip() == f"## {heading}" for line in lines):
+    # The table sits wherever the mode keeps it: intent.md `### UI State Verification` (fast and
+    # standard), summary.md (bug fix, rigorous slice), or a legacy test-plan.md.
+    has_platform_sections = any(re.fullmatch(r"#{2,3} UI State Verification — (android|ios)", line.strip())
+                                for line in lines)
+    if has_platform_sections and not any(re.fullmatch(rf"#{{2,3}} {re.escape(heading)}", line.strip()) for line in lines):
         fail(f"{test_plan} is missing ## {heading}")
     if not has_platform_sections:
         heading = "UI State Verification"
     rows = table(test_plan, heading, VERIFY_COLUMNS)
     found = {row["Stage ID"] for row in rows}
     if len(found) != len(rows) or found != stages:
-        fail(f"test-plan UI State Verification differs from contract: missing {sorted(stages - found)}, extra {sorted(found - stages)}")
+        fail(f"{test_plan.name} UI State Verification differs from contract: missing {sorted(stages - found)}, extra {sorted(found - stages)}")
     seen, targets = set(), {}
     for row in rows:
         stage = row["Stage ID"]

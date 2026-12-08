@@ -72,4 +72,19 @@ expect_failure_not "missing $W/ui_verification.json" --evaluate
 rm "$W/ui_verification.$HARNESS_PLATFORM.json"
 cp "$FIXTURE/test-plan.single" "$W/test-plan.md"
 
+# No test-plan.md: the UI State Verification table sits where the mode keeps it — a bug fix's
+# summary.md (single-lane plan), else a fast or standard change's intent.md (### under ## Verification).
+rm "$W/test-plan.md" "$W/feature_list.json"
+expect_failure "missing $W/intent.md" --evaluate
+printf '# Intent\n\n## Verification\n\n### UI State Verification — %s\n\n## Result\n' "$HARNESS_PLATFORM" > "$W/intent.md"
+expect_failure "missing $W/ui_verification.json" --evaluate
+printf '{}\n' > "$W/ui_verification.$HARNESS_PLATFORM.json"
+expect_failure_not "missing $W/ui_verification.json" --evaluate  # the ### platform heading in intent.md was read
+rm "$W/ui_verification.$HARNESS_PLATFORM.json"
+printf '# Implementation Plan\n\n**Lane**: single\n' > "$W/implementation-plan.md"
+expect_failure "missing $W/summary.md" --evaluate
+printf '# Summary\n\n## UI State Verification\n' > "$W/summary.md"
+expect_failure "missing $W/ui_verification.json" --evaluate
+run --planning >/dev/null || fail_test "bug-fix UI planning without test-plan.md was rejected"
+
 echo "PASS: visual evidence is planned and evaluated as a conformance review, never a pixel golden."

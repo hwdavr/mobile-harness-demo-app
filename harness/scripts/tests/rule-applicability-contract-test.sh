@@ -35,7 +35,7 @@ assert_contains "$T/implementation-plan-template.md" "rules gate"
 assert_contains "$T/test-plan-template.md" "implementation-plan.md#rule-applicability"
 assert_contains "$T/summary-template.md" "Context Provenance"
 assert_contains "$T/summary-template.md" "## Product Requirement Reconciliation"
-assert_contains "$T/summary-profiles/bug-fixing.md" "Ad-hoc Bug Fix"
+assert_contains "$T/summary-profiles/bug-fixing.md" "Root Cause & Reproduction"
 assert_contains "$T/review-template.md" "## Rule Applicability Reconciliation"
 assert_contains "$T/review-template.md" "## Rule Applicability Test Reconciliation"
 assert_contains "$STAGE_CHECKER" "require_rule_applicability"
@@ -70,8 +70,8 @@ mkdir -p "$W" "$ROOT/docs/product/requirements"
 printf '%s\n' '# Rules' '' '## Requirements' '' 'None yet.' > "$ROOT/docs/product/requirements/rules.md"
 mkdir -p "$W/specs"
 printf '%s\n' '# rules — Fixture' '' '**Status**: Clarified' '' '## Problem' '' 'Fixture.' > "$W/intent.md"
-# A single-change plan is an API update (or a bug fix); features are sliced.
-printf '%s\n' '# Summary' '' '**Type**: api' > "$W/summary.md"
+# A single-change plan is a legacy bug fix (test-plan.md); features are sliced.
+printf '%s\n' '# Summary' '' '**Type**: bugfix' > "$W/summary.md"
 printf '%s\n' '## ADDED Requirements' '' '### Requirement: FR-001 Behavior' \
   'The app SHALL validate the fixture.' '' '#### Scenario: AC-001 Gate runs' \
   '- **WHEN** the gate runs' '- **THEN** it validates' > "$W/specs/rules.md"

@@ -3,18 +3,16 @@
 **Feature ID**: `<feature-id>`
 **Workspace**: `.scratch/<YYYY-MM-DD>-<feature-id>/`
 
-Use this template for a single-change plan (bug fix, API contract update) in the **Implementation
-Plan** stage, beside `implementation-plan.md` (the bug sections are written earlier, in bug-context
-and reproduction). It owns everything about tests; `implementation-plan.md` owns how the code
-changes. A feature (sliced lane) has no `test-plan.md`: its plan owns the Verification Strategy and
-each slice writes its tests in its `summary.md` section
-([`summary-template.md`](summary-template.md)).
+Use this template for a feature-acceptance QA plan (`test-design`, in `.qa-artifacts/<suite-id>/`).
+No change workspace writes `test-plan.md` any more: a feature's plan owns its Verification Strategy
+and each slice writes its tests in its `summary.md` section; a bug fix's `implementation-plan.md`
+holds the Reproduction Test and `## Verification`, and its tests are written in `summary.md`
+([`summary-template.md`](summary-template.md)). Workspaces written before 2026-12-09 keep their
+`test-plan.md`, which the gates still read.
 
 The test plan contains planned cases, preconditions, numbered steps, and expected outcomes only.
-Record actual execution status, observations, evidence links, and cleanup results in
-`summary.md`; keep verbose artifacts in the run
-directory. Do not add execution records, result tables, or actual evidence to this plan — except
-the RED reproduction result, which is the bug-reproduction stage's planned evidence.
+Record actual execution status, observations, evidence links, and cleanup results in the run's
+report; keep verbose artifacts in the run directory.
 
 **Conditional fragments** — add a fragment's sections only when its trigger holds; otherwise
 omit them. Headings are gate-checked; copy them verbatim from
@@ -22,8 +20,7 @@ omit them. Headings are gate-checked; copy them verbatim from
 
 | Trigger | Fragment |
 |---|---|
-| Bug-fixing lane (Reproduction Test; QA handoff) | [`bug.md`](test-plan-fragments/bug.md) |
-| `NAV` row is `Required` (single-change plan) | [`nav-journey.md`](test-plan-fragments/nav-journey.md) |
+| A tested flow crosses a navigation or saved-state boundary | [`nav-journey.md`](test-plan-fragments/nav-journey.md) |
 | `UI_contract.md` declares IME State Coverage | [`ime.md`](test-plan-fragments/ime.md) |
 | Layer Selection includes ephemeral exploration | [`ephemeral-qa.md`](test-plan-fragments/ephemeral-qa.md) |
 
@@ -42,7 +39,7 @@ trigger appears.
 
 ## Acceptance Test Cases
 
-For a shared Android and iOS single-change plan, add sections named
+For a shared Android and iOS plan, add sections named
 `Acceptance Test Cases — android` and `Acceptance Test Cases — ios` with the same
 table columns and matching test IDs. Their execution evidence goes in `summary.md`
 `## Test Evidence — android` and `## Test Evidence — ios` (see the summary template).
@@ -52,7 +49,7 @@ secondary test is allowed only for a distinct layer. A fallback, error, boundary
 outcome needs its own `AC-###` and its own test. Visual appearance is approved through
 `## UI State Verification`, not here.
 
-**Single-change plan** (bug fix, API update) — one flat table:
+One flat table:
 
 | Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | Setup and action | Required assertions | Exact command |
 |---|---|---|---|---|---|---|---|

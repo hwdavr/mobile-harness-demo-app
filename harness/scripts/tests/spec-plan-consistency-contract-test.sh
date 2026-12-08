@@ -349,7 +349,7 @@ expect_success "validator rejected a consistent single-change (bug-fix) workspac
 
 write_single
 printf '%s\n' '# Summary' '' '**Type**: api' > "$FEATURE_DIR/summary.md"
-expect_success "validator rejected a consistent API single-change workspace"
+expect_failure "the single lane is retired for features"
 
 write_single
 rm "$FEATURE_DIR/summary.md"
@@ -478,9 +478,11 @@ replace "$FEATURE_DIR/test-plan.md" "## Acceptance Test Cases" "## Acceptance Te
 ### US-1 — Grouped"
 expect_failure "single lane keeps one flat '## Acceptance Test Cases' table"
 
+# Without test-plan.md the bug fix uses the current layout: the plan must hold the Reproduction
+# Test and ## Verification.
 write_single
 rm "$FEATURE_DIR/test-plan.md"
-expect_failure "2026-11-09-share-expiry/test-plan.md"
+expect_failure "implementation-plan.md is missing '## Root Cause & Reproduction'"
 
 write_sliced
 write_plan single

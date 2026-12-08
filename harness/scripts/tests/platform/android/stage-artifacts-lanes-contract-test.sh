@@ -144,7 +144,7 @@ MD
   W="$ROOT/.scratch/2026-11-09-share-expiry"
   B="$ROOT/.scratch/2026-11-09-fix-share-crash"
   mkdir -p "$W/design" "$W/evidence" "$B"
-  printf '# Summary\n\n**Type**: api\n' > "$W/summary.md"  # a single-change plan: API update (features are sliced)
+  printf '# Summary\n\n**Type**: bugfix\n' > "$W/summary.md"  # a legacy single-change plan with test-plan.md (features are sliced)
   write_change
 }
 
@@ -262,7 +262,7 @@ PY
 expect_fail "review capture must be app/src/test/java/<package>/roborazzi/" harness-planning implementation-plan .scratch/2026-11-09-share-expiry
 
 write_feature_plans
-expect_pass api-contract-update testing .scratch/2026-11-09-share-expiry
+expect_pass bug-fixing testing .scratch/2026-11-09-share-expiry
 
 # ------------------------------------------------------------ UI conformance review
 mkdir -p "$ROOT/app/src/main/java/example" "$ROOT/app/src/test/java/example/roborazzi" "$W/evidence/ui"
@@ -296,21 +296,25 @@ write_report() {  # $1 decision
 JSON
 }
 write_report approved
-expect_pass api-contract-update ui-verification .scratch/2026-11-09-share-expiry
+expect_pass bug-fixing ui-verification .scratch/2026-11-09-share-expiry
 
 write_report changes-requested
-expect_fail "cannot PASS without an approved review" api-contract-update ui-verification .scratch/2026-11-09-share-expiry
+expect_fail "cannot PASS without an approved review" bug-fixing ui-verification .scratch/2026-11-09-share-expiry
 
 write_report approved
 png "$W/evidence/ui/invite-expiry-selected.png" 1080 1080
-expect_fail "was not rendered at the contract viewport 390x844" api-contract-update ui-verification .scratch/2026-11-09-share-expiry
+expect_fail "was not rendered at the contract viewport 390x844" bug-fixing ui-verification .scratch/2026-11-09-share-expiry
 png "$W/evidence/ui/invite-expiry-selected.png" 780 1688
 
 printf 'package example\n\n@Composable\nfun ShareInviteScreen() {\n    TopActionBar(title = "Share")\n}\n' \
   > "$ROOT/app/src/main/java/example/ShareInviteScreen.kt"
-expect_fail "lists NoteCard, but no UI file in the plan's Project Structure calls it" api-contract-update ui-verification .scratch/2026-11-09-share-expiry
+expect_fail "lists NoteCard, but no UI file in the plan's Project Structure calls it" bug-fixing ui-verification .scratch/2026-11-09-share-expiry
 
-# ------------------------------------------------------------ bug lane
+# ------------------------------------------------------------ bug lane (current layout)
+# A bug fix writes implementation-plan.md (Root Cause & Reproduction with the Reproduction Test, and
+# ## Verification) and summary.md only; three gates record its receipts.
+mkdir -p "$ROOT/app/src/test/java/example"
+printf 'package example\n\nclass ShareCrashTest {\n    @org.junit.Test\n    fun opensShareForNullNote() {}\n}\n' > "$ROOT/app/src/test/java/example/ShareCrashTest.kt"
 cat > "$B/implementation-plan.md" <<MD
 # Implementation Plan — Share crash
 
@@ -328,14 +332,48 @@ cat > "$B/implementation-plan.md" <<MD
 - **Violated requirement**: \`note-sharing.md#FR-001\` / \`AC-001\`
 - **Root cause**: ShareViewModel dereferences a null note.
 
-$(rules "Not applicable — no UI change")
-MD
-expect_fail "no 'summary.md'" bug-fixing bug-context .scratch/2026-11-09-fix-share-crash
-printf '# Summary\n\n| Stage | Status |\n|---|---|\n| Bug Reproduction | RED |\n' > "$B/summary.md"
-expect_pass bug-fixing bug-context .scratch/2026-11-09-fix-share-crash
+### Reproduction Test
 
-mkdir -p "$ROOT/app/src/test/java/example"
-printf 'package example\n\nclass ShareCrashTest {\n    @org.junit.Test\n    fun opensShareForNullNote() {}\n}\n' > "$ROOT/app/src/test/java/example/ShareCrashTest.kt"
+- File: \`app/src/test/java/example/ShareCrashTest.kt\`
+- Test name: \`opensShareForNullNote\`
+- Run result: FAILED — NullPointerException in ShareViewModel
+
+$(rules "Not applicable — no UI change")
+
+## Verification
+
+- **Reproduction test**: turns GREEN with the fix.
+- **Related existing tests**: ShareViewModelTest.
+MD
+expect_fail "no 'summary.md'" bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
+printf '# Summary\n\n**Type**: bugfix\n' > "$B/summary.md"
+expect_pass bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
+grep -q '"stage": "Root Cause & Reproduction"' "$B/evidence/stage-receipts.jsonl" ||
+  fail_test "bug-reproduction must record the Root Cause & Reproduction receipt"
+expect_fail "folded into the bug-reproduction gate" bug-fixing bug-context .scratch/2026-11-09-fix-share-crash
+expect_pass bug-fixing analyze .scratch/2026-11-09-fix-share-crash
+expect_pass bug-fixing implementation-plan .scratch/2026-11-09-fix-share-crash
+grep -q '"stage": "Fix Plan Approval"' "$B/evidence/stage-receipts.jsonl" ||
+  fail_test "implementation-plan must record the Fix Plan Approval receipt"
+expect_pass bug-fixing testing .scratch/2026-11-09-fix-share-crash
+[ ! -e "$B/test-plan.md" ] || fail_test "a current-layout bug fix must not need test-plan.md"
+
+python3 - "$B/implementation-plan.md" <<'PY'
+import sys
+p = sys.argv[1]; t = open(p).read()
+open(p, "w").write(t.replace("Run result: FAILED", "Run result: PASSED"))
+PY
+expect_fail "reproduction result must record FAILED or RED evidence" bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
+python3 - "$B/implementation-plan.md" <<'PY'
+import sys
+p = sys.argv[1]; t = open(p).read()
+open(p, "w").write(t.replace("\n## Verification\n", "\n## Notes\n"))
+PY
+expect_fail "is missing '## Verification'" bug-fixing analyze .scratch/2026-11-09-fix-share-crash
+
+# ------------------------------------------------------------ bug lane (legacy test-plan.md workspace)
+rm -f "$B/evidence/stage-receipts.jsonl"
+printf '# Summary\n\n| Stage | Status |\n|---|---|\n| Bug Reproduction | RED |\n' > "$B/summary.md"
 cat > "$B/test-plan.md" <<'MD'
 # Test Plan — Share crash
 
@@ -361,15 +399,10 @@ Canonical decisions: [`implementation-plan.md#rule-applicability`](implementatio
 |---|---|---|---|---|---|---|---|
 | TC-01 | AC-001 | JVM unit | `app/src/test/java/example/ShareCrashTest.kt#opensShareForNullNote` | N/A — no API | Given null note | Shared Users opens | `./gradlew testDebugUnitTest` |
 MD
+expect_pass bug-fixing bug-context .scratch/2026-11-09-fix-share-crash
 expect_pass bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
-expect_pass bug-fixing implementation-plan .scratch/2026-11-09-fix-share-crash
-
-python3 - "$B/test-plan.md" <<'PY'
-import sys
-p = sys.argv[1]; t = open(p).read()
-open(p, "w").write(t.replace("Run result: FAILED", "Run result: PASSED"))
-PY
-expect_fail "reproduction result must record FAILED or RED evidence" bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
+grep -q '"stage": "Bug Reproduction"' "$B/evidence/stage-receipts.jsonl" ||
+  fail_test "a legacy workspace keeps its Bug Reproduction receipt"
 
 # ------------------------------------------------------------ sliced feature, planned on or after 2026-12-08
 # The plan owns Slices and the Verification Strategy; tasks.md holds outcome tasks; there is no

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Contract test for the Testing stage artifact gate of a single-change plan (api-contract-update; bug-fixing shares it).
+# Contract test for the bug-fixing Testing stage gate: a legacy workspace reads test-plan.md; the
+# current layout (no test-plan.md) reads summary.md for the Production Journey Boundary.
 
 set -euo pipefail
 
@@ -13,7 +14,7 @@ APP_ROOT="$COMMON_ROOT/$HARNESS_PLATFORM"
 export HARNESS_PLATFORM
 REPO_ROOT="$COMMON_ROOT"
 STAGE_CHECKER="$REPO_ROOT/harness/scripts/check-stage-artifacts.sh"
-FIXTURE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/api-contract-update-testing-stage-contract.XXXXXX")"
+FIXTURE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/single-change-testing-stage-contract.XXXXXX")"
 trap 'rm -rf "$FIXTURE_ROOT"' EXIT
 
 fail_test() {
@@ -28,7 +29,7 @@ expect_failure() {
   local exit_code
   set +e
   output=$(HARNESS_PROJECT_ROOT="$fixture" bash "$STAGE_CHECKER" \
-    api-contract-update testing "$fixture/.scratch/2026-11-09-fixture" 2>&1)
+    bug-fixing testing "$fixture/.scratch/2026-11-09-fixture" 2>&1)
   exit_code=$?
   set -e
   [ "$exit_code" -ne 0 ] || fail_test "invalid fixture unexpectedly passed: $fixture"
@@ -50,7 +51,7 @@ create_fixture() {
   printf '%s\n' '## ADDED Requirements' '' '### Requirement: FR-001 Fixture behavior' \
     'The app SHALL validate the stage.' '' '#### Scenario: AC-001 Gate runs' \
     '- **WHEN** the gate runs' '- **THEN** it validates the stage' > "$ws/specs/fixture.md"
-  printf '%s\n' '# Stage Summary' '' '**Type**: api' > "$ws/summary.md"
+  printf '%s\n' '# Stage Summary' '' '**Type**: bugfix' > "$ws/summary.md"
   cat > "$ws/implementation-plan.md" <<EOF
 # Implementation Plan
 
@@ -92,8 +93,8 @@ EOF
 
 VALID="$FIXTURE_ROOT/valid"
 create_fixture "$VALID" "Not applicable — logic-only fixture." "Not applicable — no navigation."
-HARNESS_PROJECT_ROOT="$VALID" bash "$STAGE_CHECKER" api-contract-update testing "$VALID/.scratch/2026-11-09-fixture" >/dev/null ||
-  fail_test "valid logic-only api-contract-update Testing artifacts did not pass"
+HARNESS_PROJECT_ROOT="$VALID" bash "$STAGE_CHECKER" bug-fixing testing "$VALID/.scratch/2026-11-09-fixture" >/dev/null ||
+  fail_test "valid logic-only legacy bug-fix Testing artifacts did not pass"
 
 MISSING_TEST_MAPPING="$FIXTURE_ROOT/missing-test-mapping"
 create_fixture "$MISSING_TEST_MAPPING" "Not applicable — logic-only fixture." "Not applicable — no navigation."
@@ -105,10 +106,17 @@ path.write_text("\n".join(line for line in path.read_text().splitlines() if not 
 PY
 expect_failure "$MISSING_TEST_MAPPING" "missing the required TEST evidence mapping"
 
-MISSING_PLAN="$FIXTURE_ROOT/missing-test-plan"
-create_fixture "$MISSING_PLAN" "Not applicable — logic-only fixture." "Not applicable — no navigation."
-rm "$MISSING_PLAN/.scratch/2026-11-09-fixture/test-plan.md"
-expect_failure "$MISSING_PLAN" "no 'test-plan.md'"
+# Current layout: no test-plan.md; tests and the journey boundary live in summary.md.
+CURRENT="$FIXTURE_ROOT/current-layout"
+create_fixture "$CURRENT" "Not applicable — logic-only fixture." "Not applicable — no navigation."
+rm "$CURRENT/.scratch/2026-11-09-fixture/test-plan.md"
+HARNESS_PROJECT_ROOT="$CURRENT" bash "$STAGE_CHECKER" bug-fixing testing "$CURRENT/.scratch/2026-11-09-fixture" >/dev/null ||
+  fail_test "a current-layout bug fix without test-plan.md did not pass Testing"
+
+CURRENT_NAV="$FIXTURE_ROOT/current-layout-nav"
+create_fixture "$CURRENT_NAV" "Not applicable — logic-only fixture." "Required"
+rm "$CURRENT_NAV/.scratch/2026-11-09-fixture/test-plan.md"
+expect_failure "$CURRENT_NAV" "summary.md requires a '## Production Journey Boundary' section"
 
 MISSING_UI_CONTRACT="$FIXTURE_ROOT/missing-ui-contract"
 create_fixture "$MISSING_UI_CONTRACT" "Required" "Not applicable — no navigation."
@@ -118,4 +126,4 @@ MISSING_NAV_BOUNDARY="$FIXTURE_ROOT/missing-nav-boundary"
 create_fixture "$MISSING_NAV_BOUNDARY" "Not applicable — logic-only fixture." "Required"
 expect_failure "$MISSING_NAV_BOUNDARY" "requires a '## Production Journey Boundary' section"
 
-echo "PASS: api-contract-update Testing requires its test plan, matching rule mappings, UI contract when UI applies, and production journey details when navigation applies."
+echo "PASS: bug-fixing Testing requires (legacy) test-plan mappings, the UI contract when UI applies, and production journey details (test-plan.md or summary.md) when navigation applies."

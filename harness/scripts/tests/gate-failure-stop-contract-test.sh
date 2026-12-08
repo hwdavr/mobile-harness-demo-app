@@ -53,10 +53,10 @@ require_before sliced-lane-generator.md "check-acceptance-test-traceability.sh" 
 rg -Fq 'bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> sliced-lane-generator orient "$FEATURE_DIR" "$FEATURE_ID"' "$WORKFLOW_DIR/sliced-lane-generator.md" \
   || fail_test "generator Stage 1 does not validate the selected slice summary"
 require_before harness-fix.md "check-acceptance-test-traceability.sh" "### Fix-Stage 5 — Finalize"
-require_before ../skills/bug-fixing/SKILL.md "### Stage 2 — Bug Reproduction" "### Stage 4 — Implementation"
+require_before ../skills/bug-fixing/SKILL.md "### Stage 1 — Root Cause & Reproduction" "### Stage 3 — Implementation"
 
 TESTING_SKILL="$APP_ROOT/.agents/skills/${HARNESS_PLATFORM}-testing/SKILL.md"
-# RED reproduction is owned by the bug-fixing skill's Bug Reproduction stage, not the platform testing skill.
+# RED reproduction is owned by the bug-fixing skill's Root Cause & Reproduction stage, not the platform testing skill.
 BUG_SKILL="$HARNESS_COMMON_ROOT/.agents/skills/bug-fixing/SKILL.md"
 rg -Fq 'Do not change application code in this' "$BUG_SKILL" \
   || fail_test "bug-fixing Bug Reproduction must forbid application code changes"

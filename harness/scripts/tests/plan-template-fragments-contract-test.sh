@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Plan-template fragment contract: the core implementation-plan and test-plan templates hold only
-# sections every single-lane feature needs; lane- or trigger-specific sections live in exactly one
+# sections every plan needs; lane- or trigger-specific sections live in exactly one
 # fragment, keep their gate-checked heading names, and are loaded by the implementation-plan skill.
 set -euo pipefail
 
@@ -10,12 +10,12 @@ T="$HARNESS_ROOT/harness/templates"
 SKILL="$HARNESS_ROOT/.agents/skills/implementation-plan/SKILL.md"
 
 fail() { echo "FAIL: $1" >&2; exit 1; }
-has_heading() { grep -Eq "^## $2( |\$)" "$1"; }
+has_heading() { grep -Eq "^###? $2( |\$)" "$1"; }  # level 2 or 3
 
 # heading|owning file (relative to $T)
 OWNED=(
-  "Reproduction Test|test-plan-fragments/bug.md"
-  "Exploratory QA Handoff|test-plan-fragments/bug.md"
+  "Reproduction Test|implementation-plan-fragments/bug.md"
+  "Exploratory QA Handoff|implementation-plan-fragments/bug.md"
   "Ephemeral Test Cases|test-plan-fragments/ephemeral-qa.md"
   "Production Journey Boundary|test-plan-fragments/nav-journey.md"
   "IME Production Boundary|test-plan-fragments/ime.md"
@@ -57,8 +57,10 @@ if grep -Eq '^### US-[0-9]' "$T/test-plan-template.md"; then
   fail "test-plan-template.md must not carry sliced-lane US-n subsections"
 fi
 # The sliced lane plans no tests: its verification strategy is in the plan, tests in summary.md.
-for retired in test-plan-fragments/sliced.md feature_list_template.json; do
-  [ ! -e "$T/$retired" ] || fail "$retired must not exist (sliced plans have no test-plan.md or feature_list.json)"
+# A bug fix plans no test cases either: its Reproduction Test and Verification are in the plan.
+for retired in test-plan-fragments/sliced.md test-plan-fragments/bug.md feature_list_template.json \
+  summary-profiles/api-contract-update.md; do
+  [ ! -e "$T/$retired" ] || fail "$retired must not exist (no workspace writes test-plan.md or feature_list.json)"
 done
 for heading in "Rule Verification" "Acceptance Coverage"; do
   grep -Eq "^### $heading\$" "$T/implementation-plan-template.md" \
@@ -70,10 +72,14 @@ done
 grep -Eq '^### Platform Capability Matrix$' "$T/implementation-plan-fragments/platform.md" \
   || fail "implementation-plan-fragments/platform.md must own '### Platform Capability Matrix'"
 
-# Every fragment is reachable: referenced by the implementation-plan skill and by its core template.
+# Every fragment is reachable: listed by its core template; a plan fragment is also loaded by the
+# implementation-plan skill (test fragments are written during Testing, in summary.md).
 for frag in "${FRAGMENTS[@]}"; do
   rel="${frag#"$HARNESS_ROOT"/}"
-  grep -Fq "$rel" "$SKILL" || fail "implementation-plan SKILL.md does not load $rel"
+  case "$rel" in
+    */implementation-plan-fragments/*)
+      grep -Fq "$rel" "$SKILL" || fail "implementation-plan SKILL.md does not load $rel" ;;
+  esac
   dir="$(basename "$(dirname "$frag")")"
   core="$T/${dir%-fragments}-template.md"
   grep -Fq "$(basename "$frag")" "$core" || fail "$(basename "$core") does not list $dir/$(basename "$frag")"

@@ -25,26 +25,26 @@ new_ws() {  # new_ws <name> <type>
     "$2" > "$WS/summary.md"
 }
 
-# --- single-change (bug-fix) workspace: rows, platforms, failing commands, N/A -------
+# --- bug-fix workspace (current layout, no test-plan.md): rows, platforms, failing commands, N/A
 new_ws 2026-01-01-fix-demo bugfix
 rec --render >/dev/null
 grep -q "STAGE_PROGRESS_START" "$WS/summary.md" || fail "--render must replace the hand-written section with the generated table"
-row "Bug Context & Root Cause" "—" Pending
+row "Root Cause & Reproduction" "—" Pending
 row "Install App To Device" "—" Pending
-grep -q "^\*\*Status\*\*: In Progress — next: Bug Context & Root Cause (Pending)$" "$WS/summary.md" ||
+grep -q "^\*\*Status\*\*: In Progress — next: Root Cause & Reproduction (Pending)$" "$WS/summary.md" ||
   fail "the Status line must be derived from the receipts"
 
-set +e; rec --stage "Bug Context & Root Cause" --platform android -- false >/dev/null 2>&1; code=$?; set -e
+set +e; rec --stage "Root Cause & Reproduction" --platform android -- false >/dev/null 2>&1; code=$?; set -e
 [ "$code" -eq 1 ] || fail "a failing command must pass its exit status through (got $code)"
 [ ! -s "$WS/evidence/stage-receipts.jsonl" ] || fail "a failing command must not be recorded"
 
-rec --stage "Bug Context & Root Cause" --platform android -- true >/dev/null
-rec --stage "Bug Reproduction" --platform android -- true >/dev/null
-rec --stage "Bug Reproduction" --platform ios -- true >/dev/null
-row "Bug Context & Root Cause" "—" Partial      # ios has receipts in this workspace, so android alone is partial
-row "Bug Reproduction" "—" Complete
-rec --stage "Bug Context & Root Cause" --platform ios -- true >/dev/null
-row "Bug Context & Root Cause" "—" Complete
+rec --stage "Root Cause & Reproduction" --platform android -- true >/dev/null
+rec --stage "Fix Plan Approval" --platform android -- true >/dev/null
+rec --stage "Fix Plan Approval" --platform ios -- true >/dev/null
+row "Root Cause & Reproduction" "—" Partial      # ios has receipts in this workspace, so android alone is partial
+row "Fix Plan Approval" "—" Complete
+rec --stage "Root Cause & Reproduction" --platform ios -- true >/dev/null
+row "Root Cause & Reproduction" "—" Complete
 
 set +e; rec --stage "Specfy" --na x >/dev/null 2>&1; code=$?; set -e
 [ "$code" -eq 2 ] || fail "an unknown stage name must be rejected"
@@ -59,14 +59,9 @@ rec --check >/dev/null || fail "a consistent workspace must pass --check"
 rec --stage Testing --platform android -- true >/dev/null
 rec --stage Testing --platform ios -- true >/dev/null
 set +e; out=$(rec --check 2>&1); code=$?; set -e
-[ "$code" -eq 1 ] && printf '%s' "$out" | grep -q "'Implementation Plan & Analyze' is Pending but the later stage 'Testing'" ||
-  fail "a stage left open before a completed stage must fail --check: $out"
-for s in "Implementation Plan & Analyze" "Approval"; do rec --stage "$s" --evidence summary.md >/dev/null; done
-set +e; out=$(rec --check 2>&1); code=$?; set -e
 [ "$code" -eq 1 ] && printf '%s' "$out" | grep -q "'Implementation' is Pending but the later stage 'Testing'" ||
-  fail "Implementation must come before Testing: $out"
+  fail "a stage left open before a completed stage must fail --check: $out"
 rec --stage Implementation --evidence summary.md >/dev/null
-rec --stage "UI Verification" --na "no UI scope" >/dev/null
 rec --check >/dev/null || fail "recording the skipped stages must clear the order failure"
 
 sed -i.bak 's/| Code Quality Fix | — | — | Pending |/| Code Quality Fix | — | — | Complete |/' "$WS/summary.md"
@@ -109,6 +104,7 @@ rec --status | grep -q "slices 1/2 passing, next US-2" || fail "--status must re
 
 # --- bug fix profile and legacy import -----------------------------------------
 new_ws 2026-01-01-fix-crash bugfix
+touch "$WS/test-plan.md"   # written before 2026-12-09: the bug-fixing-legacy profile
 printf '# Change Summary\n\n**Type**: bugfix\n**Status**: Done\n\n## Stage Progress\n\n| Stage | Status | Timestamp | Notes |\n|---|---|---|---|\n| Bug Context & Root Cause | ✅ Complete | 2026-01-01 | ok |\n| Bug Reproduction | In Progress | — | |\n\n## Open Items\n' > "$WS/summary.md"
 rec --import-legacy | grep -q "Imported 1 legacy stage(s): Bug Context & Root Cause" || fail "--import-legacy must import completed rows only"
 row "Bug Context & Root Cause" "—" "Complete \(legacy\)"
@@ -120,7 +116,7 @@ row "Specify & Clarify" "—" Complete
 row "UX Design" "—" "Complete \(legacy\)"
 WS="$TEST_ROOT/project/.scratch/2026-01-01-fix-crash"
 row "Bug Reproduction" "—" Pending
-row "Approval" "—" Pending   # bug-fixing profile
+row "Approval" "—" Pending   # bug-fixing-legacy profile
 
 # --- hooks: post-edit feedback, stop gate, status bar ---------------------------
 P="$TEST_ROOT/project"
@@ -147,7 +143,7 @@ SUMMARY_EDIT="{\"session_id\":\"sp-$$\",\"tool_name\":\"Edit\",\"cwd\":\"$P\",\"
 hook post-edit "$SUMMARY_EDIT"
 [ "$CODE" -eq 0 ] && printf '%s' "$OUT" | grep -q "progress: stages" || fail "post-edit must report progress after a summary edit ($CODE: $ERR)"
 SINGLE="$P/.scratch/2026-01-01-fix-demo/summary.md"
-sed -i.bak 's/| Approval | — | all | Complete |/| Approval | — | all | Pending |/' "$SINGLE"
+sed -i.bak 's/| Code Quality Fix | — | all | Complete |/| Code Quality Fix | — | all | Pending |/' "$SINGLE"
 hook post-edit "$SUMMARY_EDIT"
 [ "$CODE" -eq 2 ] && printf '%s' "$ERR" | grep -q "changed by hand" || fail "post-edit must reject a hand-edited table ($CODE: $ERR)"
 
@@ -160,6 +156,6 @@ hook stop "{\"session_id\":\"sp-$$-2\"}"
 rm -f "${TMPDIR:-/tmp}"/claude-harness-stop-sp-$$*.count
 
 hook session-start '{"source":"startup"}'
-printf '%s' "$OUT" | grep -q "stages 9/9" || fail "the status bar must show stage progress: $OUT"
+printf '%s' "$OUT" | grep -q "stages 6/6" || fail "the status bar must show stage progress: $OUT"
 
 echo "PASS: stage progress is generated from receipts for every lane, rejects hand edits and skipped stages, and gates stopping."

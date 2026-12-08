@@ -1,6 +1,6 @@
 # Test-plan fragment — Navigation journey
 
-Append to `test-plan.md` when the `NAV` Rule Applicability row is `Required` (single-change plan; the sliced lane declares journeys in its Production Journey Planning Contract). Heading is gate-checked; keep it verbatim.
+Bug fix: write in `summary.md` during Testing when the `NAV` Rule Applicability row is `Required` (a slice uses its `### Production Journey` table). Heading is gate-checked; keep it verbatim.
 
 > **Platform note**: test paths and commands below are Android examples. For iOS work use the iOS
 > app's equivalents (`NotesTakingAppiOSTests/` / XCUITest `NotesTakingAppiOSUITests/`,

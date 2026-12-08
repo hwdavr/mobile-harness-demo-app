@@ -102,6 +102,12 @@ column of an app the change does not touch.>
 - RED: <command → failing result> (behavior, bug-fix, screen)
 - GREEN: <command → passing result>
 
+### UI State Verification *(UI scope: `screen`, `appearance` with a frame; one row per `UI_contract.md` Plan stage)*
+
+| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
+|---|---|---|---|
+| UI-1 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
+
 ## Result
 
 <Filled before close: each gate command with exit code and executed test count, per platform; evidence

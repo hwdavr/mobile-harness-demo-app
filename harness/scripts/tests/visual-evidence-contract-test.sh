@@ -26,6 +26,12 @@ expect_failure() {
   if output=$(run "$@" 2>&1); then fail_test "accepted a fixture that should fail: $expected"; fi
   printf '%s\n' "$output" | grep -Fq -- "$expected" || { echo "$output" >&2; fail_test "missing diagnostic: $expected"; }
 }
+expect_failure_not() {  # fails, but not with this diagnostic
+  local unexpected="$1" output
+  shift
+  if output=$(run "$@" 2>&1); then fail_test "accepted a fixture that should fail"; fi
+  if printf '%s\n' "$output" | grep -Fq -- "$unexpected"; then echo "$output" >&2; fail_test "unexpected diagnostic: $unexpected"; fi
+}
 slices() {  # json array body
   printf '{"features": [%s]}\n' "$1" > "$W/feature_list.json"
 }
@@ -56,10 +62,14 @@ expect_failure "boolean affects_ui and requires_visual_verification" --planning
 
 expect_failure "missing $W/ui_verification.json" --evaluate
 
-# A shared plan with a per-platform UI State Verification heading reads that platform's report.
+# A shared plan with a per-platform UI State Verification heading reads the platform-keyed
+# ui_verification.json; a legacy workspace may still have ui_verification.<platform>.json.
 cp "$W/test-plan.md" "$FIXTURE/test-plan.single"
 printf '# Test Plan\n\n## UI State Verification — %s\n' "$HARNESS_PLATFORM" > "$W/test-plan.md"
-expect_failure "missing $W/ui_verification.$HARNESS_PLATFORM.json" --evaluate
+expect_failure "missing $W/ui_verification.json" --evaluate
+printf '{}\n' > "$W/ui_verification.$HARNESS_PLATFORM.json"
+expect_failure_not "missing $W/ui_verification.json" --evaluate
+rm "$W/ui_verification.$HARNESS_PLATFORM.json"
 cp "$FIXTURE/test-plan.single" "$W/test-plan.md"
 
 echo "PASS: visual evidence is planned and evaluated as a conformance review, never a pixel golden."

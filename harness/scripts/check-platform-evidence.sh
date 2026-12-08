@@ -37,8 +37,9 @@ if [ -n "$SLICE_FLAG" ] && { [ "$SLICE_FLAG" != "--slice" ] || [ -z "$SLICE_ID" 
   exit 2
 fi
 
-FEATURE_JSON="$FEATURE_DIR/feature_list.json"
-CONTRACT="$FEATURE_DIR/test-plan.md"
+# Legacy: feature_list.json + test-plan.md; otherwise the implementation-plan.md platform contract
+# and the slice tests in summary.md, read through lib/slice_plan.py.
+sliced_plan_views "$FEATURE_DIR" || exit 1
 
 [ -f "$FEATURE_JSON" ] || fail "missing $FEATURE_JSON"
 [ -f "$CONTRACT" ] || fail "missing $CONTRACT"
@@ -70,6 +71,9 @@ MATRIX_RELATIVE=$(jq -r '.platform_validation.capability_matrix // empty' "$FEAT
 [ -n "$MATRIX_RELATIVE" ] || fail "platform_validation.capability_matrix is required for platform-bound features"
 
 MATRIX="$FEATURE_DIR/$MATRIX_RELATIVE"
+if [ "$MATRIX_RELATIVE" = "implementation-plan.md#platform-capability-matrix" ]; then
+  MATRIX="$SLICED_PLAN_VIEWS/platform-capability-matrix.md"
+fi
 [ -f "$MATRIX" ] || fail "platform capability matrix is missing: $MATRIX"
 
 grep -Fq "# Platform Capability Matrix" "$MATRIX" \

@@ -7,7 +7,10 @@ The Stage Progress table in `<workspace>/summary.md` is generated from
 
 Record:
   record-stage.py <workspace> --stage <Stage> [--slice <ID> | --fix] [--platform android|ios] [--note <text>] -- <command...>
-      runs the command; records the stage only when it exits 0; exits with the command's status
+      runs the command; records the stage only when it exits 0; exits with the command's status.
+      Its combined output is also written to one fixed log per stage, scope, and platform,
+      evidence/logs/<scope>/<stage>[.<platform>].log, which a rerun overwrites; the receipts
+      keep the history.
   record-stage.py <workspace> --stage <Stage> ... --evidence <path>     existing artifact proves the stage
   record-stage.py <workspace> --stage <Stage> ... --na "<reason>"       stage does not apply
   record-stage.py <workspace> --stage <Stage> ... --blocked "<reason>"  stage cannot pass (missing device, runtime…)
@@ -27,6 +30,7 @@ Exit codes: 0 ok, 1 check failed / command failed, 2 usage error.
 from __future__ import annotations
 
 import argparse
+import re
 import shlex
 import subprocess
 import sys
@@ -34,6 +38,30 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import stage_progress as sp  # noqa: E402
+
+
+def stage_log(ws: Path, scope: str, stage: str, platform: str) -> Path:
+    """The one output file of a stage for this scope and platform (overwritten on rerun)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", stage.lower()).strip("-")
+    return ws / "evidence" / "logs" / scope / f"{slug}{'.' + platform if platform else ''}.log"
+
+
+def run_logged(command: list[str], log: Path) -> int:
+    """Run the command, streaming its combined output to the terminal and to `log`."""
+    log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    except OSError as exc:
+        log.write_text(f"{exc}\n", encoding="utf-8")
+        print(f"FAIL: cannot run {shlex.join(command)}: {exc}", file=sys.stderr)
+        return 127
+    with log.open("wb") as fh:
+        assert proc.stdout is not None
+        for chunk in iter(lambda: proc.stdout.read1(65536), b""):
+            sys.stdout.buffer.write(chunk)
+            sys.stdout.buffer.flush()
+            fh.write(chunk)
+    return proc.wait()
 
 
 def main(argv: list[str]) -> int:
@@ -104,11 +132,13 @@ def main(argv: list[str]) -> int:
             return 2
         kw = dict(scope=scope_name or sp.FEATURE_SCOPE, platform=args.platform, source=args.source)
         if command:
-            code = subprocess.call(command)
+            log = stage_log(ws, kw["scope"], args.stage, args.platform)
+            code = run_logged(command, log)
             if code != 0:
-                print(f"NOT RECORDED: '{args.stage}' — command exited {code}", file=sys.stderr)
+                print(f"NOT RECORDED: '{args.stage}' — command exited {code} (output: {log})", file=sys.stderr)
                 return code
-            sp.append_receipt(ws, args.stage, "complete", command=shlex.join(command), note=args.note, **kw)
+            sp.append_receipt(ws, args.stage, "complete", command=shlex.join(command), note=args.note,
+                              evidence=log.relative_to(ws).as_posix(), **kw)
         elif args.evidence:
             ev = Path(args.evidence)
             candidates = [ev] if ev.is_absolute() else [Path.cwd() / ev, ws / ev]

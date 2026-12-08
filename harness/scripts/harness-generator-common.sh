@@ -111,19 +111,20 @@ eligible_rows=$(awk -v start="$START_MARKER" -v end="$END_MARKER" '
   }
 ' "$PRODUCT_FILE")
 
-# Only sliced-lane workspaces hand off to the generator. A workspace without
-# feature_list.json (bug fix, API update, legacy single-lane feature) is owned by its own workflow.
+# Only sliced-lane workspaces hand off to the generator: an implementation-plan.md with a
+# '## Slices' table (legacy: feature_list.json). Any other workspace (bug fix, API update, legacy
+# single-lane feature) is owned by its own workflow.
 sliced_rows=""
 while IFS= read -r row; do
   [ -n "$row" ] || continue
   row_dir=$(printf '%s' "$row" | cut -f2)
   row_dir="${row_dir%/}"
-  if [ -f "$ROOT_DIR/$row_dir/feature_list.json" ]; then
+  if [ -f "$ROOT_DIR/$row_dir/feature_list.json" ] || grep -q '^## Slices' "$ROOT_DIR/$row_dir/implementation-plan.md" 2>/dev/null; then
     sliced_rows="${sliced_rows}${row}
 "
   else
     row_id=$(printf '%s' "$row" | cut -f1)
-    info "SKIP '$row_id' — no feature_list.json (bug fix, API update, or legacy single-lane feature); its own workflow owns it."
+    info "SKIP '$row_id' — no '## Slices' plan (bug fix, API update, or legacy single-lane feature); its own workflow owns it."
   fi
 done <<ROWS_END
 $eligible_rows
@@ -149,7 +150,14 @@ FEATURE_STATUS=$(printf '%s' "$selected_row" | cut -f3)
 FEATURE_DIR="${FEATURE_DIR%/}"  # strip trailing slash from tracker link label
 
 FEATURE_LIST="$ROOT_DIR/$FEATURE_DIR/feature_list.json"
-[ -f "$FEATURE_LIST" ] || fail "$FEATURE_LIST does not exist for feature '$FEATURE_ID'."
+LEGACY_FEATURE_LIST=1
+if [ ! -f "$FEATURE_LIST" ]; then
+  # Slice status is derived from stage receipts; lib/slice_plan.py renders the slices in the shape below.
+  LEGACY_FEATURE_LIST=0
+  FEATURE_LIST="$(mktemp "${TMPDIR:-/tmp}/slice-features.XXXXXX")"
+  python3 "$ROOT_DIR/harness/scripts/lib/slice_plan.py" features "$ROOT_DIR/$FEATURE_DIR" > "$FEATURE_LIST" \
+    || fail "cannot read the slice contract of '$FEATURE_ID' (implementation-plan.md ## Slices, tasks.md)."
+fi
 
 # --- 4. find next pending slice or detect evaluation/fix mode ----------------
 
@@ -240,8 +248,9 @@ PY
     info "OK  Tracker transitioned and re-validated."
   fi
 
-  # Mark the slice in_progress (idempotent) and bump last_updated.
-  python3 - "$FEATURE_LIST" "$SLICE_ID" "$TODAY" <<'PY'
+  # Legacy only: mark the slice in_progress (idempotent) and bump last_updated. A current workspace
+  # derives in_progress from the slice's first stage receipt.
+  [ "$LEGACY_FEATURE_LIST" -eq 1 ] && python3 - "$FEATURE_LIST" "$SLICE_ID" "$TODAY" <<'PY'
 import json, sys
 path, slice_id, today = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(path) as f:

@@ -200,4 +200,60 @@ write_valid_fix_reports
 write_tracker "To be human reviewed"
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
 
-echo "PASS: review lifecycle rejects inconsistent scores, contradictory evidence, and blocked fix-stage advancement."
+# Workspaces planned on or after 2026-12-08 keep one review.md with three parts.
+# The template carries every part and heading the evaluation and fix gates read.
+TEMPLATE="$REPO_ROOT/harness/templates/review-template.md"
+python3 - "$TEMPLATE" <<'PY' || fail_test "review-template.md parts lack a heading the gate reads"
+import re, sys
+t = open(sys.argv[1]).read()
+parts = dict(re.findall(r"(?ms)^# (Evaluation|Code Review|Test Review)\n(.*?)(?=^# |^````|\Z)", t))
+need = {"Evaluation": ["### Overall:", "## Verdict"],
+        "Code Review": ["## Rule Applicability Reconciliation", "## Required Findings", "## Verdict",
+                        "   > **Fix Status:**", "**Fix Pass:**"],
+        "Test Review": ["## Rule Applicability Test Reconciliation", "## Fix Status Overlay",
+                        "## Fix Pass Summary", "## Verdict"]}
+missing = [f"{p}: {h}" for p, hs in need.items() for h in hs if h not in parts.get(p, "")]
+if missing:
+    sys.exit("missing " + "; ".join(missing))
+PY
+write_review_md() {
+  { sed '1s/.*/# Evaluation/' "$FEATURE_DIR/evaluator-rubric.md"; echo
+    cat "$FEATURE_DIR/code_review_fixture.md"; echo
+    cat "$FEATURE_DIR/test_review_fixture.md"; } > "$FEATURE_DIR/review.md"
+  rm "$FEATURE_DIR/evaluator-rubric.md" "$FEATURE_DIR/code_review_fixture.md" "$FEATURE_DIR/test_review_fixture.md"
+}
+write_feature
+write_valid_evaluator_rubric
+write_valid_fix_reports
+write_tracker "To be human reviewed"
+write_review_md
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
+
+sed 's/### Overall: 5.0/### Overall: 4.9/' "$FEATURE_DIR/review.md" > "$FEATURE_DIR/review.tmp"
+mv "$FEATURE_DIR/review.tmp" "$FEATURE_DIR/review.md"
+expect_failure "does not match arithmetic mean 5.0" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+write_feature
+write_valid_evaluator_rubric
+write_valid_fix_reports
+write_review_md
+sed 's/\*\*APPROVED\*\*/**REVISION REQUIRED**/' "$FEATURE_DIR/review.md" > "$FEATURE_DIR/review.tmp"
+mv "$FEATURE_DIR/review.tmp" "$FEATURE_DIR/review.md"
+expect_failure "review.md # Code Review Verdict still reports a non-passing outcome" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
+
+write_feature
+write_valid_evaluator_rubric
+write_valid_fix_reports
+write_review_md
+python3 - "$FEATURE_DIR/review.md" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+open(p, "w").write(re.sub(r"(?ms)^# Test Review\n.*", "", s))
+PY
+expect_failure "review.md has no '# Test Review' part" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+echo "PASS: review lifecycle rejects inconsistent scores, contradictory evidence, and blocked fix-stage advancement, in separate files or one review.md."

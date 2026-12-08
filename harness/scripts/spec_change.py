@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Shared parsing for change workspaces: intent.md, design.md, and specs/<capability>.md deltas.
+"""Shared parsing for change workspaces: intent.md and specs/<capability>.md deltas.
 
 A change workspace `.scratch/<YYYY-MM-DD>-<feature-id>/` holds:
-  intent.md            what is wanted, why, and under which constraints (Stage 1 Plan)
-  design.md            lane, user stories, flow/navigation, screen states, product decisions
+  intent.md            what and why, constraints, user stories, flow, product decisions
   specs/<cap>.md       requirement delta for docs/product/requirements/<cap>.md
+
+Workspaces written before 2026-12-08 keep the stories and lane in a separate design.md; the
+readers below fall back to it only when intent.md has no `## User Scenarios`.
 
 Delta file format (spec-delta-template.md):
   ## ADDED Requirements / ## MODIFIED Requirements / ## REMOVED Requirements
@@ -161,21 +163,35 @@ def intent_status(workspace: Path) -> str:
     return m.group(1).strip() if m else ""
 
 
-def design_lane(workspace: Path) -> str:
-    path = workspace / "design.md"
-    if not path.is_file():
-        return ""
-    m = re.search(r"^\*\*Lane\*\*:\s*`?(single|sliced)`?", path.read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else ""
+def story_source(workspace: Path) -> Path:
+    """The file that owns the user stories: intent.md, or a legacy design.md."""
+    intent, legacy = workspace / "intent.md", workspace / "design.md"
+    if intent.is_file() and section(intent.read_text(encoding="utf-8"), "User Scenarios") is not None:
+        return intent
+    return legacy if legacy.is_file() else intent
 
 
-def design_stories(workspace: Path, default_capability: str | None) -> tuple[dict[str, set[str]], list[str]]:
-    """US-n -> {'<capability>#FR-###'} from design.md User Scenarios; plus errors."""
-    path = workspace / "design.md"
+def spec_lane(workspace: Path) -> str:
+    """'sliced' when the change has user stories; a legacy design.md may still declare its lane."""
+    legacy = workspace / "design.md"
+    if legacy.is_file():
+        m = re.search(r"^\*\*Lane\*\*:\s*`?(single|sliced)`?", legacy.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1)
+    path = story_source(workspace)
+    if path.is_file() and US_HEADING.search(section(path.read_text(encoding="utf-8"), "User Scenarios") or ""):
+        return "sliced"
+    return ""
+
+
+def spec_stories(workspace: Path, default_capability: str | None) -> tuple[dict[str, set[str]], list[str]]:
+    """US-n -> {'<capability>#FR-###'} from the User Scenarios section; plus errors."""
+    path = story_source(workspace)
     stories: dict[str, set[str]] = {}
     errors: list[str] = []
     if not path.is_file():
         return stories, errors
+    name = path.name
     text = path.read_text(encoding="utf-8")
     body = section(text, "User Scenarios") or ""
     heads = list(US_HEADING.finditer(body))
@@ -185,12 +201,12 @@ def design_stories(workspace: Path, default_capability: str | None) -> tuple[dic
         req = re.search(r"^\*\*Requirements\*\*:(.*)$", chunk, re.M)
         stories.setdefault(story, set())
         if not req:
-            errors.append(f"design.md: {story} must list its **Requirements**")
+            errors.append(f"{name}: {story} must list its **Requirements**")
             continue
         for cap, fr in CITATION.findall(req.group(1)):
             cap = cap or default_capability
             if not cap:
-                errors.append(f"design.md: {story} cites {fr} without its capability; write <capability>.md#{fr}")
+                errors.append(f"{name}: {story} cites {fr} without its capability; write <capability>.md#{fr}")
                 continue
             stories[story].add(f"{cap}#{fr}")
     return stories, errors

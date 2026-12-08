@@ -26,9 +26,12 @@ TRACKER_END = "<!-- HARNESS_TRACKER_END -->"
 TRACKER_HEADER = "| ID | Feature | Workspace | Status | Updated | Notes |"
 
 # Raw runtime output that a Complete workspace no longer needs. The written record
-# (summaries, plans, contracts, feature_list.json, ui_verification.json, receipts)
+# (summaries, plans, tasks, contracts, ui_verification.json, receipts; legacy feature_list.json)
 # is never in this list.
 BULKY_SUFFIXES = (".log", ".apk", ".aab", ".mp4", ".webm", ".ndjson", ".hprof", ".trace", ".logcat")
+# Raw output stored as a directory bundle (an iOS test result holds ~1,000 files with no
+# bulky suffix of their own); pruned as one unit.
+BULKY_BUNDLE_SUFFIXES = (".xcresult",)
 # Files scanned for QA-run references inside open workspaces. Logs count: an evidence
 # receipt can point at a log that in turn names the run it came from.
 TEXT_SUFFIXES = (".md", ".json", ".yaml", ".yml", ".txt", ".log")
@@ -123,7 +126,18 @@ def plan_scratch(root, statuses, tracked, min_age):
         workspace = scratch / name
         if status != "Complete" or not workspace.is_dir():
             continue
+        bundles = []
         for f in sorted(workspace.rglob("*")):
+            if any(b in f.parents for b in bundles):
+                continue
+            if f.is_dir() and f.suffix.lower() in BULKY_BUNDLE_SUFFIXES:
+                bundles.append(f)
+                if tracked is not None and any(t == f or f in t.parents for t in tracked):
+                    continue
+                if now - newest_mtime(f) < min_age:
+                    continue
+                plan.append((f, f"Complete workspace {name}"))
+                continue
             if not f.is_file() or f.suffix.lower() not in BULKY_SUFFIXES:
                 continue
             if tracked is not None and f in tracked:

@@ -8,8 +8,9 @@ One `summary.md` per workspace, every lane. Its Stage Progress table is generate
     or with an explicit N/A / Blocked reason, or an existing evidence path.
 
 Rows come from `harness/templates/summary-profiles/<profile>.md`. A feature uses
-`harness-planning` plus `sliced-lane-generator` once per slice in `feature_list.json` (Scope =
-slice id); before `feature_list.json` exists it shows only the planning rows. A fix pass adds `harness-fix` rows (Scope = `fix`).
+`harness-planning` plus `sliced-lane-generator` once per slice in the `implementation-plan.md`
+`## Slices` table (a legacy workspace: `feature_list.json`) (Scope = slice id); before the plan
+has slices it shows only the planning rows. A fix pass adds `harness-fix` rows (Scope = `fix`).
 A bug fix (`**Type**: bugfix` or a `-fix-` workspace) uses `bug-fixing`; an API change (`**Type**:
 api`) uses `api-contract-update`. A workspace with `android_logic_map.md` starts with
 `android-to-ios-migration`.
@@ -106,10 +107,21 @@ def workspace_type(ws: Path) -> str:
     return "feature"
 
 
+def _slice_plan():
+    import slice_plan  # local: slice_plan imports this module
+    return slice_plan
+
+
 def slice_ids(ws: Path) -> list[str]:
     path = ws / "feature_list.json"
     if not path.is_file():
-        return []
+        sp = _slice_plan()
+        if not sp.is_sliced(ws):
+            return []
+        try:
+            return [sp._strip(r["Slice"]) for r in sp.slices(ws)]
+        except sp.PlanError as exc:
+            raise ProgressError(str(exc)) from exc
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -118,10 +130,19 @@ def slice_ids(ws: Path) -> list[str]:
 
 
 def slice_progress(ws: Path) -> tuple[int, int, str]:
-    """(passing, total, next slice id or '') from feature_list.json."""
+    """(passing, total, next slice id or '') — from receipts, or a legacy feature_list.json."""
     path = ws / "feature_list.json"
     if not path.is_file():
-        return 0, 0, ""
+        sp = _slice_plan()
+        if not sp.is_sliced(ws):
+            return 0, 0, ""
+        try:
+            ids = [sp._strip(r["Slice"]) for r in sp.slices(ws)]
+        except sp.PlanError:
+            return 0, 0, ""
+        states = {sid: sp.status(ws, sid) for sid in ids}
+        passing = sum(1 for v in states.values() if v == "passing")
+        return passing, len(ids), next((sid for sid in ids if states[sid] != "passing"), "")
     feats = [f for f in json.loads(path.read_text(encoding="utf-8")).get("features", []) if isinstance(f, dict)]
     passing = sum(1 for f in feats if f.get("status") == "passing")
     nxt = next((str(f.get("id")) for f in sorted(feats, key=lambda f: f.get("priority", 0))
@@ -265,7 +286,7 @@ def rows_with_status(ws: Path) -> list[dict]:
         platforms = ", ".join(sorted(p for p in recs if p)) or ("all" if recs else "—")
         note = ""
         if newest:
-            note = newest.get("note") or newest.get("evidence") or newest.get("command") or ""
+            note = newest.get("note") or newest.get("command") or newest.get("evidence") or ""
         rows.append({"scope": scope, "stage": stage, "status": status, "platforms": platforms,
                      "time": newest["time"][:16].replace("T", " ") if newest else "—", "note": note})
     return rows

@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
 # Validates the shape of a workspace's ui_verification.json conformance review.
-# Cross-checks against UI_contract.md and test-plan.md live in check-ui-contract.py --report.
-# Usage: bash harness/scripts/check-ui-verification-artifact.sh <workspace> [report-file-name]
+# Cross-checks against UI_contract.md and the planned UI State Verification (test-plan.md, or the
+# summary.md slice section of a sliced plan) live in check-ui-contract.py --report.
+# A shared Android and iOS change keys one report by platform (lib/ui_report.py); pass the platform
+# to check (default: $HARNESS_PLATFORM).
+# Usage: bash harness/scripts/check-ui-verification-artifact.sh <workspace> [report-file-name] [platform]
 set -euo pipefail
 
 WORKSPACE="${1:-}"
 [ -n "$WORKSPACE" ] || { echo "Usage: $0 <workspace>" >&2; exit 2; }
 REPORT="$WORKSPACE/${2:-ui_verification.json}"
+REPORT_PLATFORM="${3:-${HARNESS_PLATFORM:-}}"
+LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
 
-python3 - "$REPORT" <<'PY'
+python3 - "$REPORT" "$REPORT_PLATFORM" "$LIB_DIR" <<'PY'
 import json, re, sys
 from pathlib import Path
 
 path = Path(sys.argv[1])
+sys.path.insert(0, sys.argv[3])
+import ui_report  # noqa: E402
+
 def fail(message):
     print(f"FAIL: {path}: {message}", file=sys.stderr)
     sys.exit(1)
@@ -20,9 +28,11 @@ def fail(message):
 if not path.is_file():
     fail("missing conformance review report")
 try:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = ui_report.load(path, sys.argv[2] or None)
 except json.JSONDecodeError as error:
     fail(f"invalid JSON: {error}")
+except ui_report.ReportError as error:
+    fail(str(error))
 if not isinstance(data, dict):
     fail("report must be a JSON object")
 
@@ -66,5 +76,6 @@ for index, item in enumerate(results):
         fail(f"state {label} has not passed the conformance review (result {item['result']})")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(item["approved_on"])):
         fail(f"state {label} approved_on must be YYYY-MM-DD")
-print(f"PASS: {path} records an approved conformance review for {len(results)} state(s).")
+label = f" ({sys.argv[2]})" if "platforms" in json.loads(path.read_text(encoding="utf-8")) else ""
+print(f"PASS: {path}{label} records an approved conformance review for {len(results)} state(s).")
 PY

@@ -19,7 +19,7 @@ Lifecycle rules:
 - **Standard mode** (`standard-change`; `intent.md` with `**Mode**: standard`): the row is added at `In Progress` when `intent.md` is approved. `Complete` requires that `intent.md` to be `Archived` (development verified; post-merge acceptance is separate). Fast-mode changes (`quick-change`) get no row.
 - **Single-change workspace** (bug fix, API contract update, or a legacy single-lane feature; no `feature_list.json`): its workflow moves the row to `In Progress` on plan approval and finishes it in the same session. `Complete` requires the workspace `summary.md`.
 - **Sliced lane** (rigorous mode: one or more user stories; `feature_list.json`): `harness-planning` leaves the row at `Awaiting implementation approval` on plan approval; `sliced-lane-generator` moves it to `In Progress` and runs the slices. `To be reviewed`, `To be fixed`, `To be human reviewed`, and `Complete` require every slice in `feature_list.json` to be `passing`.
-- `To be fixed` is set by the Evaluator when the overall score is below 5.0/5; the Generator then resolves every `code_review_{feature_id}.md` / `test_review_{feature_id}.md` finding before transitioning to `To be human reviewed`.
+- `To be fixed` is set by the Evaluator when the overall score is below 5.0/5; the Generator then resolves every Code Review and Test Review finding in the workspace `review.md` before transitioning to `To be human reviewed`.
 - The Markdown link label and target must both resolve to that exact `.scratch/` workspace.
 - Several features may be `In Progress` at once when their workspaces and files do not overlap; record a dependency on another row as `Blocked` with the reason.
 - Name the affected platform(s) (`Android`, `iOS`, or `Android + iOS`) in the Notes column.

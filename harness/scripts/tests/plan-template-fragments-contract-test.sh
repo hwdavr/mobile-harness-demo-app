@@ -16,14 +16,11 @@ has_heading() { grep -Eq "^## $2( |\$)" "$1"; }
 OWNED=(
   "Reproduction Test|test-plan-fragments/bug.md"
   "Exploratory QA Handoff|test-plan-fragments/bug.md"
-  "Spec Coverage Matrix|test-plan-fragments/sliced.md"
-  "Production Journey Planning Contract|test-plan-fragments/sliced.md"
   "Ephemeral Test Cases|test-plan-fragments/ephemeral-qa.md"
   "Production Journey Boundary|test-plan-fragments/nav-journey.md"
   "IME Production Boundary|test-plan-fragments/ime.md"
   "Root Cause & Reproduction|implementation-plan-fragments/bug.md"
   "Screen States|implementation-plan-fragments/bug.md"
-  "Platform Capability & Environment Contract|implementation-plan-fragments/platform.md"
 )
 
 CORE=("$T/test-plan-template.md" "$T/implementation-plan-template.md")
@@ -51,13 +48,27 @@ for heading in "Rule Applicability Test Mapping" "Acceptance Test Cases" "Layer 
   "UI State Verification" "Test Cases" "Verification Commands"; do
   has_heading "$T/test-plan-template.md" "$heading" || fail "test-plan-template.md lost '## $heading'"
 done
-for heading in "Product Requirements" "Rule Applicability" "Phase 1 — Design" "Test Strategy"; do
+for heading in "Product Requirements" "Rule Applicability" "Phase 1 — Design" "Slices" \
+  "Verification Strategy" "Platform Capability & Environment Contract"; do
   has_heading "$T/implementation-plan-template.md" "$heading" \
     || fail "implementation-plan-template.md lost '## $heading'"
 done
 if grep -Eq '^### US-[0-9]' "$T/test-plan-template.md"; then
   fail "test-plan-template.md must not carry sliced-lane US-n subsections"
 fi
+# The sliced lane plans no tests: its verification strategy is in the plan, tests in summary.md.
+for retired in test-plan-fragments/sliced.md feature_list_template.json; do
+  [ ! -e "$T/$retired" ] || fail "$retired must not exist (sliced plans have no test-plan.md or feature_list.json)"
+done
+for heading in "Rule Verification" "Acceptance Coverage"; do
+  grep -Eq "^### $heading\$" "$T/implementation-plan-template.md" \
+    || fail "implementation-plan-template.md lost '### $heading'"
+done
+for heading in "Tests" "Production Journey" "UI State Verification" "Test Evidence"; do
+  grep -Eq "^### $heading( |\$)" "$T/summary-template.md" || fail "summary-template.md slice section lost '### $heading'"
+done
+grep -Eq '^### Platform Capability Matrix$' "$T/implementation-plan-fragments/platform.md" \
+  || fail "implementation-plan-fragments/platform.md must own '### Platform Capability Matrix'"
 
 # Every fragment is reachable: referenced by the implementation-plan skill and by its core template.
 for frag in "${FRAGMENTS[@]}"; do

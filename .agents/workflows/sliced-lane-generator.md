@@ -18,11 +18,15 @@ belong under `.scratch/`.
 ## When to use
 
 The next slice of a sliced-lane feature whose package the user approved at `harness-planning`
-Stage 3, in one dated `.scratch/<YYYY-MM-DD>-<feature-id>/` workspace: `intent.md`, `design.md`,
-`specs/` deltas, `implementation-plan.md`, `test-plan.md`, `tasks.md`, and `feature_list.json`. That
-approval authorizes the slice; never generate or request approval for a duplicate plan. The slice's
-`feature_list.json` entry, its `tasks.md` phase, its `### US-n` acceptance tests in `test-plan.md`,
-the design, and the plan are the plan of record. Carry the approved Rule Applicability decisions
+Stage 3, in one dated `.scratch/<YYYY-MM-DD>-<feature-id>/` workspace: `intent.md`,
+`specs/` deltas, `implementation-plan.md`, and `tasks.md`. That approval authorizes the slice; never
+generate or request approval for a duplicate plan. The slice's row in the plan's `## Slices` table,
+the plan's Verification Strategy (its Acceptance Coverage rows), its `## US-n` section in `tasks.md`,
+and the design are the plan of record. Test files, methods, and commands are written during the Test
+stage in the slice's `summary.md` section; they need no re-approval. Slice status is derived from
+stage receipts (`python3 harness/scripts/lib/slice_plan.py status "$FEATURE_DIR"`); never edit it.
+A legacy workspace that has `feature_list.json` keeps its `test-plan.md` and `feature_list.json`.
+Carry the approved Rule Applicability decisions
 into the slice evidence, and each Required row into its implementation and verification records.
 
 If the tracker status is `To be fixed`, stop: follow [harness-fix](harness-fix.md) instead.
@@ -52,12 +56,12 @@ Orient → Setup → Verify Baseline → Implement → Test → Code Quality Fix
 **INVOKE** `feature-orient`. Run `bash harness/scripts/check-feature-lifecycle.sh`, select the
 approved workspace from the Harness Feature Tracker by status, and run
 `bash harness/scripts/print-context-index.sh --platform <android|ios> --feature-dir "$FEATURE_DIR" --slice "$FEATURE_ID"`.
-`implementation-plan.md`, the slice's `test-plan.md` section, and `feature_list.json` are the
-change-scope and execution authorities; linked capability requirements give product intent.
-`## Slice $FEATURE_ID` in `summary.md` records their paths and hashes as Context Provenance and does
-not duplicate scope, acceptance criteria, or the Rule Applicability matrix. Platform-bound features
-(`platform_validation.required: true`) read and validate `platform-capability-matrix.md`. When the
-index reports `affects_ui: true`, read `docs/product/design_system.md`, `UI_contract.md`, and each
+`implementation-plan.md` and the slice's `tasks.md` section are the change-scope and execution
+authorities; linked capability requirements give product intent. Load only the slice's
+`## Slice $FEATURE_ID` section of `summary.md`; it records their paths and hashes as Context
+Provenance and does not duplicate scope, acceptance criteria, or the Rule Applicability matrix.
+Platform-bound features (`platform_validation.required: true`) read the plan's Platform Capability
+Matrix. When the index reports `affects_ui: true`, read `docs/product/design_system.md`, `UI_contract.md`, and each
 state's `design/*.layout.json` (`check-ui-contract.py` rejects a stale one); PNG exports are a
 review aid only.
 Gate: `bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> sliced-lane-generator orient "$FEATURE_DIR" "$FEATURE_ID"`
@@ -89,20 +93,23 @@ Gate: each affected app builds (`./gradlew assembleDebug` / `xcodebuild … buil
 
 ### Stage 5 — Test
 
-**INVOKE** the platform `testing` skill (`android-testing` / `ios-testing`) and implement every
-`Acceptance Test Cases` row of the selected user story.
+**INVOKE** the platform `testing` skill (`android-testing` / `ios-testing`). Write the slice's
+`### Tests` table in `summary.md` ([summary template](../../harness/templates/summary-template.md)):
+one primary test per In scope `AC-###` that the plan's Acceptance Coverage gives this slice, at the
+layer it names, with the real test file, method, and exact command. Add `### Production Journey`
+when the slice's Journey required is Yes, then implement every row.
 
 - The primary acceptance test exercises the production entry point; an isolated helper or use-case
   test cannot substitute for user-visible or cross-layer behavior. A slice that owns a loopback HTTP
   server drives the shipped app HTTP client path, asserts redacted server receipts, and fails on
   listener/setup failure.
-- Each `platform_validation.real_boundary_test_ids` entry in the slice's `acceptance_test_ids` runs on
+- Each real boundary test the plan's platform contract lists that is in the slice's Tests runs on
   the required runtime against the real shipped OS boundary — never a fake recognizer, off-device
   intent assertion, or manually emitted callback. An unavailable emulator, device, model, locale,
   permission, or service fails the command and records `Blocked`/`Revise`, never skipped or passing.
   A slice that does not own a real-boundary test is not blocked on a later slice's boundary.
-- A slice with `requires_visual_verification: true` **INVOKE**s `ui-verification` for every
-  `UI_contract.md` state: capture at the state's Viewport, structural check, side-by-side review, and
+- The slice whose Visual verification is Yes writes `### UI State Verification` and **INVOKE**s
+  `ui-verification` for every `UI_contract.md` state: capture at the state's Viewport, structural check, side-by-side review, and
   the user's decision in `$FEATURE_DIR/ui_verification.json`. No screenshot golden is recorded or
   compared. Then run `bash harness/scripts/check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`.
 - An acceptance claim that rich text or an inline mark is visibly rendered needs a test that asserts
@@ -113,8 +120,9 @@ Gate: each affected app builds (`./gradlew assembleDebug` / `xcodebuild … buil
 Gate: `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --run-all` passes, and
 `bash harness/scripts/check-acceptance-test-traceability.sh --platform <android|ios> "$FEATURE_DIR" --test "$FEATURE_ID"`
 resolves every selected acceptance row to its source method. Record `--stage Test` per platform with
-the traceability check as its command (or `--blocked "<runtime>"`), and write passed counts, platform
-matrix results, and any blocked runtime under the slice section. A
+the traceability check as its command (or `--blocked "<runtime>"`), and write each executed command
+and exit status in the slice's `### Test Evidence` table, plus platform matrix results and any blocked
+runtime. A
 failure caused by production code goes through the
 [Test-fix loop](../agents/delegation.md#test-fix-loop); the Strict Verification Gate's 3-retry limit
 applies.
@@ -130,9 +138,10 @@ rerun `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage "Code Qu
 ### Stage 7 — Update State
 
 > [!IMPORTANT]
-> **Strict Verification Gate**: set the slice to `passing` only when `python3 harness/scripts/check-slice-passing.py --platform <android|ios> "$FEATURE_DIR" "$FEATURE_ID"` exits `0` on every affected platform. A failing acceptance test gets up to 3 fix retries; unresolved after 3 → `blocked`.
+> **Strict Verification Gate**: the slice passes only when `python3 harness/scripts/check-slice-passing.py --platform <android|ios> "$FEATURE_DIR" "$FEATURE_ID"` exits `0` on every affected platform. A failing acceptance test gets up to 3 fix retries; unresolved after 3 → record `--stage "Update State" --blocked "<reason>"`.
 
-1. Update `$FEATURE_DIR/feature_list.json` and the slice section of `summary.md`.
+1. Check off the slice's tasks in `tasks.md` with their commit hashes and update its `summary.md`
+   section. The Update State receipt below marks the slice passing; there is no status to edit.
 2. Reconcile product requirements per rule `PRODUCT-DOCS` and record the
    `## Product Requirement Reconciliation` table in `summary.md`. Update overview links in
    `docs/product/product.md` only where navigation changes, and its `*Document last updated*` date.
@@ -140,11 +149,11 @@ rerun `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage "Code Qu
    requirements per slice: when every slice is `passing`, run
    `python3 harness/scripts/archive-change.py "$FEATURE_DIR"` once to merge the `specs/` deltas. Run
    `python3 harness/scripts/check-product-docs.py --change-dir "$FEATURE_DIR" --summary "$FEATURE_DIR/summary.md"`.
-3. When every feature in `feature_list.json` is `passing`, set the Harness Feature Tracker to
+3. When every slice is `passing` (`slice_plan.py status`), set the Harness Feature Tracker to
    `To be reviewed` in place (never move or rename the workspace); otherwise keep it `In Progress`.
    **Never** set `To be human reviewed`: only the evaluator does that, through `harness-evaluation`.
-4. When the slice has `production_journey.required: true`, register the journey in
-   `docs/product/journey-registry.yaml` from the test plan's Production Journey Planning Contract and
+4. When the slice's Journey required is Yes, register the journey in
+   `docs/product/journey-registry.yaml` from the slice's `### Production Journey` table and
    run `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --validate`.
 5. Run `bash harness/scripts/check-feature-lifecycle.sh`; do not claim completion or commit if it
    fails. Commit only the slice's source, test, and product-documentation changes:
@@ -155,14 +164,15 @@ stores the commit).
 
 ### Stage 8 — Clean Exit
 
-Follow [`clean-state-checklist-template.md`](../../harness/templates/clean-state-checklist-template.md)
-(Core + triggered sections; omit with `N/A — <reason>`) and write `$FEATURE_DIR/session-handoff.md`
-per [`session-handoff-template.md`](../../harness/templates/session-handoff-template.md), citing fresh
-Test and Code Quality evidence; re-run only a command invalidated by a later relevant change. Record
-`--stage "Clean Exit" --evidence "$FEATURE_DIR/session-handoff.md"`. Then apply rule `RETENTION`:
-cite every run the slice relies on by its full `.qa-artifacts/<run>` path in `summary.md`, and run
+Write `### Completion Checks` in the slice's `summary.md` section from the
+[summary template](../../harness/templates/summary-template.md): each check cites fresh Test and Code
+Quality evidence, and each conditional check that does not apply gives `N/A — <reason>`. Re-run only
+a command invalidated by a later relevant change. The next session resumes from the receipts, the
+first unchecked task in `tasks.md`, and this section; there is no handoff file. Record
+`--stage "Clean Exit" --evidence "$FEATURE_DIR/summary.md"`. Then apply rule `RETENTION`: cite every
+run the slice relies on by its full `.qa-artifacts/<run>` path in `summary.md`, and run
 `python3 harness/scripts/prune-harness-artifacts.py --apply`. A prune failure is reported in the
-handoff, not blocking.
+slice section, not blocking.
 
 ### Stage 9 — Install App To Device
 

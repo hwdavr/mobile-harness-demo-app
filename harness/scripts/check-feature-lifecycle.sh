@@ -17,6 +17,19 @@ trim() {
   printf '%s' "$1" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'
 }
 
+SLICE_PLAN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/slice_plan.py"
+
+# A sliced-lane workspace planned on or after 2026-12-08: the plan's Slices table owns the slices and
+# their status is derived from stage receipts. A legacy workspace keeps feature_list.json.
+sliced_workspace() {
+  [ ! -f "$1/feature_list.json" ] && grep -q '^## Slices' "$1/implementation-plan.md" 2>/dev/null
+}
+
+non_passing_slices() {
+  python3 "$SLICE_PLAN" status "$1" | awk -F'\t' '$2 != "passing" { print $1 }' ||
+    echo "unreadable-slice-contract"
+}
+
 [ -f "$PRODUCT_FILE" ] || fail "$PRODUCT_FILE does not exist."
 
 [ "$(grep -cF "$START_MARKER" "$PRODUCT_FILE")" -eq 1 ] ||
@@ -87,6 +100,8 @@ while IFS='|' read -r _ raw_id raw_feature raw_workspace raw_status raw_updated 
       if [ -f "$workspace/intent.md" ] && grep -Eq '^\*\*Mode\*\*:[[:space:]]*standard[[:space:]]*$' "$workspace/intent.md"; then
         grep -Eq '^\*\*Status\*\*:[[:space:]]*Archived' "$workspace/intent.md" ||
           fail "Complete standard-mode row '$feature_id' needs intent.md **Status**: Archived (archive-change.py)."
+      elif sliced_workspace "$workspace"; then
+        [ -z "$(non_passing_slices "$workspace")" ] || fail "Complete tracker row '$feature_id' contains non-passing feature slices."
       elif [ ! -f "$workspace/feature_list.json" ]; then
         [ -f "$workspace/summary.md" ] || fail "Complete tracker row '$feature_id' has no summary.md."
       else
@@ -96,12 +111,16 @@ while IFS='|' read -r _ raw_id raw_feature raw_workspace raw_status raw_updated 
       fi
       ;;
     "To be reviewed"|"To be fixed"|"To be human reviewed")
-      feature_list="$workspace/feature_list.json"
-      [ -f "$feature_list" ] || fail "$status is a sliced-lane status; tracker row '$feature_id' has no feature_list.json."
-      feature_statuses=$(grep -E '"status"[[:space:]]*:' "$feature_list" || true)
-      [ -n "$feature_statuses" ] || fail "$status tracker row '$feature_id' has no feature statuses."
-      non_passing_statuses=$(printf '%s\n' "$feature_statuses" | grep -Ev '"status"[[:space:]]*:[[:space:]]*"passing"' || true)
-      [ -z "$non_passing_statuses" ] || fail "$status tracker row '$feature_id' contains non-passing feature slices."
+      if sliced_workspace "$workspace"; then
+        [ -z "$(non_passing_slices "$workspace")" ] || fail "$status tracker row '$feature_id' contains non-passing feature slices."
+      else
+        feature_list="$workspace/feature_list.json"
+        [ -f "$feature_list" ] || fail "$status is a sliced-lane status; tracker row '$feature_id' has no implementation-plan.md '## Slices' (legacy: feature_list.json)."
+        feature_statuses=$(grep -E '"status"[[:space:]]*:' "$feature_list" || true)
+        [ -n "$feature_statuses" ] || fail "$status tracker row '$feature_id' has no feature statuses."
+        non_passing_statuses=$(printf '%s\n' "$feature_statuses" | grep -Ev '"status"[[:space:]]*:[[:space:]]*"passing"' || true)
+        [ -z "$non_passing_statuses" ] || fail "$status tracker row '$feature_id' contains non-passing feature slices."
+      fi
       ;;
     *) fail "Tracker row '$feature_id' has unsupported status '$status'." ;;
   esac
@@ -110,7 +129,14 @@ while IFS='|' read -r _ raw_id raw_feature raw_workspace raw_status raw_updated 
     fail "Tracker row '$feature_id' link target must be '$expected_target'."
 
   # A slice is `passing` only when every one of its tasks is done (tasks use `done`, not `status`).
-  if [ -f "$workspace/feature_list.json" ]; then
+  if sliced_workspace "$workspace"; then
+    unfinished_slices=$(python3 "$SLICE_PLAN" features "$workspace" | jq -r '
+      .features[]? | select(.status == "passing")
+      | select(((.tasks // []) | map(select(.done != true)) | length) > 0) | .id
+    ') || fail "Tracker row '$feature_id' has an unreadable slice contract (implementation-plan.md ## Slices, tasks.md)."
+    [ -z "$unfinished_slices" ] ||
+      fail "Tracker row '$feature_id' has passing slice(s) with unchecked tasks in tasks.md: $(printf '%s' "$unfinished_slices" | tr '\n' ' ')."
+  elif [ -f "$workspace/feature_list.json" ]; then
     command -v jq >/dev/null 2>&1 || fail "jq is required to validate slice tasks in $workspace/feature_list.json."
     unfinished_slices=$(jq -r '
       .features[]? | select(.status == "passing")

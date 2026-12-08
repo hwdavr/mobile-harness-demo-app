@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Compose the effective specification for one dated change workspace.
 
-The specification is the change workspace itself: intent.md (what and why), design.md (lane,
-stories, navigation, screen states), and specs/<capability>.md requirement deltas, plus the
+The specification is the change workspace itself: intent.md (what and why, stories, navigation,
+product decisions; a legacy workspace keeps those in design.md), and specs/<capability>.md
+requirement deltas, plus the
 canonical Rule Applicability matrix (and, for bug fixes, the Root Cause & Reproduction and optional
 Screen States sections) from implementation-plan.md, plus the bug Reproduction Test and Exploratory
 QA Handoff sections from test-plan.md. Gates that need "the spec" read this composed view, so no
@@ -86,6 +87,8 @@ def compose(workspace: Path, project_root: Path) -> tuple[str, list[Path]]:
     emitted: set[str] = set()
     for heading, body in sc.sections(intent):
         key = strip_note(heading)
+        if key == "User Flow and Navigation":
+            key = "Navigation"
         if key in SKIP_INTENT or not body.strip():
             continue
         out += [f"## {key}", "", "<!-- source: intent.md -->", body.strip(), ""]

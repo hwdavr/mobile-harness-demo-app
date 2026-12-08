@@ -1,8 +1,8 @@
 # UI Contract — <feature>
 
 **Project design system**: `docs/product/design_system.md`
-**Related spec**: `design.md` Screen States and `specs/<capability>.md` in this workspace
-**Reference status**: Inventory / Pen design in progress / Awaiting approval / Approved
+**Related spec**: `intent.md` (UI scope, stories, flow) and `specs/<capability>.md` in this workspace
+**Reference status**: Inventory / Pen design in progress / Awaiting approval / Approved — <user, YYYY-MM-DD> (the approval record; no separate approval file)
 
 ## Research Decisions
 
@@ -16,7 +16,7 @@
 
 Create and validate this inventory after requirements clarification and before Pen generation.
 UI_contract.md is the UI state contract for both ad-hoc and complex workflows. The actual visual
-design lives in the Pen file; no separate design.md is produced.
+design lives in the Pen file. This table is the change's only screen-state inventory.
 
 Define every screen/state, viewport, visible regions, named controls, reused registered components,
 deterministic fixture, and plan stage. The Viewport is the Pen frame's logical size in dp; the
@@ -110,8 +110,9 @@ Keyboard behavior is exactly one of:
 ## Planning Handoff
 
 Copy every Plan stage ID into `### UI State Stages` in `implementation-plan.md` (with the same
-reused components) and into `## UI State Verification` in `test-plan.md` (one review-capture method
-and one structural-check method per state).
+reused components). The visual-verification slice writes `### UI State Verification` in its
+`summary.md` section (single-change plan: `test-plan.md`), one review-capture method and one
+structural-check method per state.
 
 ## Verification Quickstart
 

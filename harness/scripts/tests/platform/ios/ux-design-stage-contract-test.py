@@ -67,14 +67,7 @@ The app SHALL let users save from the editor.
 - **WHEN** Save is tapped
 - **THEN** the note is persisted
 """
-DESIGN = "# editor-save — Design\n\n**Lane**: single\n"
-SCREEN_STATES = """
-## Screen States
-
-| Screen | State ID | Requirement | Acceptance Criteria |
-|---|---|---|---|
-| Editor | ready | FR-001 | AC-001 |
-"""
+UI_SCOPE = "\n**UI scope**: Yes — Editor\n"
 HEADER = ("| Screen | State ID | Design source | Design node ID | Design node role | Design image | Viewport | "
           "Required regions | State controls | Reused components | Runtime fixture | Plan stage |\n|" + "---|" * 12 + "\n")
 
@@ -95,8 +88,8 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     (workspace / "specs").mkdir()
     (workspace / "intent.md").write_text(INTENT)
     (workspace / "specs/editor.md").write_text(DELTA)
-    (workspace / "design.md").write_text(DESIGN + SCREEN_STATES)
-    approved = [workspace / "intent.md", workspace / "specs/editor.md", workspace / "design.md"]
+    (workspace / "intent.md").write_text(INTENT + UI_SCOPE)
+    approved = [workspace / "intent.md", workspace / "specs/editor.md"]
     (project / "docs/product/design_system.md").write_text(
         "# Design System\n\n### iOS Component Registry\n\n"
         "| Component | Pen component | SwiftUI view | Required accessibilityIdentifier | Wraps SwiftUI |\n|---|---|---|---|---|\n"
@@ -116,8 +109,9 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     run_gate(project, "ux-design", workspace, "has unresolved state inventory: Reused components")
     (workspace / "UI_contract.md").write_text(contract(pending))
     run_gate(project, "ux-design", workspace, "has pending design references")
+    # UI_contract.md is the only state inventory: a state the intent never listed is accepted.
     (workspace / "UI_contract.md").write_text(contract(pending, components="Pending", state="saved"))
-    run_gate(project, "ui-contract", workspace, "UI contract states differ from spec")
+    run_gate(project, "ui-contract", workspace)
 
     # A completed design may use no registered common component, but claimed reuse must be registered.
     (workspace / "design/editor.pen").write_text("Pen fixture")
@@ -138,7 +132,7 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     assert [path.read_text() for path in approved] == approved_block
 
     # Logic-only scope: UX stages are N/A.
-    (workspace / "design.md").write_text(DESIGN)
+    (workspace / "intent.md").write_text(INTENT)
     (workspace / "UI_contract.md").unlink()
     assert "N/A" in run_gate(project, "ui-contract", workspace)
     assert "N/A" in run_gate(project, "ux-design", workspace)

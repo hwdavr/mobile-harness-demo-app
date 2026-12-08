@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import harness_platform  # noqa: E402  (harness/scripts/lib/harness_platform.py)
 import design_variants  # noqa: E402  (harness/scripts/lib/design_variants.py)
+import ui_report  # noqa: E402  (harness/scripts/lib/ui_report.py)
 
 # Set from --platform in main(); the app's platform adapter and its UI_CONTRACT rules.
 ADAPTER = None
@@ -410,7 +411,8 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
     validate_variants(contract, rows)
     inventory = ime_states(contract, rows)
     ime_runtime(inventory, test_plan, runtime, project_root)
-    if spec:
+    # A legacy spec (design.md) listed Screen States; UI_contract.md is now the only inventory.
+    if spec and heading_index(spec.read_text(encoding="utf-8").splitlines(), "Screen States") is not None:
         spec_rows = table(spec, "Screen States", SPEC_COLUMNS)
         spec_states = {(row["Screen"], row["State ID"]) for row in spec_rows}
         if len(spec_states) != len(spec_rows) or states != spec_states:
@@ -546,7 +548,10 @@ def validate_screen_frame_capture(project_root, review_target, state_id, state_c
 def validate_report(report, rows, targets, runtime, project_root, evidence_root="evidence/ui"):
     if not report.is_file():
         fail(f"missing {report}")
-    data = json.loads(report.read_text(encoding="utf-8"))
+    try:
+        data = ui_report.load(report, PLATFORM)
+    except ui_report.ReportError as error:
+        fail(str(error))
     results = data.get("state_results", [])
     if not isinstance(results, list) or any(not isinstance(item, dict) for item in results):
         fail("state_results must be an array of objects")

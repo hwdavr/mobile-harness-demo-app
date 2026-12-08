@@ -10,7 +10,7 @@ FEATURE_ID="share-expiry"
 FEATURE_DIR="$FIXTURE_ROOT/.scratch/2026-11-09-$FEATURE_ID"
 CAPABILITY="$FIXTURE_ROOT/docs/product/requirements/note-sharing.md"
 INTENT="$FEATURE_DIR/intent.md"
-DESIGN="$FEATURE_DIR/design.md"
+LEGACY_DESIGN="$FEATURE_DIR/design.md"  # workspaces written before 2026-12-08 only
 DELTA="$FEATURE_DIR/specs/note-sharing.md"
 trap 'rm -rf "$FIXTURE_ROOT"' EXIT
 
@@ -49,6 +49,11 @@ print(spec_change.artifact_hash(Path(sys.argv[2])))
 PY
 }
 
+legacy_design_row() {
+  [ -f "$LEGACY_DESIGN" ] || return 0
+  printf '| `design.md` | — | — | `%s` | user, 2026-11-09 |\n' "$(artifact_hash "$LEGACY_DESIGN")"
+}
+
 rule_rows() {
   cat <<'MD'
 ## Rule Applicability
@@ -81,7 +86,7 @@ write_plan() {  # $1 = lane
 | Artifact | Capability file | Requirement IDs | Approved SHA-256 | Approved by / date |
 |---|---|---|---|---|
 | \`intent.md\` | — | SC-001 | \`$(artifact_hash "$INTENT")\` | user, 2026-11-09 |
-| \`design.md\` | — | — | \`$(artifact_hash "$DESIGN")\` | user, 2026-11-09 |
+$(legacy_design_row)
 | \`specs/note-sharing.md\` | \`docs/product/requirements/note-sharing.md\` | ADDED FR-002, FR-003 | \`$(artifact_hash "$DELTA")\` | user, 2026-11-09 |
 
 $(rule_rows)
@@ -91,8 +96,6 @@ MD
 write_capability() {  # $1 = user-scenarios markdown (empty = single lane)
   rm -rf "$FIXTURE_ROOT/docs" "$FIXTURE_ROOT/.scratch"
   mkdir -p "$FEATURE_DIR/specs" "$(dirname "$CAPABILITY")"
-  local lane=single
-  [ -n "$1" ] && lane=sliced
   cat > "$CAPABILITY" <<'MD'
 # Note Sharing & Access Control
 
@@ -126,10 +129,7 @@ Invitations never expire.
 **Success criteria**
 - **SC-001**: An owner sets an expiry in under 10 seconds.
 MD
-  cat > "$DESIGN" <<MD
-# share-expiry — Design
-
-**Lane**: $lane
+  cat >> "$INTENT" <<MD
 $1
 ## Product Decisions
 
@@ -314,10 +314,10 @@ write_one_slice() {
 import json, re, sys
 from pathlib import Path
 d = Path(sys.argv[1])
-design = (d / "design.md").read_text()
-design = re.sub(r"\n### US-2 .*?(?=\n## |\Z)", "\n", design, flags=re.S)
-design = design.replace("**Requirements**: note-sharing.md#FR-002", "**Requirements**: note-sharing.md#FR-002, note-sharing.md#FR-003")
-(d / "design.md").write_text(design)
+intent = (d / "intent.md").read_text()
+intent = re.sub(r"\n### US-2 .*?(?=\n## |\Z)", "\n", intent, flags=re.S)
+intent = intent.replace("**Requirements**: note-sharing.md#FR-002", "**Requirements**: note-sharing.md#FR-002, note-sharing.md#FR-003")
+(d / "intent.md").write_text(intent)
 tp = (d / "test-plan.md").read_text()
 tp = re.sub(r"### US-2 — Owner sees expired invitations\n\n.*?\n\| TC-US-2-01 [^\n]*\n\n", "", tp, flags=re.S)
 tp = tp.replace("| TC-US-1-01 | AC-002 | JVM integration | `ShareInviteIntegrationTest.kt#expiry` | N/A — no API | Given invite | Row shows expiry | `./gradlew testDebugUnitTest` |",
@@ -340,7 +340,7 @@ first["tasks"] += second["tasks"]
 fl["features"] = [first]
 (d / "feature_list.json").write_text(json.dumps(fl))
 PY1
-  write_plan sliced  # re-record the design.md hash
+  write_plan sliced  # re-record the intent.md hash
 }
 
 # ---------------------------------------------------------------- single lane
@@ -427,17 +427,30 @@ write_plan single
 expect_failure "ADDED FR-003 must state its behavior with SHALL"
 
 write_single
-rm "$DESIGN"
-expect_failure "missing design.md"
+rm "$INTENT"
+expect_failure "missing intent.md"
+
+# A legacy workspace (before 2026-12-08) keeps its stories and lane in design.md, approved with a hash.
+write_single
+printf '%s\n' '# share-expiry — Design' '' '**Lane**: single' > "$LEGACY_DESIGN"
+expect_failure "needs a \`design.md\` row"
+write_plan single
+expect_success "validator rejected a consistent legacy workspace with design.md"
 
 write_single
 replace "$FEATURE_DIR/implementation-plan.md" "| \`specs/note-sharing.md\` |" "| \`specs/other.md\` |"
 expect_failure "needs a \`specs/note-sharing.md\` row"
 
 write_single
-replace "$DESIGN" "**Lane**: single" "**Lane**: sliced"
+printf '%s\n' '# share-expiry — Design' '' '**Lane**: sliced' > "$LEGACY_DESIGN"
 write_plan single
-expect_failure "design.md **Lane** is sliced, but implementation-plan.md declares single"
+expect_failure "design.md makes the change sliced, but implementation-plan.md declares single"
+
+write_single
+printf '%s\n' '' '## User Scenarios' '' '### US-1 — Owner sets an expiry (Priority: P1)' '' \
+  '**Requirements**: note-sharing.md#FR-002, note-sharing.md#FR-003' >> "$INTENT"
+write_plan single
+expect_failure "intent.md makes the change sliced, but implementation-plan.md declares single"
 
 write_single
 replace "$FEATURE_DIR/test-plan.md" "| TC-02 | AC-003 |" "| TC-02 | AC-002 |"
@@ -643,12 +656,12 @@ rm "$FEATURE_DIR/tasks.md"
 expect_failure "required in the sliced lane"
 
 write_sliced
-replace "$DESIGN" "**Requirements**: note-sharing.md#FR-003" "**Requirements**: note-sharing.md#FR-002"
+replace "$INTENT" "**Requirements**: note-sharing.md#FR-003" "**Requirements**: note-sharing.md#FR-002"
 write_plan sliced
 expect_failure "FR-003 is not owned by any user story"
 
 write_sliced
-replace "$DESIGN" "**Requirements**: note-sharing.md#FR-003" "**Requirements**: note-sharing.md#FR-009"
+replace "$INTENT" "**Requirements**: note-sharing.md#FR-003" "**Requirements**: note-sharing.md#FR-009"
 write_plan sliced
 expect_failure "US-2 lists note-sharing.md#FR-009, which no ADDED/MODIFIED delta defines"
 
@@ -656,4 +669,142 @@ write_single
 write_plan sliced
 expect_failure "sliced lane needs at least one user story"
 
-echo "PASS: spec-plan consistency contract (sliced lane for every feature, one or more slices; single-change plans for bug fixes and API updates)"
+
+# ------------------------------------------- sliced lane, planned on or after 2026-12-08
+# The plan owns Slices and the Verification Strategy; tasks.md holds outcome tasks; no test-plan.md
+# and no feature_list.json. Slice status comes from stage receipts.
+SLICE_PLAN="$SCRIPT_DIR/../lib/slice_plan.py"
+
+write_layout_plan() {
+  write_plan sliced
+  cat >> "$FEATURE_DIR/implementation-plan.md" <<'MD'
+
+## Slices
+
+| Slice | Title | Priority | Depends on | Independent test | Affects UI | Visual verification | Journey required | Journey reason |
+|---|---|---|---|---|---|---|---|---|
+| US-1 | Owner sets an expiry | 1 | none | Invite with a 7-day expiry | Yes | No | No | Same screen |
+| US-2 | Owner sees expired invitations | 2 | US-1 | Load an expired invitation | Yes | Yes | No | Same screen |
+
+## Verification Strategy
+
+### Rule Verification
+
+| Required Rule ID | Planned verification |
+|---|---|
+| ARCH | review |
+| IMPL | acceptance tests |
+| TEST | acceptance tests |
+| SUI | conformance review |
+| L10N | strings check |
+| API | contract test |
+
+### Acceptance Coverage
+
+| Source requirement | Capability file | Requirement summary | User story | Test layer | Handling |
+|---|---|---|---|---|---|
+| FR-002 | `note-sharing.md` | Expiry choice | US-1 | JVM integration | In scope |
+| AC-002 | `note-sharing.md` | Row shows expiry | US-1 | JVM integration | In scope |
+| FR-003 | `note-sharing.md` | Expired state | US-2 | JVM integration | In scope |
+| AC-003 | `note-sharing.md` | Row shows Expired | US-2 | JVM integration | In scope |
+| SC-001 | `intent.md` | Under 10 seconds | US-1 | Instrumented UI | In scope |
+
+## Platform Capability & Environment Contract
+
+- **Platform-bound**: No — no device or OS boundary
+MD
+}
+
+write_slice_layout() {
+  write_sliced
+  rm "$FEATURE_DIR/test-plan.md" "$FEATURE_DIR/feature_list.json"
+  write_layout_plan
+  cat > "$FEATURE_DIR/tasks.md" <<'MD'
+# Tasks — share-expiry
+
+## US-1 — Owner sets an expiry
+
+- [ ] T001 [L10N] [API] Owners pick a 1, 7, or 30 day expiry when inviting (AC-002)
+
+## US-2 — Owner sees expired invitations
+
+- [ ] T002 [SUI] Expired invitations show as Expired (AC-003)
+- [ ] T003 Final checks: code quality gates and Product Document Update
+MD
+}
+
+write_slice_layout
+expect_success "validator rejected a consistent sliced plan without test-plan.md or feature_list.json"
+python3 "$SLICE_PLAN" check "$FEATURE_DIR" --planning >/dev/null \
+  || fail_test "slice_plan.py check --planning rejected a consistent plan"
+python3 "$SLICE_PLAN" features "$FEATURE_DIR" | grep -Fq '"id": "US-2"' \
+  || fail_test "slice_plan.py features did not render the plan's slices"
+
+write_slice_layout
+printf '# Test Plan\n' > "$FEATURE_DIR/test-plan.md"
+expect_failure "remove test-plan.md"
+
+write_slice_layout
+replace "$FEATURE_DIR/implementation-plan.md" '| AC-003 | `note-sharing.md` | Row shows Expired | US-2 | JVM integration | In scope |
+' ''
+expect_failure "Acceptance Coverage is missing note-sharing.md#AC-003"
+
+write_slice_layout
+replace "$FEATURE_DIR/implementation-plan.md" '| L10N | strings check |
+' ''
+expect_failure "no planned verification for Required rule L10N"
+
+write_slice_layout
+replace "$FEATURE_DIR/implementation-plan.md" '| Yes | No | No | Same screen |' '| Yes | Yes | No | Same screen |'
+expect_failure "exactly one slice owns visual verification, the last UI slice (US-2)"
+
+write_slice_layout
+replace "$FEATURE_DIR/implementation-plan.md" '| US-2 | Owner sees expired invitations | 2 | US-1 | Load an expired invitation | Yes | Yes | No | Same screen |
+' ''
+replace "$FEATURE_DIR/implementation-plan.md" '| Yes | No | No | Same screen |' '| Yes | Yes | No | Same screen |'
+expect_failure "'## Slices' has no row for US-2"
+
+write_slice_layout
+replace "$FEATURE_DIR/tasks.md" '# Tasks — share-expiry
+' '# Tasks — share-expiry
+
+- [ ] T000 Loose task
+'
+expect_failure "tasks.md T000 is outside every '## US-n — <title>' section"
+
+write_slice_layout
+replace "$FEATURE_DIR/tasks.md" 'T001 [L10N] [API]' 'T001 [L10N]'
+expect_failure "tasks.md has no task tagged [API] for Required rule API"
+
+write_slice_layout
+replace "$FEATURE_DIR/tasks.md" 'T002 [SUI]' 'T002 [SUI] [NAV]'
+expect_failure "tasks.md T002 is tagged [NAV], but Rule Applicability does not mark NAV Required"
+
+write_slice_layout
+replace "$FEATURE_DIR/tasks.md" '## US-2 — Owner sees expired invitations
+
+- [ ] T002 [SUI] Expired invitations show as Expired (AC-003)
+- [ ] T003 Final checks: code quality gates and Product Document Update
+' ''
+expect_failure "tasks.md has no '## US-2 — <title>' section with tasks"
+
+# Slice status is derived from stage receipts, never hand-edited.
+write_slice_layout
+status_of() { python3 "$SLICE_PLAN" status "$FEATURE_DIR" | awk -v id="$1" '$1==id {print $2}'; }
+[ "$(status_of US-1)" = not_started ] || fail_test "a slice without receipts must be not_started"
+python3 "$SCRIPT_DIR/../record-stage.py" "$FEATURE_DIR" --stage "Implementation" --slice US-1 -- echo built >/dev/null \
+  || fail_test "record-stage.py rejected a slice stage"
+[ "$(status_of US-1)" = in_progress ] || fail_test "a slice with receipts but no Update State must be in_progress"
+LOG="$FEATURE_DIR/evidence/logs/US-1/implementation.log"
+grep -Fxq built "$LOG" || fail_test "record-stage.py did not write the stage log $LOG"
+python3 "$SCRIPT_DIR/../record-stage.py" "$FEATURE_DIR" --stage "Implementation" --slice US-1 -- echo rebuilt >/dev/null
+[ "$(cat "$LOG")" = rebuilt ] || fail_test "a rerun must overwrite the stage log, not append"
+# Update State needs a slice commit record (commit-slice.py); append its receipt directly here.
+printf '%s\n' '{"time":"2026-12-09T10:00:00+00:00","stage":"Update State","status":"complete","scope":"US-1"}' \
+  >> "$FEATURE_DIR/evidence/stage-receipts.jsonl"
+[ "$(status_of US-1)" = passing ] || fail_test "a slice whose Update State is complete or N/A must be passing"
+[ "$(status_of US-2)" = not_started ] || fail_test "receipts of US-1 must not change US-2"
+python3 "$SCRIPT_DIR/../record-stage.py" "$FEATURE_DIR" --stage "Test" --slice US-2 --blocked "no emulator" >/dev/null || true
+[ "$(status_of US-2)" = blocked ] || fail_test "a slice with a blocked stage must be blocked"
+
+echo "PASS: spec-plan consistency contract (sliced lane for every feature, one or more slices; single-change plans for bug fixes and API updates; plan-owned Slices and Verification Strategy)"

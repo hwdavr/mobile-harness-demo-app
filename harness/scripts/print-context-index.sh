@@ -65,11 +65,23 @@ command -v python3 >/dev/null 2>&1 || fail "python3 is required to resolve rule 
 CONTRACT="$FEATURE_DIR/implementation-plan.md"
 TEST_PLAN="$FEATURE_DIR/test-plan.md"
 FEATURE_LIST="$FEATURE_DIR/feature_list.json"
+TASKS="$FEATURE_DIR/tasks.md"
+SUMMARY="$FEATURE_DIR/summary.md"
+LEGACY=1
 
 [ -f "$CONTRACT" ] || fail "missing $CONTRACT"
-[ -f "$TEST_PLAN" ] || fail "missing $TEST_PLAN"
-[ -f "$FEATURE_LIST" ] || fail "missing $FEATURE_LIST"
 command -v jq >/dev/null 2>&1 || fail "jq is required to print the context index"
+if [ ! -f "$FEATURE_LIST" ]; then
+  # The slice contract is the plan's Slices table, tasks.md, and the slice's summary.md section;
+  # lib/slice_plan.py renders it in the feature_list.json shape this index reads.
+  LEGACY=0
+  [ -f "$TASKS" ] || fail "missing $TASKS"
+  FEATURE_LIST="$(mktemp "${TMPDIR:-/tmp}/slice-features.XXXXXX")"
+  python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/slice_plan.py" features "$FEATURE_DIR" > "$FEATURE_LIST" \
+    || fail "cannot read the slice contract (implementation-plan.md ## Slices, tasks.md, summary.md)"
+else
+  [ -f "$TEST_PLAN" ] || fail "missing $TEST_PLAN"
+fi
 
 jq empty "$FEATURE_LIST" 2>/dev/null || fail "$FEATURE_LIST is not valid JSON"
 
@@ -165,6 +177,60 @@ if [ "$(printf '%s' "$SLICE_JSON" | jq -r '.affects_ui // false')" = "true" ] \
 fi
 STAGE_TESTING_FILES_JSON=$(to_json_array "$STAGE_TESTING_FILES")
 CONTRACT_HASH=$(sha256_file "$CONTRACT")
+if [ "$LEGACY" -eq 0 ]; then
+  TASKS_HASH=$(sha256_file "$TASKS")
+  SLICE_ANCHOR=$(printf '%s' "$SLICE_ID" | tr 'A-Z' 'a-z')
+  jq -n \
+    --arg slice "$SLICE_ID" \
+    --arg contract_path "$CONTRACT" \
+    --arg contract_hash "$CONTRACT_HASH" \
+    --arg tasks_path "$TASKS" \
+    --arg tasks_hash "$TASKS_HASH" \
+    --arg summary_path "$SUMMARY" \
+    --arg anchor "$SLICE_ANCHOR" \
+    --argjson platform_validation_required "$PLATFORM_VALIDATION_REQUIRED" \
+    --argjson slice_metadata "$SLICE_JSON" \
+    --argjson required_rules "$REQUIRED_JSON" \
+    --argjson exception_rules "$EXCEPTION_JSON" \
+    --argjson non_applicable_rules "$NON_APPLICABLE_JSON" \
+    --argjson active_rule_files "$ACTIVE_RULE_FILES_JSON" \
+    --argjson testing_context_files "$STAGE_TESTING_FILES_JSON" \
+    '{
+      slice: $slice,
+      authority: {
+        implementation_plan: $contract_path,
+        tasks: $tasks_path,
+        implementation_plan_sha256: $contract_hash,
+        tasks_sha256: $tasks_hash
+      },
+      rule_context: {
+        required: $required_rules,
+        exceptions: $exception_rules,
+        not_applicable: $non_applicable_rules,
+        files: $active_rule_files
+      },
+      stage_context: {
+        testing: $testing_context_files
+      },
+      execution_flags: {
+        affects_ui: $slice_metadata.affects_ui,
+        requires_visual_verification: $slice_metadata.requires_visual_verification,
+        platform_validation_required: $platform_validation_required,
+        production_journey_required: ($slice_metadata.production_journey.required // false)
+      },
+      status: $slice_metadata.status,
+      acceptance_test_ids: ($slice_metadata.acceptance_test_ids // []),
+      source_pointers: {
+        rule_applicability: "implementation-plan.md#rule-applicability",
+        slice: "implementation-plan.md#slices",
+        verification: "implementation-plan.md#verification-strategy",
+        tasks: ("tasks.md#" + $anchor),
+        slice_record: ("summary.md#slice-" + $anchor),
+        load_summary: ("only the ## Slice " + $slice + " section of " + $summary_path)
+      }
+    }'
+  exit 0
+fi
 TEST_PLAN_HASH=$(sha256_file "$TEST_PLAN")
 FEATURE_LIST_HASH=$(sha256_file "$FEATURE_LIST")
 

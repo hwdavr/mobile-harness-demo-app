@@ -2,7 +2,7 @@
 
 | Stage | Status | Timestamp | Notes |
 |---|---|---|---|
-| Specify & Clarify | Pending | — | `intent.md`, `design.md`, and `specs/` deltas for the contract change. |
+| Specify & Clarify | Pending | — | `intent.md` and `specs/` deltas for the contract change. |
 | Implementation Plan & Analyze | Pending | — | Analyze gate passes before the plan is presented. |
 | Approval | Pending | — | Recorded by the `implementation-plan` gate after the user approves. |
 | Data Layer | Pending | — | |

@@ -41,7 +41,7 @@ error to fix. A feature that ships on both platforms runs this review once per p
 ## Load
 
 - `docs/product/design_system.md` (tokens, components, Component Registry).
-- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, `test-plan.md` → UI State Verification,
+- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, the visual slice's `summary.md` `### UI State Verification` (single-change plan: `test-plan.md`),
   and `implementation-plan.md` → UI State Stages.
 - rule `RUNTIME-EVIDENCE`; UI-framework, localization, navigation, and security
   rules only when Required, excepted, or diff-triggered.
@@ -54,7 +54,7 @@ state in the platform's comparison `findings.md` under a `### <state-id>` headin
 List each visible difference with its severity (table below), or `None`. Then fix the Critical and Major
 differences that have an obvious fix in the planned UI files, recapture, regenerate the comparison, and
 re-check. At most 3 fix loops; what remains is listed as `needs user decision`. Never change `intent.md`,
-`design.md`, the `specs/` deltas, the state inventory, the approved designs, or the design system, and
+the `specs/` deltas, the state inventory, the approved designs, or the design system, and
 never add a design-system exception; a difference that needs any of those, or has no clean fix, is
 recorded as `needs user decision`, not guessed. Minor differences are noted and left alone. Rerun the
 structural checks and affected on-device journeys after every fix. Record that any simulated status
@@ -81,7 +81,9 @@ platform semantics/accessibility tree, plus the review capture (platform skill g
 
 Copy `harness/templates/ui-verification-template.json` to `$FEATURE_DIR/ui_verification.json` and fill
 one `state_results` entry per `UI_contract.md` state (capture, review-capture test,
-structural check and result, reused components, decision, approver, date, notes, result). Validate
+structural check and result, reused components, decision, approver, date, notes, result).
+A change covering both apps keeps this one file, keyed by platform: `{"version": 1, "platforms": {"android": {<report>}, "ios": {<report>}}}`.
+The user's decision per state in this file is the approval record; write no separate approval file. Validate
 with the common validators from the repo root (`check-ui-verification-artifact.sh "$FEATURE_DIR"`,
 `check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`), then the workflow's `ui-verification` stage gate.
 Record command results in the summary.

@@ -11,6 +11,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/lib/platform.sh"
+. "$SCRIPT_DIR/lib/sliced-plan.sh"
 harness_platform_init "$@"; shift "$HARNESS_PLATFORM_SHIFT"
 FEATURE_DIR="${1:-}"
 MODE="${2:---evaluate}"
@@ -28,14 +29,20 @@ if [ -z "$FEATURE_DIR" ]; then
 fi
 [ "$MODE" = "--planning" ] || [ "$MODE" = "--evaluate" ] || fail "mode must be --planning or --evaluate"
 
-CONTRACT="$FEATURE_DIR/UI_contract.md"
-TEST_PLAN="$FEATURE_DIR/test-plan.md"
-FEATURE_JSON="$FEATURE_DIR/feature_list.json"
-
-if [ ! -f "$CONTRACT" ]; then
+if [ ! -f "$FEATURE_DIR/UI_contract.md" ]; then
   echo "N/A: no UI_contract.md; the change has no UI scope."
   exit 0
 fi
+# Legacy: feature_list.json + test-plan.md. Otherwise the Slices table in implementation-plan.md owns
+# the UI flags and the owning slice's summary section holds its UI State Verification rows.
+if [ -f "$FEATURE_DIR/feature_list.json" ] || grep -q '^## Slices' "$FEATURE_DIR/implementation-plan.md" 2>/dev/null; then
+  sliced_plan_views "$FEATURE_DIR" || exit 1
+  TEST_PLAN="$CONTRACT"
+else
+  FEATURE_JSON="$FEATURE_DIR/feature_list.json"
+  TEST_PLAN="$FEATURE_DIR/test-plan.md"
+fi
+CONTRACT="$FEATURE_DIR/UI_contract.md"
 [ -f "$TEST_PLAN" ] || fail "missing $TEST_PLAN"
 
 for planned in "$TEST_PLAN" "$FEATURE_DIR/tasks.md"; do
@@ -69,13 +76,14 @@ if [ "$MODE" = "--planning" ]; then
   exit 0
 fi
 
-# A shared Android and iOS plan has one conformance report and evidence folder per platform
-# (the same convention as check-stage-artifacts.sh require_ui_verification).
+# A shared Android and iOS plan keys one ui_verification.json by platform and keeps one evidence
+# folder per platform (the same convention as check-stage-artifacts.sh require_ui_verification);
+# a legacy workspace may have ui_verification.<platform>.json.
 REPORT_NAME="ui_verification.json"
 EVIDENCE_ROOT="evidence/ui"
 if grep -Fxq "## UI State Verification — $HARNESS_PLATFORM" "$TEST_PLAN"; then
-  REPORT_NAME="ui_verification.$HARNESS_PLATFORM.json"
   EVIDENCE_ROOT="evidence/$HARNESS_PLATFORM/ui"
+  [ -f "$FEATURE_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && REPORT_NAME="ui_verification.$HARNESS_PLATFORM.json"
 fi
 REPORT="$FEATURE_DIR/$REPORT_NAME"
 [ -f "$REPORT" ] || fail "missing $REPORT (record the conformance review before the slice can pass)"

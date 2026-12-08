@@ -2,7 +2,7 @@
 """Test helper: print the implementation-plan '## Product Requirements' table for a change workspace.
 
 Usage: python3 change_fixture.py <workspace> [approver]
-Prints one row each for intent.md, design.md, and every specs/<capability>.md, with the current
+Prints one row each for intent.md, a legacy design.md when present, and every specs/<capability>.md, with the current
 SHA-256 (as spec_change.artifact_hash computes it), so fixtures record a valid approval.
 """
 import sys

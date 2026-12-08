@@ -7,6 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/lib/platform.sh"
+. "$SCRIPT_DIR/lib/sliced-plan.sh"
 harness_platform_init "$@"; shift "$HARNESS_PLATFORM_SHIFT"
 # .scratch/ workspaces live in the common harness (a contract fixture sets HARNESS_PROJECT_ROOT).
 PROJECT_ROOT="${HARNESS_PROJECT_ROOT:-$HARNESS_COMMON_ROOT}"
@@ -28,8 +29,10 @@ fi
 case "$FEATURE_INPUT" in
   /*)
     DOCS_DIR="$FEATURE_INPUT"
+    # Callers may pass a symlink-resolved path (check-stage-artifacts.sh uses `pwd -P`).
+    PROJECT_ROOT_REAL="$(cd "$PROJECT_ROOT" 2>/dev/null && pwd -P || printf '%s' "$PROJECT_ROOT")"
     case "$DOCS_DIR" in
-      "$PROJECT_ROOT"/.scratch/*) ;;
+      "$PROJECT_ROOT"/.scratch/*|"$PROJECT_ROOT_REAL"/.scratch/*) ;;
       *) fail "feature directory must stay under .scratch/" ;;
     esac
     FEATURE_DIR="${DOCS_DIR#"$PROJECT_ROOT"/}"
@@ -51,19 +54,45 @@ esac
 
 FEATURE_SLUG=$(basename "$DOCS_DIR")
 FEATURE_SLUG=$(printf '%s' "$FEATURE_SLUG" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')
-FEATURE_JSON="$DOCS_DIR/feature_list.json"
-CONTRACT="$DOCS_DIR/test-plan.md"
-RUBRIC="$DOCS_DIR/evaluator-rubric.md"
-CODE_REVIEW="$DOCS_DIR/code_review_$FEATURE_SLUG.md"
-TEST_REVIEW="$DOCS_DIR/test_review_$FEATURE_SLUG.md"
+# Legacy: feature_list.json + test-plan.md; otherwise views of the plan's Slices table, the slice
+# sections of summary.md, and the receipts (lib/slice_plan.py).
+sliced_plan_views "$DOCS_DIR" || exit 1
+# One review.md with '# Evaluation', '# Code Review', and '# Test Review' parts
+# (harness/templates/review-template.md); a legacy workspace keeps evaluator-rubric.md and the two
+# review reports.
+REVIEW="$DOCS_DIR/review.md"
+if [ -f "$REVIEW" ]; then
+  REVIEW_PARTS="$(mktemp -d "${TMPDIR:-/tmp}/review-parts.XXXXXX")"
+  trap 'rm -rf "$REVIEW_PARTS" "${SLICED_PLAN_VIEWS:-}"' EXIT
+  review_part() {
+    awk -v want="# $1" '$0 == want { on = 1; next } on && /^# / { exit } on { print }' "$REVIEW" > "$REVIEW_PARTS/$2"
+    [ -s "$REVIEW_PARTS/$2" ] || fail "review.md has no '# $1' part (harness/templates/review-template.md)"
+  }
+  review_part "Evaluation" evaluation.md
+  review_part "Code Review" code-review.md
+  review_part "Test Review" test-review.md
+  RUBRIC="$REVIEW_PARTS/evaluation.md"
+  CODE_REVIEW="$REVIEW_PARTS/code-review.md"
+  TEST_REVIEW="$REVIEW_PARTS/test-review.md"
+  RUBRIC_LABEL="review.md # Evaluation"
+  CODE_LABEL="review.md # Code Review"
+  TEST_LABEL="review.md # Test Review"
+else
+  RUBRIC="$DOCS_DIR/evaluator-rubric.md"
+  CODE_REVIEW="$DOCS_DIR/code_review_$FEATURE_SLUG.md"
+  TEST_REVIEW="$DOCS_DIR/test_review_$FEATURE_SLUG.md"
+  RUBRIC_LABEL="$RUBRIC"
+  CODE_LABEL="$CODE_REVIEW"
+  TEST_LABEL="$TEST_REVIEW"
+fi
 SUMMARY="$DOCS_DIR/summary.md"
 PRODUCT_FILE="$(harness_product_root "$PROJECT_ROOT")/docs/product/product.md"
 
 [ -f "$FEATURE_JSON" ] || fail "missing $FEATURE_JSON"
 [ -f "$CONTRACT" ] || fail "missing $CONTRACT"
-[ -f "$RUBRIC" ] || fail "missing $RUBRIC"
-[ -f "$CODE_REVIEW" ] || fail "missing $CODE_REVIEW"
-[ -f "$TEST_REVIEW" ] || fail "missing $TEST_REVIEW"
+[ -f "$RUBRIC" ] || fail "missing $RUBRIC_LABEL"
+[ -f "$CODE_REVIEW" ] || fail "missing $CODE_LABEL"
+[ -f "$TEST_REVIEW" ] || fail "missing $TEST_LABEL"
 [ -f "$SUMMARY" ] || fail "missing $SUMMARY"
 jq empty "$FEATURE_JSON" 2>/dev/null || fail "$FEATURE_JSON is not valid JSON"
 
@@ -206,12 +235,12 @@ validate_fix_reports() {
     in_section { print }
   ' "$CODE_REVIEW")
   numbered=$(printf '%s\n' "$required_block" | grep -Ec '^[0-9]+\.' || true)
-  [ "$numbered" -gt 0 ] || fail "$CODE_REVIEW has no numbered Required Findings"
+  [ "$numbered" -gt 0 ] || fail "$CODE_LABEL has no numbered Required Findings"
   status_lines=$(printf '%s\n' "$required_block" | grep -Ec '^   > \*\*Fix Status:\*\* (Fixed ✅|Won.t fix)' || true)
   [ "$status_lines" -eq "$numbered" ] \
-    || fail "$CODE_REVIEW has $numbered findings but only $status_lines in-report fix statuses"
+    || fail "$CODE_LABEL has $numbered findings but only $status_lines in-report fix statuses"
   if printf '%s\n' "$required_block" | grep -Fq 'Unresolved ⚠️'; then
-    fail "$CODE_REVIEW still contains an Unresolved finding"
+    fail "$CODE_LABEL still contains an Unresolved finding"
   fi
 
   overlay=$(awk '
@@ -220,9 +249,9 @@ validate_fix_reports() {
     in_section { print }
   ' "$TEST_REVIEW")
   printf '%s\n' "$overlay" | grep -Fq 'Fix Status' \
-    || fail "$TEST_REVIEW is missing the Fix Status column/overlay"
+    || fail "$TEST_LABEL is missing the Fix Status column/overlay"
   if printf '%s\n' "$overlay" | grep -Fq 'Unresolved ⚠️'; then
-    fail "$TEST_REVIEW still contains an Unresolved finding"
+    fail "$TEST_LABEL still contains an Unresolved finding"
   fi
   if printf '%s\n' "$overlay" | awk -F'|' '
     /^\|/ && $0 !~ /^\|---/ && $0 !~ /^\|[[:space:]]*Source ID/ {
@@ -231,20 +260,20 @@ validate_fix_reports() {
     }
     END { exit bad ? 0 : 1 }
   '; then
-    fail "$TEST_REVIEW contains a traceability row without an explicit passing fix status"
+    fail "$TEST_LABEL contains a traceability row without an explicit passing fix status"
   fi
 
   verdict_block=$(awk '/^## Verdict/ { in_section=1; next } in_section && /^## / { exit } in_section { print }' "$CODE_REVIEW")
   printf '%s\n' "$verdict_block" | grep -Fq 'Fix Pass:' \
-    || fail "$CODE_REVIEW Verdict is missing the required Fix Pass summary"
+    || fail "$CODE_LABEL Verdict is missing the required Fix Pass summary"
   if printf '%s\n' "$verdict_block" | grep -Eiq 'REVISION REQUIRED|^\*\*(BLOCK|REVISE)'; then
-    fail "$CODE_REVIEW Verdict still reports a non-passing outcome"
+    fail "$CODE_LABEL Verdict still reports a non-passing outcome"
   fi
   grep -Fq '## Fix Pass Summary' "$TEST_REVIEW" \
-    || fail "$TEST_REVIEW is missing the required Fix Pass Summary"
+    || fail "$TEST_LABEL is missing the required Fix Pass Summary"
   test_verdict_block=$(awk '/^## Verdict/ { in_section=1; next } in_section && /^## / { exit } in_section { print }' "$TEST_REVIEW")
   if printf '%s\n' "$test_verdict_block" | grep -Eiq 'REVISION REQUIRED|^\*\*(BLOCK|REVISE)'; then
-    fail "$TEST_REVIEW Verdict still reports a non-passing outcome"
+    fail "$TEST_LABEL Verdict still reports a non-passing outcome"
   fi
 }
 

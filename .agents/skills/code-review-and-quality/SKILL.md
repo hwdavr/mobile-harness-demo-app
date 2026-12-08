@@ -291,8 +291,9 @@ Part of code review is dependency review:
 
 ## Checklist Authority
 
-Complete `harness/templates/code-review-template.md`; it owns the detailed checklist,
-Rule Applicability table, and report format. This skill owns only review routing and judgement.
+Complete the `# Code Review` part of [`review-template.md`](../../../harness/templates/review-template.md);
+it owns the detailed checklist, Rule Applicability table, and report format. This skill owns only
+review routing and judgement.
 ## See Also
 
 - For detailed security review guidance, see `references/security-checklist.md`

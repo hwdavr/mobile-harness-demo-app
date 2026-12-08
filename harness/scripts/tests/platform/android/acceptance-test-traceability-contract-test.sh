@@ -261,12 +261,23 @@ sed 's/TC-US-1-01/TC-01/g' "$FEATURE_DIR/test-plan.md" > "$FEATURE_DIR/test-plan
 mv "$FEATURE_DIR/test-plan.tmp" "$FEATURE_DIR/test-plan.md"
 mkdir -p "$FIXTURE_ROOT/reports"
 printf '%s\n' '<testsuite tests="1"><testcase classname="example.FixtureIntegrationTest" name="loadsSharedScenario"/></testsuite>' > "$FIXTURE_ROOT/reports/test.xml"
-printf '%s\n' '[{"test_id":"TC-01","executed_command":"./gradlew testDebugUnitTest --tests example.FixtureIntegrationTest","exit_status":0,"test_count":1,"junit_xml":"reports/test.xml"}]' > "$FEATURE_DIR/acceptance-evidence.json"
+{
+  printf '%s\n' '# Change Summary' '' '## Test Evidence' ''
+  printf '%s\n' '| Test ID | Executed command | Exit status | Test count | Result report |' '|---|---|---|---|---|'
+  printf '%s\n' '| TC-01 | `./gradlew testDebugUnitTest --tests example.FixtureIntegrationTest` | 0 | 1 | `reports/test.xml` |'
+} > "$FEATURE_DIR/summary.md"
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-09-01-fixture --planning
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-09-01-fixture --test fixture
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
 printf '%s\n' '<testsuite tests="1"><testcase classname="example.FixtureIntegrationTest" name="loadsSharedScenario"><skipped/></testcase></testsuite>' > "$FIXTURE_ROOT/reports/test.xml"
 expect_failure "has no passing JUnit test case" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
-rm "$FEATURE_DIR/acceptance-evidence.json"
-expect_failure "invalid acceptance-evidence.json" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
-echo "PASS: single-lane traceability validates evidence without sliced-lane metadata."
+sed 's/| 0 | 1 |/| 0 | 0 |/' "$FEATURE_DIR/summary.md" > "$FEATURE_DIR/summary.tmp"
+mv "$FEATURE_DIR/summary.tmp" "$FEATURE_DIR/summary.md"
+printf '%s\n' '<testsuite tests="1"><testcase classname="example.FixtureIntegrationTest" name="loadsSharedScenario"/></testsuite>' > "$FIXTURE_ROOT/reports/test.xml"
+expect_failure "TC-01" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
+rm "$FEATURE_DIR/summary.md"
+expect_failure "no '## Test Evidence' table in summary.md" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
+# A legacy workspace keeps acceptance-evidence.json.
+printf '%s\n' '[{"test_id":"TC-01","executed_command":"./gradlew testDebugUnitTest --tests example.FixtureIntegrationTest","exit_status":0,"test_count":1,"junit_xml":"reports/test.xml"}]' > "$FEATURE_DIR/acceptance-evidence.json"
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-09-01-fixture --evaluate fixture
+echo "PASS: single-lane traceability reads summary.md Test Evidence (legacy acceptance-evidence.json still accepted)."

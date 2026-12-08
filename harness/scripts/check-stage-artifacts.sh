@@ -16,12 +16,14 @@
 #                       (intent.md Status and recorded SHA-256 values not yet required)
 # implementation-plan = the same checks after approval, including the approval fields
 #
-# implementation-plan.md owns how the code changes and the Rule Applicability matrix; test-plan.md
-# owns all test material (bug Reproduction Test and QA handoff, Spec Coverage Matrix, acceptance
-# test cases, Production Journey contracts, UI state verification).
+# implementation-plan.md owns how the code changes and the Rule Applicability matrix. A single-change
+# plan (bug fix, API contract update) keeps its test material in test-plan.md (Reproduction Test, QA
+# handoff, acceptance test cases, Production Journey, UI state verification). A sliced plan owns its
+# Slices table and Verification Strategy; each slice writes its tests in its summary.md section
+# (harness/scripts/lib/slice_plan.py). A legacy sliced workspace keeps test-plan.md + feature_list.json.
 #   sliced-lane-generator: orient (requires the slice feature-id)
 #
-# The specification is the change workspace (intent.md, design.md, specs/<capability>.md deltas)
+# The specification is the change workspace (intent.md, specs/<capability>.md deltas)
 # plus the implementation plan's Rule Applicability; compose-feature-spec.py assembles that view.
 # Exits 0 when the stage's artifacts are present and valid, 1 otherwise, 2 on usage errors.
 # Designed to run on macOS /bin/bash (Bash 3.2) — no mapfile, no arrays with set -u.
@@ -146,7 +148,6 @@ compose_spec() {
 require_specified_blocks() {
   local blocks
   require_file "intent.md" "change intent (what, why, constraints)"
-  require_file "design.md" "change design (lane, stories, flow, screen states)"
   blocks="$(python3 "$SCRIPT_DIR/compose-feature-spec.py" "$DOCS_DIR" --project-root "$WORKSPACE_ROOT" --list-blocks)"
   if [ -z "$blocks" ]; then
     echo "FAIL: no requirement delta in $WORKSPACE_NAME/specs/; Specify writes specs/<capability>.md." >&2
@@ -164,7 +165,9 @@ require_specified_blocks() {
 }
 
 spec_has_ui() {
-  sui_is_active "$1" || grep -q '^## Screen States' "$1"
+  # UI scope is declared in intent.md (**UI scope**: Yes); legacy workspaces listed Screen States.
+  sui_is_active "$1" || grep -Eq '^\*\*UI scope\*\*:[[:space:]]*Yes' "$DOCS_DIR/intent.md" 2>/dev/null \
+    || grep -q '^## Screen States' "$1"
 }
 
 require_ui_contract() {
@@ -193,6 +196,11 @@ require_test_plan_mapping() {
   require_required_rule_mappings "$TEST_PLAN" "$PLAN" "$1"
 }
 
+slice_layout() {
+  # Sliced plan without feature_list.json: no test-plan.md; tests live in summary.md slice sections.
+  [ ! -f "$DOCS_DIR/feature_list.json" ] && [ -f "$PLAN" ] && grep -q '^## Slices' "$PLAN"
+}
+
 plan_lane() {
   sed -n -E 's/^\*\*Lane\*\*:[[:space:]]*`?(single|sliced)`?.*/\1/p' "$PLAN" | head -n 1
 }
@@ -210,7 +218,12 @@ require_planning_contracts() {
     bash "$SCRIPT_DIR/check-acceptance-test-traceability.sh" "$DOCS_DIR" --planning
   fi
   if spec_has_ui "$COMPOSED_SPEC"; then
-    require_ui_contract "$COMPOSED_SPEC" --plan "$PLAN" --test-plan "$TEST_PLAN"
+    if slice_layout; then
+      # How each state is verified is written per slice during the Test stage, not approved here.
+      require_ui_contract "$COMPOSED_SPEC" --plan "$PLAN"
+    else
+      require_ui_contract "$COMPOSED_SPEC" --plan "$PLAN" --test-plan "$TEST_PLAN"
+    fi
     bash "$SCRIPT_DIR/check-visual-evidence-contract.sh" "$DOCS_DIR" --planning
   fi
 }
@@ -231,16 +244,17 @@ require_testing_evidence() {
 }
 
 require_ui_verification() {
-  # A shared Android and iOS plan has one conformance report and evidence folder per platform.
+  # A shared Android and iOS plan keys one ui_verification.json by platform and keeps one evidence
+  # folder per platform; a legacy workspace may have ui_verification.<platform>.json.
   local report_name="ui_verification.json"
   local evidence_root="evidence/ui"
   if grep -Fxq "## UI State Verification — $HARNESS_PLATFORM" "$TEST_PLAN"; then
-    report_name="ui_verification.$HARNESS_PLATFORM.json"
     evidence_root="evidence/$HARNESS_PLATFORM/ui"
+    [ -f "$DOCS_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && report_name="ui_verification.$HARNESS_PLATFORM.json"
   fi
   require_file "UI_contract.md" "per-state UI design contract"
   require_file "$report_name" "UI conformance review report"
-  bash "$SCRIPT_DIR/check-ui-verification-artifact.sh" "$DOCS_DIR" "$report_name"
+  bash "$SCRIPT_DIR/check-ui-verification-artifact.sh" "$DOCS_DIR" "$report_name" "$HARNESS_PLATFORM"
   python3 "$SCRIPT_DIR/check-ui-contract.py" "$DOCS_DIR/UI_contract.md" --spec "$COMPOSED_SPEC" \
     --design-system "$(harness_product_root "$WORKSPACE_ROOT")/docs/product/design_system.md" \
     --plan "$PLAN" --report "$DOCS_DIR/$report_name" --test-plan "$TEST_PLAN" \
@@ -532,8 +546,8 @@ case "$WORKFLOW/$STAGE" in
         require_ui_contract "$COMPOSED_SPEC"
       fi
     else
-      echo "N/A: design.md has no Screen States (no UI scope)."
-      STAGE_NA_REASON="design.md has no Screen States (no UI scope)"
+      echo "N/A: intent.md declares no UI scope."
+      STAGE_NA_REASON="intent.md declares no UI scope"
     fi
     ;;
   harness-planning/analyze|bug-fixing/analyze|harness-planning/implementation-plan|bug-fixing/implementation-plan)
@@ -543,8 +557,13 @@ case "$WORKFLOW/$STAGE" in
     if [ "$WORKFLOW" = "harness-planning" ]; then
       require_specified_blocks
     fi
-    require_file "test-plan.md" "test plan"
-    require_test_plan_mapping "$WORKFLOW test plan"
+    if slice_layout; then
+      require_file "tasks.md" "slice tasks"
+      echo "OK: sliced plan — Verification Strategy in implementation-plan.md; tests are written per slice in summary.md."
+    else
+      require_file "test-plan.md" "test plan"
+      require_test_plan_mapping "$WORKFLOW test plan"
+    fi
     require_planning_contracts
     ;;
   api-contract-update/ui-verification|bug-fixing/ui-verification)

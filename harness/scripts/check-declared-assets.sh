@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validates that offline assets declared in implementation-plan.md or test-plan.md
+# Validates that offline assets declared in implementation-plan.md, test-plan.md, or summary.md slice tests
 # actually exist on disk in the app; the candidate asset locations come from the app's
 # <app>/harness/platform_adapter.py (ASSET_ROOTS / asset_candidates).
 #
@@ -31,9 +31,9 @@ fi
 
 PREFIX="$(harness_platform get ASSET_URL_PREFIX)"
 
-# Collect all asset references from the plan and test plan
+# Collect all asset references from the plan, the single-change test plan, and the slice tests
 DECLARED_ASSETS=""
-for doc in "$DOCS_DIR/implementation-plan.md" "$DOCS_DIR/test-plan.md"; do
+for doc in "$DOCS_DIR/implementation-plan.md" "$DOCS_DIR/test-plan.md" "$DOCS_DIR/summary.md"; do
   [ -f "$doc" ] || continue
   found=$(grep -oE "${PREFIX}[^)\"'\` >]+" "$doc" 2>/dev/null || true)
   if [ -n "$found" ]; then

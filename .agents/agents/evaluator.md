@@ -18,9 +18,10 @@ or an ad-hoc change the user wants reviewed. The workspace is `$CHANGE_DIR` (`$F
 
 1. Read the baselines the platform review skills name for the change's mode, and the diff.
 2. For each affected app, run the platform test-review skill, then the code-review skill; run the
-   tests and gates yourself. Write `test_review.md` and `code_review.md` into the workspace.
+   tests and gates yourself. Write `review.md` into the workspace with its `# Code Review` and
+   `# Test Review` parts ([`review-template.md`](../../harness/templates/review-template.md)).
 3. Report blocking and non-blocking findings with evidence; no score. The requesting workflow records
-   the outcome (standard: `Review: independent: code_review.md — …` under `intent.md` `## Result`) and
+   the outcome (standard: `Review: independent: review.md — …` under `intent.md` `## Result`) and
    the user decides whether non-blocking findings are fixed.
 4. If no separate agent with fresh context is available, the review is Blocked; self-review never
    substitutes. Finish with `python3 harness/scripts/prune-harness-artifacts.py --apply` (rule `RETENTION`).

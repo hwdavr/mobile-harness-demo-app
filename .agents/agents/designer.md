@@ -1,6 +1,6 @@
 # Agent: Designer
 
-Turn an approved specification's Screen States into a UI contract and design frames.
+Turn an approved specification (`intent.md` and `specs/`) into the UI contract's screen states and design frames.
 
 Read `AGENTS.md` and follow [harness-planning](../workflows/harness-planning.md) Stage 2 — UX Design.
 

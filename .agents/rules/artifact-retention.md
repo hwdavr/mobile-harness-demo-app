@@ -4,6 +4,14 @@ Harness runs produce raw output (build, device and agent logs, app binaries, rec
 attempt. Keep it only while it can still be cited, reused or reviewed; keep the written record for good.
 `harness/scripts/prune-harness-artifacts.py` applies this rule. It is a dry run unless given `--apply`.
 
+## One output per gate
+
+A stage keeps one output per scope (feature, slice, or fix pass) and platform. A rerun overwrites it,
+and `evidence/stage-receipts.jsonl` keeps the history. `record-stage.py … -- <command>` writes it to
+`evidence/logs/<scope>/<stage>[.<platform>].log`. Save any other run output you cite at a fixed path
+of your own (for example `evidence/<platform>/<slice>/ui-tests.log`); never add a timestamped or
+numbered copy per attempt.
+
 ## Always kept
 
 - The written record of every workspace: Markdown, JSON and YAML files, design exports, and anything git tracks.
@@ -17,7 +25,7 @@ attempt. Keep it only while it can still be cited, reused or reviewed; keep the 
 ## Pruned
 
 - Untracked raw output (`*.log`, `*.apk`, `*.aab`, `*.mp4`, `*.webm`, `*.ndjson`, `*.hprof`, `*.trace`,
-  `*.logcat`) inside a `Complete` workspace. Its summary keeps the commands, exit codes and results that
+  `*.logcat`, and `*.xcresult` bundles, each removed as one unit) inside a `Complete` workspace. Its summary keeps the commands, exit codes and results that
   the logs backed.
 - `.qa-artifacts/` runs that are older than 14 days, outside the newest 5, and named by no open workspace.
 - The scheduler log (`~/Library/Logs/com.<slug>.harness-generator.log`), rotated in place above 5 MB
@@ -28,7 +36,7 @@ attempt. Keep it only while it can still be cited, reused or reviewed; keep the 
 - `auto-harness-generator.sh` runs `--apply` after it takes the harness lock, on every scheduler tick, and
   rotates the log named by `HARNESS_GENERATOR_LOG`. A prune failure is reported but never blocks a session.
 - The Clean Exit stage of `sliced-lane-generator` runs it with `--apply`
-  after the session handoff is written.
+  after the slice's Completion Checks are written.
 - The evaluator's independent review and `harness-evaluation` run it with `--apply` as their last step, after the tracker update.
 - Run it by hand any time: `python3 harness/scripts/prune-harness-artifacts.py` previews, `--apply` prunes.
 

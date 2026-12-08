@@ -37,8 +37,10 @@ esac
 case "$FEATURE_DIR_INPUT" in
   /*)
     FEATURE_DIR="$FEATURE_DIR_INPUT"
+    # Callers may pass a symlink-resolved path (check-stage-artifacts.sh uses `pwd -P`).
+    WORKSPACE_ROOT_REAL="$(cd "$WORKSPACE_ROOT" 2>/dev/null && pwd -P || printf '%s' "$WORKSPACE_ROOT")"
     case "$FEATURE_DIR" in
-      "$WORKSPACE_ROOT"/.scratch/*) ;;
+      "$WORKSPACE_ROOT"/.scratch/*|"$WORKSPACE_ROOT_REAL"/.scratch/*) ;;
       *) fail "feature directory must stay under .scratch/" ;;
     esac
     ;;
@@ -56,13 +58,20 @@ case "$FEATURE_DIR" in
   *..*) fail "feature directory path must not contain '..'" ;;
 esac
 
-FEATURE_JSON="$FEATURE_DIR/feature_list.json"
-CONTRACT="$FEATURE_DIR/test-plan.md"
-[ -f "$CONTRACT" ] || fail "missing $CONTRACT"
 if [ -f "$FEATURE_DIR/implementation-plan.md" ] && grep -Eq '^\*\*Lane\*\*:[[:space:]]*single([[:space:]]|$)' "$FEATURE_DIR/implementation-plan.md"; then
+  [ -f "$FEATURE_DIR/test-plan.md" ] || fail "missing $FEATURE_DIR/test-plan.md"
   exec python3 "$SCRIPT_DIR/check-single-lane-traceability.py" "$FEATURE_DIR" "$MODE" "$PROJECT_ROOT"
 fi
+# Sliced lane: tests are written per slice in summary.md (a legacy workspace keeps test-plan.md and
+# feature_list.json); --planning has nothing to trace until a slice has a Tests table.
+sliced_plan_views "$FEATURE_DIR" --tested-only || exit 1
+[ -f "$CONTRACT" ] || fail "missing $CONTRACT"
 [ -f "$FEATURE_JSON" ] || fail "missing $FEATURE_JSON"
+if [ "$SLICED_PLAN_LEGACY" -eq 0 ] && [ "$(jq '.features | length' "$FEATURE_JSON")" -eq 0 ]; then
+  [ "$MODE" = "--planning" ] || fail "no slice has a '### Tests' table in summary.md yet"
+  echo "PASS: no slice tests are written yet; tests are planned per slice in summary.md."
+  exit 0
+fi
 acceptance_section=$(sliced_plan_section "$CONTRACT" "Acceptance Test Cases") || exit 1
 
 # An acceptance row that claims opening or navigating to a route/destination
@@ -77,7 +86,7 @@ grep -Fq "$HEADER" <<< "$acceptance_section" \
 
 if [ -n "$SLICE_ID" ]; then
   jq -e --arg id "$SLICE_ID" 'any(.features[]?; .id == $id)' "$FEATURE_JSON" >/dev/null 2>&1 \
-    || fail "feature_list.json has no slice $SLICE_ID"
+    || fail "slice $SLICE_ID has no tests (summary.md '## Slice $SLICE_ID' needs a '### Tests' table; legacy: feature_list.json)"
 fi
 
 rows=$(

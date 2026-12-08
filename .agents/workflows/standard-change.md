@@ -58,7 +58,7 @@ exception, or a destructive operation.
 Size alone never makes a change Rigorous. Pick the shape by how it ships:
 
 - **Delivered together, too big for one pass** — after approval, write `$CHANGE_DIR/tasks.md` from
-  [`standard-tasks-template.md`](../../harness/templates/standard-tasks-template.md) (no approval
+  [`tasks-template.md`](../../harness/templates/tasks-template.md) (standard format; no approval
   needed) and work one task at a time. A task is checked only with its tests and the build, unit-test,
   and lint gates green on each affected app and its work committed, with the commit hash recorded. A
   new session resumes at the first unchecked task. The completion checklist below runs once, after the

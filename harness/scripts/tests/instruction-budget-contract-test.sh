@@ -81,9 +81,7 @@ for platform in android ios; do
     "$APP/.agents/skills/ui-verification/SKILL.md" \
     $DESIGN_SYSTEM \
     harness/templates/ui-verification-template.json \
-    harness/templates/test-review-template.md \
-    harness/templates/code-review-template.md \
-    harness/templates/evaluator-rubric-template.md)
+    harness/templates/review-template.md)
   [ "$UI_REVIEW_BYTES" -le 128000 ] \
     || fail "$platform complex UI review instruction budget exceeded: $UI_REVIEW_BYTES bytes (limit 128000)"
 done

@@ -24,6 +24,10 @@ EOF
 echo summary > "$W/.scratch/2026-01-01-done/summary.md"
 echo raw > "$W/.scratch/2026-01-01-done/gradle.log"
 echo apk > "$W/.scratch/2026-01-01-done/evidence/app.apk"
+mkdir -p "$W/.scratch/2026-01-01-done/evidence/ui.xcresult/Data" "$W/.scratch/2026-01-02-open/ui.xcresult/Data"
+echo d > "$W/.scratch/2026-01-01-done/evidence/ui.xcresult/Data/data.0"
+echo plist > "$W/.scratch/2026-01-01-done/evidence/ui.xcresult/Info.plist"
+echo d > "$W/.scratch/2026-01-02-open/ui.xcresult/Data/data.0"
 echo raw > "$W/.scratch/2026-01-02-open/gradle.log"
 echo 'Evidence: `.qa-artifacts/old-referenced/report.json`' > "$W/.scratch/2026-01-02-open/summary.md"
 for d in old-referenced old-unreferenced recent; do echo r > "$W/.qa-artifacts/$d/run.log"; done
@@ -42,11 +46,15 @@ EOF
 dry=$(python3 "$PRUNE" --root "$W" --keep-runs 1)
 [ -f "$W/.scratch/2026-01-01-done/gradle.log" ] || fail_test "dry run deleted a file"
 printf '%s\n' "$dry" | grep -Fq 'WOULD DELETE .scratch/2026-01-01-done/gradle.log' || fail_test "dry run omitted a Complete workspace log"
+printf '%s\n' "$dry" | grep -Fq 'WOULD DELETE .scratch/2026-01-01-done/evidence/ui.xcresult (' || fail_test "dry run omitted a Complete workspace xcresult bundle as one item"
+printf '%s\n' "$dry" | grep -Fq 'ui.xcresult/' && fail_test "dry run listed files inside an xcresult bundle"
 
 python3 "$PRUNE" --root "$W" --keep-runs 1 --apply --rotate-log "$W/gen.log" --log-max-mb 1 >/dev/null
 
 [ ! -e "$W/.scratch/2026-01-01-done/gradle.log" ] || fail_test "Complete workspace log was kept"
 [ ! -e "$W/.scratch/2026-01-01-done/evidence/app.apk" ] || fail_test "Complete workspace APK was kept"
+[ ! -e "$W/.scratch/2026-01-01-done/evidence/ui.xcresult" ] || fail_test "Complete workspace xcresult bundle was kept"
+[ -d "$W/.scratch/2026-01-02-open/ui.xcresult" ] || fail_test "open workspace xcresult bundle was pruned"
 [ -f "$W/.scratch/2026-01-01-done/summary.md" ] || fail_test "Complete workspace summary was pruned"
 [ -f "$W/.scratch/2026-01-02-open/gradle.log" ] || fail_test "open workspace log was pruned"
 [ -d "$W/.qa-artifacts/old-referenced" ] || fail_test "QA run referenced by an open workspace was pruned"

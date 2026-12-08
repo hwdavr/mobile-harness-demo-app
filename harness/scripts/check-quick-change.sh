@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, sys.argv.pop(1))
 import harness_platform  # noqa: E402
+import ui_report  # noqa: E402
 
 ADAPTER = harness_platform.load(os.environ["HARNESS_PLATFORM"])
 QC = ADAPTER.QUICK_CHANGE
@@ -111,11 +112,15 @@ text = intent_path.read_text()
 PLATFORM = os.environ["HARNESS_PLATFORM"]
 
 
-def ui_report(change: Path) -> Path:
-    """The conformance report for this platform: ui_verification.<platform>.json when the change keeps one per
-    platform (a shared Android and iOS change), else the single ui_verification.json."""
-    per_platform = change / f"ui_verification.{PLATFORM}.json"
-    return per_platform if per_platform.is_file() else change / "ui_verification.json"
+def ui_states(change: Path):
+    """state_results of this platform's conformance report: ui_verification.json, keyed by platform for a
+    shared Android and iOS change (lib/ui_report.py); a legacy change may keep ui_verification.<platform>.json.
+    None when the report is missing or unreadable."""
+    try:
+        data = ui_report.load(ui_report.path(change, PLATFORM), PLATFORM)
+        return data.get("state_results") or []
+    except (OSError, ValueError, AttributeError, ui_report.ReportError):
+        return None
 
 # --- mode and platforms ---
 mode_m = re.search(r"^\*\*Mode\*\*:\s*(\S+)\s*$", text, re.M)
@@ -219,7 +224,7 @@ if MODE == "standard":
         if tasks_file.is_file():
             task_lines = re.findall(r"^\s*-\s*\[([ xX])\]\s*(T\d+)\b(.*)$", tasks_file.read_text(), re.M)
             if not task_lines:
-                fail("tasks.md has no '- [ ] T### …' tasks (standard-tasks-template.md)")
+                fail("tasks.md has no '- [ ] T### …' tasks (tasks-template.md)")
             for box, tid, rest in task_lines:
                 if box == " ":
                     fail(f"tasks.md: {tid} is unchecked; finish it or move it out of the approved scope with the user")
@@ -237,11 +242,7 @@ if MODE == "standard":
             if missing:
                 fail(f"specs/{p.name}: {', '.join(sorted(missing))} not in docs/product/requirements/{p.name}; run archive-change.py")
         if sui:
-            report = ui_report(change_dir)
-            try:
-                states = json.loads(report.read_text()).get("state_results") or []
-            except (OSError, ValueError, AttributeError):
-                states = None
+            states = ui_states(change_dir)
             if not states:
                 fail("SUI is Required: ui_verification.json needs state_results (run ui-verification)")
             for st in states or []:
@@ -373,11 +374,7 @@ def check_design_source(what):
         fail(f"{what} must name its '**Design source**:' (frame + node IDs, approved contract state, or design system)")
 
 def check_ui_verification(what):
-    report = ui_report(change_dir)
-    try:
-        states = json.loads(report.read_text()).get("state_results") or []
-    except (OSError, ValueError, AttributeError):
-        states = None
+    states = ui_states(change_dir)
     if not states:
         fail(f"{what} needs ui_verification.json with state_results (run ui-verification)")
         return

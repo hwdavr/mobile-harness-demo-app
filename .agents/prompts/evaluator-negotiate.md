@@ -1,5 +1,5 @@
 Your Role: You are the QA and Evaluator. 
-Task: Verify the testability, rigor, architectural compliance, and completeness of the Planner's draft plans (`implementation-plan.md`, `test-plan.md`, and in the sliced lane `tasks.md`) by auditing them against the approved change artifacts (`intent.md`, `design.md`, `specs/`) in `$FEATURE_DIR` and, in the sliced lane, `feature_list.json`.
+Task: Verify the testability, rigor, architectural compliance, and completeness of the Planner's draft plans (`implementation-plan.md` with its Slices and Verification Strategy, and `tasks.md`; a single-change plan has `test-plan.md`) by auditing them against the approved change artifacts (`intent.md`, `specs/`) in `$FEATURE_DIR`.
 
 ---
 

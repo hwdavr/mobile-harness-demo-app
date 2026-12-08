@@ -30,7 +30,7 @@ stage order, role assignments, gates, approval stops, and completion criteria.
 When the request resumes earlier work or asks what comes next, inspect the Harness Feature
 Tracker in `docs/product/product.md`. Follow the workspace linked by the tracker, then inspect
 its `intent.md` (`**Mode**` and Status) and, in rigorous mode, `summary.md`,
-`implementation-plan.md`, `feature_list.json`, `tasks.md`, slice summaries, and review reports.
+`implementation-plan.md`, `tasks.md`, the slice sections of `summary.md`, and `review.md`.
 Load only the candidate work needed to identify the target.
 
 - Continue the work clearly identified by the request and evidence. Ask which target
@@ -203,7 +203,7 @@ Use the existing evidence locations rather than introducing a second status syst
 |---|---|
 | Living capability behavior | `docs/product/requirements/<capability>.md` |
 | Lifecycle of every feature and bug fix, and workspace links | `docs/product/product.md` |
-| Specification of a change | `intent.md` (`**Mode**`), `specs/<capability>.md`, and in rigorous mode `design.md`, in its `.scratch/` workspace |
+| Specification of a change | `intent.md` (`**Mode**`; in rigorous mode also the user stories) and `specs/<capability>.md`, in its `.scratch/` workspace |
 | Plans, slices, reviews, summaries, and evidence | Tracker-linked `.scratch/<YYYY-MM-DD>-<feature-id>/` |
 | Temporary QA captures, fixtures, reports, and cleanup | `.qa-artifacts/<run-id>/` |
 | Delivered-change audit and reusable knowledge | `docs/changes/` and `docs/knowledge/` |
@@ -212,8 +212,7 @@ Resume only from valid evidence. Missing or stale prerequisites return to their
 owning stage. Fast mode requires its `intent.md` (Approved for `behavior` and `screen`, otherwise
 Approved or `Requested by user`) and `check-quick-change.sh`. Standard mode requires its Approved
 `intent.md` and `check-quick-change.sh`. Rigorous mode requires the approved `implementation-plan.md`
-and `test-plan.md` (Status Approved, artifact SHA-256 values recorded) plus the approved `tasks.md`
-and `feature_list.json`, without a duplicate plan. Keep required stage gates,
+(Status Approved, artifact SHA-256 values recorded) and its `tasks.md`, without a duplicate plan. Keep required stage gates,
 runtime boundaries, and independent review non-passing when their prerequisites
 are unavailable. The router does not create substitute approvals or evidence.
 

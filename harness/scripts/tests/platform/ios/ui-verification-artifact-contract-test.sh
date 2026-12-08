@@ -82,4 +82,20 @@ expect_failure "approved_on must be YYYY-MM-DD"
 valid; mutate 'd["state_results"] = []'
 expect_failure "state_results must be a non-empty array"
 
-echo "PASS: ui_verification.json must record an approved, passing conformance review per state."
+# A shared Android and iOS change keys one report by platform.
+keyed() {  # wrap the valid flat report under platforms.<name>
+  python3 - "$FIXTURE/ui_verification.json" "$1" <<'PY'
+import json, sys
+p, name = sys.argv[1], sys.argv[2]
+d = json.load(open(p)); json.dump({"version": 1, "platforms": {name: d}}, open(p, "w"))
+PY
+}
+valid; keyed ios
+bash "$VALIDATOR" "$FIXTURE" ui_verification.json ios >/dev/null || fail_test "valid platform-keyed review was rejected"
+valid; keyed android
+if output=$(bash "$VALIDATOR" "$FIXTURE" ui_verification.json ios 2>&1); then fail_test "accepted a keyed report without the ios entry"; fi
+printf '%s\n' "$output" | grep -Fq "has no 'ios' report under 'platforms'" || { echo "$output" >&2; fail_test "missing diagnostic: keyed platform entry"; }
+if output=$(HARNESS_PLATFORM= bash "$VALIDATOR" "$FIXTURE" ui_verification.json "" 2>&1); then fail_test "accepted a keyed report with no platform"; fi
+printf '%s\n' "$output" | grep -Fq "is keyed by platform" || { echo "$output" >&2; fail_test "missing diagnostic: keyed report needs a platform"; }
+
+echo "PASS: ui_verification.json must record an approved, passing conformance review per state, flat or keyed by platform."

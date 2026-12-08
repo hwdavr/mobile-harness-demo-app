@@ -8,11 +8,12 @@ the output lists every failure):
 
   1. Fresh Test evidence: the slice's newest complete `Test` receipt for the platform has the app's
      current `source_sha256`. Source changed since Test → rerun the acceptance tests and record Test.
-  2. Every acceptance row of the slice's `### US-n` section has successful evidence scoped to its
-     test suite in feature_list.json (`check-acceptance-test-traceability.sh --evaluate`).
+  2. Every acceptance row of the slice's Tests table has successful evidence scoped to its test suite
+     in the slice's Test Evidence table in summary.md (legacy: feature_list.json)
+     (`check-acceptance-test-traceability.sh --evaluate`).
   3. Real platform boundary evidence for any boundary test the slice owns
      (`check-platform-evidence.sh --evaluate --slice`; it passes non-owners and non-platform features).
-  4. When the slice has `requires_visual_verification: true`, an approved conformance review for every
+  4. When the slice owns the visual verification (Slices table, legacy `requires_visual_verification`), an approved conformance review for every
      UI_contract state (`check-visual-evidence-contract.sh --evaluate`).
 
 Exit codes: 0 the slice may be set to passing, 1 it may not, 2 usage error.
@@ -29,6 +30,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS / "lib"))
 import stage_progress as sp  # noqa: E402
+import slice_plan  # noqa: E402
 
 PLATFORMS = ("android", "ios")
 TAIL = 15
@@ -69,15 +71,18 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv)
     ws = Path(args.workspace).resolve()
     features_path = ws / "feature_list.json"
-    if not ws.is_dir() or ws.parent.name != ".scratch" or not features_path.is_file():
-        print(f"FAIL: {args.workspace} is not a sliced-lane .scratch workspace with feature_list.json",
-              file=sys.stderr)
+    if not ws.is_dir() or ws.parent.name != ".scratch" or not (features_path.is_file() or slice_plan.is_sliced(ws)):
+        print(f"FAIL: {args.workspace} is not a sliced-lane .scratch workspace (implementation-plan.md "
+              f"## Slices, or a legacy feature_list.json)", file=sys.stderr)
         return 2
     try:
-        features = json.loads(features_path.read_text())["features"]
+        if features_path.is_file():
+            features = json.loads(features_path.read_text())["features"]
+        else:
+            features = slice_plan.features(ws)["features"]
         entry = next(f for f in features if f.get("id") == args.slice_id)
-    except (ValueError, KeyError, StopIteration):
-        print(f"FAIL: feature_list.json has no slice {args.slice_id}", file=sys.stderr)
+    except (ValueError, KeyError, StopIteration, slice_plan.PlanError):
+        print(f"FAIL: the slice contract has no slice {args.slice_id}", file=sys.stderr)
         return 2
 
     root, p, ws_arg = ws.parent.parent, ["--platform", args.platform], str(ws)

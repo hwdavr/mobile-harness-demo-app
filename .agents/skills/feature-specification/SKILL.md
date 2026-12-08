@@ -1,13 +1,13 @@
 ---
 name: feature-specification
-description: Specify and clarify a feature or enhancement by writing intent.md, design.md, and specs/ requirement deltas in its dated change workspace.
+description: Specify and clarify a feature or enhancement by writing intent.md and specs/ requirement deltas in its dated change workspace.
 ---
 
 # Skill — Feature Specification (Specify + Clarify)
 
 Follow rule `PRODUCT-DOCS`. The dated change workspace **is** the
-specification of a change: `intent.md` (what and why), `design.md` (lane, stories, flow, screen
-states), and one `specs/<capability>.md` requirement delta per affected capability. Living
+specification of a change: `intent.md` (what and why, user stories, flow, product decisions, UI
+scope) and one `specs/<capability>.md` requirement delta per affected capability. Living
 capability files in `docs/product/requirements/` state delivered behavior only and are not edited
 here; `archive-change.py` merges the deltas into them after delivery.
 
@@ -28,7 +28,7 @@ owns `UI_contract.md` and the Pen design).
 ## Load
 
 - L1 rules (skip if already loaded this session).
-- `harness/templates/intent-template.md`, `design-template.md`, and `spec-delta-template.md`.
+- `harness/templates/intent-template.md` and `spec-delta-template.md`.
 - `docs/product/requirements/README.md`, then every affected capability file **in full**.
 - `harness/templates/capability-spec-template.md` when a capability file must be converted.
 
@@ -51,7 +51,8 @@ under `<workspace>/design/` for UX Design.
 ### 3. Capture intent — `intent.md`
 
 Fill the template: Problem, Proposed Outcome with `SC-###` success criteria, Affected Users and
-Systems with the capability table, Constraints (out of scope, assumptions), Open Questions.
+Systems with the capability table, Constraints (out of scope, assumptions), Open Questions. Set
+`**UI scope**: Yes — <screens>` when any screen's appearance or states change, else `No`.
 
 ### 4. Specify — `specs/<capability>.md`
 
@@ -70,15 +71,15 @@ Write one delta file per affected capability, named after the capability file.
 - A new capability starts its delta with `# <Title>` and `**User goal**:`; do not create the
   living file.
 
-### 5. Design — `design.md`
+### 5. Stories and decisions — `intent.md`
 
-- **Lane**: `**Lane**: sliced`. Write `## User Scenarios` with one story per independently
-  deliverable change, each listing its `<capability>.md#FR-###`; a change that does not split
-  has exactly one story (`US-1`). Never split or merge stories to change the approval count.
-- UI scope: **Screen States** (every visually distinct screen/state, including empty, loading,
-  error, selected, disabled, overlay, and keyboard-open variants) and **User Flow and Navigation**
-  when routes or the back stack change.
+- Write `## User Scenarios` with one story per independently deliverable change, each listing its
+  `<capability>.md#FR-###`; a change that does not split has exactly one story (`US-1`). Never
+  split or merge stories to change the approval count. Each story becomes one slice.
+- Add **Key Entities** when data is involved and **User Flow and Navigation** when routes or the
+  back stack change.
 - Record each product choice and its rejected alternatives under **Product Decisions**.
+- Do not list screen states: UX Design enumerates them in `UI_contract.md`.
 
 ### 6. Clarify — resolve the open questions
 
@@ -91,7 +92,7 @@ move the change to `standard-change` (rewrite `intent.md` on the standard templa
 that add one keep it here. After each answer:
 
 - record it in `intent.md` under `## Clarifications` → `### Session <YYYY-MM-DD>` as `- Q: … → A: …`;
-- update the affected requirement, scenario, or design text immediately and remove the marker.
+- update the affected requirement, scenario, or story text immediately and remove the marker.
 
 Repeat until no `[NEEDS CLARIFICATION` remains and every Review Checklist item holds. Set the
 `intent.md` **Status** to `Clarified`.
@@ -107,20 +108,20 @@ file paths and a one-line excerpt.
 
 ## Approval
 
-- **Two or more stories**: present `intent.md`, `design.md`, and `specs/` now. On explicit approval
+- **Two or more stories**: present `intent.md` and `specs/` now. On explicit approval
   set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` and the tracker to
   `Awaiting specification approval` → UX Design (UI) or Implementation Plan.
 - **One story**: do not stop here. The change is approved together with the visual design and
   the plans in one review at the end of the Implementation Plan stage.
 
-After approval the three artifacts are frozen: `implementation-plan.md` records each SHA-256, and
+After approval these artifacts are frozen: `implementation-plan.md` records each SHA-256, and
 any later edit returns to this skill for re-approval.
 
 ## Done When
 
-- [ ] `intent.md`, `design.md`, and one `specs/<capability>.md` per affected capability exist.
+- [ ] `intent.md` and one `specs/<capability>.md` per affected capability exist.
 - [ ] No `[NEEDS CLARIFICATION]` remains; the Clarifications log records every answer.
 - [ ] IDs continue each capability's sequence; every outcome has its own scenario.
-- [ ] UI scope has Screen States (and navigation when routes change) in `design.md`.
-- [ ] The lane is declared in `design.md`: no user stories (single) or two or more (sliced).
+- [ ] `intent.md` declares `**UI scope**` and, when routes change, User Flow and Navigation.
+- [ ] `intent.md` has one or more user stories, each listing its requirements.
 - [ ] Workspace, `summary.md`, and tracker row exist; the `specify` gate exits 0.

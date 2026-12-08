@@ -98,7 +98,7 @@ Machine-readable verification runs the platform `harness/scripts/check-coverage.
   fake-only platform evidence, and unexecuted commands cannot be recorded as passing.
 - Reuse a prior successful command only when its source, build configuration, declared command,
   and runtime fingerprints are unchanged and `check-evidence-receipt.sh` accepts its receipt.
-- Keep verbose output in a referenced log/report; summaries record the command, exit status, test
+- Keep verbose output in one overwritten log/report per gate (rule `RETENTION`); summaries record the command, exit status, test
   count or coverage, evidence path, and fingerprint receipt.
 - Load rule `TEST-PRACTICES` during test authoring and test review.
 

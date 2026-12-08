@@ -8,6 +8,14 @@ Normally called by check-acceptance-test-traceability.sh, which passes the platf
 HARNESS_PLATFORM. Each `## Acceptance Test Cases` row names a test file and method and a
 suite-scoped exact command; the platform adapter (<app>/harness/platform_adapter.py) owns the test
 paths, command rules, test-method detection, and result parsing (JUnit XML / xcresult).
+
+--evaluate reads the executed evidence from summary.md `## Test Evidence` (shared Android and iOS
+plan: `## Test Evidence — <platform>`):
+
+    | Test ID | Executed command | Exit status | Test count | Result report |
+
+Result report is the JUnit XML path or the `.xcresult` bundle, relative to the app root. A workspace
+written before 2026-12-08 may instead keep acceptance-evidence[-<platform>].json.
 """
 import json
 import re
@@ -20,6 +28,32 @@ import harness_platform  # noqa: E402  (harness/scripts/lib/harness_platform.py)
 
 HEADER = ("| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | "
           "Setup and action | Required assertions | Exact command |")
+EVIDENCE_HEADER = "| Test ID | Executed command | Exit status | Test count | Result report |"
+
+
+def summary_evidence(feature, platform, per_platform):
+    """Evidence entries from summary.md '## Test Evidence[ — <platform>]', or None when absent."""
+    summary = feature / "summary.md"
+    if not summary.is_file():
+        return None
+    heading = f"Test Evidence — {platform}" if per_platform else "Test Evidence"
+    section = re.search(r"(?ms)^## " + re.escape(heading) + r"\s*$\n(.*?)(?=^## |\Z)", summary.read_text())
+    if not section:
+        return None
+    if EVIDENCE_HEADER not in section.group(1):
+        fail(f"summary.md '## {heading}' must use the table {EVIDENCE_HEADER}")
+    entries = []
+    for line in section.group(1).splitlines():
+        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
+        if not cells or not cells[0].startswith("TC-") or len(cells) < 5:
+            continue
+        test_id, command, status, count, report = cells[:5]
+        entry = {"test_id": test_id, "executed_command": command,
+                 "exit_status": int(status) if re.fullmatch(r"-?\d+", status) else status,
+                 "test_count": int(count) if re.fullmatch(r"\d+", count) else count}
+        entry["xcresult" if report.rstrip("/").endswith(".xcresult") else "junit_xml"] = report
+        entries.append(entry)
+    return entries
 
 
 def fail(message):
@@ -59,14 +93,19 @@ def main(argv):
 
     evidence = {}
     if mode == "--evaluate":
+        entries = summary_evidence(feature, platform, bool(platform_sections))
+        if entries is None:
+            try:
+                evidence_file = f"acceptance-evidence-{platform}.json" if platform_sections else "acceptance-evidence.json"
+                entries = json.loads((feature / evidence_file).read_text())
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                fail(f"no '## Test Evidence' table in summary.md (or legacy acceptance-evidence.json): {exc}")
         try:
-            evidence_file = f"acceptance-evidence-{platform}.json" if platform_sections else "acceptance-evidence.json"
-            entries = json.loads((feature / evidence_file).read_text())
             evidence = {entry["test_id"]: entry for entry in entries}
-            if len(evidence) != len(entries):
-                fail("duplicate acceptance evidence IDs")
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            fail(f"invalid acceptance-evidence.json: {exc}")
+        except (KeyError, TypeError) as exc:
+            fail(f"invalid acceptance evidence: {exc}")
+        if len(evidence) != len(entries):
+            fail("duplicate acceptance evidence IDs")
 
     # Shared scenarios live in the common harness (sharedContracts/); a fixture root may carry its own.
     scenario_roots = (root, harness_platform.COMMON_ROOT)

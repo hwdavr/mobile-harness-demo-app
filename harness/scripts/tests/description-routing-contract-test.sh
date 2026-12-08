@@ -121,7 +121,7 @@ assert_file_contains .agents/workflows/standard-change.md 'impact-analysis/SKILL
 assert_file_contains harness/templates/standard-change-intent-template.md '^## Impact$'
 assert_file_contains .agents/skills/harness-router/SKILL.md 'impact-analysis/SKILL.md'
 # Large standard changes use the light tasks.md (or a chain), never Rigorous for size alone.
-assert_file_contains .agents/workflows/standard-change.md 'standard-tasks-template.md'
+assert_file_contains .agents/workflows/standard-change.md 'tasks-template.md'
 assert_file_contains .agents/skills/harness-router/SKILL.md 'Size alone is never'
 assert_file_not_contains .agents/skills/harness-router/SKILL.md 'must ship as ordered slices'
 assert_file_not_contains .agents/workflows/harness-planning.md 'several user stories'

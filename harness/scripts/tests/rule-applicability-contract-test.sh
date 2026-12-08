@@ -36,8 +36,8 @@ assert_contains "$T/test-plan-template.md" "implementation-plan.md#rule-applicab
 assert_contains "$T/summary-template.md" "Context Provenance"
 assert_contains "$T/summary-template.md" "## Product Requirement Reconciliation"
 assert_contains "$T/summary-profiles/bug-fixing.md" "Ad-hoc Bug Fix"
-assert_contains "$T/code-review-template.md" "Rule Applicability Reconciliation"
-assert_contains "$T/test-review-template.md" "Rule Applicability Test Reconciliation"
+assert_contains "$T/review-template.md" "## Rule Applicability Reconciliation"
+assert_contains "$T/review-template.md" "## Rule Applicability Test Reconciliation"
 assert_contains "$STAGE_CHECKER" "require_rule_applicability"
 assert_contains "$STAGE_CHECKER" "require_required_rule_mappings"
 
@@ -70,7 +70,6 @@ mkdir -p "$W" "$ROOT/docs/product/requirements"
 printf '%s\n' '# Rules' '' '## Requirements' '' 'None yet.' > "$ROOT/docs/product/requirements/rules.md"
 mkdir -p "$W/specs"
 printf '%s\n' '# rules — Fixture' '' '**Status**: Clarified' '' '## Problem' '' 'Fixture.' > "$W/intent.md"
-printf '%s\n' '# rules — Design' '' '**Lane**: single' > "$W/design.md"
 # A single-change plan is an API update (or a bug fix); features are sliced.
 printf '%s\n' '# Summary' '' '**Type**: api' > "$W/summary.md"
 printf '%s\n' '## ADDED Requirements' '' '### Requirement: FR-001 Behavior' \
@@ -89,7 +88,6 @@ write_plan() {  # $1 = rule to omit
     printf '%s\n' '# Implementation Plan' '' '**Feature ID**: `rules`' '**Lane**: single' '' '## Product Requirements' '' \
       '| Artifact | Capability file | Requirement IDs | Approved SHA-256 | Approved by / date |' '|---|---|---|---|---|' \
       '| `intent.md` | — | — | `<64 hex characters>` | pending |' \
-      '| `design.md` | — | — | `<64 hex characters>` | pending |' \
       '| `specs/rules.md` | `docs/product/requirements/rules.md` | ADDED FR-001 | `<64 hex characters>` | pending |' '' '## Rule Applicability' '' \
       '| Rule ID | Rule document | Decision | Feature-specific trigger or reason | Planned work and evidence |' '|---|---|---|---|---|'
     for rule_id in ARCH IMPL TEST SUI L10N NAV API OBS ANL SEC; do

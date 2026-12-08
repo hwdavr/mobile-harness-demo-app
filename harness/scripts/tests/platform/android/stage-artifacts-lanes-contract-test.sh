@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # End-to-end contract test for check-stage-artifacts.sh on dated workspaces:
-# single-change plans: non-UI API update, UI API update (registered components), and bug fix.
+# single-change plans: non-UI API update, UI API update (registered components), and bug fix;
+# a sliced feature planned in implementation-plan.md (## Slices) with no test-plan.md.
 set -euo pipefail
 # Ported from the android app: exercises the common gate with --platform android.
 COMMON_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd)"
@@ -39,12 +40,13 @@ open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBB
 PY
 }
 
-write_change() {  # intent.md, design.md, and specs/note-sharing.md for share-expiry
+write_change() {  # intent.md and specs/note-sharing.md for share-expiry
   mkdir -p "$W/specs"
   cat > "$W/intent.md" <<'MD'
 # share-expiry — Expiring invitations
 
 **Status**: Approved — user, 2026-11-09
+**UI scope**: Yes — Share Invite
 
 ## Problem
 
@@ -53,17 +55,6 @@ Invitations never expire.
 ## Proposed Outcome
 
 - Owners choose an invitation expiry.
-MD
-  cat > "$W/design.md" <<'MD'
-# share-expiry — Design
-
-**Lane**: single
-
-## Screen States
-
-| Screen | State ID | Requirement | Acceptance Criteria |
-|---|---|---|---|
-| Share Invite | invite-expiry-selected | FR-002 | AC-002 |
 MD
   cat > "$W/specs/note-sharing.md" <<'MD'
 ## ADDED Requirements
@@ -380,4 +371,65 @@ open(p, "w").write(t.replace("Run result: FAILED", "Run result: PASSED"))
 PY
 expect_fail "reproduction result must record FAILED or RED evidence" bug-fixing bug-reproduction .scratch/2026-11-09-fix-share-crash
 
-echo "PASS: stage artifacts contract (API update, UI API update, bug fix)"
+# ------------------------------------------------------------ sliced feature, planned on or after 2026-12-08
+# The plan owns Slices and the Verification Strategy; tasks.md holds outcome tasks; there is no
+# test-plan.md or feature_list.json; slice tests are written later in summary.md.
+setup_project
+write_ui_contract '`TopActionBar`, `NoteCard`' complete
+printf '%s\n' '' '## User Scenarios' '' '### US-1 — Owner sets an expiry (Priority: P1)' '' \
+  '**Independent Test**: Invite with a 7-day expiry.' '**Requirements**: note-sharing.md#FR-002' >> "$W/intent.md"
+write_feature_plans
+rm "$W/test-plan.md"
+python3 - "$W/implementation-plan.md" <<'PY'
+import sys
+p = sys.argv[1]; t = open(p).read()
+t = t.replace("**Lane**: single", "**Lane**: sliced")
+t = t.replace("## Delivery\n\nSingle lane.\n", """## Slices
+
+| Slice | Title | Priority | Depends on | Independent test | Affects UI | Visual verification | Journey required | Journey reason |
+|---|---|---|---|---|---|---|---|---|
+| US-1 | Owner sets an expiry | 1 | none | Invite with a 7-day expiry | Yes | Yes | No | Same screen |
+
+## Verification Strategy
+
+### Rule Verification
+
+| Required Rule ID | Planned verification |
+|---|---|
+| ARCH | review |
+| IMPL | acceptance tests |
+| TEST | acceptance tests |
+| SUI | UI-01 conformance review |
+
+### Acceptance Coverage
+
+| Source requirement | Capability file | Requirement summary | User story | Test layer | Handling |
+|---|---|---|---|---|---|
+| FR-002 | `note-sharing.md` | Expiry choice | US-1 | JVM integration | In scope |
+| AC-002 | `note-sharing.md` | Row shows expiry | US-1 | JVM integration | In scope |
+
+## Platform Capability & Environment Contract
+
+- **Platform-bound**: No — standard UI only
+""")
+open(p, "w").write(t)
+PY
+printf '%s\n' '# Tasks — share-expiry' '' '## US-1 — Owner sets an expiry' '' \
+  '- [ ] T001 [SUI] Owners pick an invitation expiry (AC-002)' > "$W/tasks.md"
+sed -i.bak 's/| share-expiry | Expiring invitations |\(.*\)| single lane |/| share-expiry | Expiring invitations |\1| sliced lane |/' "$ROOT/docs/product/product.md"
+rm -f "$ROOT/docs/product/product.md.bak"
+expect_pass harness-planning analyze .scratch/2026-11-09-share-expiry
+expect_pass harness-planning implementation-plan .scratch/2026-11-09-share-expiry
+
+printf '# Test Plan\n' > "$W/test-plan.md"
+expect_fail "remove test-plan.md" harness-planning implementation-plan .scratch/2026-11-09-share-expiry
+rm "$W/test-plan.md"
+mv "$W/tasks.md" "$W/tasks.keep"
+expect_fail "tasks.md" harness-planning implementation-plan .scratch/2026-11-09-share-expiry
+mv "$W/tasks.keep" "$W/tasks.md"
+
+expect_fail "has no '## Slice US-1' section" sliced-lane-generator orient .scratch/2026-11-09-share-expiry US-1
+printf '\n## Slice US-1\n\nContext Provenance: plan hash recorded at slice start.\n' >> "$W/summary.md"
+expect_pass sliced-lane-generator orient .scratch/2026-11-09-share-expiry US-1
+
+echo "PASS: stage artifacts contract (API update, UI API update, bug fix, sliced feature without test-plan.md)"

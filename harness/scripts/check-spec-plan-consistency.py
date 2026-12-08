@@ -5,16 +5,23 @@ Every feature is sliced (one or more user stories). The single lane remains only
 plans — bug-fix Fix Plans and API contract updates (summary `**Type**: bugfix|api` or a `-fix-`
 workspace); a feature plan declaring it fails.
 
-Single lane (no user stories): the approved change artifacts (intent.md, design.md, and the
-specs/<capability>.md requirement deltas), implementation-plan.md, and test-plan.md agree — every
+Single lane (no user stories): the approved change artifacts (intent.md and the
+specs/<capability>.md requirement deltas; a legacy workspace also design.md), implementation-plan.md, and test-plan.md agree — every
 ADDED/MODIFIED AC-### has a primary acceptance test, Rule Applicability is complete.
 
-Every Required rule has planned work and a planned verification (test-plan.md). In the sliced lane
-each Required rule other than the standing ARCH/IMPL/TEST also tags at least one task in tasks.md.
+Every Required rule has planned work and a planned verification. In the sliced lane each Required
+rule other than the standing ARCH/IMPL/TEST also tags at least one task in tasks.md.
 
-Sliced lane (one or more user stories): additionally tasks.md and feature_list.json agree with the
-stories, the Spec Coverage Matrix, the per-story acceptance tests, and the journey contract; every
-task belongs to exactly one slice, and each slice's tasks match in both files.
+Sliced lane (one or more user stories), planned on or after 2026-12-08: implementation-plan.md owns
+the `## Slices` table and the `## Verification Strategy` (Rule Verification; Acceptance Coverage:
+every ADDED/MODIFIED FR/AC and every SC in exactly one row, In scope rows owned by a slice with a
+test layer). The slices match the user stories; tasks.md has one `## US-n — <title>` section per
+slice; NAV Required needs a slice with a journey; the last UI slice alone owns visual verification.
+Tests are written per slice in summary.md during the Test stage and are not approved here.
+
+Legacy sliced workspace (feature_list.json present): test-plan.md, tasks.md and feature_list.json
+agree with the stories, the Spec Coverage Matrix, the per-story acceptance tests, and the journey
+contract; every task belongs to exactly one slice, and each slice's tasks match in both files.
 
 --pre-approval runs every check except the approval fields (intent.md **Status** Approved and the
 recorded artifact SHA-256 values), so the package can be analyzed before it is presented for approval.
@@ -38,6 +45,7 @@ import spec_change as sc  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import stage_progress as sp  # noqa: E402
+import slice_plan as slp  # noqa: E402
 
 RULE_IDS = ["ARCH", "IMPL", "TEST", "SUI", "L10N", "NAV", "API", "OBS", "ANL", "SEC"]
 # Always-loaded rules that apply to every line of code: verified by Final checks and review, so a
@@ -123,7 +131,12 @@ class Spec:
         self.lane = ""
 
 
-APPROVED_ARTIFACTS = ("intent.md", "design.md")
+APPROVED_ARTIFACTS = ("intent.md",)
+LEGACY_ARTIFACTS = ("design.md",)  # approved only in workspaces written before 2026-12-08
+
+
+def approved_artifacts(workspace: Path) -> tuple[str, ...]:
+    return APPROVED_ARTIFACTS + tuple(n for n in LEGACY_ARTIFACTS if (workspace / n).is_file())
 
 
 def check_hash(r: Report, path: Path, recorded: str, label: str, pre_approval: bool) -> None:
@@ -159,7 +172,7 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
 
     if not deltas:
         r.fail(f"{workspace.name}/specs/ has no requirement delta; Specify writes specs/<capability>.md")
-    for name in APPROVED_ARTIFACTS:
+    for name in approved_artifacts(workspace):
         path = workspace / name
         if not path.is_file():
             r.fail(f"missing {name} in {workspace.name}")
@@ -183,7 +196,7 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
     # After archive-change.py the deltas are merged, so living-file ID comparisons no longer apply.
     archived = "Archived" in status
     listed = {f"specs/{p.name}" for p in deltas}
-    for artifact in sorted(set(by_artifact) - listed - set(APPROVED_ARTIFACTS)):
+    for artifact in sorted(set(by_artifact) - listed - set(approved_artifacts(workspace))):
         if artifact.startswith("specs/"):
             r.fail(f"implementation-plan.md lists {artifact}, which does not exist in {workspace.name}")
     for path in deltas:
@@ -231,7 +244,8 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
                                     "AC": delta.scenarios("ADDED", "MODIFIED"), "SC": set()}
 
     default_cap = deltas[0].stem if len(deltas) == 1 else None
-    stories, errors = sc.design_stories(workspace, default_cap)
+    stories, errors = sc.spec_stories(workspace, default_cap)
+    source = sc.story_source(workspace).name
     for error in errors:
         r.fail(error)
     for story, refs in stories.items():
@@ -240,12 +254,10 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
             cap, fr = ref.split("#")
             kinds = spec.required.get(f"{cap}.md")
             if kinds is None or fr not in kinds["FR"]:
-                r.fail(f"design.md: {story} lists {cap}.md#{fr}, which no ADDED/MODIFIED delta defines")
+                r.fail(f"{source}: {story} lists {cap}.md#{fr}, which no ADDED/MODIFIED delta defines")
             qualified.add(f"{cap}.md#{fr}")
         spec.stories[story] = qualified
-    spec.lane = sc.design_lane(workspace)
-    if (workspace / "design.md").is_file() and not spec.lane:
-        r.fail("design.md must declare '**Lane**: single' or '**Lane**: sliced'")
+    spec.lane = sc.spec_lane(workspace)
     return spec
 
 
@@ -360,7 +372,7 @@ def check_sliced(r: Report, spec: Spec, test_plan: str, workspace: Path, decisio
             r.fail(f"test-plan.md '## {heading}' has no '### {story}' subsection")
         for story, body in per_story.items():
             if story not in stories:
-                r.fail(f"test-plan.md '### {story}' is not a user story in design.md")
+                r.fail(f"test-plan.md '### {story}' is not a user story in {sc.story_source(workspace).name}")
             rows = table_rows(body)
             claims = {unquote(row[0]): unquote(row[1]) for row in rows if len(row) >= 2}
             for tc in test_cases(r, rows, story, covers):
@@ -443,7 +455,7 @@ def check_tasks_md(r: Report, stories: set[str], workspace: Path,
     for story in sorted(stories - set(order)):
         r.fail(f"tasks.md has no '## {story}:' section")
     for story in sorted(set(order) - stories):
-        r.fail(f"tasks.md section {story} is not a user story in design.md")
+        r.fail(f"tasks.md section {story} is not a user story in {sc.story_source(workspace).name}")
 
     by_story: dict[str, dict[str, bool]] = {}
     tagged: set[str] = set()
@@ -565,16 +577,90 @@ def check_slice_tasks(r: Report, sid: str, listed, md_tasks: dict[str, bool] | N
                        f"but {'checked' if md_tasks[task['id']] else 'unchecked'} in tasks.md")
 
 
+def check_sliced_plan(r: Report, spec: Spec, workspace: Path, decisions: dict[str, str]) -> None:
+    """Sliced lane without feature_list.json: the plan's Slices and Verification Strategy, and tasks.md."""
+    stories = set(spec.stories)
+    if not stories:
+        r.fail("sliced lane needs at least one user story; a feature that does not split has one story (US-1)")
+    owned = set().union(*spec.stories.values()) if spec.stories else set()
+    for cap, kinds in spec.required.items():
+        for fr in sorted(kinds["FR"]):
+            if f"{cap}#{fr}" not in owned:
+                r.fail(f"{cap}: {fr} is not owned by any user story")
+    try:
+        ids = [slp._strip(row["Slice"]) for row in slp.slices(workspace)]
+    except slp.PlanError as exc:
+        r.fail(str(exc))
+        return
+    for story in sorted(stories - set(ids)):
+        r.fail(f"implementation-plan.md '## Slices' has no row for {story}")
+    for story in sorted(set(ids) - stories):
+        r.fail(f"implementation-plan.md '## Slices' lists {story}, which is not a user story in intent.md")
+    for problem in slp.check(workspace, planning=True):
+        r.fail(problem)
+
+    try:
+        coverage = slp.table(slp._plan_part(workspace, "Acceptance Coverage"), slp.COVERAGE_COLUMNS)
+    except slp.PlanError:
+        coverage = []  # reported by slp.check
+    if not coverage:
+        r.fail("implementation-plan.md '## Verification Strategy' needs an '### Acceptance Coverage' table")
+    for cap, kinds in spec.required.items():
+        for kind in ("FR", "AC", "SC"):
+            for req_id in sorted(kinds[kind]):
+                hits = [c for c in coverage if slp._strip(c["Source requirement"]) == req_id
+                        and Path(slp._strip(c["Capability file"])).name == cap]
+                if not hits:
+                    r.fail(f"implementation-plan.md Acceptance Coverage is missing {cap}#{req_id}")
+                    continue
+                if len(hits) > 1:
+                    r.fail(f"implementation-plan.md Acceptance Coverage lists {cap}#{req_id} more than once")
+                handling = slp._strip(hits[0]["Handling"])
+                if handling.startswith("Out of scope"):
+                    if not re.match(r"^Out of scope — \S", handling):
+                        r.fail(f"implementation-plan.md Acceptance Coverage {cap}#{req_id} out-of-scope handling needs a reason")
+                elif handling != "In scope":
+                    r.fail(f"implementation-plan.md Acceptance Coverage {cap}#{req_id} handling must be "
+                           "'In scope' or 'Out of scope — <reason>'")
+    for c in coverage:
+        req_id = slp._strip(c["Source requirement"])
+        if req_id.startswith("AC-") and req_id not in spec.known_acs:
+            r.fail(f"implementation-plan.md Acceptance Coverage cites {req_id}, which no listed capability file or delta defines")
+
+    tasks_path = workspace / "tasks.md"
+    if not tasks_path.is_file():
+        return  # reported by slp.check
+    text = tasks_path.read_text(encoding="utf-8")
+    first_section = re.search(r"^## US-\d+\b", text, re.M)
+    all_ids, tagged = [], set()
+    for m in TASK_ROW.finditer(text):
+        all_ids.append(m.group(2))
+        if not first_section or m.start() < first_section.start():
+            r.fail(f"tasks.md {m.group(2)} is outside every '## US-n — <title>' section")
+        for tag in RULE_TAG.findall(m.group(3)):
+            if decisions.get(tag) != "Required":
+                r.fail(f"tasks.md {m.group(2)} is tagged [{tag}], but Rule Applicability does not mark {tag} Required")
+            tagged.add(tag)
+    for dup in duplicates(all_ids):
+        r.fail(f"tasks.md reuses task ID {dup}")
+    for rule in RULE_IDS:
+        if decisions.get(rule) == "Required" and rule not in STANDING_RULES and rule not in tagged:
+            r.fail(f"tasks.md has no task tagged [{rule}] for Required rule {rule}")
+
+
 def check(workspace: Path, root: Path, pre_approval: bool = False) -> Report:
     r = Report()
     plan_path, test_plan_path = workspace / "implementation-plan.md", workspace / "test-plan.md"
-    for p in (plan_path, test_plan_path):
-        if not p.is_file():
-            r.fail(f"missing {p}")
-    if r.failures:
+    if not plan_path.is_file():
+        r.fail(f"missing {plan_path}")
         return r
     plan = plan_path.read_text(encoding="utf-8")
-    test_plan = test_plan_path.read_text(encoding="utf-8")
+    # Sliced lane planned on or after 2026-12-08: no test-plan.md and no feature_list.json.
+    slice_layout = slp.is_sliced(workspace) and not slp.is_legacy(workspace)
+    if not slice_layout and not test_plan_path.is_file():
+        r.fail(f"missing {test_plan_path}")
+        return r
+    test_plan = "" if slice_layout else test_plan_path.read_text(encoding="utf-8")
 
     m = re.search(r"^\*\*Feature ID\*\*:\s*`?([a-z0-9][a-z0-9-]*)`?\s*$", plan, re.M)
     if not m:
@@ -590,8 +676,18 @@ def check(workspace: Path, root: Path, pre_approval: bool = False) -> Report:
 
     spec = read_requirements(r, plan, feature_id, root, workspace, pre_approval)
     if spec.lane and spec.lane != m.group(1):
-        r.fail(f"design.md **Lane** is {spec.lane}, but implementation-plan.md declares {m.group(1)}")
+        r.fail(f"{sc.story_source(workspace).name} makes the change {spec.lane}, "
+               f"but implementation-plan.md declares {m.group(1)}")
     decisions = check_rules(r, plan)
+    if slice_layout:
+        if m.group(1) != "sliced":
+            r.fail("implementation-plan.md has a '## Slices' table but declares '**Lane**: single'")
+        elif test_plan_path.is_file():
+            r.fail("a sliced plan keeps its verification strategy in implementation-plan.md and its tests "
+                   "in summary.md slice sections; remove test-plan.md")
+        else:
+            check_sliced_plan(r, spec, workspace, decisions)
+        return r
     check_rule_test_mapping(r, test_plan, decisions)
     (check_single if m.group(1) == "single" else check_sliced)(r, spec, test_plan, workspace, decisions)
     return r

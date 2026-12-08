@@ -1,7 +1,8 @@
 # Stage Profile — Sliced-Lane Generator
 
-`record-stage.py` lists these rows once per slice in `feature_list.json` (Scope = slice id), after
-the `harness-planning` rows.
+`record-stage.py` lists these rows once per slice in the `implementation-plan.md` `## Slices` table
+(Scope = slice id), after the `harness-planning` rows. A slice passes when its Update State row is
+complete on every platform.
 
 | Stage | Status | Timestamp | Notes | Role |
 |---|---|---|---|---|
@@ -9,7 +10,7 @@ the `harness-planning` rows.
 | Setup | Pending / N/A | — | Runtime readiness when required. | orchestrator |
 | Verify Baseline | Pending | — | | orchestrator |
 | Implement | Pending | — | Runs before Test. | implementer |
-| Test | Pending | — | Post-implementation GREEN verification. | tester |
+| Test | Pending | — | Writes the slice's `### Tests` in `summary.md`; post-implementation GREEN verification. | tester |
 | Code Quality Fix | Pending | — | | implementer |
 | Update State | Pending | — | | orchestrator |
 | Clean Exit | Pending | — | | orchestrator |

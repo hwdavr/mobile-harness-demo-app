@@ -73,13 +73,13 @@ Platform indexes name the concrete APIs.
 - **Every new feature must have tests**
 - **Platform-bound features** require a capability matrix and a real on-device boundary test per affected platform; fake evidence is supplemental. Missing runtimes/devices/models/locales/permissions/services fail loudly, never PASS.
 - **No dummy production code** — every function/branch/callback implements its requirement; follow rule `IMPL`.
-- **User approval before implementation** — fast: Approved `intent.md` for `behavior`/`screen`, else `Requested by user`; standard: Approved `intent.md` (+ `specs/`); rigorous: approved `implementation-plan.md` + `test-plan.md` (SHA-256 recorded) + `tasks.md` + `feature_list.json`; `sliced-lane-generator` never re-plans. Routine work and repairs need no further approval.
+- **User approval before implementation** — fast: Approved `intent.md` for `behavior`/`screen`, else `Requested by user`; standard: Approved `intent.md` (+ `specs/`); rigorous: approved `implementation-plan.md` (`intent.md`/`specs/` SHA-256 recorded); `tasks.md` is not approved; `sliced-lane-generator` never re-plans. Routine work and repairs need no further approval.
 - **Modes** — `harness-router` alone picks fast, standard, or rigorous (if unsure, the higher); raise it on new triggers, never lower it to dodge a check. Required independent review is never replaced by self-review.
 - **UI appearance is approved by conformance review, never a screenshot golden** — Pen-frame captures, structure checks, registered components, user approval.
 - **Pass every stage gate before advancing**, on every affected platform; a gate an app does not provide is recorded **missing (not run)**, never PASS.
 - **Invoke every stage skill through the available skill mechanism** (the Skill tool when exposed); otherwise read the full `SKILL.md`, follow it, and record the missing interface in stage evidence.
-- **Every change contract has all ten Rule Applicability rows** (`harness/templates/rule-applicability-template.md`): `Required`, `Not applicable — <reason>`, or `Exception — approved by <user/date>`. Fast and standard keep them in `intent.md`. Rigorous: The approved `implementation-plan.md` is canonical; `test-plan.md` links it. Reviews reconcile all ten.
-- **Approval evidence lives on disk**, never memory: approved `intent.md`, `design.md`, and `specs/` deltas in the dated `.scratch/` workspace.
+- **Every change contract has all ten Rule Applicability rows** (`harness/templates/rule-applicability-template.md`): `Required`, `Not applicable — <reason>`, or `Exception — approved by <user/date>`. Fast and standard keep them in `intent.md`. Rigorous: The approved `implementation-plan.md` is canonical. Reviews reconcile all ten.
+- **Approval evidence lives on disk**, never memory: approved `intent.md` and `specs/` deltas in the dated `.scratch/` workspace.
 - **Validate lifecycle state** — run `bash harness/scripts/check-feature-lifecycle.sh` before selecting tracked work and after each tracker transition.
 - **Completion requires executed evidence** — in `intent.md` `## Result` (fast, standard) or `summary.md` per stage (rigorous); do not duplicate matrices or acceptance criteria.
 - **Fix root causes; no suppressions** without explicit user approval of a documented false positive.

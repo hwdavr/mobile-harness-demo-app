@@ -3,13 +3,16 @@
 **Feature ID**: `<feature-id>`
 **Workspace**: `.scratch/<YYYY-MM-DD>-<feature-id>/`
 
-Use this template in the **Implementation Plan** stage, beside `implementation-plan.md` (the bug
-sections are written earlier, in bug-context and reproduction). It owns everything about tests;
-`implementation-plan.md` owns how the code changes.
+Use this template for a single-change plan (bug fix, API contract update) in the **Implementation
+Plan** stage, beside `implementation-plan.md` (the bug sections are written earlier, in bug-context
+and reproduction). It owns everything about tests; `implementation-plan.md` owns how the code
+changes. A feature (sliced lane) has no `test-plan.md`: its plan owns the Verification Strategy and
+each slice writes its tests in its `summary.md` section
+([`summary-template.md`](summary-template.md)).
 
 The test plan contains planned cases, preconditions, numbered steps, and expected outcomes only.
 Record actual execution status, observations, evidence links, and cleanup results in
-`summary.md` (sliced lane: its `## Slice <FEATURE_ID>` section); keep verbose artifacts in the run
+`summary.md`; keep verbose artifacts in the run
 directory. Do not add execution records, result tables, or actual evidence to this plan — except
 the RED reproduction result, which is the bug-reproduction stage's planned evidence.
 
@@ -19,7 +22,6 @@ omit them. Headings are gate-checked; copy them verbatim from
 
 | Trigger | Fragment |
 |---|---|
-| Sliced lane — every feature (replaces the flat `## Acceptance Test Cases`) | [`sliced.md`](test-plan-fragments/sliced.md) |
 | Bug-fixing lane (Reproduction Test; QA handoff) | [`bug.md`](test-plan-fragments/bug.md) |
 | `NAV` row is `Required` (single-change plan) | [`nav-journey.md`](test-plan-fragments/nav-journey.md) |
 | `UI_contract.md` declares IME State Coverage | [`ime.md`](test-plan-fragments/ime.md) |
@@ -42,8 +44,8 @@ trigger appears.
 
 For a shared Android and iOS single-change plan, add sections named
 `Acceptance Test Cases — android` and `Acceptance Test Cases — ios` with the same
-table columns and matching test IDs. Store their execution evidence in
-`acceptance-evidence-android.json` and `acceptance-evidence-ios.json` respectively.
+table columns and matching test IDs. Their execution evidence goes in `summary.md`
+`## Test Evidence — android` and `## Test Evidence — ios` (see the summary template).
 
 Every ADDED or MODIFIED `AC-###` scenario in the approved `specs/` deltas has exactly one primary automated test case. A
 secondary test is allowed only for a distinct layer. A fallback, error, boundary, or compatibility

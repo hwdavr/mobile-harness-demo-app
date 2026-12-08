@@ -556,8 +556,8 @@ def session_start(_event: dict) -> int:
     lines.append("Lifecycle tracker: " + ("valid" if code == 0 else f"INVALID — {out}"))
     for row in tracker_rows():
         ws = ROOT / row["workspace"]
-        present = [n for n in ("intent.md", "design.md", "specs", "implementation-plan.md", "test-plan.md",
-                               "tasks.md", "feature_list.json", "summary.md") if (ws / n).exists()]
+        present = [n for n in ("intent.md", "design.md", "specs", "UI_contract.md", "implementation-plan.md",
+                               "test-plan.md", "tasks.md", "feature_list.json", "summary.md") if (ws / n).exists()]
         line = f"- {row['id']} [{row['status']}] {row['workspace']} · has: {', '.join(present) or 'nothing'}"
         plan_status = status_of(ws / "implementation-plan.md")
         if plan_status:

@@ -26,10 +26,10 @@ summary stable and update only design artifacts.
 
 ## Context Provenance
 
-- Change artifacts: `intent.md`, `design.md`, `specs/<capability>.md` (approved SHA-256 values in `implementation-plan.md`)
+- Change artifacts: `intent.md`, `specs/<capability>.md` (approved SHA-256 values in `implementation-plan.md`)
 - Rule Applicability: `implementation-plan.md#rule-applicability`
-- Slices: `feature_list.json` (sliced lane; each slice has a `## Slice <ID>` section), or `N/A — single-change plan (bug fix, API update)`
-- Source hashes at stage start: `<implementation-plan.md hash>`; `<test-plan.md hash>`
+- Slices: `implementation-plan.md#slices` (sliced lane; each slice has a `## Slice <ID>` section), or `N/A — single-change plan (bug fix, API update)`
+- Source hashes at stage start: `<implementation-plan.md hash>`; `<tasks.md hash>` (single-change plan: `<test-plan.md hash>`)
 - Rule decisions: unchanged unless an approved canonical update is linked.
 
 Do not copy Rule Applicability, acceptance criteria, user-story scope, or feature metadata here.
@@ -71,9 +71,20 @@ verbose command output in its referenced log/report.
 Static-quality evidence must include `bash harness/scripts/check-full-source-rules.sh` against the
 complete repository source tree.
 
+## Test Evidence
+
+Single-change plan (bug fix, API update) only; a slice uses its own `### Test Evidence`. One row per
+`test-plan.md` acceptance test, written when it runs. For a shared Android and iOS plan, use
+`## Test Evidence — android` and `## Test Evidence — ios`. The Result report is the JUnit XML path or
+`.xcresult` bundle relative to the app root; `check-acceptance-test-traceability.sh --evaluate` reads it.
+
+| Test ID | Executed command | Exit status | Test count | Result report |
+|---|---|---|---|---|
+| TC-01 | `<command as run>` | 0 | 1 | `app/build/test-results/<task>/TEST-<Class>.xml` |
+
 ## Ephemeral Test Execution Results
 
-When the test plan includes ephemeral cases, record actual runs here using the same QA IDs.
+When a single-change `test-plan.md` includes ephemeral cases, record actual runs here using the same QA IDs.
 Keep the test plan's overview table, preconditions, numbered steps, and expected outcomes free
 of execution records and collected evidence. Include unsuccessful attempts and cleanup results.
 Use `Not run` here until execution; missing runtime/hooks/receipts cannot PASS.
@@ -87,9 +98,86 @@ under `.qa-artifacts/<run-id>/`. Omit this section when no ephemeral cases are p
 
 ## Slice <ID>
 
-Sliced lane only: one section per slice, created by `feature-orient`. Record the slice's Context
-Provenance (source hashes at slice start), key decisions, stage evidence (`### <Stage>` entries as
-above), and open items here. Its stage rows live in the Stage Progress table with Scope `<ID>`.
+Sliced lane only. `feature-orient` creates one section per slice. Stage rows for the slice appear
+in the Stage Progress table with Scope `<ID>`. The section records:
+
+- Context Provenance: the source hashes when the slice started.
+- Key decisions.
+- `### <Stage>` evidence entries, in the same form as above.
+- Open items.
+
+The Test stage writes the tables below once the code exists. They are not approved and can change
+without re-planning, but they must cover every In scope `AC-###` that the plan's Acceptance
+Coverage gives this slice, at the layer it names. Gates read these tables through
+`harness/scripts/lib/slice_plan.py`, so keep the headings and columns exactly as shown.
+
+If a plan covers both Android and iOS, write one table per platform: add `— android` or `— ios` to
+each heading (`### Tests — android`). Both platforms use the same test IDs and the same covered
+criteria. Paths and commands are platform specific; the examples below are Android.
+
+### Tests
+
+Each In scope `AC-###` has exactly one primary test, named `TC-<ID>-NN`. Add a secondary test only
+when it runs at a different layer.
+
+| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | Setup and action | Required assertions | Exact command |
+|---|---|---|---|---|---|---|---|
+| TC-US-1-01 | AC-### | JVM integration / Instrumented UI | `app/src/.../<Class>Test.kt#<method>` | `N/A — no API` | Given <fixture>, when <event> | Assert <…> | `./gradlew <task> --tests "<…>"` |
+
+### Production Journey *(when the plan's Slices row says Journey required = Yes)*
+
+| Journey acceptance test ID | Production entry point | Test file and method | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|---|
+| TC-US-1-01 | `AppNavigationHost` | `app/src/androidTest/.../<Class>Test.kt#<method>` | <real gestures> | <boundary> | <visible result> |
+
+### UI State Verification *(the visual-verification slice only)*
+
+Add one row for every Plan stage ID in `UI_contract.md`.
+
+| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
+|---|---|---|---|
+| UI-01 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
+
+### Test Evidence
+
+Add one row for each executed test command. The exit status comes from the run itself, and
+`Pending`, `Skipped`, and `Unavailable` never pass.
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-1-01 | `<command as run>` | 0 | <N tests passed> |
+
+### Completion Checks
+
+Written at Clean Exit. Cite fresh evidence from earlier stages; re-run a gate only when a later
+change invalidated it.
+
+- Core checks:
+  - Build passes for every affected module.
+  - Lint and static analysis pass (`ktlintCheck`, `detekt`, Android Lint; `swiftlint`).
+  - `check-full-source-rules.sh` passes on the complete tree.
+  - Tests ran with non-zero counts, and coverage meets its threshold.
+  - The change adds no suppression, placeholder, dummy, or secret.
+  - The diff stays within the approved scope.
+  - No stale or orphan artifact remains.
+- Conditional checks: one row per trigger. The trigger fires from Rule Applicability or from the
+  diff; a diff trigger overrides an unsupported N/A.
+
+| Trigger | Result | Evidence or `N/A — <reason>` |
+|---|---|---|
+| API (OpenAPI DTOs, shared JSON scenarios) | PASS / FAIL / N/A | |
+| ROOM (migration, restart persistence) | | |
+| NAV (production-entry journey; `check-journey-registry.sh --run-all`) | | |
+| UI (design system, semantics/test tags, conformance review) | | |
+| PLATFORM (capability matrix; real boundary tests on the declared runtime) | | |
+| OBS (rule `OBS` log policy; no PII or secrets) | | |
+| RESET (scoped, idempotent, no unrelated data loss) | | |
+| ADR (decision, pitfall, or change record written) | | |
+
+### IME Production Boundary *(when `UI_contract.md` declares IME State Coverage)*
+
+Copy the table from [`test-plan-fragments/ime.md`](test-plan-fragments/ime.md) and fill it in for
+this slice's inputs.
 
 ## Fix Pass
 

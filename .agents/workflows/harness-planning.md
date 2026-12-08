@@ -38,7 +38,7 @@ Every feature is a sliced-lane package: one slice per user story, one or more st
 | | One story (one slice) | Two or more stories |
 |---|---|---|
 | Approvals | One: block + design + plans, after Stage 3 | Block; design (UI); plans + slices |
-| Artifacts | `implementation-plan.md`, `test-plan.md`, `tasks.md`, `feature_list.json`, `summary.md` with a `## Slice <ID>` section per slice (+ `UI_contract.md`) | same |
+| Artifacts | `implementation-plan.md` (Slices, Verification Strategy), `tasks.md`, `summary.md` with a `## Slice <ID>` section per slice holding its tests and evidence (+ `UI_contract.md`) | same |
 | Execution | [`sliced-lane-generator`](sliced-lane-generator.md) / `harness-evaluation` / `harness-fix` | same |
 
 `summary.md`'s Stage Progress table is generated from receipts by `harness/scripts/record-stage.py`
@@ -50,7 +50,7 @@ a stage with no UI scope records `--na`. Execution stages follow the selected ge
 
 ### Stage 1 — Specify & Clarify
 
-**INVOKE** `feature-specification`. It writes `intent.md`, `design.md`, and one
+**INVOKE** `feature-specification`. It writes `intent.md` (including the user stories) and one
 `specs/<capability>.md` delta per affected capability in the workspace, resolves every `[NEEDS CLARIFICATION]`, decides the lane, and creates
 the workspace, `summary.md`, and the tracker row.
 
@@ -59,7 +59,7 @@ Two or more stories: ⛔ STOP for specification approval. One story: continue; a
 
 ### Stage 2 — UX Design *(UI scope; otherwise record N/A)*
 
-**INVOKE** `ux-design`. Input: the `design.md` Screen States and navigation, supplied visual inputs, and
+**INVOKE** `ux-design`. Input: the `intent.md` UI scope, stories, and navigation, supplied visual inputs, and
 `docs/product/design_system.md` with its Component Registry.
 
 1. Write `$FEATURE_DIR/UI_contract.md` (every state, viewport = design frame size, controls, fixtures,
@@ -76,8 +76,8 @@ to Stage 1.
 
 ### Stage 3 — Implementation Plan & Analyze ⛔ STOP FOR APPROVAL
 
-**INVOKE** `implementation-plan`. It writes `implementation-plan.md`, `test-plan.md`, `tasks.md`,
-and `feature_list.json`, runs the `analyze` gate, presents the
+**INVOKE** `implementation-plan`. It writes `implementation-plan.md` (Slices, Verification Strategy,
+platform contract) and `tasks.md`, runs the `analyze` gate, presents the
 package, and on approval records the artifact SHA-256 values, sets Status, moves the tracker, and runs:
 
 ```bash

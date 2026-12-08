@@ -47,7 +47,6 @@ create_fixture() {
   printf '%s\n' '# Capability' '' '## Requirements' '' 'None yet.' > "$fixture/docs/product/requirements/fixture.md"
   mkdir -p "$ws/specs"
   printf '%s\n' '# fixture — Stage gate fixture' '' '**Status**: Approved — user, 2026-11-09' > "$ws/intent.md"
-  printf '%s\n' '# fixture — Design' '' '**Lane**: single' > "$ws/design.md"
   printf '%s\n' '## ADDED Requirements' '' '### Requirement: FR-001 Fixture behavior' \
     'The app SHALL validate the stage.' '' '#### Scenario: AC-001 Gate runs' \
     '- **WHEN** the gate runs' '- **THEN** it validates the stage' > "$ws/specs/fixture.md"

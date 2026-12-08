@@ -13,7 +13,7 @@ an `AC-###` under Acceptance Criteria; every `AC-###` of the `specs/` deltas und
 question once Approved; and `**Design source**:` when `SUI` is `Required`. With `--complete`: Archived by
 `archive-change.py`, `## Result` with gate commands, `Review:` and `Self-check: pass`, the review file
 of an override, and an approved `ui_verification.json` when `SUI` is `Required`; and, when `tasks.md` exists, every task
-checked with its commit ([`standard-tasks-template.md`](standard-tasks-template.md)).
+checked with its commit ([`tasks-template.md`](tasks-template.md)).
 
 ---
 

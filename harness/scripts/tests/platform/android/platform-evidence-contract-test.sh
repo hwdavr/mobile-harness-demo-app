@@ -213,4 +213,88 @@ mv "$two_owners/feature_list.json.tmp" "$two_owners/feature_list.json"
 expect_failure "TC-US-2-REAL has no successful direct-runner evidence" bash "$VALIDATOR" "$two_owners" --evaluate
 expect_failure "TC-US-2-REAL has no successful direct-runner evidence" bash "$VALIDATOR" "$two_owners" --evaluate --slice US-2
 
+# Workspaces planned on or after 2026-12-08: the platform contract and capability matrix live in
+# implementation-plan.md; the slice's tests and evidence live in its summary.md section.
+write_slice_layout() {
+  local feature_dir="$1" status="$2"
+  mkdir -p "$feature_dir/$(dirname "app/src/androidTest/java/example/PlatformTest.kt")"
+  printf '%s\n' 'class PlatformTest { val recognizer = SpeechRecognizer.createSpeechRecognizer(context) }' > "$feature_dir/app/src/androidTest/java/example/PlatformTest.kt"
+  cat > "$feature_dir/implementation-plan.md" <<MD
+# Implementation Plan
+
+## Slices
+
+| Slice | Title | Priority | Depends on | Independent test | Affects UI | Visual verification | Journey required | Journey reason |
+|---|---|---|---|---|---|---|---|---|
+| US-1 | Platform behavior | 1 | none | Real recognizer result | No | No | No | Same screen |
+
+## Platform Capability & Environment Contract
+
+- **Platform-bound**: Yes — speech recognizer
+- **Real boundary tests**: TC-US-1-01
+- **Real boundary test files**: android: app/src/androidTest/java/example/PlatformTest.kt
+- **Real boundary signal**: SpeechRecognizer
+
+### Platform Capability Matrix
+
+- Platform: fixture; boundary: speech recognizer
+- Minimum API: 24; Target API: 34
+
+#### Runtime Matrix
+
+| Runtime/API | Capability under test | Required behavior | Test ID | Status |
+|---|---|---|---|---|
+| API 24 | recognizer | fallback | TC-US-1-01 | $status |
+
+#### Unsupported Environment Policy
+
+- Policy: \`fail_loudly\`. A missing device gives a non-zero result and marks the slice \`Blocked\`.
+MD
+  printf '%s\n' '# Tasks' '' '## US-1 — Platform behavior' '' '- [ ] T001 Recognizer result reaches the note' > "$feature_dir/tasks.md"
+  cat > "$feature_dir/summary.md" <<MD
+# Summary
+
+## Slice US-1
+
+### Tests
+
+| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | Setup and action | Required assertions | Exact command |
+|---|---|---|---|---|---|---|---|
+| TC-US-1-01 | AC-001 | Instrumented UI | \`app/src/androidTest/java/example/PlatformTest.kt#realBoundary\` | N/A — no API | fixture | real result | \`ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class example.PlatformTest#realBoundary\` |
+
+### Test Evidence
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-1-01 | \`ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class example.PlatformTest#realBoundary\` | 0 | 1 test passed |
+MD
+}
+slice_layout="$fixture_root/slice-layout"
+write_slice_layout "$slice_layout" "Verified"
+bash "$VALIDATOR" "$slice_layout" --planning | grep -Fq "planned real-boundary test contract are present"
+(cd "$slice_layout" && bash "$VALIDATOR" . --evaluate --slice US-1) | grep -Fq "real platform boundary evidence are present"
+(cd "$slice_layout" && bash "$VALIDATOR" . --evaluate) | grep -Fq "real platform boundary evidence are present"
+write_slice_layout "$slice_layout" "Pending"
+expect_failure "pending/unavailable/blocked/skipped runtime evidence" bash "$VALIDATOR" "$slice_layout" --evaluate
+write_slice_layout "$slice_layout" "Verified"
+python3 - "$slice_layout/summary.md" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+open(p, "w").write(re.sub(r"(?ms)^### Test Evidence\n.*", "", s))
+PY
+expect_failure "TC-US-1-01 has no successful direct-runner evidence" bash "$VALIDATOR" "$slice_layout" --evaluate
+write_slice_layout "$slice_layout" "Verified"
+python3 - "$slice_layout/implementation-plan.md" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+open(p, "w").write(re.sub(r"(?ms)^### Platform Capability Matrix\n.*", "", s))
+PY
+expect_failure "needs '### Platform Capability Matrix'" bash "$VALIDATOR" "$slice_layout" --planning
+python3 - "$slice_layout/implementation-plan.md" <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+open(p, "w").write(re.sub(r"(?ms)^- \*\*Platform-bound\*\*:.*", "- **Platform-bound**: No — local text editing only\n", s))
+PY
+bash "$VALIDATOR" "$slice_layout" --planning | grep -Fq "explicitly not required: local text editing only"
+
 echo "PASS: platform evidence validator accepts reason-only non-platform features, defers non-owning slices, scopes owning slices to their own boundary tests, and rejects missing matrices, unavailable runtimes, fake-only tests, and boundary owners without evidence."

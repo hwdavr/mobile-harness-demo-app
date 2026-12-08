@@ -28,8 +28,10 @@ usage() {
 case "$FEATURE_DIR_INPUT" in
   /*)
     FEATURE_DIR="$FEATURE_DIR_INPUT"
+    # Callers may pass a symlink-resolved path (check-stage-artifacts.sh uses `pwd -P`).
+    PROJECT_ROOT_REAL="$(cd "$PROJECT_ROOT" 2>/dev/null && pwd -P || printf '%s' "$PROJECT_ROOT")"
     case "$FEATURE_DIR" in
-      "$PROJECT_ROOT"/.scratch/*) ;;
+      "$PROJECT_ROOT"/.scratch/*|"$PROJECT_ROOT_REAL"/.scratch/*) ;;
       *) fail "feature directory must stay under .scratch/" ;;
     esac
     ;;
@@ -47,9 +49,14 @@ case "$FEATURE_DIR" in
   *..*) fail "feature directory path must not contain '..'" ;;
 esac
 
-FEATURE_JSON="$FEATURE_DIR/feature_list.json"
-CONTRACT="$FEATURE_DIR/test-plan.md"
+# Legacy workspaces keep feature_list.json + test-plan.md; others plan the journey decision in the
+# implementation-plan.md Slices table and write the journey test in the slice's summary section.
+sliced_plan_views "$FEATURE_DIR" --tested-only || exit 1
 [ -f "$FEATURE_JSON" ] || fail "missing $FEATURE_JSON"
+if [ "$SLICED_PLAN_LEGACY" -eq 0 ] && [ "$(jq '.features | length' "$FEATURE_JSON")" -eq 0 ]; then
+  echo "PASS: no slice tests are written yet; each slice's journey test is checked once its Tests table exists."
+  exit 0
+fi
 [ -f "$CONTRACT" ] || fail "missing $CONTRACT"
 journey_section=$(sliced_plan_section "$CONTRACT" "Production Journey Planning Contract") || exit 1
 acceptance_section=$(sliced_plan_section "$CONTRACT" "Acceptance Test Cases") || exit 1

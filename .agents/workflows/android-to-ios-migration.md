@@ -25,8 +25,8 @@ scripts such as `archive-change.py` also run from the repo root. `$FEATURE_DIR` 
 - **Parity tests prove the port.** Migration is not TDD: implement first, then encode Android-parity behavior
   as tests that must pass against the finished iOS code.
 - **Common artifacts.** One dated workspace in the common harness, `.scratch/<YYYY-MM-DD>-<feature-id>/`,
-  with the common `intent.md`, `design.md`, `specs/` deltas, `implementation-plan.md`, `test-plan.md`
-  (+ `tasks.md`, `feature_list.json` in the sliced lane), plus the migration's `android_logic_map.md`.
+  with the common `intent.md`, `specs/` deltas, `implementation-plan.md` (Slices, Verification Strategy),
+  and `tasks.md`, plus the migration's `android_logic_map.md`; each slice writes its tests in `summary.md`.
 - **Clarify before specifying.** Ask every material open question before writing the spec.
 - **Every stage gate must pass before advancing**; gates run from this app's root on the absolute workspace path.
 
@@ -52,8 +52,8 @@ behavior; `deferred` describes action behavior and never authorizes removing a v
 
 **Reusing Android planning.** Find the Android feature's workspace through its tracker row, or, once
 delivered, `docs/product/requirements/<capability>.md` and its `docs/changes/` entry. The iOS port still gets
-its own dated workspace, because the gates read one `implementation-plan.md` and `test-plan.md` per workspace.
-Copy the approved Android `intent.md`, `design.md`, and `specs/` into it, and record each source path and
+its own dated workspace, because the gates read one `implementation-plan.md` and `summary.md` per workspace.
+Copy the approved Android `intent.md` and `specs/` into it, and record each source path and
 SHA-256 under `## Reused Android Planning` in `android_logic_map.md`. Never edit the Android workspace.
 
 Gate: `bash harness/scripts/check-stage-artifacts.sh --platform ios android-to-ios-migration android-analysis "$FEATURE_DIR"`.
@@ -61,19 +61,19 @@ Gate: `bash harness/scripts/check-stage-artifacts.sh --platform ios android-to-i
 ### Stage 2 — Specify ⛔ STOP
 Ask the user every material open question (scope, repository wiring, fixture policy, navigation handoff,
 data-layer gaps from Stage 1). Then run the common `harness-planning` Specify stage: `intent.md`, `specs/`
-deltas with FR/AC IDs and Android-parity edge cases, and `design.md` only when visible UI changes (plus the
+deltas with FR/AC IDs and Android-parity edge cases, and `**UI scope**: Yes` only when visible UI changes (plus the
 UX design and UI-contract stages for UI scope).
 
 With reused Android planning, Specify only adds iOS parity edge cases and platform adaptations as `specs/`
-deltas (and iOS notes in `design.md` when visible UI differs), and asks only the questions Stage 1 left open.
+deltas (and iOS notes in `intent.md` when visible UI differs), and asks only the questions Stage 1 left open.
 The user still approves the spec once for iOS; record that approval in `intent.md`.
 
 Gate: `check-stage-artifacts.sh --platform ios harness-planning specify "$FEATURE_DIR"` (and `ui-contract` / `ux-design` for UI).
 **STOP — obtain explicit scope approval.**
 
 ### Stage 3 — Plan & Analyze ⛔ STOP
-Run the common `harness-planning` plan stage: `implementation-plan.md` (all ten Rule Applicability rows),
-`test-plan.md`, and for the sliced lane `tasks.md` + `feature_list.json`. The plan maps every parity decision
+Run the common `harness-planning` plan stage: `implementation-plan.md` (all ten Rule Applicability rows,
+Slices, Verification Strategy) and `tasks.md`. The plan maps every parity decision
 in `android_logic_map.md` to files and change types, fixes the Stage 1 data-layer gaps explicitly, defines the
 iOS API the parity tests target. A `delete` of a source-rendered component must
 cite the approved rationale. Always write new iOS plan files, never copies of Android's; decide all ten Rule

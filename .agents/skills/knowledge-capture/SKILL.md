@@ -38,9 +38,8 @@ Do NOT record:
 
 ## Load
 All in the dated workspace `$FEATURE_DIR=.scratch/<YYYY-MM-DD>-<feature-id>/`:
-- `code_review.md` / `code_review_{feature_id}.md` (Code Review stage output)
-- `test_review.md` / `test_review_{feature_id}.md` (Test Review stage output)
-- `summary.md` and any slice summaries (full change history)
+- `review.md` (Code Review and Test Review parts; legacy: `code_review*.md` / `test_review*.md`)
+- `summary.md` (full change history, including every `## Slice` section)
 
 ---
 
@@ -85,9 +84,9 @@ Fix a failure by recording the missing stage (or `--na`/`--blocked` with a reaso
 ```
 
 ### 6. Mark the slice complete (sliced lane)
-In the sliced lane, set the completed slice's `status` in `$FEATURE_DIR/feature_list.json` (with its
-evidence) and tick its tasks in `tasks.md`; the tracker row moves to `Complete` only when every slice
-passes.
+In the sliced lane, tick the slice's tasks in `tasks.md` with their commit hashes and record its
+evidence in its `summary.md` section; its status is derived from the Update State receipt, never
+edited. The tracker row moves to `Complete` only when every slice passes.
 
 ---
 
@@ -99,7 +98,7 @@ Zero or more of (zero is a valid and common outcome):
 - `docs/knowledge/pitfalls/<slug>.md`
 - Updated `.agents/rules/<rule-file>.md`
 - Finalized `$FEATURE_DIR/summary.md`
-- Updated `feature_list.json` and `tasks.md` (sliced lane)
+- Updated `tasks.md` (sliced lane)
 
 ---
 
@@ -112,6 +111,6 @@ Zero or more of (zero is a valid and common outcome):
 - [ ] Any qualifying pitfall is recorded, or explicitly marked N/A
 - [ ] Any qualifying rule update is applied, or explicitly marked N/A
 - [ ] `record-stage.py "$FEATURE_DIR" --check --require-complete` exits 0
-- [ ] Sliced lane: the slice is `passing` in `feature_list.json` and its tasks are ticked
+- [ ] Sliced lane: the slice is `passing` (`slice_plan.py status`) and its tasks are ticked
 
 **APPROVED →** Change is complete. Notify the user that the workflow pipeline is done.

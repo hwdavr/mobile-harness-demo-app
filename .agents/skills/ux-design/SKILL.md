@@ -8,14 +8,14 @@ description: Define UI_contract states, reuse applicable registered common compo
 ## Purpose and entry
 
 Run the separate UX stage after Specify & Clarify and before the implementation plan. Use the
-`design.md` Screen States and navigation, supplied visual inputs, and the design system with its
+`intent.md` UI scope, user stories, and navigation, the `specs/` scenarios, supplied visual inputs, and the design system with its
 Component Registry. UI_contract.md owns the UI
 state inventory and behavior-to-reference mapping; the design-tool source file owns the actual visual design.
-Do not write visual design into `design.md`; it lists the states only.
+Do not write visual design or states into `intent.md`; it only declares the UI scope.
 
 ## Artifact ownership
 
-Do not create, version, or edit `intent.md`, `design.md`, the `specs/` deltas, or the summary during visual iteration.
+Do not create, version, or edit `intent.md`, the `specs/` deltas, or the summary during visual iteration.
 UX owns `UI_contract.md`, design-tool candidates, and review exports in `$FEATURE_DIR`.
 
 Spacing, hierarchy, color, typography, icons, and copy preserving approved meaning stay within UX.
@@ -25,7 +25,7 @@ evidence at stage completion, approval, or blockers. Design approval does not au
 
 ## Load
 
-- `design.md` (Screen States, navigation) and supplied visual inputs
+- `intent.md` (UI scope, stories, navigation), the `specs/` scenarios, and supplied visual inputs
 - `docs/product/design_system.md`, including its Component Registry
 - `harness/templates/UI_contract-template.md`
 - `harness/templates/visual-target-template.json` only when generating mockups with `visual-target-prompt.sh`
@@ -100,6 +100,8 @@ and exported PNG after rendering and inspecting it. A control-only crop cannot r
 screen reference. The design source (`.pen` or `.fig`) contains the actual visual design; the PNG is its review export.
 
 Capture complete export logs. For pen.dev, run `bash harness/scripts/check-pen-export-log.sh <log>`; for OpenPencil, keep the export output.
+Keep only the final export log per state, at a fixed path that each re-export overwrites; earlier
+iterations' logs and candidate exports are not kept.
 Font/asset failures and missing glyphs fail the reference gate. Inspect alignment, clipping,
 typography, icon identity, contrast, and required controls.
 
@@ -115,7 +117,8 @@ checks every reused component against the Component Registry.
 
 Sliced lane: present the contract and verified design exports for explicit design approval. Single
 lane: continue to the implementation plan; the design is approved with the plans in one review. Visual feedback
-updates the design and affected contract references within this stage. After approval, follow
+updates the design and affected contract references within this stage. On approval, set `UI_contract.md` `**Reference status**: Approved — <user>, <YYYY-MM-DD>`; that
+line is the approval record, so write no separate approval file. Then follow
 the design-tool adapter's finalization contract and retain approved review images. Record stage evidence
 once, then return to planning when implementation is requested.
 

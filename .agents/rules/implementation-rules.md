@@ -92,7 +92,7 @@ onSaveClick = { await viewModel.onSave() }
 
 ### 1.5 No "compiles but doesn't implement" code
 
-Any function, class, branch, or path that satisfies the type system and builds cleanly but does not perform the actual behavior defined in the approved `specs/` deltas, `implementation-plan.md`, `test-plan.md`, `tasks.md`, or `feature_list.json` requirement it claims to fulfill is a violation.
+Any function, class, branch, or path that satisfies the type system and builds cleanly but does not perform the actual behavior defined in the approved `specs/` deltas, `implementation-plan.md`, `tasks.md`, or planned test (slice `### Tests` in `summary.md`, or `test-plan.md`) requirement it claims to fulfill is a violation.
 
 This includes:
 - Branches that return early with a placeholder value before the real logic runs.

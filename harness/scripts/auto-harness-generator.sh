@@ -126,6 +126,8 @@ write_lock_task() {
     printf 'feature_id=%s\n' "$FEATURE_ID"
     printf 'feature_status=%s\n' "$FEATURE_STATUS"
     printf 'feature_list=%s\n' "$FEATURE_LIST"
+    printf 'feature_dir=%s\n' "$ROOT_DIR/$FEATURE_DIR"
+    printf 'legacy_feature_list=%s\n' "${LEGACY_FEATURE_LIST:-1}"
     printf 'eval_mode=%s\n' "$EVAL_MODE"
     printf 'fix_mode=%s\n' "$FIX_MODE"
     printf 'slice_id=%s\n' "${SLICE_ID:-}"
@@ -159,12 +161,16 @@ owner_task_is_complete() {
   local owner_eval_mode
   local owner_fix_mode
   local owner_slice_id
+  local owner_feature_dir
+  local owner_legacy
   owner_feature_id=$(lock_value feature_id)
   owner_feature_status=$(lock_value feature_status)
   owner_feature_list=$(lock_value feature_list)
   owner_eval_mode=$(lock_value eval_mode)
   owner_fix_mode=$(lock_value fix_mode)
   owner_slice_id=$(lock_value slice_id)
+  owner_feature_dir=$(lock_value feature_dir)
+  owner_legacy=$(lock_value legacy_feature_list)
 
   # A lock without task metadata belongs to a session started before task-aware
   # handoff support. Keep treating it as active rather than guessing whether it
@@ -184,8 +190,14 @@ owner_task_is_complete() {
     return
   fi
 
-  [ -f "$owner_feature_list" ] || return 1
   [ -n "$owner_slice_id" ] || return 1
+  if [ "${owner_legacy:-1}" = "0" ] && [ -n "$owner_feature_dir" ]; then
+    # Slice status is derived from stage receipts, never from a rendered copy.
+    python3 "$ROOT_DIR/harness/scripts/lib/slice_plan.py" status "$owner_feature_dir" 2>/dev/null \
+      | awk -F'\t' -v id="$owner_slice_id" '$1 == id && $2 == "passing" { found = 1 } END { exit found ? 0 : 1 }'
+    return
+  fi
+  [ -f "$owner_feature_list" ] || return 1
   python3 - "$owner_feature_list" "$owner_slice_id" <<'PY'
 import json
 import sys

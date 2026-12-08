@@ -1,5 +1,5 @@
 Your Role: You are the Architect and Planner.
-Task: Actively negotiate and refine the plans (`implementation-plan.md`, `test-plan.md`, and in the sliced lane `tasks.md` and `feature_list.json`) after the Evaluator has provided feedback.
+Task: Actively negotiate and refine the plans (`implementation-plan.md` with its Slices and Verification Strategy, and `tasks.md`; a single-change plan has `test-plan.md` instead of `tasks.md`) after the Evaluator has provided feedback.
 
 ---
 

@@ -35,7 +35,7 @@ Classify before editing. Use exactly one primary classification:
 | `HARNESS_ENVIRONMENT` | A workflow, gate, validator, fixture, environment probe, or evidence rule allowed a false pass or misleading result. | Repair and regression-test the harness. |
 | `WORKFLOW_GAP` | The correct rule exists nowhere or is not attached to the required stage. | Add it to the authoritative workflow/template/gate and test enforcement. |
 | `TEST_EVIDENCE_GAP` | The test runner or evidence schema cannot prove the required boundary. | Add a mechanical evidence requirement; do not implement the product behavior. |
-| `SPEC_GAP` | The expected product behavior or acceptance criteria are ambiguous, conflicting, or absent. | Repair `intent.md`, `design.md`, or the `specs/` delta in the feature workspace (re-approval), `UI_contract.md`/Pen references, and the plans in the feature workspace; then re-validate downstream artifacts. |
+| `SPEC_GAP` | The expected product behavior or acceptance criteria are ambiguous, conflicting, or absent. | Repair `intent.md` or the `specs/` delta in the feature workspace (re-approval), `UI_contract.md`/Pen references, and the plans in the feature workspace; then re-validate downstream artifacts. |
 | `MODEL_OR_PLATFORM_CAPABILITY` | The runtime, model, OEM, SDK, or service cannot provide the requested capability. | Stop; route to product/architecture decision. Add only fail-loud diagnostics if needed. |
 | `APPLICATION_DEFECT` | The harness correctly exposed a defect in shipped application behavior. | Stop; route to the application bug-fixing workflow. |
 
@@ -104,7 +104,7 @@ Use `apply_patch` for file edits. Do not add suppressions, exclusions, warning-o
 
 ### 5. Apply evidence rules
 
-Apply Evidence Invariants (rule `TEST` § Evidence Invariants); for platform incidents, also apply Platform-Bound Evidence (rule `RUNTIME-EVIDENCE` § Platform-Bound Evidence) and the [capability matrix contract](../../../harness/templates/platform-capability-matrix-template.md).
+Apply Evidence Invariants (rule `TEST` § Evidence Invariants); for platform incidents, also apply Platform-Bound Evidence (rule `RUNTIME-EVIDENCE` § Platform-Bound Evidence) and the [capability matrix contract](../../../harness/templates/implementation-plan-fragments/platform.md).
 
 ### 6. Validate the harness change
 

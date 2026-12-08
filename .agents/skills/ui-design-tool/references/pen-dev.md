@@ -24,7 +24,7 @@ the user to disambiguate. Never mutate based only on an ambiguous name.
 When invoked by feature delivery, harness planning, or the UI-update workflow, first read the
 active `UI_contract.md` and require its `ui-contract` inventory gate to pass before generating
 Pen screens. Use those rows as the state-by-state design input. Complete their Pen node and PNG
-mappings after inspection; do not generate a separate design.md. Direct standalone design-file
+mappings after inspection; do not generate a separate design document. Direct standalone design-file
 inspection does not require creating delivery artifacts.
 
 ## Required session setup

@@ -110,6 +110,13 @@ if not intent_path.is_file():
 text = intent_path.read_text()
 PLATFORM = os.environ["HARNESS_PLATFORM"]
 
+
+def ui_report(change: Path) -> Path:
+    """The conformance report for this platform: ui_verification.<platform>.json when the change keeps one per
+    platform (a shared Android and iOS change), else the single ui_verification.json."""
+    per_platform = change / f"ui_verification.{PLATFORM}.json"
+    return per_platform if per_platform.is_file() else change / "ui_verification.json"
+
 # --- mode and platforms ---
 mode_m = re.search(r"^\*\*Mode\*\*:\s*(\S+)\s*$", text, re.M)
 if mode_m:
@@ -230,7 +237,7 @@ if MODE == "standard":
             if missing:
                 fail(f"specs/{p.name}: {', '.join(sorted(missing))} not in docs/product/requirements/{p.name}; run archive-change.py")
         if sui:
-            report = change_dir / "ui_verification.json"
+            report = ui_report(change_dir)
             try:
                 states = json.loads(report.read_text()).get("state_results") or []
             except (OSError, ValueError, AttributeError):
@@ -366,7 +373,7 @@ def check_design_source(what):
         fail(f"{what} must name its '**Design source**:' (frame + node IDs, approved contract state, or design system)")
 
 def check_ui_verification(what):
-    report = change_dir / "ui_verification.json"
+    report = ui_report(change_dir)
     try:
         states = json.loads(report.read_text()).get("state_results") or []
     except (OSError, ValueError, AttributeError):

@@ -299,7 +299,11 @@ def ime_runtime(inventory, test_plan, runtime, project_root):
         if runtime and inventory:
             fail("IME runtime validation requires --test-plan")
         return
-    boundary = table(test_plan, "IME Production Boundary", IME_BOUNDARY_COLUMNS)
+    # A change on both apps keeps one table per platform under "IME Production Boundary — <platform>".
+    platform_heading = f"IME Production Boundary — {PLATFORM}"
+    has_platform_heading = heading_index(test_plan.read_text(encoding="utf-8").splitlines(), platform_heading) is not None
+    boundary = table(test_plan, platform_heading if has_platform_heading else "IME Production Boundary",
+                     IME_BOUNDARY_COLUMNS)
     expected = {(item["Screen"], item["Input tag"]) for item in inventory}
     actual = {(item["Screen"], item["Input tag"]) for item in boundary}
     if len(actual) != len(boundary) or expected != actual:

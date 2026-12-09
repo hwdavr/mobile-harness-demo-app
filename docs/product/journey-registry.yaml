@@ -105,3 +105,27 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testBackReturnsToTiles"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and a loopback Notes fixture (folder-collections-items.json); not verified against the real Notes API"
     post_return_assertion: "Collection tiles visible again after back"
+
+  - id: J-FOLDERS-TREE-ANDROID
+    platform: android
+    description: "Open the Folders tab, add a folder under a folder from the Add sheet, and see it listed under its expanded parent"
+    introduced_by: folders-tree-sheets/FR-009
+    destinations:
+      - Folders
+    test_file: app/src/androidTest/java/com/example/notesapp/FoldersTreeJourneyTest.kt
+    test_method: createFolderAppearsExpandedUnderItsParent
+    gradle_selector: "com.example.notesapp.FoldersTreeJourneyTest#createFolderAppearsExpandedUnderItsParent"
+    boundary: "MainActivity launch root with a seeded signed-in session and a loopback Notes fixture (folders-tree case); real input method; not verified against the real Notes API"
+    post_return_assertion: "The new folder row is listed under its expanded parent and the Add sheet is closed"
+
+  - id: J-FOLDERS-TREE-IOS
+    platform: ios
+    description: "Open the Folders tab, add a folder under a folder from the Add sheet, and see it listed under its expanded parent"
+    introduced_by: folders-tree-sheets/FR-009
+    destinations:
+      - Folders
+    test_file: NotesTakingAppiOSUITests/FoldersTreeJourneyTests.swift
+    test_method: testCreateFolderAppearsExpandedUnderItsParent
+    xcode_selector: "NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testCreateFolderAppearsExpandedUnderItsParent"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and a loopback Notes fixture (folders-tree answers registered in the test); real keyboard; not verified against the real Notes API"
+    post_return_assertion: "The new folder row is listed under its expanded parent and the Add sheet is closed"

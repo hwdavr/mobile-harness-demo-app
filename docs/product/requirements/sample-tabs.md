@@ -1,7 +1,7 @@
 # Sample Tabs
 
 **Capability ID**: `sample-tabs`
-**Updated**: 2026-12-06
+**Updated**: 2026-12-09
 
 ## User goal
 
@@ -31,10 +31,10 @@ The Android and iOS apps SHALL make the existing Home, Folders, and Settings tab
 - **THEN** the app shows onboarding and the tabs are unavailable.
 
 ### Requirement: FR-002 Retain illustrative content where real actions are outside scope
-The Android and iOS apps SHALL retain the existing illustrative Folders content and unrelated Settings content while using Home and the Settings Account section for the signed-in experience.
+The Android and iOS apps SHALL retain the existing illustrative Folders content other than the Collections tiles, and unrelated Settings content, while using Home, the Folders Collections tiles and the Settings Account section for the signed-in experience.
 
 #### Scenario: AC-004 View retained illustrative content
-- **WHEN** a signed-in user views Folders or unrelated Settings sections
+- **WHEN** a signed-in user views the Folders search, folder tree, Shared section or unrelated Settings sections
 - **THEN** the existing illustrative content remains visible in the corresponding tab.
 
 #### Scenario: AC-005 Unrelated secondary actions remain inactive

@@ -81,3 +81,27 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementReturnToHomeWithinTheSameSession"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; Notes titles come from the loopback fixture server through the shipping Notes client; hosted Auth0 login and token renewal are mock-verified (user-approved exception 2026-12-02), so the real hosted browser callback and the live Notes host are not verified by this journey"
     post_return_assertion: "Previously loaded note titles remain visible and Home is selected after returning from Folders"
+
+  - id: J-FOLDER-COLLECTIONS-ANDROID
+    platform: android
+    description: "Open the Folders tab, open a collection, and go back to the collection tiles"
+    introduced_by: folder-collections/FR-007
+    destinations:
+      - Folders
+    test_file: app/src/androidTest/java/com/example/notesapp/FolderCollectionsJourneyTest.kt
+    test_method: backReturnsToTiles
+    gradle_selector: "com.example.notesapp.FolderCollectionsJourneyTest#backReturnsToTiles"
+    boundary: "MainActivity launch root with a seeded signed-in session and a loopback Notes fixture (folder-collections-items.json); not verified against the real Notes API"
+    post_return_assertion: "Collection tiles visible again after back"
+
+  - id: J-FOLDER-COLLECTIONS-IOS
+    platform: ios
+    description: "Open the Folders tab, open a collection, and go back to the collection tiles"
+    introduced_by: folder-collections/FR-007
+    destinations:
+      - Folders
+    test_file: NotesTakingAppiOSUITests/FolderCollectionsJourneyTests.swift
+    test_method: testBackReturnsToTiles
+    xcode_selector: "NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testBackReturnsToTiles"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and a loopback Notes fixture (folder-collections-items.json); not verified against the real Notes API"
+    post_return_assertion: "Collection tiles visible again after back"

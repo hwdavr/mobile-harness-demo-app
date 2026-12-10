@@ -129,3 +129,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testCreateFolderAppearsExpandedUnderItsParent"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and a loopback Notes fixture (folders-tree answers registered in the test); real keyboard; not verified against the real Notes API"
     post_return_assertion: "The new folder row is listed under its expanded parent and the Add sheet is closed"
+
+  - id: J-ITEM-MOVE-ANDROID
+    platform: android
+    description: "Open Folders, choose Move to on a note, move it to My Notes, land back on the tree"
+    introduced_by: sheet-actions/FR-014
+    destinations:
+      - Folders
+      - Move to
+    test_file: app/src/androidTest/java/com/example/notesapp/SheetActionsJourneyTest.kt
+    test_method: moveToTopLevelSendsNullParent
+    gradle_selector: "com.example.notesapp.SheetActionsJourneyTest#moveToTopLevelSendsNullParent"
+    boundary: "MainActivity launch root with a device-backed secure session and a loopback TLS Notes fixture that answers the move; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the real Notes API is not verified"
+    post_return_assertion: "The picker is closed and the Folders tree is visible"
+
+  - id: J-ITEM-MOVE-IOS
+    platform: ios
+    description: "Open Folders, choose Move to on a note, move it to My Notes, land back on the tree"
+    introduced_by: sheet-actions/FR-014
+    destinations:
+      - Folders
+      - Move to
+    test_file: NotesTakingAppiOSUITests/SheetActionsJourneyTests.swift
+    test_method: testMoveToTopLevelSendsNullParent
+    xcode_selector: "NotesTakingAppiOSUITests/SheetActionsJourneyTests/testMoveToTopLevelSendsNullParent"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the loopback fixture server answers the move through the shipping Notes client; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the live Notes host is not verified"
+    post_return_assertion: "The picker is closed and the Folders tree is visible"

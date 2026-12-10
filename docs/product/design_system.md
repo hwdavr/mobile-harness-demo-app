@@ -95,6 +95,8 @@ Text on `accentPurple`, `accentMint`, and `accentYellow` is `textPrimary` or `te
   `textPrimary` for high emphasis, `textSecondary` for medium emphasis, placeholders, and hints. `primary` text and white-on-`primary`
   labels must be bold or large (3:1). A new token or gradient that carries text must meet the same ratios on every surface it appears on.
 - Disabled content uses 38% opacity on text and icons.
+- A disabled primary button keeps its fill: `primary` at 50% opacity with an `onPrimary` label, never the
+  platform default gray. This replaces the 38% rule for that button.
 - Communicate state (selection, errors, roles) with color plus iconography, typography, or shape.
 
 ## Typography
@@ -123,8 +125,8 @@ validate final geometry on the target emulator or simulator.
 - Screen horizontal inset: 16 on phones, 24 on tablets unless a surface defines otherwise.
 - Minimum interactive target: 48 × 48, including icon-only actions.
 - Editor tool tile: 78 × 60, 8 corner radius, 6 internal padding, 4 icon/label gap, 22 icon.
-- Corner radii: cards and tiles 18; dialogs 12; bottom-sheet top corners 16; search fields 12 (the shared home/folders search header 8); editor tiles 8.
-- Sheet rows: 56 minimum height.
+- Corner radii: cards and tiles 18; dialogs 12; bottom-sheet top corners 16 (28 for item option sheets); search fields 12 (the shared home/folders search header 8); editor tiles 8.
+- Sheet rows: 56 minimum height, except item option sheets (see Item Option Sheets).
 - Keep flat tool rails and overlays flat; do not turn them into cards or sheets without approval.
 - Respect safe areas, status bars, navigation/home indicators, cutouts, keyboards, and gesture insets.
 
@@ -166,11 +168,22 @@ feature rebuilds it; register it only once the component exists in the app:
 - Top header on `background` / `surface` with back action, title, search, and note action menu.
 - Action icons and title use `textPrimary`; every action has a 48 × 48 target.
 
-### Note Action Sheet
+### Item Option Sheets
 
-- Bottom sheet on `surface` with 16 top corner radius and a drag indicator.
-- Options (Move to folder, Add to favorites, Export note, Delete note) use 56-high rows and `textPrimary` labels.
-- Destructive options use the `error` tint for icon and text.
+Used for a note or folder on the Home and Folders tabs; both tabs share one style.
+
+- Bottom sheet on `background` with 28 top corner radius, a drag indicator, a centered item name, and a "Folder options" or "Note options" subtitle.
+- Rows are 52 minimum height with a leading icon and a `textPrimary` label, in this order: Add to favorites (or
+  Remove from favorites), Move to, Description (folders only), Rename, Archive. Archive uses the `error` tint.
+- While a request is in flight, its row shows a progress arc in place of the icon, the other rows are dimmed and
+  inactive, and the sheet cannot be dismissed.
+- Rename and Description edit in the same sheet: a field filled with the current value (multi-line for Description)
+  above Cancel and Save of equal weight with centered labels. Save is disabled until the value changes. A failure
+  shows an `error` message under the field and changes Save to Retry.
+
+### Action Failure Dialog
+
+- A failed favorite or archive request shows a centered dialog over a scrim: title, message, and one OK button.
 
 ### Search & Filter Controls
 
@@ -180,7 +193,7 @@ feature rebuilds it; register it only once the component exists in the app:
 ### Overlays And Sheets
 
 - Platform bottom sheets for action pickers and folder selectors, on `surface`.
-- 16 top radius for bottom sheets; 18 for cards and tiles; 12 for dialogs.
+- 16 top radius for bottom sheets (28 for item option sheets); 18 for cards and tiles; 12 for dialogs.
 - Confirm dialogs: two actions; the confirm action uses `error` when destructive.
 
 ## Reference Components

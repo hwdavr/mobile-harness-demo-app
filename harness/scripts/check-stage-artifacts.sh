@@ -253,7 +253,9 @@ require_ui_verification() {
   # folder per platform; a legacy workspace may have ui_verification.<platform>.json.
   local report_name="ui_verification.json"
   local evidence_root="evidence/ui"
-  if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TESTS_SRC"; then
+  if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TESTS_SRC" ||
+    { python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$DOCS_DIR" &&
+      jq -e 'has("platforms")' "$DOCS_DIR/ui_verification.json" >/dev/null 2>&1; }; then
     evidence_root="evidence/$HARNESS_PLATFORM/ui"
     [ -f "$DOCS_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && report_name="ui_verification.$HARNESS_PLATFORM.json"
   fi
@@ -415,36 +417,54 @@ require_bug_reproduction_evidence() {
     exit 1
   fi
 
-  reproduction_file=$(reproduction_field_line "$reproduction_section" "File" |
-    sed -n -E 's/^[[:space:]]*-[[:space:]]*[^:]+:[[:space:]]*`([^`]+)`.*/\1/p' |
-    head -n 1)
-  if [ -z "$reproduction_file" ]; then
-    echo "FAIL: $spec reproduction evidence must name the test File." >&2
-    exit 1
-  fi
-
-  case "$reproduction_file" in
-    /*) test_path="$reproduction_file" ;;
-    *) test_path="$PROJECT_ROOT/$reproduction_file" ;;
-  esac
-  if [ ! -f "$test_path" ]; then
-    echo "FAIL: reproduction test file does not exist: $reproduction_file" >&2
-    exit 1
-  fi
-  harness_platform call reproduction_file_error "$reproduction_file" || exit 1
-  reproduction_test_method=$(reproduction_field_line "$reproduction_section" "Test name" |
-    sed -n -E 's/^[[:space:]]*-[[:space:]]*[^:]+:[[:space:]]*`([^`]+)`.*/\1/p' |
-    head -n 1)
-  if [ -z "$reproduction_test_method" ]; then
-    reproduction_test_method=$(printf '%s\n' "$reproduction_section" |
-      sed -n -E 's/.*(test|method)[[:space:]]+`([A-Za-z_][A-Za-z0-9_]*)`.*/\2/p' |
+  # A tagged workspace names no test: the reproduction test carries `repro:<workspace id>`.
+  local tagged=0
+  python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$DOCS_DIR" && tagged=1
+  if [ "$tagged" -eq 1 ]; then
+    local repro_tag repro_target
+    repro_tag="repro:$(basename "$DOCS_DIR" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')"
+    repro_target=$(python3 "$SCRIPT_DIR/lib/test_tags.py" find "$PROJECT_ROOT" "$repro_tag" | head -n 1)
+    if [ -z "$repro_target" ]; then
+      echo "FAIL: no $HARNESS_PLATFORM test is tagged $repro_tag (add the tag in a comment above the reproduction test)." >&2
+      exit 1
+    fi
+    reproduction_file="${repro_target%%#*}"
+    reproduction_test_method="${repro_target#*#}"
+    test_path="$PROJECT_ROOT/$reproduction_file"
+    harness_platform call reproduction_file_error "$reproduction_file" || exit 1
+  else
+    reproduction_file=$(reproduction_field_line "$reproduction_section" "File" |
+      sed -n -E 's/^[[:space:]]*-[[:space:]]*[^:]+:[[:space:]]*`([^`]+)`.*/\1/p' |
       head -n 1)
+    if [ -z "$reproduction_file" ]; then
+      echo "FAIL: $spec reproduction evidence must name the test File." >&2
+      exit 1
+    fi
+
+    case "$reproduction_file" in
+      /*) test_path="$reproduction_file" ;;
+      *) test_path="$PROJECT_ROOT/$reproduction_file" ;;
+    esac
+    if [ ! -f "$test_path" ]; then
+      echo "FAIL: reproduction test file does not exist: $reproduction_file" >&2
+      exit 1
+    fi
+    harness_platform call reproduction_file_error "$reproduction_file" || exit 1
+    reproduction_test_method=$(reproduction_field_line "$reproduction_section" "Test name" |
+      sed -n -E 's/^[[:space:]]*-[[:space:]]*[^:]+:[[:space:]]*`([^`]+)`.*/\1/p' |
+      head -n 1)
+    if [ -z "$reproduction_test_method" ]; then
+      reproduction_test_method=$(printf '%s\n' "$reproduction_section" |
+        sed -n -E 's/.*(test|method)[[:space:]]+`([A-Za-z_][A-Za-z0-9_]*)`.*/\2/p' |
+        head -n 1)
+    fi
   fi
   if ime_text_is_active "$reproduction_section"; then
     local production_activity
     production_activity=$(printf '%s\n' "$reproduction_section" |
       sed -n -E 's/^[[:space:]]*-[[:space:]]*\*{0,2}Production activity\*{0,2}:[[:space:]]*`([^`]+)`.*/\1/p' |
       head -n 1)
+    [ "$tagged" -eq 0 ] || production_activity=$(python3 "$SCRIPT_DIR/lib/test_tags.py" entry)
     if [ -z "$production_activity" ] || [ -z "$reproduction_test_method" ]; then
       echo "FAIL: IME reproduction must declare Test name and $(harness_platform get IME_PRODUCTION_ENTRY) in Reproduction Test." >&2
       exit 1
@@ -485,6 +505,32 @@ require_production_journey() {
   ' "$artifact")
   if [ -z "$boundary" ]; then
     echo "FAIL: $artifact requires a '## Production Journey Boundary' section (or '## Production Journey Boundary — $HARNESS_PLATFORM') for NAV-scoped testing." >&2
+    exit 1
+  fi
+
+  production_entry=$(printf '%s\n' "$boundary" | sed -n 's/^[[:space:]]*-[[:space:]]*Production entry point:[[:space:]]*`\([^`]*\)`.*/\1/p' | head -n 1)
+  return_boundary=$(printf '%s\n' "$boundary" | sed -n 's/^[[:space:]]*-[[:space:]]*Return boundary:[[:space:]]*\(.*\)$/\1/p' | head -n 1)
+  post_return_assertion=$(printf '%s\n' "$boundary" | sed -n 's/^[[:space:]]*-[[:space:]]*Post-return assertion:[[:space:]]*\(.*\)$/\1/p' | head -n 1)
+
+  # A tagged workspace names the criterion, not the test: one UI test tagged with it must be the journey.
+  if python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$DOCS_DIR"; then
+    local covers targets target output=""
+    covers=$(printf '%s\n' "$boundary" | sed -n 's/^[[:space:]]*-[[:space:]]*Covers AC:[[:space:]]*\(.*\)$/\1/p' | head -n 1)
+    if [ -z "$covers" ] || [ -z "$production_entry" ] || [ -z "$return_boundary" ] || [ -z "$post_return_assertion" ]; then
+      echo "FAIL: $artifact has an incomplete '## Production Journey Boundary' declaration." >&2
+      echo "FAIL: declare Covers AC, Production entry point, Return boundary, and Post-return assertion." >&2
+      exit 1
+    fi
+    targets=$(python3 "$SCRIPT_DIR/lib/test_tags.py" journey "$PROJECT_ROOT" "$covers") || exit 1
+    for target in $targets; do
+      if output=$(bash "$SCRIPT_DIR/check-journey-test-contract.sh" --project-root "$PROJECT_ROOT" \
+        --test-file "$PROJECT_ROOT/${target%%#*}" --test-method "${target#*#}" \
+        --production-entry "$production_entry" 2>&1); then
+        printf '%s\n' "$output"
+        return 0
+      fi
+    done
+    printf '%s\n' "$output" >&2
     exit 1
   fi
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Validates the shape of a workspace's ui_verification.json conformance review.
-# Cross-checks against UI_contract.md and the planned UI State Verification (test-plan.md, or the
-# summary.md slice section of a sliced plan) live in check-ui-contract.py --report.
+# Cross-checks against UI_contract.md and the tests (found by state: tags; older workspaces: the
+# planned UI State Verification table) live in check-ui-contract.py --report.
 # A shared Android and iOS change keys one report by platform (lib/ui_report.py); pass the platform
 # to check (default: $HARNESS_PLATFORM).
 # Usage: bash harness/scripts/check-ui-verification-artifact.sh <workspace> [report-file-name] [platform]
@@ -14,12 +14,13 @@ REPORT_PLATFORM="${3:-${HARNESS_PLATFORM:-}}"
 LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
 
 python3 - "$REPORT" "$REPORT_PLATFORM" "$LIB_DIR" <<'PY'
-import json, re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 path = Path(sys.argv[1])
 sys.path.insert(0, sys.argv[3])
 import ui_report  # noqa: E402
+import test_tags  # noqa: E402
 
 def fail(message):
     print(f"FAIL: {path}: {message}", file=sys.stderr)
@@ -52,8 +53,12 @@ if not isinstance(checks, dict) or not checks or any(value != "PASS" for value i
 results = data.get("state_results")
 if not isinstance(results, list) or not results:
     fail("state_results must be a non-empty array")
-required = ("screen", "state_id", "design_image", "review_capture", "review_capture_test", "structural_check",
-            "structural_result", "reused_components", "review_decision", "approved_by", "approved_on", "result")
+# A tagged workspace names no tests: the gate finds them by tag, and the approval records the image it saw.
+tagged = test_tags.tagged_mode(path.parent)
+named = () if tagged else ("review_capture_test", "structural_check", "structural_result")
+required = ("screen", "state_id", "design_image", "review_capture", *named,
+            "reused_components", "review_decision", "approved_by", "approved_on", "result",
+            *(("capture_sha256",) if tagged else ()))
 for index, item in enumerate(results):
     if not isinstance(item, dict):
         fail(f"state_results[{index}] must be an object")
@@ -69,7 +74,11 @@ for index, item in enumerate(results):
         fail(f"state {label} reused_components must be an array")
     if item["review_decision"] not in ("approved", "changes-requested"):
         fail(f"state {label} review_decision must be approved or changes-requested")
-    passing = item["review_decision"] == "approved" and item["structural_result"] == "PASS"
+    passing = item["review_decision"] == "approved" and (tagged or item["structural_result"] == "PASS")
+    if tagged and item["review_decision"] == "approved":
+        image = path.parent / str(item["review_capture"])
+        if not image.is_file() or hashlib.sha256(image.read_bytes()).hexdigest() != item["capture_sha256"]:
+            fail(f"state {label} capture_sha256 does not match its capture: the image is not the approved one")
     if item["result"] == "PASS" and not passing:
         fail(f"state {label} cannot PASS without an approved review and a passing structural check")
     if item["result"] != "PASS":

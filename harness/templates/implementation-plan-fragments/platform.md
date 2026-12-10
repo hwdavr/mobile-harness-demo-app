@@ -13,8 +13,8 @@ slice's `summary.md` `### Tests` table.
 ```markdown
 - **Platform-bound**: Yes — <boundary>
 - **Real boundary tests**: TC-US-1-PLATFORM
-- **Real boundary test files**: android: app/src/androidTest/.../<Class>Test.kt; ios: NotesTakingAppiOSUITests/<Class>Tests.swift
 - **Real boundary signal**: <grep -E pattern of identifiers in the real-boundary test source, e.g. MainActivity|GLOBAL_ACTION_BACK>
+  (no test files: the gate takes them from the tests tagged for the rows of the real boundary tests)
 
 ### Platform Capability Matrix
 

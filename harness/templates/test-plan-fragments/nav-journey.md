@@ -14,14 +14,13 @@ Bug fix: write in `summary.md` during Testing when the `NAV` Rule Applicability 
 > instrumented journey that enters through the shipped Activity or navigation graph,
 > uses UI gestures, crosses the return boundary, and asserts the visible result.
 
-- Test file: `<path under app/src/androidTest/>`
-- Test method: `<named @Test method>`
+- Covers AC: `<capability>#AC-###` *(the UI test tagged with it is the journey; no file or method name)*
 - Production entry point: `<Activity, AppNavigationHost, or production graph function>`
 - User actions: `<real UI gestures and stable test tags>`
 - Return boundary: `<back/pop/destination selection and resulting return>`
 - Post-return assertion: `<visible result asserted after returning>`
 
 The stage gate invokes `bash harness/scripts/check-journey-test-contract.sh --platform <android|ios>` for the
-declared file and method. Direct ViewModel, internal UiState, manually invoked
+tagged test. Direct ViewModel, internal UiState, manually invoked
 callback, and Content-only tests remain supplemental and do not satisfy this section.
 

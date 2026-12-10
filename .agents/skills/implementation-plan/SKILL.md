@@ -19,9 +19,9 @@ A feature is always sliced (one slice per `intent.md` user story, one or more). 
 only for `bug-fixing` Fix Plans. No plan writes `test-plan.md`.
 
 Approval covers decisions that stay true while the code is written: what each slice (or the fix)
-proves and at which test layer. Test files, methods, and commands are not known yet; they are
-written in `summary.md` during the Test stage (a slice's section, or a bug fix's `## Tests`), and
-they change without re-approval.
+proves and at which test layer. No plan or summary names test files or methods: the Test stage
+writes rows in `summary.md` (a slice's section, or a bug fix's `## Tests`), which change without
+re-approval, and tags each test with what it covers (`harness/scripts/lib/test_tags.py`).
 
 ## Load
 
@@ -87,7 +87,7 @@ Follow the template exactly. In particular:
   - Name no test files, methods, or commands here.
 - **Platform Capability & Environment Contract**: `- **Platform-bound**: No — <reason>`, or for a
   platform-bound change the [`platform.md`](../../../harness/templates/implementation-plan-fragments/platform.md)
-  fragment: real boundary test IDs and files, a `Real boundary signal` that is a case-insensitive
+  fragment: real boundary test IDs, a `Real boundary signal` that is a case-insensitive
   `grep -E` pattern of identifiers in each real-boundary test source (for example
   `MainActivity|GLOBAL_ACTION_BACK`, never a sentence), and the Platform Capability Matrix.
 
@@ -104,8 +104,8 @@ scope stays the same.
 The bug fragment's `## Verification` replaces Slices, Verification Strategy, and `tasks.md`: the
 reproduction test that turns GREEN, related existing tests, each new regression outcome and its
 layer, and, for UI bugs, the `UI_contract.md` states the fix touches. Name no other test files,
-methods, or commands; the Testing stage writes them in `summary.md` (`## Tests`,
-`## UI State Verification`, `## Production Journey Boundary` when `NAV` is Required). No screenshot
+methods, or commands; the Testing stage writes the rows in `summary.md` (`## Tests`,
+`## Production Journey Boundary` when `NAV` is Required) and tags the tests. No screenshot
 golden or `TC-*-VIS` row.
 
 ### 4. Analyze

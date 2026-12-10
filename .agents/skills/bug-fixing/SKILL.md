@@ -71,8 +71,9 @@ The command must exit non-zero with an assertion failure that matches the root c
 compilation error or an unrelated failure. A test that passes immediately means the root cause or
 the test is wrong: fix it and rerun.
 
-Record `### Reproduction Test` under Root Cause & Reproduction as the fragment defines (File,
-Class, Test name, Layer, Run result `FAILED — <key failure message>`).
+Tag the test `repro:<change-id>` and `<capability>#AC-###` (`harness/scripts/lib/test_tags.py`), then
+record `### Reproduction Test` under Root Cause & Reproduction as the fragment defines (Layer, Run
+result `FAILED — <key failure message>`).
 
 Gate: `bug-reproduction` exits 0 (tracker row, Rule Applicability, root cause, QA handoff, RED
 reproduction test). ⛔ If no test can reproduce the root cause, surface it to the user.
@@ -83,7 +84,7 @@ Apply `implementation-plan`: complete the plan with the minimal fix (Phase 1 Pro
 the skip marker to remove, Rule Applicability re-checked against the fix with planned work and
 evidence for every `Required` row, and the fragment's `## Verification` — the reproduction test,
 related existing tests, any new regression outcome and layer, and, for UI bugs, the affected
-`UI_contract.md` states. Name no other test files or methods; Testing writes them.
+`UI_contract.md` states. Name no test files or methods; Testing writes the rows.
 
 Gate: `analyze` exits 0. ⛔ Present the Fix Plan and wait for explicit approval. Then set the plan
 Status, move the tracker to `In Progress`, and run the `implementation-plan` gate.
@@ -105,9 +106,9 @@ version). Remove the reproduction test's skip marker. The affected app builds
 
 Load `testing-practices.md`; add `testing-runtime-evidence.md` when the claim needs an OS
 runtime. Implement what the plan's `## Verification` calls for and write it in `summary.md`
-(`summary-template.md`): `## Tests` (the reproduction test first), `## UI State Verification` for
-the named states, `## Production Journey Boundary` when `NAV` is `Required`, and the IME boundary
-when `UI_contract.md` declares one. UI bugs apply `ui-verification` to the touched states. Make the
+(`summary-template.md`): `## Tests` (the reproduction test first) and `## Production Journey Boundary`
+when `NAV` is `Required`. Tag the tests of the named states `state:<State ID>`, and the keyboard tests
+when `UI_contract.md` declares IME states. UI bugs apply `ui-verification` to the touched states. Make the
 reproduction test GREEN, and add regression tests only for fix branches it does not cover. Run
 suite-scoped selectors for the reproduction test and existing tests that cover the changed code:
 Android `./gradlew :app:testDebugUnitTest --tests '<Class>'` and instrumented tests via

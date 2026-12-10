@@ -13,14 +13,21 @@ records: Scenario Affected, Files, Tests). Entry Check has no unchecked box. `be
 `screen` record `RED:` and `GREEN:` runs under Verification, which maps every `AC-###` they cite.
 `behavior` and `screen` keep `## Rule Applicability` with all ten rows (`API`, `SEC` may not be
 Required; `NAV` only for `screen`) and a filled `## Decisions` (legacy: `## Approach`); a screen edit
-or new screen lists a structural test under Verification. `screen` also keeps `**Design source**:`, a
+or new screen lists a structural check under Verification. `screen` also keeps `**Design source**:`, a
 `**Journey**:` registered in `docs/product/journey-registry.yaml`, and (at close) an approved
 `ui_verification.json`; a `behavior` record that edits a screen keeps `**Design source**:` and needs
 the same approved `ui_verification.json`. `appearance` keeps `**Design source**:`, a filled
-`## Differences` table, a structural test under Verification, and (at close) an approved
+`## Differences` table, a structural check under Verification, and (at close) an approved
 `ui_verification.json`. `config` declares `Acceptance Criteria: None — config` and lists the build and
 test commands under Verification. Delete the sections your kind does not keep. `archive-change.py` reads the
 `**Status**` line.
+
+Plans name no test file or function. Each test says what it covers in a comment directly above it
+(`harness/scripts/lib/test_tags.py`): `<capability>#AC-###`, `state:<State ID>` (layout check, or the
+Android review capture; on iOS a `#Preview` named by the state ID is the capture),
+`keyboard-open:<input tag>` / `keyboard-dismiss:<input tag>`, and `repro:<change-id>` for a bug's
+reproduction. The gates find tests by these tags and read the final runs' results from
+`evidence/test-results/<platform>/` (Android JUnit XML; iOS `.xcresult`).
 
 ---
 
@@ -84,29 +91,22 @@ difference between the two apps.
 *(appearance only — delete for other kinds.)* One row per difference, per state; values come from
 the frame's `layout.json` or the design-system token.
 
-| State | Element | Reference value | Current code value | File |
+| State | Element | Reference value | Current code value | Screen / component |
 |---|---|---|---|---|
-| <state> | <element> | <e.g. gap 16dp (`spacing.md`)> | <e.g. 12dp> | <path> |
+| <state> | <element> | <e.g. gap 16dp (`spacing.md`)> | <e.g. 12dp> | <name> |
 
 ## Verification
 
-| AC / Rule | Android | iOS | Level |
-|---|---|---|---|
-| AC-### | `<TestClass.method>` | `<TestClass.method>` | unit / integration / UI / device |
-| Structure | `<Feature>StructureTest.<state>` | `<Feature>StructureTest.<state>` | UI (screen edits, appearance, screen) |
-| Journey | `<JourneyTest.method>` | `<JourneyTest.method>` | device (screen) |
+| AC / Rule | What is checked | Level |
+|---|---|---|
+| AC-### | <observable outcome the tagged test proves> | unit / integration / UI / device |
+| Structure | <states whose layout is checked> | UI (screen edits, appearance, screen) |
+| Journey | <the user path> | device (screen) |
 
-<refactor: the existing tests that must pass unchanged; test-only: the tests added or fixed. Delete the
-column of an app the change does not touch.>
+<refactor: the existing behavior that must pass unchanged; test-only: what the added or fixed tests cover.>
 
 - RED: <command → failing result> (behavior, bug-fix, screen)
 - GREEN: <command → passing result>
-
-### UI State Verification *(UI scope: `screen`, `appearance` with a frame; one row per `UI_contract.md` Plan stage)*
-
-| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
-|---|---|---|---|
-| UI-1 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
 
 ## Result
 

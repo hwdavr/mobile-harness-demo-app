@@ -87,8 +87,8 @@ are judged here and recorded.
      `docs/product/journey-registry.yaml` for the route from the existing screen.
    - `bug-fix`: the root cause (triggered when <cond>, causing <behavior>) under Intent.
    - `appearance`: `**Design source**:` and a `## Differences` table (reference value → current code
-     value, file, per state). With a frame, first run the `design-to-ui` design-source steps
-     (resolve the frame, export, extract `layout.json`, minimal `UI_contract.md` and the `### UI State Verification` table under Verification)
+     value, screen or component, per state). With a frame, first run the `design-to-ui` design-source steps
+     (resolve the frame, export, extract `layout.json`, minimal `UI_contract.md`)
      with `$CHANGE_DIR` as the workspace and pass `check-ui-contract.py`. States without a frame are
      out of scope; say so.
 2. `behavior`, `screen`: show the user the record and the delta. ⛔ STOP for go-ahead, then set
@@ -105,15 +105,16 @@ The change is complete only when every item holds on every affected platform. Ea
 executed evidence recorded under `## Result`; a confidence statement, an unexecuted plan, or a
 screenshot without assertions meets nothing.
 
-1. **Tests**, mapped in `## Verification`:
+1. **Tests**, each tagged with what it covers (`harness/scripts/lib/test_tags.py`); `## Verification`
+   lists the outcomes and names no test:
    - `behavior`, `bug-fix`, `screen`: each new, changed, or violated `AC-###` has a test that fails
      first, then passes; record both runs as `RED:` and `GREEN:`.
    - A screen edit or new screen: every interactive element has a test identifier (`testTag` /
      `accessibilityIdentifier`) and every string a platform string resource; a structural test
      (required identifiers present and in order) covers each changed state; `screen` adds the
      registered journey test, which reaches the new screen from its entry screen through real UI and
-     returns. `appearance` lists the existing structural test per state (adds a narrow one only when
-     none covers it).
+     returns. `appearance` tags the existing structural test of each state `state:<State ID>` (adds a
+     narrow one only when none covers it).
    - `refactor`: existing tests stay unchanged and pass before and after. `test-only`: new or fixed
      tests pass and no production file changes. `config`: the full build and unit-test gates below pass
      on the new versions or values.

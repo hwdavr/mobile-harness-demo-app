@@ -52,10 +52,10 @@ record the dismissed state, which may reuse the closed design when identical.
 IME geometry is a production-entry claim even when navigation is unchanged. Primary evidence launches
 the shipped app entry with its shipped configuration, follows the observed route, taps the real input,
 waits for the settled software keyboard, and asserts input/panel/result/action bounds in window
-coordinates against the real keyboard top; then dismisses it and asserts restoration. Record the
-open/dismiss methods and the runner report in the `IME Production Boundary` table
-(`harness/templates/test-plan-fragments/ime.md`) of the slice's `summary.md` section (bug fix:
-`summary.md`). A configuration assertion alone is supplemental.
+coordinates against the real keyboard top; then dismisses it and asserts restoration. Tag those tests
+`keyboard-open:` / `keyboard-dismiss:` and keep the runner report in the workspace's
+`evidence/test-results/<platform>/` (`harness/templates/test-plan-fragments/ime.md`). A configuration
+assertion alone is supplemental.
 
 Static keyboard images and off-device review captures prove deterministic appearance only. Clearing
 focus before capture, a prefilled query, or a generic host fixture cannot establish the shipped IME

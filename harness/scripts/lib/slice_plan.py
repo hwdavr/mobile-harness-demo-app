@@ -13,11 +13,12 @@ Owners (workspaces planned on or after 2026-12-08):
                                             platform-bound declaration; real boundary tests; matrix
   tasks.md                                  `## US-n — <title>` sections of `- [ ] T### ...` tasks
   summary.md  `## Slice US-n`               written during the slice, never approved:
-      ### Tests[ — <platform>]              acceptance test table (test file, method, command)
+      ### Tests[ — <platform>]              acceptance test table; tests are found by their AC tag
       ### Production Journey[ — <platform>] journey test, when the slice requires one
       ### UI State Verification[ — <platform>]  review capture and structural check per state
       ### Test Evidence[ — <platform>]      executed command and exit status per test
       ### IME Production Boundary           when UI_contract.md declares IME State Coverage
+  (a workspace dated 2026-12-10 or later has neither of the two tables above: tests are tagged)
   evidence/stage-receipts.jsonl             slice status (derived, never hand-edited)
 
 Gates written against the earlier `feature_list.json` + `test-plan.md` pair read the views this
@@ -36,12 +37,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness_platform  # noqa: E402
 import stage_progress as sp  # noqa: E402
+import test_tags  # noqa: E402
 
 PLATFORMS = ("android", "ios")
 SLICE_COLUMNS = ["Slice", "Title", "Priority", "Depends on", "Independent test", "Affects UI",
@@ -50,6 +54,10 @@ COVERAGE_COLUMNS = ["Source requirement", "Capability file", "Requirement summar
                     "Test layer", "Handling"]
 ACCEPTANCE_HEADER = ("| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) "
                      "| Setup and action | Required assertions | Exact command |")
+# A workspace dated test_tags.TAGGED_FROM or later: tests are found by the AC tag in their comments.
+TAGGED_ACCEPTANCE_HEADER = ("| Test ID | Covers AC | Test layer | Shared scenario(s) "
+                            "| Setup and action | Required assertions |")
+_SCANS: dict = {}
 JOURNEY_COLUMNS = ["Journey acceptance test ID", "Production entry point", "Test file and method",
                    "User actions", "Return boundary", "Post-return assertion"]
 UI_COLUMNS = ["Stage ID", "Review capture (test#method)", "Structural check (test#method)", "Command"]
@@ -203,16 +211,28 @@ def platform_validation(ws: Path) -> dict:
         reason = re.sub(r"^No\s*[—-]?\s*", "", bound)
         return {"required": False, "unsupported_environment_policy": "fail_loudly", "reason": reason}
     files: dict[str, list[str]] = {}
-    for part in field("Real boundary test files").split(";"):
-        if ":" in part:
-            plat, paths = part.split(":", 1)
-            files[plat.strip()] = [_strip(p) for p in paths.split(",") if _strip(p)]
+    test_ids = [_strip(t) for t in field("Real boundary tests").split(",") if _strip(t)]
+    if test_tags.tagged_mode(ws):
+        # The plan names the test IDs; the files are those of the tests tagged for their rows.
+        for body_ in slice_sections(ws).values():
+            for plat, rows in _tests(body_, ws).items():
+                plat = plat or os.environ.get("HARNESS_PLATFORM", "")
+                for row in rows:
+                    path = _strip(row[3]).split("#")[0]
+                    if plat and row[0] in test_ids and path and path not in files.setdefault(plat, []):
+                        files[plat].append(path)
+        files = {plat: paths for plat, paths in files.items() if paths}
+    else:
+        for part in field("Real boundary test files").split(";"):
+            if ":" in part:
+                plat, paths = part.split(":", 1)
+                files[plat.strip()] = [_strip(p) for p in paths.split(",") if _strip(p)]
     return {
         "required": True,
         "unsupported_environment_policy": "fail_loudly",
         "capability_matrix": "implementation-plan.md#platform-capability-matrix",
         "real_boundary_test_required": True,
-        "real_boundary_test_ids": [_strip(t) for t in field("Real boundary tests").split(",") if _strip(t)],
+        "real_boundary_test_ids": test_ids,
         "platform_targets": files,
         "real_boundary_test_signal": _strip(field("Real boundary signal")),
     }
@@ -247,13 +267,56 @@ def status(ws: Path, sid: str) -> str:
 
 # --- views ----------------------------------------------------------------------------
 
-def _tests(body: str) -> dict[str, list[list[str]]]:
+def _tag_scan(plat: str):
+    """(adapter, tagged tests) of a platform's app; (None, []) when no platform is selected."""
+    plat = plat or os.environ.get("HARNESS_PLATFORM", "")
+    if plat not in harness_platform.PLATFORMS:
+        return None, []
+    if plat not in _SCANS:
+        adapter = harness_platform.load(plat)
+        root = os.environ.get("HARNESS_PROJECT_ROOT") or os.environ.get("HARNESS_APP_ROOT") or adapter.APP_ROOT
+        _SCANS[plat] = adapter, test_tags.scan(adapter, root)
+    return _SCANS[plat]
+
+
+def _resolve_rows(rows: list[list[str]], plat: str) -> list[list[str]]:
+    """A tagged row names no test: render one 8-column row per test tagged with its ACs. A row with no
+    tagged test keeps an empty target, which the traceability gate rejects."""
+    adapter, tests = _tag_scan(plat)
+    out = []
+    for row in rows:
+        row = row + [""] * (6 - len(row))
+        found = test_tags.for_row(adapter, tests, row[1], row[2])[0] if adapter else []
+        for test in found or [None]:
+            target = f"`{test.target}`" if test else ""
+            command = f"`{adapter.TEST_TAGS.command(test)}`" if test else ""
+            out.append([*row[:3], target, *row[3:6], command])
+    return out
+
+
+def _tests(body: str, ws: Path) -> dict[str, list[list[str]]]:
+    tagged = test_tags.tagged_mode(ws)
+    header = TAGGED_ACCEPTANCE_HEADER if tagged else ACCEPTANCE_HEADER
     out = {}
     for plat, sub in platform_subsections(body, "Tests").items():
-        if ACCEPTANCE_HEADER not in sub:
-            raise PlanError(f"'### Tests{' — ' + plat if plat else ''}' must use the acceptance table {ACCEPTANCE_HEADER}")
-        out[plat] = [r for r in table(sub) if r and r[0].startswith("TC-")]
+        if header not in sub:
+            raise PlanError(f"'### Tests{' — ' + plat if plat else ''}' must use the acceptance table {header}")
+        rows = [r for r in table(sub) if r and r[0].startswith("TC-")]
+        out[plat] = _resolve_rows(rows, plat) if tagged else rows
     return out
+
+
+def _journey_rows(sub: str, ws: Path, plat: str, tests: dict[str, list[list[str]]]) -> list[dict]:
+    """Production Journey rows; a tagged one gets its test from the acceptance row it names."""
+    if not test_tags.tagged_mode(ws):
+        return table(sub, JOURNEY_COLUMNS)
+    rows = table(sub, [c for c in JOURNEY_COLUMNS if c != "Test file and method"])
+    for row in rows:
+        wanted = _strip(row["Journey acceptance test ID"])
+        targets = [_strip(r[3]) for r in tests.get(plat, tests.get("", [])) if r[0] == wanted]
+        ui = [t for t in targets if t and _tag_scan(plat)[0].TEST_TAGS.is_ui_test(t)]
+        row["Test file and method"] = ui[0] if ui else ""
+    return rows
 
 
 def features(ws: Path, tested_only: bool = False) -> dict:
@@ -263,7 +326,7 @@ def features(ws: Path, tested_only: bool = False) -> dict:
     for row in slices(ws):
         sid = _strip(row["Slice"])
         body = sections.get(sid, "")
-        tests = _tests(body) if body else {}
+        tests = _tests(body, ws) if body else {}
         if tested_only and not tests:
             continue
         ids: list[str] = []
@@ -278,7 +341,7 @@ def features(ws: Path, tested_only: bool = False) -> dict:
         jsubs = platform_subsections(body, "Production Journey")
         targets = {}
         for plat, sub in jsubs.items():
-            jrows = table(sub, JOURNEY_COLUMNS)
+            jrows = _journey_rows(sub, ws, plat, tests)
             if not jrows:
                 continue
             j = jrows[0]
@@ -349,7 +412,7 @@ def test_plan(ws: Path, tested_only: bool = True) -> str:
     for row in rows:
         sid, title = _strip(row["Slice"]), _strip(row["Title"])
         body = sections.get(sid, "")
-        tests = _tests(body) if body else {}
+        tests = _tests(body, ws) if body else {}
         if tested_only and not tests:
             continue
         for plat, trows in (tests or {"": []}).items():
@@ -357,7 +420,8 @@ def test_plan(ws: Path, tested_only: bool = True) -> str:
         jsubs = platform_subsections(body, "Production Journey")
         plats = sorted(set(tests) | set(jsubs)) or [""]
         for plat in plats:
-            j = table(jsubs.get(plat) or jsubs.get(""), JOURNEY_COLUMNS) if (jsubs.get(plat) or jsubs.get("")) else []
+            jsub = jsubs.get(plat) or jsubs.get("")
+            j = _journey_rows(jsub, ws, plat, tests) if jsub else []
             req = "Yes" if _yes(row["Journey required"]) else "No"
             cells = ([_strip(j[0][c]) for c in JOURNEY_COLUMNS] if j else ["N/A"] * 6)
             journeys.setdefault(plat, []).append(
@@ -487,7 +551,7 @@ def check(ws: Path, planning: bool = False) -> list[str]:
         if body is None:
             continue
         try:
-            tests = _tests(body)
+            tests = _tests(body, ws)
         except PlanError as exc:
             problems.append(f"summary.md ## Slice {sid}: {exc}")
             continue

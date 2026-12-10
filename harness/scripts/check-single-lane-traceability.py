@@ -27,9 +27,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import harness_platform  # noqa: E402  (harness/scripts/lib/harness_platform.py)
+import test_tags  # noqa: E402  (harness/scripts/lib/test_tags.py)
 
 HEADER = ("| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | "
           "Setup and action | Required assertions | Exact command |")
+# A workspace dated test_tags.TAGGED_FROM or later: a row names no test; its tests carry the AC tag.
+TAGGED_HEADER = ("| Test ID | Covers AC | Test layer | Shared scenario(s) | "
+                 "Setup and action | Required assertions |")
 EVIDENCE_HEADER = "| Test ID | Executed command | Exit status | Test count | Result report |"
 
 
@@ -84,7 +88,9 @@ def main(argv):
     section = re.search(r"(?ms)^## " + re.escape(heading) + r"\s*$\n(.*?)(?=^## |\Z)", contract)
     if not section:
         fail(f"{source.name} is missing the '## {heading}' acceptance table")
-    if HEADER not in section.group(1):
+    tagged = test_tags.tagged_mode(feature)
+    columns = 6 if tagged else 8
+    if (TAGGED_HEADER if tagged else HEADER) not in section.group(1):
         fail("invalid acceptance table header")
     rows = []
     for line in section.group(1).splitlines():
@@ -92,7 +98,7 @@ def main(argv):
         if cells and cells[0].startswith("TC-") and not re.fullmatch(r"TC-[0-9]+", cells[0]):
             fail(f"invalid single-lane acceptance test ID: {cells[0]}")
         if cells and re.fullmatch(r"TC-[0-9]+", cells[0]):
-            if len(cells) != 8 or any(not cell for cell in cells):
+            if len(cells) != columns or any(not cell for cell in cells):
                 fail(f"invalid acceptance row: {line}")
             rows.append(cells)
     if not rows or len({row[0] for row in rows}) != len(rows):
@@ -116,7 +122,26 @@ def main(argv):
 
     # Shared scenarios live in the common harness (sharedContracts/); a fixture root may carry its own.
     scenario_roots = (root, harness_platform.COMMON_ROOT)
-    for test_id, _ac, _layer, target, scenarios, setup, assertions, command in rows:
+    if tagged:
+        tests = [] if mode == "--planning" else test_tags.scan(adapter, root)
+        resolved = []
+        for test_id, covers, layer, scenarios, setup, assertions in rows:
+            if not test_tags.ac_tags(covers):
+                fail(f"{test_id} 'Covers AC' must be <capability>#AC-###")
+            if mode == "--planning":
+                resolved.append([test_id, covers, layer, None, scenarios, setup, assertions, None])
+                continue
+            found, error = test_tags.for_row(adapter, tests, covers, layer)
+            check(f"{test_id}: {error}" if error else None)
+            resolved += [[test_id, covers, layer, test.target, scenarios, setup, assertions,
+                          adapter.TEST_TAGS.command(test)] for test in found]
+        rows = resolved
+
+    for test_id, covers, _layer, target, scenarios, setup, assertions, command in rows:
+        if target is None:  # planning a tagged row: the test is not written yet
+            if not re.findall(r"sharedContracts/test-scenarios/[\w.-]+\.json", scenarios) and scenarios != "N/A — no API":
+                fail(f"{test_id} has invalid shared scenarios")
+            continue
         if "#" not in target:
             fail(f"{test_id} must name a test file and method")
         filename, method = target.split("#", 1)
@@ -124,7 +149,9 @@ def main(argv):
         if re.search(r"\b(?:opens?|opening|navigates? to)\s+(?:the\s+)?(?:existing\s+)?(?:target\s+)?(?:editor\s+)?route\b",
                      setup + " " + assertions, re.I):
             journey = re.search(r"(?ms)^## Production Journey Boundary\s*$\n(.*?)(?=^## |\Z)", contract)
-            if not journey or filename not in journey.group(1) or method not in journey.group(1):
+            owned = journey and (any(tag in journey.group(1) for tag in test_tags.ac_tags(covers)) if tagged
+                                 else filename in journey.group(1) and method in journey.group(1))
+            if not owned:
                 fail(f"{test_id} route claim is not owned by the production journey")
         check(adapter.single_lane_command_error(test_id, filename, method, command))
         paths = re.findall(r"sharedContracts/test-scenarios/[\w.-]+\.json", scenarios)

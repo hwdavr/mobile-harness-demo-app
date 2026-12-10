@@ -41,7 +41,8 @@ error to fix. A feature that ships on both platforms runs this review once per p
 ## Load
 
 - `docs/product/design_system.md` (tokens, components, Component Registry).
-- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, the UI State Verification table (rigorous: the visual slice's `summary.md` section; bug fix: `summary.md`; fast and standard: `intent.md` under `## Verification`),
+- `$FEATURE_DIR/UI_contract.md`, the approved design images and their `*.layout.json`, the tests tagged
+  `state:<State ID>` (`harness/scripts/lib/test_tags.py`; plans name no test),
   and `implementation-plan.md` → UI State Stages.
 - rule `RUNTIME-EVIDENCE`; UI-framework, localization, navigation, and security
   rules only when Required, excepted, or diff-triggered.
@@ -80,8 +81,10 @@ platform semantics/accessibility tree, plus the review capture (platform skill g
 ## Output
 
 Copy `harness/templates/ui-verification-template.json` to `$FEATURE_DIR/ui_verification.json` and fill
-one `state_results` entry per `UI_contract.md` state (capture, review-capture test,
-structural check and result, reused components, decision, approver, date, notes, result).
+one `state_results` entry per `UI_contract.md` state (capture and its `capture_sha256`, reused
+components, decision, approver, date, notes, result). The hash ties the approval to that image: a new
+capture needs a new decision. Keep the final capture and layout test results in
+`$FEATURE_DIR/evidence/test-results/<platform>/`.
 A change covering both apps keeps this one file, keyed by platform: `{"version": 1, "platforms": {"android": {<report>}, "ios": {<report>}}}`.
 The user's decision per state in this file is the approval record; write no separate approval file. Validate
 with the common validators from the repo root (`check-ui-verification-artifact.sh "$FEATURE_DIR"`,

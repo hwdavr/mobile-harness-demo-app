@@ -1,29 +1,27 @@
 # Test-plan fragment — IME production boundary
 
-Write in the slice's `summary.md` section (bug fix: `summary.md`, during Testing) when `UI_contract.md` declares any input under IME State Coverage, even when `NAV` is Not applicable. Heading is gate-checked; keep it verbatim.
-
-> **Platform note**: test paths and commands below are Android examples. For iOS work use the iOS
-> app's equivalents (`NotesTakingAppiOSTests/` / XCUITest `NotesTakingAppiOSUITests/`,
-> `xcodebuild test … -only-testing:<Target>/<Class>[/<method>]`); the iOS gates validate the same
-> section with Swift paths.
+Applies when `UI_contract.md` declares any input under IME State Coverage, even when `NAV` is Not
+applicable. Nothing is declared in a plan or summary: the gate takes the inputs from the contract.
 
 ## IME Production Boundary
 
-Mandatory for every input in `UI_contract.md`'s IME State Coverage, even when `NAV` is Not
-applicable. Predeclare targets during planning; the source and result XML must exist by Testing.
-Use `createAndroidComposeRule<ProductionActivity>()` with the shipped content and manifest.
-Replacing Activity content via `setContent` makes the fixture supplemental. Follow the observed
-entry route, focus the real input, wait for settled IME visibility/non-zero insets, and assert
-window-coordinate control bounds against the keyboard edge. Dismiss and assert restoration.
-Open and dismissal may share a method when that method proves the complete transition.
+For every input, tag the instrumented (Android `androidTest`) or XCUITest (iOS) tests in a comment
+directly above them: `keyboard-open:<input tag>` and `keyboard-dismiss:<input tag>`
+(`keyboard-open:<Screen>/<input tag>` when two screens share an input; spaces become `-`). One test may
+carry both when it proves the complete transition.
 
-| Screen | Input tag | Production activity | Open test | Dismiss test | Command | Result XML |
-|---|---|---|---|---|---|---|
-| <screen> | <input testTag> | <shipped Activity> | app/src/androidTest/java/<package>/<ImeTest>.kt#<openMethod> | app/src/androidTest/java/<package>/<ImeTest>.kt#<dismissMethod> | ANDROID_SERIAL=<device> bash harness/scripts/run-android-instrumented-tests.sh --class <package>.<ImeTest>#<openMethod> --class <package>.<ImeTest>#<dismissMethod> | evidence/android-instrumented.xml |
+Launch the shipped app (Android `createAndroidComposeRule<MainActivity>()` with the shipped content
+and manifest). Replacing Activity content via `setContent` makes the fixture supplemental. Follow the
+observed entry route, focus the real input, wait for settled IME visibility/non-zero insets, and
+assert window-coordinate control bounds against the keyboard edge. Dismiss and assert restoration.
 
-The XML is the JUnit report emitted by the direct AndroidJUnitRunner wrapper. Copy it from the
-run-specific `.qa-artifacts/android-instrumented/` directory into the declared evidence path,
-alongside the raw `.log`. Validate source and results with the active Testing/UI verification
+## Evidence
+
+Copy the final run's results into `evidence/test-results/<platform>/`.
+
+On Android the XML is the JUnit report of the direct AndroidJUnitRunner wrapper, in the run-specific
+`.qa-artifacts/android-instrumented/` directory; keep its raw `.log` with it. On iOS use
+`-resultBundlePath`. Validate source and results with the active Testing/UI verification
 stage gate. Static keyboard previews, configuration-only tests, and Content fixtures are
 supplemental evidence and cannot justify declaring the production bug fixed.
 

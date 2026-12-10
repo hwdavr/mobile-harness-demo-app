@@ -89,7 +89,10 @@ fi
 # a legacy workspace may have ui_verification.<platform>.json.
 REPORT_NAME="ui_verification.json"
 EVIDENCE_ROOT="evidence/ui"
-if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TEST_PLAN"; then
+# A tagged workspace has no verification table: a report keyed by platform marks a shared change.
+if grep -Eq "^#{2,3} UI State Verification — $HARNESS_PLATFORM[[:space:]]*\$" "$TEST_PLAN" ||
+  { python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$FEATURE_DIR" &&
+    jq -e 'has("platforms")' "$FEATURE_DIR/ui_verification.json" >/dev/null 2>&1; }; then
   EVIDENCE_ROOT="evidence/$HARNESS_PLATFORM/ui"
   [ -f "$FEATURE_DIR/ui_verification.$HARNESS_PLATFORM.json" ] && REPORT_NAME="ui_verification.$HARNESS_PLATFORM.json"
 fi

@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv.pop(1))
 import harness_platform  # noqa: E402
 import ui_report  # noqa: E402
+import test_tags  # noqa: E402
 
 ADAPTER = harness_platform.load(os.environ["HARNESS_PLATFORM"])
 QC = ADAPTER.QUICK_CHANGE
@@ -112,6 +113,45 @@ text = intent_path.read_text()
 PLATFORM = os.environ["HARNESS_PLATFORM"]
 
 
+def check_impact_code(code_line):
+    """Code under '## Impact': screens and components in a tagged workspace, source paths in an older one."""
+    empty = not code_line or "<" in code_line
+    if not tagged:
+        if empty or not (re.search(r"[\w.-]+/[\w/.-]*\w\.\w+", code_line) or code_line.startswith("none —")):
+            fail("'## Impact' Code must cite at least one source path, or 'none — <reason>'")
+    elif empty:
+        fail("'## Impact' Code must name the affected screens and components, or 'none — <reason>'")
+    elif re.search(r"\b[\w-]+\.(?:kt|swift)\b", code_line):
+        fail("'## Impact' Code names screens and components, not source files")
+
+def check_no_test_names(verification):
+    """A tagged workspace plans what is checked; each test carries the ID in its own comment.
+    RED:/GREEN: lines are run records and may quote the command that ran."""
+    planned = "\n".join(line for line in verification.splitlines() if not re.search(r"\b(?:RED|GREEN):", line))
+    named = re.search(r"\b\w*Tests?[.#][a-z]\w*|\b[\w-]+\.(?:kt|swift)\b", planned)
+    if named:
+        fail(f"'## Verification' names a test file or function ({named.group(0)}); say what is checked, "
+             "and tag the test with the ID instead")
+
+def check_tagged_acs(acceptance, spec_files, project_root):
+    """Every AC this change owns has a test tagged <capability>#AC-###, and each of them passed."""
+    wanted = test_tags.ac_tags(acceptance)
+    for p in spec_files:
+        delta = re.sub(r"(?ms)^## REMOVED Requirements.*?(?=^## |\Z)", "", p.read_text())
+        wanted += [f"{p.stem}#{ac}" for ac in sorted(set(AC_ID.findall(delta)))]
+    if not wanted:
+        return
+    tests, ran = test_tags.scan(ADAPTER, project_root), []
+    for tag in dict.fromkeys(wanted):
+        found = test_tags.find(tests, tag)
+        if not found:
+            fail(f"no {PLATFORM} test is tagged {tag} (add the tag in a comment above the test)")
+        ran.extend(found)
+    if ran:
+        error = test_tags.result_error(ADAPTER, change_dir, PLATFORM, ran)
+        if error:
+            fail(error)
+
 def ui_states(change: Path):
     """state_results of this platform's conformance report: ui_verification.json, keyed by platform for a
     shared Android and iOS change (lib/ui_report.py); a legacy change may keep ui_verification.<platform>.json.
@@ -121,6 +161,22 @@ def ui_states(change: Path):
         return data.get("state_results") or []
     except (OSError, ValueError, AttributeError, ui_report.ReportError):
         return None
+
+def resolve_app_root(root):
+    """Where the code under review lives: HARNESS_PROJECT_ROOT, else the current repo when it is an app
+    submodule inside root, else the --platform app checkout when root is the common harness, else root
+    itself (single-repo layout)."""
+    if os.environ.get("HARNESS_PROJECT_ROOT"):
+        return Path(os.environ["HARNESS_PROJECT_ROOT"]).resolve()
+    cwd_top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if cwd_top.returncode == 0:
+        candidate = Path(cwd_top.stdout.strip()).resolve()
+        if candidate != root.resolve() and root.resolve() in candidate.parents:
+            return candidate
+    return ADAPTER.APP_ROOT.resolve() if root.resolve() == harness_platform.COMMON_ROOT.resolve() else root
+
+# Dated test_tags.TAGGED_FROM or later: the record names no tests; tagged tests prove its criteria.
+tagged = test_tags.tagged_mode(change_dir)
 
 # --- mode and platforms ---
 mode_m = re.search(r"^\*\*Mode\*\*:\s*(\S+)\s*$", text, re.M)
@@ -193,13 +249,13 @@ if MODE == "standard":
             if code_line is None or req_line is None:
                 fail("'## Impact' needs '- **Code**:' and '- **Related requirements …**:' lines (impact-analysis output)")
             else:
-                if "<" in code_line or not (re.search(r"[\w.-]+/[\w/.-]*\w\.\w+", code_line)
-                                            or code_line.startswith("none —")):
-                    fail("'## Impact' Code must cite at least one source path, or 'none — <reason>'")
+                check_impact_code(code_line)
                 if "<" in req_line or not (re.search(r"[\w-]+\.md#(?:AC|FR)-\d+", req_line)
                                            or req_line.startswith("none —")):
                     fail("'## Impact' Related requirements must cite <capability>.md#AC-###, or 'none — <reason>'")
     verification = section(text, "## Verification") or ""
+    if tagged:
+        check_no_test_names(verification)
     std_specs = sorted((change_dir / "specs").glob("*.md")) if (change_dir / "specs").is_dir() else []
     for p in std_specs:
         for ac in sorted(set(AC_ID.findall(p.read_text()))):
@@ -248,6 +304,8 @@ if MODE == "standard":
             for st in states or []:
                 if st.get("review_decision") != "approved" or st.get("result") != "PASS":
                     fail(f"ui_verification.json state '{st.get('state_id', '?')}' is not approved and PASS")
+        if tagged:
+            check_tagged_acs(section(text, "## Acceptance Criteria") or "", std_specs, resolve_app_root(std_root))
     if errors:
         for e in errors:
             print(f"FAIL: {e}", file=sys.stderr)
@@ -285,22 +343,14 @@ if len(re.findall(r"^\s*-\s*\[[xX]\]", entry, re.M)) < ENTRY_ITEMS:
 root = Path(subprocess.run(["git", "-C", str(change_dir), "rev-parse", "--show-toplevel"],
                            capture_output=True, text=True, check=True).stdout.strip())
 # root holds the change record and living requirements (the common harness repo). The code under
-# review lives in app_root: HARNESS_PROJECT_ROOT, else the current repo when it is an app submodule
-# inside root, else the --platform app checkout when root is this common harness, else root itself
-# (single-repo layout).
-app_root = ADAPTER.APP_ROOT.resolve() if root.resolve() == harness_platform.COMMON_ROOT.resolve() else root
-if os.environ.get("HARNESS_PROJECT_ROOT"):
-    app_root = Path(os.environ["HARNESS_PROJECT_ROOT"]).resolve()
-else:
-    cwd_top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
-    if cwd_top.returncode == 0:
-        candidate = Path(cwd_top.stdout.strip()).resolve()
-        if candidate != root.resolve() and root.resolve() in candidate.parents:
-            app_root = candidate
+# review lives in app_root (resolve_app_root).
+app_root = resolve_app_root(root)
 
 scenario = fast_section("## Acceptance Criteria") or ""
 specs = sorted((change_dir / "specs").glob("*.md")) if (change_dir / "specs").is_dir() else []
 tests = fast_section("## Verification") or ""
+if tagged:
+    check_no_test_names(tests)
 if not scenario or scenario.startswith("<"):
     fail("Acceptance Criteria is not filled in")
 elif kind in NO_AC_KINDS:
@@ -421,6 +471,8 @@ if complete:
         fail("Result must record 'Self-check: pass' (Stage 3 diff self-check)")
     if kind in VISUAL_KINDS:
         check_ui_verification(f"a {kind} change")
+    if tagged and kind not in NO_AC_KINDS:
+        check_tagged_acs(scenario, specs, app_root)
 
 # --- diff scope ---
 if base is None:

@@ -46,9 +46,8 @@ In `$WS` create:
   it from the PNG. Re-extract after any source change (the gate compares `source_sha256`).
 - `UI_contract.md`: only `## Screen States` from `harness/templates/UI_contract-template.md`, all
   columns filled, `Plan stage` = `UI-1`, `UI-2`, ...
-- The record's `intent.md`: the `### UI State Verification` table under `## Verification` (Stage ID,
-  review capture, structural check, command), naming the existing capture and structural tests for
-  each stage. No `test-plan.md`.
+- The existing capture and layout tests of each state: tag them `state:<State ID>`
+  (`harness/scripts/lib/test_tags.py`). The record names no test. No `test-plan.md`.
 
 Validate before implementation, from the repo root with the common gate
 (`harness/scripts/check-ui-contract.py --platform <app>`), passing
@@ -84,8 +83,8 @@ applicable (no state change).
 
 ## 4. Verify
 
-Invoke the common `ui-verification` with `FEATURE_DIR=$WS`; the minimal contract and the record's
-UI State Verification table stand in for the planned artifacts. The platform mechanics come from the app's `ui-verification` skill
+Invoke the common `ui-verification` with `FEATURE_DIR=$WS`; the minimal contract and the tagged
+tests stand in for the planned artifacts. The platform mechanics come from the app's `ui-verification` skill
 (Android: Roborazzi captures, `check-ui-contract.py`, `compose-ui-comparison.py`; iOS: XCUITest
 simulator captures, `check-ui-contract.py`, `ui-comparison.py`). Run all of it: static checks, review
 captures into `$WS/evidence/ui/`, structural checks, the comparison tool, pre-review findings with at

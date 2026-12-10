@@ -43,6 +43,8 @@ REQUIRED = (
     "journey_destinations", "journey_commands", "journey_methods_executed", "journey_runner_label",
     # quick change and UI contract
     "QUICK_CHANGE", "UI_CONTRACT",
+    # tests found by the tags in their comments (lib/test_tags.py)
+    "TEST_TAGS",
 )
 
 

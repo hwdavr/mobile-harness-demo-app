@@ -110,10 +110,9 @@ Keyboard behavior is exactly one of:
 ## Planning Handoff
 
 Copy every Plan stage ID into `### UI State Stages` in `implementation-plan.md` (with the same
-reused components). The visual-verification slice writes `### UI State Verification` in its
-`summary.md` section (bug fix: `summary.md` `## UI State Verification`; fast and standard:
-`intent.md` `### UI State Verification`), one review-capture method and one
-structural-check method per state.
+reused components). No plan names the tests of a state: the tests are tagged
+`state:<State ID>` (`harness/scripts/lib/test_tags.py`), one review capture and at least one layout
+check per state (iOS: a `#Preview` named by the state ID is the capture).
 
 ## Verification Quickstart
 

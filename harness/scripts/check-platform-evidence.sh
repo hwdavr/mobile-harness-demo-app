@@ -107,7 +107,9 @@ REAL_TEST_FILES=$(jq -r --arg platform "$HARNESS_PLATFORM" '
     else .real_boundary_test_files end
   | .[]? // empty
 ' "$FEATURE_JSON") || fail "feature_list.json has invalid real boundary test files for $HARNESS_PLATFORM"
-[ -n "$REAL_TEST_FILES" ] \
+# A tagged workspace takes the files from the tagged tests, which do not exist yet at planning.
+[ -n "$REAL_TEST_FILES" ] ||
+  { [ "$MODE" = "--planning" ] && python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$FEATURE_DIR"; } \
   || fail "platform-bound feature must declare real_boundary_test_files or real boundary test files for $HARNESS_PLATFORM in platform_targets"
 
 REAL_SIGNAL=$(jq -r '.platform_validation.real_boundary_test_signal // empty' "$FEATURE_JSON")

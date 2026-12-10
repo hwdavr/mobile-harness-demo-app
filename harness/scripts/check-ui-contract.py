@@ -6,6 +6,11 @@ viewport (the Pen frame's size and density), shown beside the approved design, a
 the user, plus a structural check on the semantics / accessibility tree. No screenshot golden is
 compared. Every state names the registered design-system components it reuses.
 
+In a workspace dated test_tags.TAGGED_FROM or later, plans name no tests: each state and keyboard
+check is found by the tag in its test's comment, must have passed in
+<workspace>/evidence/test-results/<platform>/, and each approval records the capture's SHA-256.
+Older workspaces name their tests in the verification tables.
+
 Test targets, commands, result formats, the component registry table, and the screen-frame capture
 rules come from the app's platform adapter (<app>/harness/platform_adapter.py, UI_CONTRACT);
 select it with --platform <android|ios> (or HARNESS_PLATFORM from a parent gate).
@@ -24,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import harness_platform  # noqa: E402  (harness/scripts/lib/harness_platform.py)
 import design_variants  # noqa: E402  (harness/scripts/lib/design_variants.py)
 import ui_report  # noqa: E402  (harness/scripts/lib/ui_report.py)
+import test_tags  # noqa: E402  (harness/scripts/lib/test_tags.py)
 
 # Set from --platform in main(); the app's platform adapter and its UI_CONTRACT rules.
 ADAPTER = None
@@ -294,7 +300,45 @@ def ime_states(contract, rows):
     return inventory
 
 
-def ime_runtime(inventory, test_plan, runtime, project_root):
+def ime_boundary_check(project_root, file, method, entry, transition):
+    boundary_check = subprocess.run([
+        sys.executable, str(ADAPTER.APP_SCRIPTS / ADAPTER.SOURCE_CHECKER), "ime-boundary",
+        "--project-root", str(project_root), "--test-file", file, "--test-method", method,
+        "--production-entry", entry, "--transition", transition,
+    ], capture_output=True, text=True)
+    if boundary_check.returncode:
+        fail(boundary_check.stdout + boundary_check.stderr)
+
+
+def tagged_ime_runtime(inventory, workspace, project_root):
+    """Each declared input has tests tagged keyboard-open:/keyboard-dismiss: that drive the real keyboard and passed."""
+    tests = test_tags.scan(ADAPTER, project_root)
+    screens = {}
+    for item in inventory:
+        screens.setdefault(item["Input tag"], set()).add(item["Screen"])
+    ran = []
+    for item in inventory:
+        name = item["Input tag"]
+        if len(screens[name]) > 1:
+            name = f"{item['Screen'].replace(' ', '-')}/{name}"
+        for transition in ("open", "dismiss"):
+            tag = f"keyboard-{transition}:{name}"
+            found = test_tags.find(tests, tag)
+            if not found:
+                fail(f"no test is tagged {tag} (add the tag in a comment above the keyboard test)")
+            for test in found:
+                if not ADAPTER.TEST_TAGS.is_ui_test(test.path):
+                    fail(f"{tag} must be on an instrumented/UI test, not {test.target}")
+                ime_boundary_check(project_root, test.path, test.method, ADAPTER.TEST_TAGS.PRODUCTION_ENTRY, transition)
+            ran.extend(found)
+    check(test_tags.result_error(ADAPTER, workspace, PLATFORM, ran))
+
+
+def ime_runtime(inventory, test_plan, runtime, project_root, workspace=None):
+    if workspace and test_tags.tagged_mode(workspace):
+        if runtime and inventory:
+            tagged_ime_runtime(inventory, workspace, project_root)
+        return
     if not inventory or test_plan is None:
         if runtime and inventory:
             fail("IME runtime validation requires --test-plan")
@@ -323,13 +367,7 @@ def ime_runtime(inventory, test_plan, runtime, project_root):
             continue
         for transition, column in (("open", "Open test"), ("dismiss", "Dismiss test")):
             file, method = item[column].split("#")
-            boundary_check = subprocess.run([
-                sys.executable, str(ADAPTER.APP_SCRIPTS / ADAPTER.SOURCE_CHECKER), "ime-boundary",
-                "--project-root", str(project_root), "--test-file", file, "--test-method", method,
-                "--production-entry", item["Production activity"], "--transition", transition,
-            ], capture_output=True, text=True)
-            if boundary_check.returncode:
-                fail(boundary_check.stdout + boundary_check.stderr)
+            ime_boundary_check(project_root, file, method, item["Production activity"], transition)
         result_path = next((path for path in (test_plan.parent / result_ref, project_root / result_ref)
                             if UI.ime_result_present(path)), None)
         if result_path is None:
@@ -414,7 +452,7 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
 
     validate_variants(contract, rows)
     inventory = ime_states(contract, rows)
-    ime_runtime(inventory, test_plan, runtime, project_root)
+    ime_runtime(inventory, test_plan, runtime, project_root, contract.parent)
     # A legacy spec (design.md) listed Screen States; UI_contract.md is now the only inventory.
     if spec and heading_index(spec.read_text(encoding="utf-8").splitlines(), "Screen States") is not None:
         spec_rows = table(spec, "Screen States", SPEC_COLUMNS)
@@ -431,11 +469,15 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
             if component_names(plan_row["Reused registered components"]) != reused_by_stage.get(stage, set()):
                 fail(f"UI plan stage {stage} reused components differ from UI_contract.md")
     verification = {}
-    if plan and test_plan:
+    tagged = test_tags.tagged_mode(contract.parent)
+    if plan and test_plan and not tagged:
         verification = verification_targets(test_plan, stages)
     if plan and runtime:
         validate_component_usage(plan, reused_by_stage, project_root)
-    if report:
+    if report and tagged:
+        verification = tagged_targets(rows, project_root) if runtime else None
+        validate_report(report, rows, verification, runtime, project_root, evidence_root, contract.parent)
+    elif report:
         if not test_plan:
             fail("conformance review validation requires --test-plan")
         verification = verification or verification_targets(test_plan, stages)
@@ -535,6 +577,30 @@ def verification_targets(test_plan, stages):
     return targets
 
 
+def tagged_targets(rows, project_root):
+    """Per state: the review capture and the layout tests, found by `state:<State ID>`."""
+    tests = test_tags.scan(ADAPTER, project_root)
+    targets = {}
+    for row in rows:
+        state, stage = row["State ID"], row["Plan stage"]
+        tagged = test_tags.find(tests, f"state:{state}")
+        captures = [test for test in tagged if ADAPTER.TEST_TAGS.is_review_capture(test.path)]
+        structural = [test for test in tagged if test not in captures]
+        previews = ADAPTER.TEST_TAGS.preview_target(project_root, state)
+        reviews = previews or [test.target for test in captures]
+        if len(reviews) != 1:
+            kind = "review captures" if reviews else "review capture"
+            fail(f"UI state {state} needs exactly one {kind} (a review capture test tagged state:{state}, "
+                 f"or on iOS a #Preview named \"{state}\"); found {reviews or 'none'}")
+        if not structural:
+            fail(f"UI state {state} has no layout test tagged state:{state}")
+        for test in tagged:
+            if len([tag for tag in test.tags if tag.startswith("state:")]) > 1:
+                fail(f"verification target reused across UI states: {test.target}")
+        targets[stage] = {"review": reviews[0], "tests": structural + ([] if previews else captures)}
+    return targets
+
+
 def use_platform(platform=None):
     """Select the platform adapter (default: $HARNESS_PLATFORM); main() calls it from --platform."""
     global ADAPTER, UI, PLATFORM
@@ -552,7 +618,8 @@ def validate_screen_frame_capture(project_root, review_target, state_id, state_c
     check(UI.screen_frame_capture_error(project_root, review_target, state_id, state_controls))
 
 
-def validate_report(report, rows, targets, runtime, project_root, evidence_root="evidence/ui"):
+def validate_report(report, rows, targets, runtime, project_root, evidence_root="evidence/ui", workspace=None):
+    """`workspace` is given only for a tagged workspace."""
     if not report.is_file():
         fail(f"missing {report}")
     try:
@@ -591,9 +658,14 @@ def validate_report(report, rows, targets, runtime, project_root, evidence_root=
         vw, vh = viewport(row["Viewport"], key[1])
         if abs(width / height - vw / vh) / (vw / vh) > 0.015:
             fail(f"UI state {key[1]} review capture {width}x{height} was not rendered at the contract viewport {row['Viewport']}")
-        if item.get("review_capture_test") != targets[stage]["review"]:
+        if workspace:
+            if item.get("capture_sha256") != hashlib.sha256(capture.read_bytes()).hexdigest():
+                fail(f"UI state {key[1]} capture_sha256 does not match {capture_ref}: the image is not the "
+                     f"approved one; ask the user to approve it again")
+        elif item.get("review_capture_test") != targets[stage]["review"]:
             fail(f"UI state {key[1]} review_capture_test must be {targets[stage]['review']}")
-        if item.get("structural_check") != targets[stage]["structural"] or item.get("structural_result") != "PASS":
+        if not workspace and (item.get("structural_check") != targets[stage]["structural"]
+                              or item.get("structural_result") != "PASS"):
             fail(f"UI state {key[1]} needs a passing structural_check {targets[stage]['structural']}")
         comparison_ref = item.get("comparison_image", "")
         if comparison_ref != f"{evidence_root}/compare/{key[1]}.png":
@@ -609,7 +681,11 @@ def validate_report(report, rows, targets, runtime, project_root, evidence_root=
             fail(f"UI state {key[1]} needs review_decision 'approved' with approved_by and approved_on (YYYY-MM-DD)")
         if item.get("result") != "PASS":
             fail(f"UI state {key[1]} result must be PASS")
-        if runtime:
+        if runtime and workspace:
+            check(test_tags.result_error(ADAPTER, workspace, PLATFORM, targets[stage]["tests"]))
+            if row["Design node role"] == "screen-frame":
+                validate_screen_frame_capture(project_root, targets[stage]["review"], key[1], row["State controls"])
+        elif runtime:
             for target in (targets[stage]["review"], targets[stage]["structural"]):
                 if not (project_root / target.split("#")[0]).is_file():
                     fail(f"UI state {key[1]} test source does not exist: {target}")

@@ -79,24 +79,18 @@ Gates read them, so keep the headings and columns exactly as shown. For a shared
 fix, add `— android` / `— ios` to each heading, with the same test IDs on both platforms.
 
 One row per test the plan's `## Verification` calls for: the reproduction test first, then
-related and new regression tests.
+related and new regression tests. Rows name no test: the gate finds the tests tagged with the row's
+`<capability>#AC-###` in its layer (a layer saying UI or instrumented means the UI tests) and writes
+their commands. `Covers AC` is always `<capability>#AC-###`.
 
-| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | Setup and action | Required assertions | Exact command |
-|---|---|---|---|---|---|---|---|
-| TC-01 | AC-### | JVM integration / Instrumented UI | `app/src/.../<Class>Test.kt#<method>` | `N/A — no API` | Given <fixture>, when <event> | Assert <…> | `./gradlew <task> --tests "<…>"` |
-
-## UI State Verification *(UI bug only)*
-
-One row for every state the plan's `## Verification` names (Plan stage IDs from `UI_contract.md`).
-
-| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
-|---|---|---|---|
-| UI-01 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-01 | <capability>#AC-### | JVM integration / Instrumented UI | N/A — no API | Given <fixture>, when <event> | Assert <…> |
 
 ## Production Journey Boundary *(when `NAV` is `Required`)*
 
-Fields from [`test-plan-fragments/nav-journey.md`](test-plan-fragments/nav-journey.md): Test file,
-Test method, Production entry point, User actions, Return boundary, Post-return assertion.
+Fields from [`test-plan-fragments/nav-journey.md`](test-plan-fragments/nav-journey.md): Covers AC,
+Production entry point, User actions, Return boundary, Post-return assertion.
 
 ## Test Evidence
 
@@ -143,23 +137,15 @@ criteria. Paths and commands are platform specific; the examples below are Andro
 Each In scope `AC-###` has exactly one primary test, named `TC-<ID>-NN`. Add a secondary test only
 when it runs at a different layer.
 
-| Test ID | Covers AC | Test layer | Test file and method | Shared scenario(s) | Setup and action | Required assertions | Exact command |
-|---|---|---|---|---|---|---|---|
-| TC-US-1-01 | AC-### | JVM integration / Instrumented UI | `app/src/.../<Class>Test.kt#<method>` | `N/A — no API` | Given <fixture>, when <event> | Assert <…> | `./gradlew <task> --tests "<…>"` |
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-1-01 | <capability>#AC-### | JVM integration / Instrumented UI | N/A — no API | Given <fixture>, when <event> | Assert <…> |
 
 ### Production Journey *(when the plan's Slices row says Journey required = Yes)*
 
-| Journey acceptance test ID | Production entry point | Test file and method | User actions | Return boundary | Post-return assertion |
-|---|---|---|---|---|---|
-| TC-US-1-01 | `AppNavigationHost` | `app/src/androidTest/.../<Class>Test.kt#<method>` | <real gestures> | <boundary> | <visible result> |
-
-### UI State Verification *(the visual-verification slice only)*
-
-Add one row for every Plan stage ID in `UI_contract.md`.
-
-| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
-|---|---|---|---|
-| UI-01 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-1-01 | `AppNavigationHost` | <real gestures> | <boundary> | <visible result> |
 
 ### Test Evidence
 
@@ -196,11 +182,6 @@ change invalidated it.
 | OBS (rule `OBS` log policy; no PII or secrets) | | |
 | RESET (scoped, idempotent, no unrelated data loss) | | |
 | ADR (decision, pitfall, or change record written) | | |
-
-### IME Production Boundary *(when `UI_contract.md` declares IME State Coverage)*
-
-Copy the table from [`test-plan-fragments/ime.md`](test-plan-fragments/ime.md) and fill it in for
-this slice's inputs.
 
 ## Fix Pass
 

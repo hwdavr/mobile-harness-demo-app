@@ -136,9 +136,8 @@ States covered: Loading · Content · Empty · Error · Retry · Permission/Auth
 ### UI State Stages *(UI scope; remove otherwise)*
 
 Copy each Plan stage ID from `UI_contract.md` and name the registered design-system Composables
-the state reuses. How each state is verified (review capture and structural check) is written in
-the visual slice's `summary.md` `### UI State Verification` (bug fix: `## Verification` names the states and `summary.md`
-`## UI State Verification` holds the tests).
+the state reuses. Each state is verified by tests tagged `state:<State ID>` (review capture and
+layout check); no plan or summary names them (bug fix: `## Verification` names the states).
 
 | Stage ID | Reused registered components | Implementation |
 |---|---|---|
@@ -165,9 +164,9 @@ accepted on its own through an existing entry point.
 
 *(Bug fix: replace this section with the bug fragment's `## Verification`.)*
 
-What is proven, in which slice, at which test layer. Test files, methods, and commands are
-written per slice in `summary.md` (`### Tests`, `### Production Journey`,
-`### UI State Verification`) when the code exists.
+What is proven, in which slice, at which test layer. No plan or summary names test files, methods,
+or commands: each slice's `summary.md` lists test rows by ID (`### Tests`, `### Production Journey`)
+and each test is tagged with what it covers (`harness/scripts/lib/test_tags.py`).
 
 ### Rule Verification
 

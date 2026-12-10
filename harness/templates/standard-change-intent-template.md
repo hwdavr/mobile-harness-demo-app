@@ -7,13 +7,21 @@ Link to living requirements, rules, and design instead of copying them.
 
 `harness/scripts/check-quick-change.sh --platform <app>` validates it (run once per affected app):
 `**Mode**: standard`; an Approved or Archived status; `**Platforms**:` naming the checked app; every
-heading below; a filled `## Impact` citing at least one code path and one requirement (or
-`none — <reason>`); all ten Rule Applicability rows (`SEC` `Required` needs a recorded `**Mode override**`);
-an `AC-###` under Acceptance Criteria; every `AC-###` of the `specs/` deltas under Verification; no open
+heading below; a filled `## Impact` naming the affected screens and components (no source files) and one
+requirement (or `none — <reason>`); all ten Rule Applicability rows (`SEC` `Required` needs a recorded `**Mode override**`);
+an `AC-###` under Acceptance Criteria; every `AC-###` of the `specs/` deltas under Verification, which names no test file or function; no open
 question once Approved; and `**Design source**:` when `SUI` is `Required`. With `--complete`: Archived by
 `archive-change.py`, `## Result` with gate commands, `Review:` and `Self-check: pass`, the review file
 of an override, and an approved `ui_verification.json` when `SUI` is `Required`; and, when `tasks.md` exists, every task
-checked with its commit ([`tasks-template.md`](tasks-template.md)).
+checked with its commit ([`tasks-template.md`](tasks-template.md)); and every `AC-###` of the deltas has a tagged
+test that passed.
+
+Plans name no test file or function. Each test says what it covers in a comment directly above it
+(`harness/scripts/lib/test_tags.py`): `<capability>#AC-###`, `state:<State ID>` (layout check, or the
+Android review capture; on iOS a `#Preview` named by the state ID is the capture),
+`keyboard-open:<input tag>` / `keyboard-dismiss:<input tag>`, and `repro:<change-id>` for a bug's
+reproduction. The gates find tests by these tags and read the final runs' results from
+`evidence/test-results/<platform>/` (Android JUnit XML; iOS `.xcresult`).
 
 ---
 
@@ -47,10 +55,10 @@ checked with its commit ([`tasks-template.md`](tasks-template.md)).
 <Written by the `impact-analysis` skill (.agents/skills/impact-analysis/SKILL.md); references, not copies.>
 
 - **Anchors**: <screens, routes, entities, strings, APIs, events>
-- **Code**: <android: path — role; other users: path> / <ios: …>
+- **Code**: <android: screens and components — role; other users> / <ios: …>
 - **Related requirements (must not regress)**: <capability>.md#AC-###, …
 - **Contracts**: <openapi / journey / analytics / components / strings, or none — reason>
-- **Existing tests**: <TestClass — covers …; gaps: …>
+- **Existing tests**: <behavior already covered; gaps>
 - **Platform differences**: <or none>
 - **Knowledge**: <docs/knowledge/… — lesson, or none found>
 
@@ -83,20 +91,14 @@ differences belong here. "None." when there are none.>
 
 ## Verification
 
-| AC / Rule | Android | iOS | Level |
-|---|---|---|---|
-| AC-### | `<TestClass.method>` | `<TestClass.method>` | unit / integration / UI / device |
-| Related AC-### (from Impact) | `<existing test that must stay green>` or `not affected — <why>` | | regression |
+| AC / Rule | What is checked | Level |
+|---|---|---|
+| AC-### | <observable outcome the tagged test proves> | unit / integration / UI / device |
+| Related AC-### (from Impact) | <existing behavior that must stay green>, or `not affected — <why>` | regression |
 
 - Runtime evidence: <ui-verification states, journey, real-device boundary test, or "none — no runtime change">
 - Triggered gates: <coverage, L10N checker, API contract, analytics validator, journey registry>
 - Independent review: <no — no trigger / yes — evaluator (Independent review) because <trigger>>
-
-### UI State Verification *(SUI Required; one row per `UI_contract.md` Plan stage)*
-
-| Stage ID | Review capture (test#method) | Structural check (test#method) | Command |
-|---|---|---|---|
-| UI-1 | `<CaptureTest>#<method>` | `<StructureTest>#<method>` | `<exact command>` |
 
 ## Open Questions
 

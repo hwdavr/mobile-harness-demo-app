@@ -66,8 +66,16 @@ for heading in "Rule Verification" "Acceptance Coverage"; do
   grep -Eq "^### $heading\$" "$T/implementation-plan-template.md" \
     || fail "implementation-plan-template.md lost '### $heading'"
 done
-for heading in "Tests" "Production Journey" "UI State Verification" "Test Evidence"; do
+for heading in "Tests" "Production Journey" "Test Evidence"; do
   grep -Eq "^### $heading( |\$)" "$T/summary-template.md" || fail "summary-template.md slice section lost '### $heading'"
+done
+# Plans and summaries name no test: a test is found by the tag above it (harness/scripts/lib/test_tags.py).
+for planned in summary-template.md quick-change-intent-template.md standard-change-intent-template.md \
+  implementation-plan-fragments/bug.md implementation-plan-fragments/platform.md test-plan-fragments/ime.md \
+  test-plan-fragments/nav-journey.md; do
+  if grep -Eq 'test#method|Test file and method|<Class>Tests?\.(kt|swift)|<TestClass\.method>' "$T/$planned"; then
+    fail "$planned must not name test files or methods"
+  fi
 done
 grep -Eq '^### Platform Capability Matrix$' "$T/implementation-plan-fragments/platform.md" \
   || fail "implementation-plan-fragments/platform.md must own '### Platform Capability Matrix'"

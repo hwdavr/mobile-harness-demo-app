@@ -90,6 +90,7 @@ if [ -n "$SLICE_ID" ]; then
     || fail "slice $SLICE_ID has no tests (summary.md '## Slice $SLICE_ID' needs a '### Tests' table; legacy: feature_list.json)"
 fi
 
+# Fields are split on a unit separator: tabs would collapse empty cells and shift the columns.
 rows=$(
   awk -F'|' '
     function trim(value) { gsub(/^[[:space:]]+|[[:space:]]+$/, "", value); return value }
@@ -101,7 +102,7 @@ rows=$(
     in_table && /^\|/ {
       id = trim($2)
       if (id ~ /^TC-US-[0-9]+-/) {
-        print id "\t" trim($3) "\t" trim($4) "\t" trim($5) "\t" trim($6) "\t" trim($7) "\t" trim($8) "\t" trim($9)
+        print id "\037" trim($3) "\037" trim($4) "\037" trim($5) "\037" trim($6) "\037" trim($7) "\037" trim($8) "\037" trim($9)
       }
       next
     }
@@ -111,9 +112,12 @@ rows=$(
 
 [ -n "$rows" ] || fail "test-plan.md has no parseable acceptance Test ID rows"
 
+# Tagged workspaces (lib/test_tags.py) render one row per tagged test, so a Test ID may repeat.
+TAGGED=0
+python3 "$SCRIPT_DIR/lib/test_tags.py" tagged "$FEATURE_DIR" && TAGGED=1
 seen_ids=""
 checked=0
-while IFS=$'\t' read -r test_id covers_ac test_layer test_target scenarios setup assertions command; do
+while IFS=$'\037' read -r test_id covers_ac test_layer test_target scenarios setup assertions command; do
   [ -n "$test_id" ] || continue
 
   owner=$(printf '%s' "$test_id" | sed -n 's/^TC-\(US-[0-9][0-9]*\)-.*/\1/p')
@@ -122,11 +126,15 @@ while IFS=$'\t' read -r test_id covers_ac test_layer test_target scenarios setup
     continue
   fi
 
-  if printf '%s\n' "$seen_ids" | grep -Fxq "$test_id"; then
+  [ "$TAGGED" -eq 0 ] || [ -n "$test_target" ] \
+    || fail "$test_id: no test is tagged $covers_ac in its layer (add the <capability>#AC-### tag in a comment above the test)"
+  seen_key="$test_id"
+  [ "$TAGGED" -eq 0 ] || seen_key="$test_id $test_target"
+  if printf '%s\n' "$seen_ids" | grep -Fxq "$seen_key"; then
     fail "$test_id is declared more than once in test-plan.md"
   fi
   seen_ids="$seen_ids
-$test_id"
+$seen_key"
 
   [ -n "$covers_ac" ] || fail "$test_id has no covered acceptance criterion"
   [ -n "$test_layer" ] || fail "$test_id has no test layer"

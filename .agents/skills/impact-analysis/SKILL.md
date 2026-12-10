@@ -35,7 +35,8 @@ model is fine); only the recorded result counts.
 4. **Contracts.** Check whichever the anchors reach: `sharedContracts/openapi.yaml`,
    `docs/product/journey-registry.yaml`, analytics event definitions, the Component Registry in
    `docs/product/design_system.md`, and localized strings. Absent ones are `none`.
-5. **Existing tests.** Name the tests that cover the touched code and related criteria, and the gaps.
+5. **Existing tests.** Say which of the touched behavior and related criteria tests already cover, and
+   the gaps.
 6. **Past knowledge.** Search `docs/knowledge/` (ADRs, past bugs, pitfalls) by anchor and open only
    matches.
 7. **Sort the findings.**
@@ -48,18 +49,19 @@ Done when every anchor has been searched in the requirements and in the code of 
 
 ## Output — `## Impact`
 
-Write this section into the contract the caller names. Link sources; never copy them. Each line names
-its source (`path`, `path:line`, `<capability>.md#AC-###`); a subsection with nothing found says
+Write this section into the contract the caller names. Link sources; never copy them. Name screens,
+components, and requirements (`<capability>.md#AC-###`), not source or test files or functions: the
+approved contract must stay true while the code is written. A subsection with nothing found says
 `none — <reason>`.
 
 ```markdown
 ## Impact
 
 - **Anchors**: <screens, routes, entities, strings, APIs, events>
-- **Code**: <android: path — role; other users: path, path> / <ios: …>
+- **Code**: <android: screens and components — role; other users> / <ios: …>
 - **Related requirements (must not regress)**: <capability>.md#AC-###, …
 - **Contracts**: <openapi / journey / analytics / components / strings, or none — reason>
-- **Existing tests**: <TestClass — covers …; gaps: …>
+- **Existing tests**: <behavior already covered; gaps>
 - **Platform differences**: <how the apps differ today, or none>
 - **Knowledge**: <docs/knowledge/… — lesson, or none found>
 ```

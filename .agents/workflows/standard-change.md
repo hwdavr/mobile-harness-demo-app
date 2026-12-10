@@ -75,7 +75,8 @@ executed evidence recorded under `## Result`; a confidence statement, an unexecu
 screenshot without assertions meets nothing.
 
 1. **Tests**: every `AC-###` under Acceptance Criteria has an executed test on each affected
-   platform, mapped in `## Verification`; new behavior tests fail first, then pass. A bug fix records
+   platform, tagged with it (`harness/scripts/lib/test_tags.py`); `## Verification` says what each
+   checks and names no test; new behavior tests fail first, then pass. A bug fix records
    its root cause under Intent and a reproduction test at the lowest layer that shows the defect (UI or
    device when needed), run as `RED:` before the fix and `GREEN:` after it. Rule `IMPL`: no stubs,
    TODOs, or no-op branches.

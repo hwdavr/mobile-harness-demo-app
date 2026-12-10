@@ -22,8 +22,8 @@ Stage 3, in one dated `.scratch/<YYYY-MM-DD>-<feature-id>/` workspace: `intent.m
 `specs/` deltas, `implementation-plan.md`, and `tasks.md`. That approval authorizes the slice; never
 generate or request approval for a duplicate plan. The slice's row in the plan's `## Slices` table,
 the plan's Verification Strategy (its Acceptance Coverage rows), its `## US-n` section in `tasks.md`,
-and the design are the plan of record. Test files, methods, and commands are written during the Test
-stage in the slice's `summary.md` section; they need no re-approval. Slice status is derived from
+and the design are the plan of record. The Test stage writes the slice's test rows in its
+`summary.md` section; they need no re-approval. Slice status is derived from
 stage receipts (`python3 harness/scripts/lib/slice_plan.py status "$FEATURE_DIR"`); never edit it.
 A legacy workspace that has `feature_list.json` keeps its `test-plan.md` and `feature_list.json`.
 Carry the approved Rule Applicability decisions
@@ -96,8 +96,9 @@ Gate: each affected app builds (`./gradlew assembleDebug` / `xcodebuild … buil
 **INVOKE** the platform `testing` skill (`android-testing` / `ios-testing`). Write the slice's
 `### Tests` table in `summary.md` ([summary template](../../harness/templates/summary-template.md)):
 one primary test per In scope `AC-###` that the plan's Acceptance Coverage gives this slice, at the
-layer it names, with the real test file, method, and exact command. Add `### Production Journey`
-when the slice's Journey required is Yes, then implement every row.
+layer it names. Add `### Production Journey` when the slice's Journey required is Yes, then implement
+every row. Rows name no test file, method, or command: tag each test with what it covers
+(`harness/scripts/lib/test_tags.py`).
 
 - The primary acceptance test exercises the production entry point; an isolated helper or use-case
   test cannot substitute for user-visible or cross-layer behavior. A slice that owns a loopback HTTP
@@ -108,7 +109,7 @@ when the slice's Journey required is Yes, then implement every row.
   intent assertion, or manually emitted callback. An unavailable emulator, device, model, locale,
   permission, or service fails the command and records `Blocked`/`Revise`, never skipped or passing.
   A slice that does not own a real-boundary test is not blocked on a later slice's boundary.
-- The slice whose Visual verification is Yes writes `### UI State Verification` and **INVOKE**s
+- The slice whose Visual verification is Yes tags each state's tests `state:<State ID>` and **INVOKE**s
   `ui-verification` for every `UI_contract.md` state: capture at the state's Viewport, structural check, side-by-side review, and
   the user's decision in `$FEATURE_DIR/ui_verification.json`. No screenshot golden is recorded or
   compared. Then run `bash harness/scripts/check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`.

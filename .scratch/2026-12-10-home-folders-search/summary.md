@@ -35,7 +35,7 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Implement | US-2 | android, ios | Complete | 2026-12-11 08:47 | xcodebuild -project ios/NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simu… |
 | Test | US-2 | android, ios | Complete | 2026-12-11 23:26 | Full iOS xcodebuild test on final source (162 tests, 0 failures; xcresult evidence/test-results/ios/us2-final… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2026-12-12 03:06 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
-| Update State | US-2 | all | Complete | 2026-12-12 04:52 | bash harness/scripts/check-feature-lifecycle.sh |
+| Update State | US-2 | all | Complete | 2026-12-12 04:53 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-2 | — | Pending | — |  |
 | Install App To Device | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
@@ -384,3 +384,19 @@ Other iOS evidence, all in this workspace:
 - Design fixes before screen approval (user request): (1) a note row reserves the 40 pt/dp add slot, so its more button sits in the folder rows' more column, in the tree and in the results (`FoldersTree.kt`, `FoldersTree.swift`); (2) the idle Shared heading and its three sample rows are stacked with no gap, so rows are 37 pt/dp apart instead of 49; the My Notes tree already had 0 spacing (`FoldersScreen.kt`, `FoldersScreen.swift`); (3) iOS All Notes tile uses SF Symbol `book.closed`, the same notebook glyph the Home All Notes card uses, instead of `note.text` (`CollectionTiles.swift`); no new asset. Home note card height unchanged.
 - Design fixes, second round (user request): (1) more and add icons now sit in the design's columns in every row (tree, results, Shared sample rows) by fixed slots of 26 and 24 pt/dp (`TreeRowMetrics` in `FoldersTree.swift`; `MORE_SLOT_WIDTH` and `ADD_SLOT_WIDTH` in `FoldersTree.kt`, used by the `FolderRow` in `FoldersScreen.kt` and `FoldersScreen.swift`); measured glyph columns of the more button, design x 321.0-334.0: iOS results before 287.3-302.3 (32.7 pt left), after 321.7-334.0; Android idle and results after 321.0-334.0 on every tree and Shared row (before: the Shared note rows were about 34 dp right per the pass 2 findings). Hit areas on iOS stop at the middle between the icons (37 and 36 pt wide, 48 pt tall) because the design puts the icons 25.5 pt apart. (2) iOS row text is 14 pt (medium for folders, regular for notes) as in the design, so "Quarterly roadmap" fits. (3) iOS All Notes glyph is a new vector asset `ios/NotesTakingAppiOS/Assets.xcassets/notebook.imageset/notebook.svg` (template rendering; drawn from the design's notebook, same geometry as Android `ic_notebook.xml`); no SF Symbol draws it. (4) iOS review preview `folders-search-idle` uses the design tree (Personal expanded, Travel Plans, Hong Kong Itinerary, Health & Fitness, Work, Ideas): `SearchReviewPreviews.swift` only; the Android review fixture already expands Personal. Home note card height unchanged.
 - Results (second round): Android `BUILD SUCCESSFUL` for assembleDebug testDebugUnitTest compileDebugAndroidTestKotlin ktlintCheck detekt, instrumented `OK (94 tests)`; iOS full `xcodebuild test` `Executed 162 tests, with 0 failures (0 unexpected)`, `** TEST SUCCEEDED **`; SwiftLint `Found 0 violations, 0 serious in 132 files`.
+
+### Completion Checks
+
+- Build, lint, full source rules and tests: `evidence/stage-gates/us-2-code-quality-fix-<platform>.log` PASS on both; coverage Android 88.53% (1196/1351 lines), iOS 93.60% (1990/2126, non-UI).
+- No suppression, placeholder or secret added to the slice's source or tests; the iOS and Android preview fixtures are review-only.
+
+| Trigger | Result | Evidence or `N/A — <reason>` |
+|---|---|---|
+| API (OpenAPI DTOs, shared JSON scenarios) | PASS | `sharedContracts/test-scenarios/search-items.json` extended for folder cases; no DTO or contract change |
+| ROOM (migration, restart persistence) | N/A | No storage change; the query is in memory only |
+| NAV (production-entry journey; `check-journey-registry.sh --run-all`) | PASS | Move-from-results journey registered for both apps; 7 journeys per platform passed |
+| UI (design system, semantics/test tags, conformance review) | PASS | Conformance review of all 11 states approved by the user on 2026-12-11; capture hashes in `ui_verification.json` |
+| PLATFORM (capability matrix; real boundary tests on the declared runtime) | PASS | Keyboard open and dismiss boundary tests on emulator-5554 and iPhone 16e pass the IME checkers |
+
+Blocked follow-up (recorded in the Product Requirement Reconciliation table): `sample-tabs.md` AC-004 still describes the illustrative Folders search content; it needs a user-approved spec delta.
+

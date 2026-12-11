@@ -62,7 +62,7 @@
   },
   "common": {
     "base": "24843fcccb9ca897d32f842540364896e8e43c82",
-    "commit": "3eb121d0de42f3c7922426ef485fdebeec0b6da6",
+    "commit": "472e58cb77339dbb6d4d1a5256e0ae4b8e5edd94",
     "paths": [
       ".scratch/2026-12-10-home-folders-search/UI_contract.md",
       ".scratch/2026-12-10-home-folders-search/design/mockup_folders-search-failed.layout.json",
@@ -149,6 +149,8 @@
       "UX/NotesApp.fig",
       "docs/product/journey-registry.yaml",
       "docs/product/product.md",
+      "docs/product/requirements/folders-tab.md",
+      "docs/product/requirements/home-tab.md",
       "sharedContracts/test-scenarios/search-items.json"
     ]
   }

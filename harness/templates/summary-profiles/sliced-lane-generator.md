@@ -14,7 +14,6 @@ complete on every platform.
 | Code Quality Fix | Pending | — | | implementer |
 | Update State | Pending | — | | orchestrator |
 | Clean Exit | Pending | — | | orchestrator |
-| Install App To Device | Pending / N/A | — | Required for UI/instrumented/platform scope or explicit request. | orchestrator |
 
 `Role` names who runs the stage ([delegation](../../../.agents/agents/delegation.md)): a role is a fresh
 subagent for that stage; `orchestrator` is the main session, with no subagent.

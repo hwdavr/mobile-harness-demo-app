@@ -111,5 +111,5 @@ the frame's `layout.json` or the design-system token.
 ## Result
 
 <Filled before close: each gate command with exit code and executed test count, per platform; evidence
-paths; install device IDs for screen changes; then `Self-check: pass`.>
+paths; then `Self-check: pass`.>
 ```

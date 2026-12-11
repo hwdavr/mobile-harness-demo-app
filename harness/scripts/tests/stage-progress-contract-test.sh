@@ -30,7 +30,7 @@ new_ws 2026-01-01-fix-demo bugfix
 rec --render >/dev/null
 grep -q "STAGE_PROGRESS_START" "$WS/summary.md" || fail "--render must replace the hand-written section with the generated table"
 row "Root Cause & Reproduction" "—" Pending
-row "Install App To Device" "—" Pending
+row "Code Quality Fix" "—" Pending
 grep -q "^\*\*Status\*\*: In Progress — next: Root Cause & Reproduction (Pending)$" "$WS/summary.md" ||
   fail "the Status line must be derived from the receipts"
 
@@ -73,12 +73,11 @@ row "Code Quality Fix" "—" Pending
 set +e; rec --check --require-complete >/dev/null 2>&1; code=$?; set -e
 [ "$code" -eq 1 ] || fail "--require-complete must fail while stages are open"
 rec --check --require-complete --through Testing >/dev/null || fail "--through must limit --require-complete"
-rec --stage "Code Quality Fix" --evidence summary.md >/dev/null
-rec --stage "Install App To Device" --platform android --blocked "no device connected" >/dev/null
-row "Install App To Device" "—" Blocked
+rec --stage "Code Quality Fix" --platform android --blocked "no device connected" >/dev/null
+row "Code Quality Fix" "—" Blocked
 set +e; rec --check --require-complete >/dev/null 2>&1; code=$?; set -e
 [ "$code" -eq 1 ] || fail "a Blocked stage is not complete"
-rec --stage "Install App To Device" --na "no runtime boundary" >/dev/null
+rec --stage "Code Quality Fix" --evidence summary.md >/dev/null
 rec --check --require-complete >/dev/null || fail "all stages recorded must pass --require-complete"
 grep -q '^\*\*Status\*\*: Complete$' "$WS/summary.md" || fail "a fully recorded workspace has Status Complete"
 
@@ -86,7 +85,7 @@ grep -q '^\*\*Status\*\*: Complete$' "$WS/summary.md" || fail "a fully recorded 
 new_ws 2026-01-01-planning feature
 rec --render >/dev/null
 row "Approval" "—" Pending
-! grep -qE "^\| (Orient|Implementation|Testing|Install App To Device) \|" "$WS/summary.md" ||
+! grep -qE "^\| (Orient|Implementation|Testing|Code Quality Fix) \|" "$WS/summary.md" ||
   fail "a feature has no generator rows until feature_list.json defines its slices"
 
 # --- sliced lane and fix pass rows --------------------------------------------
@@ -95,7 +94,7 @@ printf '{"features":[{"id":"US-1","priority":1,"status":"passing"},{"id":"US-2",
 rec --stage Orient --slice US-1 -- true >/dev/null
 row Orient US-1 Complete
 row Orient US-2 Pending
-! grep -q "| Install App To Device | — |" "$WS/summary.md" || fail "a sliced feature has no feature-scope generator rows"
+! grep -q "| Code Quality Fix | — |" "$WS/summary.md" || fail "a sliced feature has no feature-scope generator rows"
 ! grep -q "| Fix Orient |" "$WS/summary.md" || fail "fix rows appear only after a fix pass starts"
 rec --stage "Fix Orient" --fix --evidence summary.md >/dev/null
 row "Fix Orient" fix Complete
@@ -156,6 +155,6 @@ hook stop "{\"session_id\":\"sp-$$-2\"}"
 rm -f "${TMPDIR:-/tmp}"/claude-harness-stop-sp-$$*.count
 
 hook session-start '{"source":"startup"}'
-printf '%s' "$OUT" | grep -q "stages 6/6" || fail "the status bar must show stage progress: $OUT"
+printf '%s' "$OUT" | grep -q "stages 5/5" || fail "the status bar must show stage progress: $OUT"
 
 echo "PASS: stage progress is generated from receipts for every lane, rejects hand edits and skipped stages, and gates stopping."

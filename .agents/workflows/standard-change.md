@@ -100,9 +100,6 @@ screenshot without assertions meets nothing.
 6. **Product docs**: `python3 harness/scripts/archive-change.py "$CHANGE_DIR"` merges the deltas into
    the living requirements and archives `intent.md`. With no `specs/` delta, the same command only
    archives `intent.md`.
-7. **Install**: a change to a screen is installed on each affected platform (Android
-   `./gradlew installDebug`; iOS `xcrun simctl install booted <App.app>`), device IDs recorded; no
-   device → Blocked.
 
 Close: every `tasks.md` task is checked with its commit (when the file exists); record `Self-check: pass`
 after re-reading the final diff against the Rule Applicability rows,

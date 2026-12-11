@@ -143,9 +143,6 @@ screenshot without assertions meets nothing.
    Fast mode needs no review pass; the `*-code-review` and `*-test-review` skills apply when asked.
 6. **Product docs**: `behavior`, `screen`: `python3 harness/scripts/archive-change.py "$CHANGE_DIR"`
    merges the delta and archives `intent.md`. Other kinds: set `**Status**: Archived — YYYY-MM-DD`.
-7. **Install**: a screen edit or new screen is installed on each affected platform (Android
-   `./gradlew installDebug` on every connected device; iOS `xcrun simctl install booted <App.app>`),
-   device IDs and exit status recorded; no device → Blocked, not done.
 
 Close: `bash harness/scripts/check-quick-change.sh --platform <app> "$CHANGE_DIR" --complete` exits 0
 for each affected app (a screen change also needs `ui_verification.json` with every state approved

@@ -54,7 +54,7 @@ Never introduce lint/static-analysis suppressions (Android `@Suppress`, `@Suppre
 
 ## 🔄 Fix Mode Pipeline
 
-**Stage recording**: `summary.md`'s Stage Progress table is generated from receipts; never edit it. Record each Fix-Stage with `python3 harness/scripts/record-stage.py "$FEATURE_DIR" --fix --stage "<Fix stage>" [--platform <android|ios>] -- <verifying command>` (recorded only on exit 0), or `--evidence <path>`, `--na "<reason>"`, `--blocked "<reason>"`. Stage names: `Fix Orient`, `Fix Setup & Verify Baseline`, `Fix Findings`, `Fix Re-verify`, `Fix Finalize & Exit`, `Fix Install App To Device`.
+**Stage recording**: `summary.md`'s Stage Progress table is generated from receipts; never edit it. Record each Fix-Stage with `python3 harness/scripts/record-stage.py "$FEATURE_DIR" --fix --stage "<Fix stage>" [--platform <android|ios>] -- <verifying command>` (recorded only on exit 0), or `--evidence <path>`, `--na "<reason>"`, `--blocked "<reason>"`. Stage names: `Fix Orient`, `Fix Setup & Verify Baseline`, `Fix Findings`, `Fix Re-verify`, `Fix Finalize & Exit`.
 
 ### Fix-Stage 1 — Orient
 *   **Action**:
@@ -146,20 +146,6 @@ acceptance Test IDs without successful evidence.
     7. **Record** `--stage "Fix Finalize & Exit" -- bash harness/scripts/check-evaluation-fix-contract.sh --platform <android|ios> "$FEATURE_DIR" --fix` (the receipt stores the commit), and log key outcomes under `## Fix Pass`.
 *   **Objective**: Tracker transitioned to `To be human reviewed`, backed by mechanical evidence, updated review reports, and a clean self-documenting repository state.
 
-### Fix-Stage 6 — Install App To Device
-Install the fixed debug build when a resolved finding affects UI, instrumented/platform behavior,
-or the user explicitly requests installation. Otherwise record an explicit non-runtime N/A.
-
-*   **Action**:
-    1. Install the debug build on each affected platform:
-        ```bash
-        ./gradlew installDebug                      # Android, every connected device/emulator
-        xcrun simctl install booted <path/to/App.app>  # iOS, after an xcodebuild simulator build
-        ```
-    2. **Record** `--stage "Fix Install App To Device"` per platform with the install command as its command (or `--na`/`--blocked` with the reason), and log device IDs under `## Fix Pass`.
-*   **Objective**: The fixed build is installed on every connected runtime device for immediate manual review.
-*   **Gate**: When required, the command must exit 0; failure or no connected device is blocked.
-    Otherwise the explicit N/A rationale completes the stage.
 
 ---
 

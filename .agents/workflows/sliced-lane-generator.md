@@ -46,7 +46,7 @@ evidence is recorded. Any failure or unavailable prerequisite is recorded `⚠�
 non-passing, and the workflow must stop before the next stage.
 
 ```text
-Orient → Setup → Verify Baseline → Implement → Test → Code Quality Fix → Update State → Clean Exit → Install
+Orient → Setup → Verify Baseline → Implement → Test → Code Quality Fix → Update State → Clean Exit
 ```
 
 ---
@@ -175,11 +175,3 @@ run the slice relies on by its full `.qa-artifacts/<run>` path in `summary.md`, 
 `python3 harness/scripts/prune-harness-artifacts.py --apply`. A prune failure is reported in the
 slice section, not blocking.
 
-### Stage 9 — Install App To Device
-
-When the slice affects UI, needs instrumented/platform verification, or the user asks: install on
-each affected platform (Android `./gradlew installDebug` on every connected device; iOS
-`xcrun simctl install booted <App.app>`); record `--stage "Install App To Device"` per platform with
-the install as its command, and device IDs under the slice section. Otherwise record
-`--na "no device runtime or installation boundary in the approved scope"`. Failure or no connected
-device is `--blocked`.

@@ -12,7 +12,7 @@ those boundary requirements. Apply each stage skill through the Skill tool, or r
 and record the missing interface, as `AGENTS.md` requires.
 
 ```text
-Root Cause & Reproduction (RED) → Fix Plan ⛔ → Implementation → Testing (GREEN) → Code Quality (+ Install) → Review ⛔
+Root Cause & Reproduction (RED) → Fix Plan ⛔ → Implementation → Testing (GREEN) → Code Quality → Review ⛔
 ```
 
 **Workspace**: `FEATURE_DIR=.scratch/<YYYY-MM-DD>-fix-<short-name>/` holds two files:
@@ -123,18 +123,12 @@ Gate: `testing` exits 0 — it checks the summary's tests, the UI contract at ru
 production journey when `NAV` is `Required`, and, for UI bugs, the conformance review. Rich-text
 fixes also run `bash harness/scripts/check-rendered-output-contract.sh --platform <android|ios>`.
 
-### Stage 5 — Code Quality Fix and install
+### Stage 5 — Code Quality Fix
 
 The harness runs Code Quality Fix after the Testing receipt (`harness/scripts/run-stage-gate.py`);
 fix its findings and rerun it until it passes. Confirm the skip marker is removed and no unrelated
 changes slipped in.
 
-Then install the final build, so the device runs exactly the code under review. When the fix
-affects UI, needs platform verification, or the user asks: install on the affected platform (Android
-`./gradlew installDebug` on every connected device; iOS `xcrun simctl install booted <App.app>`),
-replay any Stage 1 `agent-device` journey, and record the command, device IDs, and exit status in
-the `Install App To Device` row. Otherwise record that row as a non-runtime N/A. A required install
-with no connected device is `Blocked`.
 
 ### Stage 6 — Independent Review ⛔
 

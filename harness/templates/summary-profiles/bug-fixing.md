@@ -7,4 +7,3 @@
 | Implementation | Pending | — | |
 | Testing | Pending | — | `testing` gate: reproduction GREEN; `summary.md` Tests and Test Evidence; UI bugs also the conformance review. |
 | Code Quality Fix | Pending | — | Run by the harness after Testing (`run-stage-gate.py`). |
-| Install App To Device | Pending / N/A | — | Required for UI/instrumented/platform scope or explicit request. |

@@ -10,4 +10,3 @@ first stage. `check-evaluation-fix-contract.sh --fix` requires all six Complete 
 | Fix Findings | Pending | — | Per-finding status updated in both review reports. |
 | Fix Re-verify | Pending | — | |
 | Fix Finalize & Exit | Pending | — | Tracker routed to `To be human reviewed`. |
-| Fix Install App To Device | Pending / N/A | — | Required for UI/instrumented/platform scope or explicit request. |

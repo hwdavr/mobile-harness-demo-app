@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-10 21:27
-**Status**: In Progress — next: US-2 Clean Exit (Pending)
+**Status**: Complete
 **Feature ID**: home-folders-search
 **Workspace**: `.scratch/2026-12-10-home-folders-search/`
 
@@ -36,8 +36,8 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Test | US-2 | android, ios | Complete | 2026-12-11 23:26 | Full iOS xcodebuild test on final source (162 tests, 0 failures; xcresult evidence/test-results/ios/us2-final… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2026-12-12 03:06 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | all | Complete | 2026-12-12 04:53 | bash harness/scripts/check-feature-lifecycle.sh |
-| Clean Exit | US-2 | — | Pending | — |  |
-| Install App To Device | US-2 | — | Pending | — |  |
+| Clean Exit | US-2 | all | Complete | 2026-12-12 04:53 | .scratch/2026-12-10-home-folders-search/summary.md |
+| Install App To Device | US-2 | android, ios | Complete | 2026-12-12 04:53 | xcrun simctl install FCD67129-0FD4-411B-A8D5-81D9C8889A31 /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-h… |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance

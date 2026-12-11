@@ -62,7 +62,7 @@
   },
   "common": {
     "base": "24843fcccb9ca897d32f842540364896e8e43c82",
-    "commit": "8308e72d8f02671581122d97e52fcf55a41e8e7d",
+    "commit": "3eb121d0de42f3c7922426ef485fdebeec0b6da6",
     "paths": [
       ".scratch/2026-12-10-home-folders-search/UI_contract.md",
       ".scratch/2026-12-10-home-folders-search/design/mockup_folders-search-failed.layout.json",
@@ -113,6 +113,7 @@
       ".scratch/2026-12-10-home-folders-search/evidence/android/ui/home-search-results.png",
       ".scratch/2026-12-10-home-folders-search/evidence/android/ui/home-search-typing.png",
       ".scratch/2026-12-10-home-folders-search/evidence/commits/US-1.json",
+      ".scratch/2026-12-10-home-folders-search/evidence/commits/US-2.json",
       ".scratch/2026-12-10-home-folders-search/evidence/ios/ui/compare/findings.md",
       ".scratch/2026-12-10-home-folders-search/evidence/ios/ui/compare/folders-search-failed.png",
       ".scratch/2026-12-10-home-folders-search/evidence/ios/ui/compare/folders-search-idle.png",

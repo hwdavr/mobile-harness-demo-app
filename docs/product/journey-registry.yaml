@@ -155,3 +155,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/SheetActionsJourneyTests/testMoveToTopLevelSendsNullParent"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the loopback fixture server answers the move through the shipping Notes client; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the live Notes host is not verified"
     post_return_assertion: "The picker is closed and the Folders tree is visible"
+
+  - id: J-FOLDERS-SEARCH-MOVE-ANDROID
+    platform: android
+    description: "Search Folders for plan, open a result's more menu, move the note to Travel Plans, return to the same search results"
+    introduced_by: home-folders-search/US-2
+    destinations:
+      - Folders
+      - Move to
+    test_file: app/src/androidTest/java/com/example/notesapp/FoldersSearchJourneyTest.kt
+    test_method: moveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches
+    gradle_selector: "com.example.notesapp.FoldersSearchJourneyTest#moveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches"
+    boundary: "MainActivity launch root with a seeded signed-in session and the search-items.json includeDeleted=true fixture over loopback; the move PATCH is answered by the loopback server; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the live Notes host is not verified"
+    post_return_assertion: "The search field still holds the query plan, the moved note is listed under Travel Plans, and the updated matches are shown"
+
+  - id: J-FOLDERS-SEARCH-MOVE-IOS
+    platform: ios
+    description: "Search Folders for plan, open a result's more menu, move the note to Travel Plans, return to the same search results"
+    introduced_by: home-folders-search/US-2
+    destinations:
+      - Folders
+      - Move to
+    test_file: NotesTakingAppiOSUITests/FoldersSearchJourneyTests.swift
+    test_method: testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches
+    xcode_selector: "NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and the search-items.json includeDeleted=true fixture over loopback; the move PATCH is answered by the loopback server with a merged status and the moved item; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the live Notes host is not verified"
+    post_return_assertion: "The search field still holds the query plan, the moved note is listed under Travel Plans, and a second more gesture reopens its sheet and Back returns to the results"

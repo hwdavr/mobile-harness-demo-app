@@ -153,6 +153,340 @@
           "accessRole": "full_access"
         }
       ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/items",
+      "query": {
+        "includeDeleted": "true"
+      },
+      "status": 200,
+      "response": [
+        {
+          "id": "work",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Work",
+          "content": "",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "projects",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": "work",
+          "name": "Projects",
+          "content": "",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "roadmap",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "projects",
+          "name": "Quarterly roadmap",
+          "content": "Team targets and budget lines for the coming quarter, reviewed with every lead before the spring offsite and the summer launch window. Targets were agreed in March and need one more round of review. Final plan approved.",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "ideas",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": "work",
+          "name": "Ideas",
+          "content": "Plan ideas for later",
+          "sortKey": "a1",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "travel",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Travel Plans",
+          "content": "",
+          "sortKey": "a1",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "day-one",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "travel",
+          "name": "Day 1 plan",
+          "content": "Museum and harbour walk",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "hong-kong",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "travel",
+          "name": "Hong Kong Itinerary",
+          "content": "Hotel and ferry plan",
+          "sortKey": "a1",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "meal",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Meal plans",
+          "content": "",
+          "sortKey": "a2",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "untitled-plan",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": null,
+          "name": null,
+          "content": "Untitled draft plan",
+          "sortKey": "a3",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "cafe",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": null,
+          "name": "Café plan",
+          "content": "Coffee beans and milk",
+          "sortKey": "a4",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "rich",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": null,
+          "name": "Agenda",
+          "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-one\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Review \",\"marks\":[]},{\"text\":\"the launch plan\",\"marks\":[\"bold\"]}],\"checked\":false},{\"id\":\"block-two\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Share the update\",\"marks\":[]}],\"checked\":false}]}",
+          "sortKey": "a5",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "untitled-folder",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": null,
+          "content": "",
+          "sortKey": "a6",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "archived-folder",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Old plans",
+          "content": "",
+          "sortKey": "a7",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": "2026-02-01T00:00:00Z",
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "archived-note",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": null,
+          "name": "Archived plan",
+          "content": "Old notes",
+          "sortKey": "a8",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": "2026-02-01T00:00:00Z",
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "roadmap",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "projects",
+          "name": "Quarterly roadmap",
+          "content": "Team targets and budget lines for the coming quarter, reviewed with every lead before the spring offsite and the summer launch window. Targets were agreed in March and need one more round of review. Final plan approved.",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "release-folder",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Release",
+          "content": "",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": true,
+          "accessRole": "read_only"
+        },
+        {
+          "id": "release-plan",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "release-folder",
+          "name": "Release plan",
+          "content": "Shared launch checklist",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": true,
+          "accessRole": "read_only"
+        },
+        {
+          "id": "team-plan",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": null,
+          "name": "Team plan",
+          "content": "Standup notes",
+          "sortKey": "a1",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": true,
+          "accessRole": "full_access"
+        }
+      ]
     }
   ],
   "expected": {
@@ -255,6 +589,160 @@
             "rich-note",
             "nested-note"
           ]
+        }
+      ]
+    },
+    "folders": {
+      "note": "Rows are the visible match-tree rows in order; a folder with no kept child has no chevron (expandable false).",
+      "searches": [
+        {
+          "query": "plan",
+          "owned": [
+            {
+              "id": "work",
+              "depth": 0,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "projects",
+              "depth": 1,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "roadmap",
+              "depth": 2,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "travel",
+              "depth": 0,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "day-one",
+              "depth": 1,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "hong-kong",
+              "depth": 1,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "meal",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "untitled-plan",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "cafe",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "rich",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            }
+          ],
+          "shared": [
+            {
+              "id": "release-folder",
+              "depth": 0,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "release-plan",
+              "depth": 1,
+              "expandable": false,
+              "expanded": false
+            },
+            {
+              "id": "team-plan",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            }
+          ]
+        },
+        {
+          "query": "quarterly",
+          "owned": [
+            {
+              "id": "work",
+              "depth": 0,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "projects",
+              "depth": 1,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "roadmap",
+              "depth": 2,
+              "expandable": false,
+              "expanded": false
+            }
+          ],
+          "shared": []
+        },
+        {
+          "query": "release plan",
+          "owned": [],
+          "shared": [
+            {
+              "id": "release-folder",
+              "depth": 0,
+              "expandable": true,
+              "expanded": true
+            },
+            {
+              "id": "release-plan",
+              "depth": 1,
+              "expandable": false,
+              "expanded": false
+            }
+          ]
+        },
+        {
+          "query": "cafe plan",
+          "owned": [
+            {
+              "id": "cafe",
+              "depth": 0,
+              "expandable": false,
+              "expanded": false
+            }
+          ],
+          "shared": []
+        },
+        {
+          "query": "archived",
+          "owned": [],
+          "shared": []
+        },
+        {
+          "query": "zebra",
+          "owned": [],
+          "shared": []
         }
       ]
     }

@@ -62,7 +62,7 @@
   },
   "common": {
     "base": "24843fcccb9ca897d32f842540364896e8e43c82",
-    "commit": "40a7e778de30cbc95dcced25c8b5548376b115cb",
+    "commit": "62be204e49b54449879dd4e85db8ab2d8c3a8b62",
     "paths": [
       ".scratch/2026-12-10-home-folders-search/UI_contract.md",
       ".scratch/2026-12-10-home-folders-search/design/mockup_folders-search-failed.layout.json",

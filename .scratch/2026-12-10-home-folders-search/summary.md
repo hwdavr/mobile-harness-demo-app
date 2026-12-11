@@ -60,14 +60,22 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 ## Open Items
 
 - Specification and design approved by the user, 2026-12-10, including assumptions A1–A5. Plan approval pending.
-- Blocker: the `analyze` gate fails because `intent.md` US-2 lists `folders-tab.md#FR-002`, which no delta adds or modifies. Fixing it changes an approved artifact and needs the user's approval.
+- Resolved: the earlier `analyze` blocker (US-2 listing `folders-tab.md#FR-002` without a delta) is closed; the delta FR-016 is now in `specs/folders-tab.md`.
+- Open for the user: `sample-tabs.md` AC-004 (illustrative Folders search content) needs an approved spec delta to retire the search wording.
 
 ## Product Requirement Reconciliation
 
 | Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
 |---|---|---|---|---|
-| `docs/product/requirements/home-tab.md` | FR-003: filter by title or displayed preview | Replace | Delta `specs/home-tab.md` FR-003 (title or full body) | Pending delivery; the living file is updated by `archive-change.py`. |
-| `docs/product/requirements/folders-tab.md` | FR-002: search folder names and note titles and content | Confirm unchanged | `folders-tab.md` FR-002 (the result rules are in delta FR-016) | Pending delivery. |
+| `docs/product/requirements/home-tab.md` | FR-003 AC-005: filter by title or displayed preview | Replace | `specs/home-tab.md` FR-003 AC-005 (title or full body), merged into `home-tab.md` by `archive-change.py` | Android `HomeSearchJourneyTest` and iOS `HomeSearchJourneyTests` (passing, see Slice US-1 and US-2 Test Evidence). |
+| `docs/product/requirements/home-tab.md` | FR-003 AC-006: no search matches shows the search empty state | Retain | `home-tab.md` FR-003 AC-006 | Android and iOS Home search journey tests. |
+| `docs/product/requirements/folders-tab.md` | FR-002 AC-004: matching folders and notes appear in the results | Replace | `specs/folders-tab.md` FR-016 AC-048 (results shown as a tree), merged into `folders-tab.md` by `archive-change.py` | Android `FoldersSearchJourneyTest` and iOS `FoldersSearchJourneyTests`, plus structure tests. |
+| `docs/product/requirements/folders-tab.md` | FR-002: search folder names and note titles and content, ignoring case | Confirm unchanged | `folders-tab.md` FR-002; FR-016 AC-052, AC-056, AC-057 add accent-insensitive, every-word matching | `FoldersSearchIntegrationTest` and `FoldersSearchIntegrationTests`, `TreeSearchTest` and `TreeSearchTests`. |
+| `docs/product/requirements/folders-tab.md` | FR-002 AC-005: no matches shows the search empty state | Retain | `folders-tab.md` FR-002 AC-005 | Folders search journey and structure tests. |
+| `docs/product/requirements/folders-tab.md` | FR-002 AC-006: clearing the search shows the folder tree and Shared section again | Retain | `folders-tab.md` FR-002 AC-006 | Folders search journey tests (clear restores tree). |
+| `docs/product/requirements/folders-and-collections.md` | FR-002 AC-002: matching owned and shared items are included when searching from Folders | Confirm unchanged | `folders-and-collections.md` FR-002 AC-002; FR-016 AC-053 excludes archived items as a refinement | `FoldersSearchIntegrationTest` and `TreeSearchTest`. |
+| `docs/product/requirements/note-management.md` | FR-003 AC-003: a search term matching a note title or content includes the note | Confirm unchanged | `note-management.md` FR-003 AC-003 | Folders search integration tests cover title and body matching. |
+| `docs/product/requirements/sample-tabs.md` | AC-004: the illustrative Folders search content remains visible | Retire (blocked) | Not yet retired in `sample-tabs.md`: the Folders search view now shows real results, so the claim no longer applies to search. | Blocked: `sample-tabs.md` may be edited only through an approved delta (`archive-change.py` merges `specs/`). A user-approved spec delta is needed to retire the search wording. |
 
 ## Stage Evidence
 

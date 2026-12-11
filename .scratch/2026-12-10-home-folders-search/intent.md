@@ -3,7 +3,7 @@
 **Mode**: rigorous
 **Mode override**: rigorous — requested by user (harness-planning), 2026-12-10
 **Author**: requesting user
-**Status**: Approved — user, 2026-12-10
+**Status**: Archived — 2026-12-12
 **Input**: "Use harness-planning to implement the search bar features on both home tab and folder tab"
 **UI scope**: Yes — Home tab search field and its result states; Folders tab search field, result list and its states
 

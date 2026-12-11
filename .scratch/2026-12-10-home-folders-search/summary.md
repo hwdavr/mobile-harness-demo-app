@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-10 21:27
-**Status**: In Progress — next: US-2 Update State (Pending)
+**Status**: In Progress — next: US-2 Clean Exit (Pending)
 **Feature ID**: home-folders-search
 **Workspace**: `.scratch/2026-12-10-home-folders-search/`
 
@@ -35,7 +35,7 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Implement | US-2 | android, ios | Complete | 2026-12-11 08:47 | xcodebuild -project ios/NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simu… |
 | Test | US-2 | android, ios | Complete | 2026-12-11 23:26 | Full iOS xcodebuild test on final source (162 tests, 0 failures; xcresult evidence/test-results/ios/us2-final… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2026-12-12 03:06 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
-| Update State | US-2 | — | Pending | — |  |
+| Update State | US-2 | all | Complete | 2026-12-12 04:52 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-2 | — | Pending | — |  |
 | Install App To Device | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
@@ -68,14 +68,14 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
 |---|---|---|---|---|
 | `docs/product/requirements/home-tab.md` | FR-003 AC-005: filter by title or displayed preview | Replace | `specs/home-tab.md` FR-003 AC-005 (title or full body), merged into `home-tab.md` by `archive-change.py` | Android `HomeSearchJourneyTest` and iOS `HomeSearchJourneyTests` (passing, see Slice US-1 and US-2 Test Evidence). |
-| `docs/product/requirements/home-tab.md` | FR-003 AC-006: no search matches shows the search empty state | Retain | `home-tab.md` FR-003 AC-006 | Android and iOS Home search journey tests. |
-| `docs/product/requirements/folders-tab.md` | FR-002 AC-004: matching folders and notes appear in the results | Replace | `specs/folders-tab.md` FR-016 AC-048 (results shown as a tree), merged into `folders-tab.md` by `archive-change.py` | Android `FoldersSearchJourneyTest` and iOS `FoldersSearchJourneyTests`, plus structure tests. |
-| `docs/product/requirements/folders-tab.md` | FR-002: search folder names and note titles and content, ignoring case | Confirm unchanged | `folders-tab.md` FR-002; FR-016 AC-052, AC-056, AC-057 add accent-insensitive, every-word matching | `FoldersSearchIntegrationTest` and `FoldersSearchIntegrationTests`, `TreeSearchTest` and `TreeSearchTests`. |
-| `docs/product/requirements/folders-tab.md` | FR-002 AC-005: no matches shows the search empty state | Retain | `folders-tab.md` FR-002 AC-005 | Folders search journey and structure tests. |
-| `docs/product/requirements/folders-tab.md` | FR-002 AC-006: clearing the search shows the folder tree and Shared section again | Retain | `folders-tab.md` FR-002 AC-006 | Folders search journey tests (clear restores tree). |
-| `docs/product/requirements/folders-and-collections.md` | FR-002 AC-002: matching owned and shared items are included when searching from Folders | Confirm unchanged | `folders-and-collections.md` FR-002 AC-002; FR-016 AC-053 excludes archived items as a refinement | `FoldersSearchIntegrationTest` and `TreeSearchTest`. |
-| `docs/product/requirements/note-management.md` | FR-003 AC-003: a search term matching a note title or content includes the note | Confirm unchanged | `note-management.md` FR-003 AC-003 | Folders search integration tests cover title and body matching. |
-| `docs/product/requirements/sample-tabs.md` | AC-004: the illustrative Folders search content remains visible | Retire (blocked) | Not yet retired in `sample-tabs.md`: the Folders search view now shows real results, so the claim no longer applies to search. | Blocked: `sample-tabs.md` may be edited only through an approved delta (`archive-change.py` merges `specs/`). A user-approved spec delta is needed to retire the search wording. |
+| `docs/product/requirements/home-tab.md` | Home displays the search empty state. | Retain | `home-tab.md` FR-003 AC-006 | Android and iOS Home search journey tests. |
+| `docs/product/requirements/folders-tab.md` | matching folders and notes appear in the results | Retain | Refined by FR-016 AC-048 (results shown as a tree), merged into `folders-tab.md` by `archive-change.py`; AC-004 text stays in the file | Android `FoldersSearchJourneyTest` and iOS `FoldersSearchJourneyTests`, plus structure tests. Confirmed: the tree still lists matching folders and notes. |
+| `docs/product/requirements/folders-tab.md` | search folder names and owned and shared note titles and content without regard to case | Confirm unchanged | `folders-tab.md` FR-002; FR-016 AC-052, AC-056, AC-057 add accent-insensitive, every-word matching | `FoldersSearchIntegrationTest` and `FoldersSearchIntegrationTests`, `TreeSearchTest` and `TreeSearchTests`. Confirmed: the new rules (FR-016) extend, not contradict, this claim. |
+| `docs/product/requirements/folders-tab.md` | the tab displays its search empty state | Retain | `folders-tab.md` FR-002 AC-005 | Folders search journey and structure tests. |
+| `docs/product/requirements/folders-tab.md` | the folder tree and any Shared section are shown again | Retain | `folders-tab.md` FR-002 AC-006 | Folders search journey tests (clear restores tree). |
+| `docs/product/requirements/folders-and-collections.md` | matching owned and shared items are included | Confirm unchanged | `folders-and-collections.md` FR-002 AC-002; FR-016 AC-053 excludes archived items as a refinement | `FoldersSearchIntegrationTest` and `TreeSearchTest`. Confirmed: archived items are excluded by FR-016 AC-053, a refinement. |
+| `docs/product/requirements/note-management.md` | the matching note is included in the results | Confirm unchanged | `note-management.md` FR-003 AC-003 | Confirmed: Folders search integration tests cover title and body matching. |
+| `docs/product/requirements/sample-tabs.md` | the existing illustrative content remains visible in the corresponding tab | Retain | Stale for search only: the Folders search view now shows real results. Retirement needs an approved spec delta, so it is not edited here. | Blocked: a user-approved delta is needed to remove the search wording from `sample-tabs.md`. |
 
 ## Stage Evidence
 

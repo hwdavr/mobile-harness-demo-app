@@ -22,4 +22,4 @@ unchecked task of the current slice. Each task is done on Android and iOS.
 - [x] T012 [SEC] The Folders query and results are discarded when the session ends or changes (AC-055) — android 7801c5c, ios a644514
 - [x] T013 [SUI] With the keyboard open the Folders results scroll above it, and opening a sheet dismisses it (AC-049) — android 7801c5c, ios a644514
 - [x] T014 The move-from-results journey is registered for both apps (AC-059) — android 7801c5c, ios a644514
-- [ ] T015 Final checks: code quality and coverage gates on both apps, conformance review of all 11 states, Product Document Update (archive-change.py)
+- [x] T015 Final checks: code quality and coverage gates on both apps, conformance review of all 11 states, Product Document Update (archive-change.py) — code quality and coverage gates pass on both apps; UI review approved by user 2026-12-11; archive-change.py run 2026-12-12

@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-10 21:27
-**Status**: In Progress — next: US-1 Update State (Blocked)
+**Status**: In Progress — next: US-1 Clean Exit (Blocked)
 **Feature ID**: home-folders-search
 **Workspace**: `.scratch/2026-12-10-home-folders-search/`
 
@@ -26,9 +26,9 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Implement | US-1 | android, ios | Complete | 2026-12-10 23:46 | xcodebuild -project ios/NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simu… |
 | Test | US-1 | android, ios | Complete | 2026-12-11 08:12 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios /Users/hwdavr/Projects/2026_NotesTa… |
 | Code Quality Fix | US-1 | android, ios | Complete | 2026-12-11 08:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
-| Update State | US-1 | all | Blocked | 2026-12-11 08:13 | No slice commit record: committing needs the user's approval (asked 2026-12-11) |
+| Update State | US-1 | all | Complete | 2026-12-11 08:16 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | all | Blocked | 2026-12-11 08:13 | No slice commit record: committing needs the user's approval (asked 2026-12-11) |
-| Install App To Device | US-1 | android, ios | Complete | 2026-12-11 08:16 | xcrun simctl install FCD67129-0FD4-411B-A8D5-81D9C8889A31 /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-h… |
+| Install App To Device | US-1 | android, ios | Complete | 2026-12-11 08:16 | ./android/gradlew -p android installDebug |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
 | Verify Baseline | US-2 | — | Pending | — |  |

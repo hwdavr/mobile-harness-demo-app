@@ -5,12 +5,12 @@ unchecked task of the current slice. Each task is done on Android and iOS.
 
 ## US-1 — Search notes on Home
 
-- [x] T001 Search words match text the same way on both apps: every word, any order, partial words, case and accents ignored (AC-041, AC-042)
-- [x] T002 [SUI] [L10N] The Home search field accepts text, offers clear and the search key, and has its label and identifiers (AC-036, AC-037)
-- [x] T003 Home narrows the selected filter by title and full body as the user types, in list order (AC-005, AC-036, AC-037, AC-043)
-- [x] T004 [SUI] [L10N] A search with no matching note shows the search empty message (AC-006)
-- [x] T005 [SEC] The query survives filter changes, loading, failure with Retry and reloads, and is discarded when the session ends or changes (AC-038, AC-039, AC-040)
-- [x] T006 [SUI] With the keyboard open the results scroll above it and the tab bar and add button are hidden; dismissing restores them and keeps the query (AC-036)
+- [x] T001 Search words match text the same way on both apps: every word, any order, partial words, case and accents ignored (AC-041, AC-042) — android 73535e3, ios 1dc698d
+- [x] T002 [SUI] [L10N] The Home search field accepts text, offers clear and the search key, and has its label and identifiers (AC-036, AC-037) — android 73535e3, ios 1dc698d
+- [x] T003 Home narrows the selected filter by title and full body as the user types, in list order (AC-005, AC-036, AC-037, AC-043) — android 73535e3, ios 1dc698d
+- [x] T004 [SUI] [L10N] A search with no matching note shows the search empty message (AC-006) — android 73535e3, ios 1dc698d
+- [x] T005 [SEC] The query survives filter changes, loading, failure with Retry and reloads, and is discarded when the session ends or changes (AC-038, AC-039, AC-040) — android 73535e3, ios 1dc698d
+- [x] T006 [SUI] With the keyboard open the results scroll above it and the tab bar and add button are hidden; dismissing restores them and keeps the query (AC-036) — android 73535e3, ios 1dc698d
 
 ## US-2 — Search folders and notes on Folders
 

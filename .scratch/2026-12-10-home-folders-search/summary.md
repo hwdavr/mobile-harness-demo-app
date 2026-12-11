@@ -28,7 +28,7 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | Code Quality Fix | US-1 | android, ios | Complete | 2026-12-11 08:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
 | Update State | US-1 | all | Blocked | 2026-12-11 08:13 | No slice commit record: committing needs the user's approval (asked 2026-12-11) |
 | Clean Exit | US-1 | all | Blocked | 2026-12-11 08:13 | No slice commit record: committing needs the user's approval (asked 2026-12-11) |
-| Install App To Device | US-1 | android, ios | Blocked | 2026-12-11 08:13 | App was installed (emulator-5554 / iPhone 16e), but the stage cannot close before Update State, which waits f… |
+| Install App To Device | US-1 | android, ios | Complete | 2026-12-11 08:16 | xcrun simctl install FCD67129-0FD4-411B-A8D5-81D9C8889A31 /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-h… |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
 | Verify Baseline | US-2 | — | Pending | — |  |
@@ -205,7 +205,7 @@ Same test IDs and covered criteria as android. Rows are found by their `home-tab
 
 ### Update State
 
-- `check-slice-passing.py` exit 0 on android and ios. Tasks T001-T006 checked off; no commit hashes because nothing is committed (the user has not asked for a commit).
+- `check-slice-passing.py` exit 0 on android and ios. Tasks T001-T006 checked off; committed with the user's approval 2026-12-11: android `73535e3`, ios `1dc698d`, common `1fba286`.
 - iOS keyboard tests passed after the user turned off Simulator Connect Hardware Keyboard. The three `SheetActionsJourneyStructureTests` sheet tests then measured the wrong positions with the on-screen keyboard; with the user's approval they now measure fields from the sheet buttons (15/15 pass). Lint warnings in the new tests were fixed and iOS Test recorded again.
 - Journey registry: no new journey for US-1; all registered journeys passed on both platforms (`evidence/logs/US-1/journeys-<platform>.log`).
 - Product documents: unchanged until every slice passes (`archive-change.py`).

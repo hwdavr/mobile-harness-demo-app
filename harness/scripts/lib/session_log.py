@@ -179,7 +179,17 @@ class _Acc:
             entry["ok"] = ok
 
 
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+
+
+def _add_usage(acc: _Acc, usage: dict) -> None:
+    for k in TOKEN_KEYS:
+        if isinstance(usage.get(k), int):
+            acc.tokens[k] += usage[k]
+
+
 def _claude(path: Path, acc: _Acc) -> None:
+    by_message: dict[str, dict] = {}
     for line in path.open(encoding="utf-8", errors="replace"):
         try:
             rec = json.loads(line)
@@ -194,9 +204,12 @@ def _claude(path: Path, acc: _Acc) -> None:
             continue
         acc.recognised += 1
         usage = msg.get("usage") or {}
-        for k in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
-            if isinstance(usage.get(k), int):
-                acc.tokens[k] += usage[k]
+        # Claude Code writes one record per content block of an API response, each repeating its usage:
+        # count a response once (keyed by message id, last record wins); records without an id count as they are.
+        if msg.get("id"):
+            by_message[msg["id"]] = usage
+        else:
+            _add_usage(acc, usage)
         content = msg.get("content")
         if not isinstance(content, list):
             continue
@@ -228,6 +241,8 @@ def _claude(path: Path, acc: _Acc) -> None:
                 m = CLAUDE_EXIT.search(text)
                 ok = False if block.get("is_error") or (m and m.group(1) != "0") else True
                 acc.result(block.get("tool_use_id", ""), ok)
+    for usage in by_message.values():
+        _add_usage(acc, usage)
 
 
 def _codex(path: Path, acc: _Acc) -> None:

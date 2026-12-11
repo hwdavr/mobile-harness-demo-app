@@ -18,8 +18,9 @@ field() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(jso
 # --- Claude Code log ------------------------------------------------------------
 python3 - "$T/claude.jsonl" <<'PY'
 import json, sys
-def a(blocks, usage=None):
+def a(blocks, usage=None, mid=None):
     m = {"role": "assistant", "content": blocks}
+    if mid: m["id"] = mid
     if usage: m["usage"] = usage
     return {"type": "assistant", "sessionId": "s", "message": m}
 def u(blocks): return {"type": "user", "sessionId": "s", "message": {"role": "user", "content": blocks}}
@@ -41,6 +42,9 @@ recs = [
     a([use("t7", "Bash", {"command": "bash -n harness/scripts/check-x.sh"})]),
     u([res("t7", "")]),
 ] + [a([use(f"r{i}", "Bash", {"command": "git status"})]) for i in range(3)]
+# Claude Code writes one record per content block of an API response, each repeating its usage: count it once.
+recs.append(a([{"type": "text", "text": "part one"}], {"input_tokens": 200, "output_tokens": 20}, mid="msg_2"))
+recs.append(a([{"type": "text", "text": "part one"}], {"input_tokens": 200, "output_tokens": 20}, mid="msg_2"))
 # An internal copy of an earlier turn must not be counted again.
 recs.append({"type": "api-request-blob", "sessionId": "s", "message": {"content": [use("t4", "Bash", {"command": "cd /repo && bash harness/scripts/check-feature-lifecycle.sh"})]}})
 open(sys.argv[1], "w").write("\n".join(json.dumps(r) for r in recs) + "\n")
@@ -55,7 +59,8 @@ python3 "$REPORT" "$T/claude.jsonl" --json > "$T/c.json" || fail "a Claude log m
   fail "gates are executed commands only (not cat/grep, not bash -n, no internal duplicates), with results: $(field "$T/c.json" 'd["gates"]')"
 [ "$(field "$T/c.json" 'd["edited_files"]')" = '["/repo/android/app/src/main/x/Foo.kt"]' ] || fail "edits must be listed"
 [ "$(field "$T/c.json" 'd["repeated_calls"][0]["count"]')" = 3 ] || fail "three identical calls are reported as repeated"
-[ "$(field "$T/c.json" 'd["tokens"]["input_tokens"]')" = 100 ] || fail "token usage must be summed"
+[ "$(field "$T/c.json" 'd["tokens"]["input_tokens"]')" = 300 ] || fail "token usage must be summed, with each API response counted once"
+[ "$(field "$T/c.json" 'd["tokens"]["output_tokens"]')" = 30 ] || fail "a repeated record of one API response must not inflate output tokens"
 
 # --- Codex log --------------------------------------------------------------------
 python3 - "$T/codex.jsonl" <<'PY'

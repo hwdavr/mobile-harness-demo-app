@@ -7,7 +7,7 @@ description: Specify and clarify a feature or enhancement by writing intent.md a
 
 Follow rule `PRODUCT-DOCS`. The dated change workspace **is** the
 specification of a change: `intent.md` (what and why, user stories, flow, product decisions, UI
-scope) and one `specs/<capability>.md` requirement delta per affected capability. Living
+scope) and any `specs/<capability>.md` requirement deltas required by `PRODUCT-DOCS`. Living
 capability files in `docs/product/requirements/` state delivered behavior only and are not edited
 here; `archive-change.py` merges the deltas into them after delivery.
 
@@ -56,7 +56,11 @@ Systems with the capability table, Constraints (out of scope, assumptions), Open
 
 ### 4. Specify — `specs/<capability>.md`
 
-Write one delta file per affected capability, named after the capability file.
+For a rigorous refactor, record scope and preserved behavior in `intent.md`.
+Reference existing requirements where applicable. Apply rule `PRODUCT-DOCS` to
+choose whether this step needs a delta.
+
+For a behavior change, write one delta per affected capability.
 
 - `## ADDED Requirements` continue the file's `FR-###` and `AC-###` sequences; never reuse an ID.
   `## MODIFIED Requirements` restate the whole requirement under its existing `FR-###`.
@@ -76,6 +80,8 @@ Write one delta file per affected capability, named after the capability file.
 - Write `## User Scenarios` with one story per independently deliverable change, each listing its
   `<capability>.md#FR-###`; a change that does not split has exactly one story (`US-1`). Never
   split or merge stories to change the approval count. Each story becomes one slice.
+- For a rigorous refactor, describe each slice's regression outcome. In `**Requirements**`, cite
+  existing `<capability>.md#FR-###` where applicable and use `intent.md#SC-###` for internal outcomes.
 - Add **Key Entities** when data is involved and **User Flow and Navigation** when routes or the
   back stack change.
 - Record each product choice and its rejected alternatives under **Product Decisions**.
@@ -103,23 +109,23 @@ Repeat until no `[NEEDS CLARIFICATION` remains and every Review Checklist item h
 bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> harness-planning specify .scratch/<YYYY-MM-DD>-<feature-id>
 ```
 
-The `specify` gate records the stage when it passes. Add its evidence in `summary.md`: the delta
-file paths and a one-line excerpt.
+The `specify` gate records the stage when it passes. Add the artifact paths and a one-line excerpt
+in `summary.md`.
 
 ## Approval
 
-- **Two or more stories**: present `intent.md` and `specs/` now. On explicit approval
+- **Two or more stories**: present `intent.md` and any required `specs/` deltas now. On explicit approval
   set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` and the tracker to
   `Awaiting specification approval` → UX Design (UI) or Implementation Plan.
 - **One story**: do not stop here. The change is approved together with the visual design and
   the plans in one review at the end of the Implementation Plan stage.
 
-After approval these artifacts are frozen: `implementation-plan.md` records each SHA-256, and
-any later edit returns to this skill for re-approval.
+After approval, scope changes return to this skill for re-approval. Record SHA-256 values where
+required by `PRODUCT-DOCS`.
 
 ## Done When
 
-- [ ] `intent.md` and one `specs/<capability>.md` per affected capability exist.
+- [ ] `intent.md` and any requirement deltas called for by `PRODUCT-DOCS` exist.
 - [ ] No `[NEEDS CLARIFICATION]` remains; the Clarifications log records every answer.
 - [ ] IDs continue each capability's sequence; every outcome has its own scenario.
 - [ ] `intent.md` declares `**UI scope**` and, when routes change, User Flow and Navigation.

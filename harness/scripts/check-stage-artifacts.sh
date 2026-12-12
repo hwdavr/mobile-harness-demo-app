@@ -143,28 +143,22 @@ require_tracker_row() {
 }
 
 compose_spec() {
-  if ! python3 "$SCRIPT_DIR/compose-feature-spec.py" "$DOCS_DIR" --project-root "$WORKSPACE_ROOT" --out "$COMPOSED_SPEC"; then
+  local -a flags=()
+  if [ "$WORKFLOW" = "harness-planning" ]; then
+    flags+=(--require-change-spec)
+  fi
+  if ! python3 "$SCRIPT_DIR/compose-feature-spec.py" "$DOCS_DIR" --project-root "$WORKSPACE_ROOT" --out "$COMPOSED_SPEC" ${flags[@]+"${flags[@]}"}; then
     exit 1
   fi
 }
 
 require_specified_blocks() {
-  local blocks
   require_file "intent.md" "change intent (what, why, constraints)"
-  blocks="$(python3 "$SCRIPT_DIR/compose-feature-spec.py" "$DOCS_DIR" --project-root "$WORKSPACE_ROOT" --list-blocks)"
-  if [ -z "$blocks" ]; then
-    echo "FAIL: no requirement delta in $WORKSPACE_NAME/specs/; Specify writes specs/<capability>.md." >&2
-    exit 1
-  fi
   if grep -Fq "[NEEDS CLARIFICATION" "$COMPOSED_SPEC"; then
     echo "FAIL: the change still contains [NEEDS CLARIFICATION] markers; resolve them in intent.md Clarifications." >&2
     exit 1
   fi
-  if ! grep -Eq '^#{2,4}[[:space:]]+FR-[0-9]{3}' "$COMPOSED_SPEC"; then
-    echo "FAIL: the change's specs/ deltas define no FR-### requirement." >&2
-    exit 1
-  fi
-  echo "OK: requirement delta(s) specified in: $(printf '%s' "$blocks" | tr '\n' ' ')"
+  echo "OK: change specification has no open clarification markers."
 }
 
 spec_has_ui() {

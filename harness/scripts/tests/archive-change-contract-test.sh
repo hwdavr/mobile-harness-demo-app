@@ -111,6 +111,7 @@ grep -Fq '**Status**: Archived — 2026-11-21' "$W/intent.md" || fail_test "inte
   fail_test "requirement order changed"
 expect_failure "is already archived"
 
+
 # One failing delta writes nothing, including the other capability.
 setup; sed -i.bak 's/FR-002 Brush types/FR-009 Ghost/' "$W/specs/drawing.md"; before=$(cat "$REQ/drawing.md")
 expect_failure "MODIFIED FR-009 is not in drawing.md"
@@ -160,10 +161,16 @@ run >/dev/null || fail_test "archive rejected a standard change with an empty sp
 no_delta "$STANDARD" '**Status**: Draft'
 expect_failure "must be Approved before archiving"
 
+no_delta '**Mode**: rigorous' '**Kind**: refactor' "$APPROVED"
+before=$(cat "$REQ/drawing.md")
+run >/dev/null || fail_test "archive rejected a rigorous refactor without a delta"
+grep -Fxq '**Status**: Archived — 2026-11-21' "$W/intent.md" || fail_test "refactor intent not archived"
+[ "$(cat "$REQ/drawing.md")" = "$before" ] && [ "$(ls "$REQ")" = "drawing.md" ] || fail_test "refactor archive touched requirements"
+
 for mode in '**Mode**: fast' '**Mode**: rigorous' '**Mode override**: standard — approved by user, 2026-11-20' ''; do
   no_delta "$mode" "$APPROVED"; intent_before=$(cat "$W/intent.md")
   expect_failure "has no requirement delta to archive"
   [ "$(cat "$W/intent.md")" = "$intent_before" ] || fail_test "refused archive changed the intent (${mode:-no mode})"
 done
 
-echo "PASS: archive-change merges ADDED/MODIFIED/REMOVED atomically, archives the intent, and needs a delta outside standard mode."
+echo "PASS: archive-change merges deltas atomically and archives standard changes and rigorous refactors without deltas."

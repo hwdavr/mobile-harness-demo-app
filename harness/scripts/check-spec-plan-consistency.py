@@ -127,6 +127,8 @@ class Spec:
     def __init__(self) -> None:
         self.required: dict[str, dict[str, set[str]]] = {}  # capability file name -> kind -> IDs to verify
         self.known_acs: set[str] = set()                     # every AC in the listed capabilities and deltas
+        self.refactor = False
+        self.preserved: dict[str, dict[str, set[str]]] = {}
         self.stories: dict[str, set[str]] = {}               # US-n -> {'<capability>.md#FR-###'}
         self.files: list[str] = []
         self.lane = ""
@@ -157,10 +159,11 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
     rows = [row for row in rows if row[0] and not row[0].startswith("Artifact")]
     by_artifact = {unquote(row[0]): row for row in rows}
     deltas = sc.delta_files(workspace)
+    spec.refactor = sc.is_rigorous_refactor(workspace)
 
     # Bug fix restoring delivered behavior: no change artifacts, one 'none' row per capability.
     restore_rows = [row for row in rows if any(unquote(c).lower().startswith("none") for c in row[:2])]
-    if restore_rows and not deltas:
+    if restore_rows and not deltas and not spec.refactor:
         for row in restore_rows:
             cap = next((unquote(c) for c in row[:2] if "docs/product/requirements/" in c), "")
             if not re.search(r"FR-\d{3}", " ".join(row)):
@@ -171,7 +174,9 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
                     spec.known_acs |= set(ac_ids((root / cap).read_text(encoding="utf-8")))
         return spec
 
-    if not deltas:
+    if spec.refactor and deltas:
+        r.fail("a rigorous refactor must not have specs/ deltas")
+    if not deltas and not spec.refactor:
         r.fail(f"{workspace.name}/specs/ has no requirement delta; Specify writes specs/<capability>.md")
     for name in approved_artifacts(workspace):
         path = workspace / name
@@ -179,10 +184,11 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
             r.fail(f"missing {name} in {workspace.name}")
             continue
         row = by_artifact.get(name)
-        if not row or len(row) < 4:
-            r.fail(f"implementation-plan.md '## Product Requirements' needs a `{name}` row with its approved SHA-256")
-        else:
-            check_hash(r, path, unquote(row[3]), name, pre_approval)
+        if not row:
+            r.fail(f"implementation-plan.md '## Product Requirements' needs a `{name}` row")
+        elif not spec.refactor:
+            recorded = unquote(row[3]) if len(row) >= 4 else ""
+            check_hash(r, path, recorded, name, pre_approval)
         if "[NEEDS CLARIFICATION" in path.read_text(encoding="utf-8"):
             r.fail(f"{name} still contains [NEEDS CLARIFICATION] markers")
     status = sc.intent_status(workspace)
@@ -191,6 +197,19 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
     intent_path = workspace / "intent.md"
     intent = intent_path.read_text(encoding="utf-8") if intent_path.is_file() else ""
     spec.required["intent.md"] = {"FR": set(), "AC": set(), "SC": set(SC_DEF.findall(intent))}
+    if spec.refactor:
+        if not spec.required["intent.md"]["SC"]:
+            r.fail("a rigorous refactor needs at least one SC-### success criterion in intent.md")
+        for cap in sorted(set(re.findall(r"docs/product/requirements/([a-z0-9-]+)\.md\b",
+                                         section(plan, "Product Requirements")))):
+            path = sc.capability_path(root, cap)
+            if not path.is_file():
+                r.fail(f"Product Requirements references missing capability {cap}.md")
+                continue
+            living = path.read_text(encoding="utf-8")
+            spec.preserved[path.name] = {"FR": {m[0] for m in sc.REQ_HEADING.findall(living)},
+                                         "AC": set(ac_ids(living))}
+            spec.known_acs |= spec.preserved[path.name]["AC"]
     for dup in duplicates(SC_DEF.findall(intent)):
         r.fail(f"intent.md: {dup} is defined more than once")
 
@@ -253,9 +272,10 @@ def read_requirements(r: Report, plan: str, feature_id: str, root: Path, workspa
         qualified = set()
         for ref in sorted(refs):
             cap, fr = ref.split("#")
-            kinds = spec.required.get(f"{cap}.md")
+            kinds = (spec.preserved if spec.refactor else spec.required).get(f"{cap}.md")
             if kinds is None or fr not in kinds["FR"]:
-                r.fail(f"{source}: {story} lists {cap}.md#{fr}, which no ADDED/MODIFIED delta defines")
+                owner = "listed existing capability" if spec.refactor else "ADDED/MODIFIED delta"
+                r.fail(f"{source}: {story} lists {cap}.md#{fr}, which no {owner} defines")
             qualified.add(f"{cap}.md#{fr}")
         spec.stories[story] = qualified
     spec.lane = sc.spec_lane(workspace)
@@ -422,6 +442,8 @@ def check_sliced(r: Report, spec: Spec, test_plan: str, workspace: Path, decisio
                     continue
                 handling, story, test = hits[0][5], unquote(hits[0][3]), unquote(hits[0][4])
                 if handling.startswith("Out of scope"):
+                    if spec.refactor and kind == "SC":
+                        r.fail(f"rigorous refactor success criterion {req_id} must be In scope")
                     if not re.match(r"^Out of scope — \S", handling):
                         r.fail(f"test-plan.md {cap}#{req_id} out-of-scope handling needs a reason")
                     continue
@@ -650,6 +672,10 @@ def check_sliced_plan(r: Report, spec: Spec, workspace: Path, decisions: dict[st
                            "'In scope' or 'Out of scope — <reason>'")
     for c in coverage:
         req_id = slp._strip(c["Source requirement"])
+        if spec.refactor and req_id.startswith(("FR-", "AC-")):
+            cap = Path(slp._strip(c["Capability file"])).name
+            if req_id not in spec.preserved.get(cap, {}).get(req_id[:2], set()):
+                r.fail(f"implementation-plan.md Acceptance Coverage cites unknown existing {cap}#{req_id}")
         if req_id.startswith("AC-") and req_id not in spec.known_acs:
             r.fail(f"implementation-plan.md Acceptance Coverage cites {req_id}, which no listed capability file or delta defines")
 
@@ -703,6 +729,10 @@ def check(workspace: Path, root: Path, pre_approval: bool = False) -> Report:
         return r
 
     spec = read_requirements(r, plan, feature_id, root, workspace, pre_approval)
+    if spec.refactor and not slice_layout:
+        r.fail("a rigorous refactor requires a sliced plan with plan-owned Verification Strategy")
+    if spec.refactor and not pre_approval and not re.search(r"^\*\*Status\*\*:[ \t]*Approved\b", plan, re.M):
+        r.fail("rigorous refactor implementation-plan.md **Status** is not Approved")
     if spec.lane and spec.lane != m.group(1):
         r.fail(f"{sc.story_source(workspace).name} makes the change {spec.lane}, "
                f"but implementation-plan.md declares {m.group(1)}")

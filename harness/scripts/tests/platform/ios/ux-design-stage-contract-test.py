@@ -137,4 +137,18 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     assert "N/A" in run_gate(project, "ui-contract", workspace)
     assert "N/A" in run_gate(project, "ux-design", workspace)
 
+    # A UI refactor reuses the existing frame, export, layout and components without a product delta.
+    (workspace / "specs/editor.md").unlink()
+    refactor = "# Editor refactor\n\n**Mode**: rigorous\n**Kind**: refactor\n**UI scope**: Yes — Editor\n"
+    (workspace / "intent.md").write_text(refactor)
+    run_gate(project, "ux-design", workspace, "no 'UI_contract.md'")
+    (workspace / "UI_contract.md").write_text(contract(complete, components="Pending"))
+    run_gate(project, "ux-design", workspace, "has unresolved state inventory: Reused components")
+    (workspace / "UI_contract.md").write_text(contract(complete))
+    run_gate(project, "ux-design", workspace)
+
+    # A historic layout must still match the referenced design source.
+    (workspace / "design/editor.pen").write_text("Updated Pen fixture")
+    run_gate(project, "ux-design", workspace, "was extracted from an older")
+
 print("PASS: UX stages gate the inventory, completed Pen references, and registered components.")

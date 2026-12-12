@@ -9,7 +9,7 @@ For each `specs/<capability>.md` in the workspace:
 
 Then it updates each capability's **Updated** date and sets intent.md **Status** to `Archived — <date>`. The workspace stays where it is.
 
-A standard-mode record (`**Mode**: standard`) with no specs/ delta changes no requirement: only intent.md is
+A standard-mode record or rigorous refactor with no specs/ delta changes no requirement: only intent.md is
 archived. Every other record without a delta is refused.
 
 Every merge is computed and validated before any file is written; one failure writes nothing.
@@ -116,9 +116,12 @@ def archive(workspace: Path, root: Path, date: str, dry_run: bool) -> int:
         raise ArchiveError(f"intent.md **Status** must be Approved before archiving (found '{status or 'none'}')")
     paths = sc.delta_files(workspace)
     standard = re.search(r"^\*\*Mode\*\*:\s*standard\b", intent.read_text(encoding="utf-8"), re.M)
-    if not paths and not standard:
+    refactor = sc.is_rigorous_refactor(workspace)
+    if refactor and paths:
+        raise ArchiveError("a rigorous refactor must not have specs/ deltas")
+    if not paths and not (standard or refactor):
         raise ArchiveError(f"{workspace.name}/specs/ has no requirement delta to archive "
-                           f"(only a '**Mode**: standard' record archives without one)")
+                           "(requires standard mode or a rigorous refactor)")
     deltas = [sc.parse_delta(p) for p in paths]
     errors = [e for d in deltas for e in d.errors]
     if errors:

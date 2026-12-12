@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import spec_change
 from retired_capabilities import archive_for
 
 RECONCILIATION_COLUMNS = [
@@ -178,7 +180,7 @@ def check(root, change_dir=None, summary=None):
         if not match:
             fail("implementation-plan.md requires a Product Requirements section")
         refs = re.findall(r"docs/product/requirements/([a-z0-9-]+\.md)", match.group(1))
-        if not refs:
+        if not refs and not spec_change.is_rigorous_refactor(workspace):
             fail("Product Requirements must reference an existing capability file")
         for ref in refs:
             created_here = (workspace / "specs" / ref).is_file()

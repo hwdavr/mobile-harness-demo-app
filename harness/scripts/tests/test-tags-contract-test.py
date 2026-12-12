@@ -503,6 +503,17 @@ def test_slice_gates(base: Path, roots: dict) -> None:
     expect_failure(lambda: gate("--test", "US-1"), "no test is tagged notes#AC-010")
     expect(gate("--planning") != "", "planning a slice whose written row has no tagged test must fail")
 
+    write(workspace / "intent.md", "# Refactor\n\n**Mode**: rigorous\n**Kind**: refactor\n")
+    plan = workspace / "implementation-plan.md"
+    write(plan, plan.read_text().replace("| AC-010 | `notes.md`", "| SC-001 | `intent.md`"))
+    write(source, KOTLIN)
+    expect_failure(lambda: gate("--test", "US-1"), "no test covers intent#SC-001")
+    summary = workspace / "summary.md"
+    write(summary, summary.read_text().replace("notes#AC-010", "intent#SC-001"))
+    expect_failure(lambda: gate("--test", "US-1"), "no test is tagged intent#SC-001")
+    write(source, KOTLIN.replace("// notes#AC-010", "// intent#SC-001"))
+    expect(gate("--evaluate", "US-1") == "", f"refactor criterion was rejected: {gate('--evaluate', 'US-1')}")
+
 
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="test-tags-contract.") as folder:

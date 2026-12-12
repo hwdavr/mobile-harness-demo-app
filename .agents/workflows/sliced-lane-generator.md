@@ -19,7 +19,7 @@ belong under `.scratch/`.
 
 The next slice of a sliced-lane feature whose package the user approved at `harness-planning`
 Stage 3, in one dated `.scratch/<YYYY-MM-DD>-<feature-id>/` workspace: `intent.md`,
-`specs/` deltas, `implementation-plan.md`, and `tasks.md`. That approval authorizes the slice; never
+`specs/` deltas where required by `PRODUCT-DOCS`, `implementation-plan.md`, and `tasks.md`. That approval authorizes the slice; never
 generate or request approval for a duplicate plan. The slice's row in the plan's `## Slices` table,
 the plan's Verification Strategy (its Acceptance Coverage rows), its `## US-n` section in `tasks.md`,
 and the design are the plan of record. The Test stage writes the slice's test rows in its

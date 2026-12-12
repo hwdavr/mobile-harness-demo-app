@@ -158,6 +158,18 @@ class ProductDocsContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "shared harness"):
             module.check(self.root, workspace)
 
+    def test_internal_refactor_can_archive_without_capability_reference(self):
+        workspace = self.root / ".scratch/2026-12-12-refactor"
+        workspace.mkdir(parents=True)
+        intent = workspace / "intent.md"
+        plan = workspace / "implementation-plan.md"
+        plan.write_text("## Product Requirements\n`intent.md` records SC-001.\n")
+        intent.write_text("# Refactor\n\n**Mode**: rigorous\n**Kind**: refactor\n")
+        self.assertEqual(module.check(self.root, workspace), 1)
+        plan.write_text("## Product Requirements\n`docs/product/requirements/unknown.md`\n")
+        with self.assertRaisesRegex(ValueError, "unknown capability reference"):
+            module.check(self.root, workspace)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,6 +50,8 @@ Follow the template exactly. In particular:
 - **Product Requirements**: one row for `intent.md` and one for every
   `specs/<capability>.md`; leave the SHA-256 column `<64 hex characters>` until approval. A bug
   restoring existing behavior writes one `none — restores FR-###` row naming the capability file.
+  A rigorous refactor records approval for `intent.md` without an artifact hash. Reference existing
+  capabilities by `docs/product/requirements/<capability>.md` in this section where applicable.
 - **Rule Applicability** is the rules gate: decide all ten rows before Phase 0 and re-check them
   after Phase 1. A deviation is an `Exception — approved by <user/date>` row stating its boundary.
   Every `Required` row needs planned work and a planned verification (sliced lane: `### Rule
@@ -68,7 +70,11 @@ Follow the template exactly. In particular:
 
 ### 2. Sliced lane — Slices, Verification Strategy, platform contract
 
-- **Vertical slices** (`## Slices`, one row per `intent.md` user story): each must pass the test
+For a rigorous refactor, plan slices around independently verifiable regression outcomes. Map preserved behavior to
+existing scenarios where applicable and use intent success criteria to cover
+internal outcomes. Retain all applicable security checks.
+
+- **Vertical slices** (`## Slices`, one row per `intent.md` user story): each feature slice must pass the test
   "After this slice ships alone, a user can observe <delta> through the existing entry point
   <screen or action already in the app>." Merge any horizontal slice into the story that first makes
   it user-visible. Order by priority; put the riskiest foundation first only when it is itself vertical.
@@ -82,6 +88,9 @@ Follow the template exactly. In particular:
     exactly once: its user story and test layer, or `Out of scope — <reason>`. Each In scope
     `AC-###` gets one primary automated test in its slice; a fallback, error, boundary, or
     compatibility outcome gets its own AC.
+  - In a rigorous refactor, keep all intent success criteria in scope. For each in-scope regression
+    scenario or intent criterion, require a test in its slice. Use `<capability>#AC-###` or
+    `intent#SC-###` in the slice's Tests table and in the test comment.
   - Each affected API endpoint is verified by at least one integration test using a shared JSON
     scenario; say so in the coverage row's layer.
   - Name no test files, methods, or commands here.
@@ -135,10 +144,7 @@ navigation, or state-inventory changes → `feature-specification`; plan-only fe
 
 On approval:
 
-1. Set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` (one story; a bug fix has no `intent.md`) and record
-   each artifact's SHA-256 in Product Requirements (`python3 harness/scripts/tests/change_fixture.py
-   "$FEATURE_DIR"` prints the rows); set the plan **Status**. These Status lines and hashes are the
-   approval record; write no separate approval file.
+1. Set the `intent.md` **Status** to `Approved — <user>, <YYYY-MM-DD>` (one story; a bug fix has no `intent.md`) and set the plan **Status** to Approved. Record artifact hashes in Product Requirements where `PRODUCT-DOCS` requires them (`python3 harness/scripts/tests/change_fixture.py "$FEATURE_DIR"` prints the rows). These fields are the approval record.
 2. Move the tracker and run `bash harness/scripts/check-feature-lifecycle.sh`:
    - **Feature**: `Awaiting implementation approval`, then stop. The generator picks up the
      row, moves it to `In Progress`, and starts the first slice without receipts

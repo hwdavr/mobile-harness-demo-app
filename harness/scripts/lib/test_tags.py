@@ -2,6 +2,7 @@
 """A test says what it covers in a comment; gates find it by that tag, not by file or method name.
 
     // folders-tab#AC-034            a requirement: capability file name + AC ID
+    // intent#SC-001                a refactor success criterion
     // state:folders-rename-sheet    a UI_contract.md state (layout check, or the Android review capture)
     // keyboard-open:name_field      an IME State Coverage input (keyboard-dismiss: for closing it);
                                      keyboard-open:<Screen>/name_field when two screens share the input
@@ -31,6 +32,7 @@ import harness_platform  # noqa: E402
 TAGGED_FROM = "2026-12-10"
 
 AC_TAG = re.compile(r"(?<![\w/.#-])([a-z][a-z0-9-]*?)(?:\.md)?#(AC-\d+)\b")
+SC_TAG = re.compile(r"(?<![\w/.#-])intent(?:\.md)?#(SC-\d{3})\b")
 _TAGS = (
     re.compile(r"\bstate:[A-Za-z0-9][A-Za-z0-9_-]*"),
     re.compile(r"\bkeyboard-(?:open|dismiss):(?:[A-Za-z0-9_-]+/)?[A-Za-z0-9_.-]*[A-Za-z0-9_]"),
@@ -66,6 +68,10 @@ def ac_tags(text: str) -> list[str]:
     return list(dict.fromkeys(f"{cap}#{ac}" for cap, ac in AC_TAG.findall(text)))
 
 
+def criterion_tags(text: str) -> set[str]:
+    return set(ac_tags(text)) | {f"intent#{sc}" for sc in SC_TAG.findall(text)}
+
+
 def _comment_tags(lines: list[str]) -> set[str]:
     found: set[str] = set()
     for line in lines:
@@ -76,7 +82,7 @@ def _comment_tags(lines: list[str]) -> set[str]:
             comment = stripped[stripped.index("//"):]
         else:
             continue
-        found.update(ac_tags(comment))
+        found.update(criterion_tags(comment))
         for pattern in _TAGS:
             found.update(pattern.findall(comment))
     return found
@@ -127,11 +133,12 @@ def find(tests: list[Test], tag: str) -> list[Test]:
     return [test for test in tests if tag in test.tags]
 
 
-def for_row(adapter, tests: list[Test], covers: str, layer: str) -> tuple[list[Test], str | None]:
-    """Tests tagged with a table row's ACs, in the row's layer (UI/instrumented or not)."""
-    wanted = ac_tags(covers)
+def for_row(adapter, tests: list[Test], covers: str, layer: str, *, refactor: bool = False) -> tuple[list[Test], str | None]:
+    """Tests tagged with the row's criteria at the row's test layer."""
+    wanted = sorted(criterion_tags(covers)) if refactor else ac_tags(covers)
     if not wanted:
-        return [], f"'Covers AC' must be <capability>#AC-### (got '{covers}')"
+        forms = "<capability>#AC-### or intent#SC-###" if refactor else "<capability>#AC-###"
+        return [], f"'Covers AC' must cite {forms} (got '{covers}')"
     ui = bool(_UI_LAYER.search(layer))
     found: list[Test] = []
     for tag in wanted:

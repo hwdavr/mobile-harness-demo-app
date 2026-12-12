@@ -80,15 +80,26 @@ When generating mockups, optionally derive a `visual-target.json` from this inve
 IDs and viewports) and run `visual-target-prompt.sh --target <manifest> --state <state_id>` per state.
 It is a generation aid only; nothing compares the implementation against it pixel for pixel.
 
-### 3. Generate the design from the contract
+### 3. Complete the design references
+
+#### Reuse approved design references
+
+For each affected state, check whether an existing approved reference covers its viewport,
+controls, and fixture. Record the prior approval and verify the source, frame ID and role,
+exported PNG, layout, and reused components. Re-extract from the approved frame when its
+export or layout is stale, and verify that the frame still matches the approved state.
+Complete the inventory and run the full UX gate with those references. App captures can
+support later comparison. Use the approved design for conformance review.
+
+#### Generate frames for states without approved coverage
 
 Invoke `ui-design-tool` through the available skill mechanism with `UI_contract.md` as the
-state-by-state input. If the Skill tool is unavailable, read the repository skill and record the
+input for states without approved coverage. If the Skill tool is unavailable, read the repository skill and record the
 interface note once at the stage boundary. Follow its headless candidate, structural preservation,
 fresh-reopen, and visual inspection requirements. Preserve the existing design unless the user
 authorizes a change to it.
 
-Create one complete top-level screen frame per contract row, using the declared viewport,
+Create one complete top-level screen frame per state that needs a design, using the declared viewport,
 content, controls, and keyboard behavior. Design and inspect each base state first, then generate
 every variant frame in one call with the design tool's variant step (OpenPencil: `make_variants.py`).
 A refused or failed variant becomes a full design; never edit a generated frame by hand. Reuse registered common components as design-tool instances

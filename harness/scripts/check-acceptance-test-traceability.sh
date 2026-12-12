@@ -127,7 +127,7 @@ while IFS=$'\037' read -r test_id covers_ac test_layer test_target scenarios set
   fi
 
   [ "$TAGGED" -eq 0 ] || [ -n "$test_target" ] \
-    || fail "$test_id: no test is tagged $covers_ac in its layer (add the <capability>#AC-### tag in a comment above the test)"
+    || fail "$test_id: no test is tagged $covers_ac in its layer (add the criterion tag in a comment above the test)"
   seen_key="$test_id"
   [ "$TAGGED" -eq 0 ] || seen_key="$test_id $test_target"
   if printf '%s\n' "$seen_ids" | grep -Fxq "$seen_key"; then

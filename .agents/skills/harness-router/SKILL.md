@@ -122,6 +122,10 @@ current-state evidence (the screen and its code) first, to tell a defect from a 
    change may touch one app or both apps for the same bounded change, and is undone by reverting it.
    If it exceeds the kind's layer or scenario limits, it is Standard.
 
+**Refactoring.** Apply the same risk tests to behavior-preserving changes. Fast logic
+refactors use `quick-change`, broader refactors use `standard-change`, and refactors
+with a Rigorous trigger use `harness-planning`. Follow rule `PRODUCT-DOCS` for deltas.
+
 **Visual behavior on an existing screen.** Before choosing Fast `behavior`, identify the existing
 approved design reference that covers each new or changed visible state, including a modal or sheet.
 Check that the reference covers the agreed controls and their enabled or disabled states, and can

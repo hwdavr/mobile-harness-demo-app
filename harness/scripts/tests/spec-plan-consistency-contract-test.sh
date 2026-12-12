@@ -743,6 +743,41 @@ python3 "$SLICE_PLAN" features "$FEATURE_DIR" | grep -Fq '"id": "US-2"' \
   || fail_test "slice_plan.py features did not render the plan's slices"
 
 write_slice_layout
+old_hash=$(artifact_hash "$INTENT")
+rm "$DELTA"
+python3 - "$INTENT" "$FEATURE_DIR/implementation-plan.md" <<'PY'
+from pathlib import Path
+import sys
+
+intent, plan = map(Path, sys.argv[1:])
+intent.write_text(intent.read_text().replace("\n", "\n\n**Mode**: rigorous\n**Kind**: refactor\n", 1)
+                  .replace("note-sharing.md#FR-002", "note-sharing.md#FR-001")
+                  .replace("note-sharing.md#FR-003", "note-sharing.md#FR-001"))
+text = plan.read_text().splitlines()
+plan.write_text("\n".join(line for line in text if not line.startswith(
+    ("| `specs/", "| FR-002 ", "| FR-003 ", "| AC-002 ", "| AC-003 ")))
+    .replace("| `intent.md` | — |", "| `intent.md` | `docs/product/requirements/note-sharing.md` |"))
+PY
+REF_PLAN="$FEATURE_DIR/implementation-plan.md"
+replace "$REF_PLAN" '| SC-001 | `intent.md`' $'| AC-001 | `note-sharing.md` | Preserved invitations | US-1 | JVM integration | In scope |\n| SC-001 | `intent.md`'
+bash "$VALIDATOR" "$FEATURE_DIR" --project-root "$FIXTURE_ROOT" --pre-approval >/dev/null ||
+  fail_test "rigorous refactor planning rejected an intent without deltas"
+replace "$REF_PLAN" "\`$old_hash\`" '—'
+expect_failure 'rigorous refactor implementation-plan.md **Status** is not Approved'
+replace "$REF_PLAN" '**Lane**: sliced' $'**Lane**: sliced\n**Status**: Approved — user, 2026-11-09'
+expect_success 'validator rejected an approved rigorous refactor without deltas or an intent hash'
+replace "$INTENT" '**Status**: Approved — user, 2026-11-09' '**Status**: Clarified'
+expect_failure '**Status** is not Approved'
+replace "$INTENT" '**Status**: Clarified' '**Status**: Approved — user, 2026-11-09'
+python3 "$SCRIPT_DIR/../compose-feature-spec.py" "$FEATURE_DIR" --require-change-spec |
+  grep -F 'rigorous refactor preserves existing requirements' >/dev/null
+replace "$REF_PLAN" '| AC-001 | `note-sharing.md`' '| AC-099 | `note-sharing.md`'
+expect_failure 'unknown existing note-sharing.md#AC-099'
+replace "$REF_PLAN" '| AC-099 | `note-sharing.md`' '| AC-001 | `note-sharing.md`'
+replace "$INTENT" '**Kind**: refactor' '**Kind**: feature'
+expect_failure 'has no requirement delta'
+
+write_slice_layout
 printf '# Test Plan\n' > "$FEATURE_DIR/test-plan.md"
 expect_failure "remove test-plan.md"
 

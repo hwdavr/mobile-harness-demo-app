@@ -142,6 +142,18 @@ def delta_files(workspace: Path) -> list[Path]:
     return sorted(p for p in specs.glob("*.md")) if specs.is_dir() else []
 
 
+def is_rigorous_refactor(workspace: Path) -> bool:
+    intent = workspace / "intent.md"
+    if not intent.is_file():
+        return False
+    metadata = intent.read_text(encoding="utf-8").split("\n## ", 1)[0].splitlines()
+    return all(
+        [line.partition(":")[2].strip().strip("`") for line in metadata if line.startswith(f"**{key}**:")]
+        == [value]
+        for key, value in (("Mode", "rigorous"), ("Kind", "refactor"))
+    )
+
+
 def capability_path(root: Path, capability: str) -> Path:
     return root / "docs" / "product" / "requirements" / f"{capability}.md"
 

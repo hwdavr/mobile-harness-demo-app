@@ -21,6 +21,17 @@ features, large ones included, use `standard-change`; bugs use `bug-fixing`.
 This workflow writes no application code. It ends at approval and hands off to
 [`sliced-lane-generator`](sliced-lane-generator.md).
 
+## Behavior-preserving refactors
+
+When the router selects Rigorous for a refactor, declare `**Mode**: rigorous` and
+`**Kind**: refactor` in `intent.md`. Use the same stages, plan approval, and
+independent review. Follow rule `PRODUCT-DOCS` for requirement deltas.
+
+Declare `**UI scope**: Yes — <affected screens>` when a refactor can affect rendered UI,
+including when the intended appearance and states stay the same. Run Stage 2 and follow
+[`ux-design`](../skills/ux-design/SKILL.md#reuse-approved-design-references) to reuse approved
+references. Plan conformance verification for the affected states.
+
 ## Core principle
 
 No code before an approved plan. Every stage skill is invoked through the available skill
@@ -50,8 +61,8 @@ a stage with no UI scope records `--na`. Execution stages follow the selected ge
 
 ### Stage 1 — Specify & Clarify
 
-**INVOKE** `feature-specification`. It writes `intent.md` (including the user stories) and one
-`specs/<capability>.md` delta per affected capability in the workspace, resolves every `[NEEDS CLARIFICATION]`, decides the lane, and creates
+**INVOKE** `feature-specification`. It writes `intent.md` (including the user stories) and any
+`specs/<capability>.md` deltas required by `PRODUCT-DOCS`, resolves every `[NEEDS CLARIFICATION]`, decides the lane, and creates
 the workspace, `summary.md`, and the tracker row.
 
 Gate: `bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> harness-planning specify "$FEATURE_DIR"`.
@@ -78,7 +89,7 @@ to Stage 1.
 
 **INVOKE** `implementation-plan`. It writes `implementation-plan.md` (Slices, Verification Strategy,
 platform contract) and `tasks.md`, runs the `analyze` gate, presents the
-package, and on approval records the artifact SHA-256 values, sets Status, moves the tracker, and runs:
+package, and on approval records the artifact SHA-256 values where required by `PRODUCT-DOCS`, sets Status, moves the tracker, and runs:
 
 ```bash
 bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> harness-planning implementation-plan "$FEATURE_DIR"
@@ -98,7 +109,7 @@ Planning is complete only when the Stage 3 gate exits 0. Then continue in
 
 | Failure | Return to |
 |---|---|
-| Behavior, scope, data, navigation, or state-inventory change | Stage 1 (re-approval; the artifact hashes change) |
+| Behavior, scope, data, navigation, or state-inventory change | Stage 1 for re-approval |
 | Visual design feedback | Stage 2 |
 | Plan-only feedback or analyze inconsistency | Stage 3 |
 

@@ -43,9 +43,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import harness_platform  # noqa: E402
 import stage_progress as sp  # noqa: E402
 import test_tags  # noqa: E402
+import spec_change  # noqa: E402
 
 PLATFORMS = ("android", "ios")
 SLICE_COLUMNS = ["Slice", "Title", "Priority", "Depends on", "Independent test", "Affects UI",
@@ -279,14 +281,14 @@ def _tag_scan(plat: str):
     return _SCANS[plat]
 
 
-def _resolve_rows(rows: list[list[str]], plat: str) -> list[list[str]]:
+def _resolve_rows(rows: list[list[str]], plat: str, *, refactor: bool) -> list[list[str]]:
     """A tagged row names no test: render one 8-column row per test tagged with its ACs. A row with no
     tagged test keeps an empty target, which the traceability gate rejects."""
     adapter, tests = _tag_scan(plat)
     out = []
     for row in rows:
         row = row + [""] * (6 - len(row))
-        found = test_tags.for_row(adapter, tests, row[1], row[2])[0] if adapter else []
+        found = test_tags.for_row(adapter, tests, row[1], row[2], refactor=refactor)[0] if adapter else []
         for test in found or [None]:
             target = f"`{test.target}`" if test else ""
             command = f"`{adapter.TEST_TAGS.command(test)}`" if test else ""
@@ -296,13 +298,14 @@ def _resolve_rows(rows: list[list[str]], plat: str) -> list[list[str]]:
 
 def _tests(body: str, ws: Path) -> dict[str, list[list[str]]]:
     tagged = test_tags.tagged_mode(ws)
+    refactor = tagged and spec_change.is_rigorous_refactor(ws)
     header = TAGGED_ACCEPTANCE_HEADER if tagged else ACCEPTANCE_HEADER
     out = {}
     for plat, sub in platform_subsections(body, "Tests").items():
         if header not in sub:
             raise PlanError(f"'### Tests{' — ' + plat if plat else ''}' must use the acceptance table {header}")
         rows = [r for r in table(sub) if r and r[0].startswith("TC-")]
-        out[plat] = _resolve_rows(rows, plat) if tagged else rows
+        out[plat] = _resolve_rows(rows, plat, refactor=refactor) if tagged else rows
     return out
 
 
@@ -395,6 +398,8 @@ def test_plan(ws: Path, tested_only: bool = True) -> str:
     plan = _read(ws, "implementation-plan.md")
     sections = slice_sections(ws)
     rows = slices(ws)
+    coverage = table(_plan_part(ws, "Acceptance Coverage"), COVERAGE_COLUMNS)
+    refactor = spec_change.is_rigorous_refactor(ws)
     out = ["# Test Plan — generated view (slice_plan.py); edit implementation-plan.md or summary.md slice sections", ""]
     nav = re.search(r"^\|\s*NAV\s*\|.*$", plan, re.M)
     out += ["## Rule Applicability Test Mapping", "",
@@ -416,6 +421,15 @@ def test_plan(ws: Path, tested_only: bool = True) -> str:
         if tested_only and not tests:
             continue
         for plat, trows in (tests or {"": []}).items():
+            if refactor and tests:
+                covered = set().union(*(test_tags.criterion_tags(r[1]) for r in trows))
+                for criterion in coverage:
+                    rid = _strip(criterion["Source requirement"])
+                    if (rid.startswith(("AC-", "SC-")) and _strip(criterion["User story"]) == sid
+                            and _strip(criterion["Handling"]) == "In scope"):
+                        tag = f"{Path(_strip(criterion['Capability file'])).stem}#{rid}"
+                        if tag not in covered:
+                            raise PlanError(f"summary.md {sid} Tests{' — ' + plat if plat else ''}: no test covers {tag}")
             by_platform.setdefault(plat, []).append((sid, title, trows))
         jsubs = platform_subsections(body, "Production Journey")
         plats = sorted(set(tests) | set(jsubs)) or [""]
@@ -443,7 +457,7 @@ def test_plan(ws: Path, tested_only: bool = True) -> str:
     out += ["## Spec Coverage Matrix", "",
             "| Source requirement | Capability file | Requirement summary | User story | Primary acceptance test | Handling |",
             "|---|---|---|---|---|---|"]
-    for c in table(_plan_part(ws, "Acceptance Coverage"), COVERAGE_COLUMNS):
+    for c in coverage:
         primary = ""
         for plat_rows in by_platform.values():
             for sid, _, trows in plat_rows:

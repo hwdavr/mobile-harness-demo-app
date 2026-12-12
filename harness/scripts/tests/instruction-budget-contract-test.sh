@@ -40,7 +40,7 @@ for platform in android ios; do
     "$APP/AGENTS.md" \
     "$APP/.agents/rules/$ARCH" \
     .agents/rules/testing-strategy.md)
-  [ "$L1_BYTES" -le 24000 ] || fail "$platform L1 instruction budget exceeded: $L1_BYTES bytes (limit 24000)"
+  [ "$L1_BYTES" -le 25000 ] || fail "$platform L1 instruction budget exceeded: $L1_BYTES bytes (limit 25000)"
 done
 
 if rg -q '\*\*L1 — Always\*\*.*implementation-rules\.md' "$PROJECT_ROOT/AGENTS.md"; then

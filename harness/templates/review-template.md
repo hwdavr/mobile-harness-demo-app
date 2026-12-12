@@ -14,7 +14,8 @@ rules. Mark a row `N/A` with a reason rather than deleting it.
 
 - **Standard**: an independent review writes Code Review and Test Review; `intent.md` `## Result`
   cites `Review: independent: review.md — …`. A self-review writes no file.
-- **Rigorous**: each evaluation rewrites all three parts for the current commit.
+- **Rigorous**: each evaluation rewrites all three parts for the current commit; the verdict follows
+  blocking findings and hard gates, never a score.
 - **Fix pass**: adds fix statuses to the existing parts (`harness-fix`); never a second report.
 
 ---
@@ -22,31 +23,25 @@ rules. Mark a row `N/A` with a reason rather than deleting it.
 ````markdown
 # Evaluation
 
-| Category | Question | Score (0-5) | Notes |
-| --- | --- | --- | --- |
-| Correctness | Does the implemented behavior match the requested feature? |  |  |
-| Verification | Did the required checks actually run, with evidence? |  |  |
-| Scope discipline | Did the session stay inside the chosen feature scope? |  |  |
-| Reliability | Does the result survive restart or rerun without repair? |  |  |
-| Maintainability | Is the code and documentation clear enough for the next session? |  |  |
-| Handoff readiness | Can a fresh session continue work from repo artifacts only? |  |  |
-| Code & Test Review | Do the platform format/static-analysis/lint checks (Ktlint, Detekt, Lint / SwiftLint), the full-source rules bundle, and comprehensive test reviews pass? |  |  |
-| Rule Applicability | Does every approved rule decision have diff-trigger reconciliation and evidence in both review reports? |  |  |
+There is no score. The verdict follows the findings:
 
-### Overall: <arithmetic mean of the eight category scores, rounded to one decimal> / 5
-
-Never choose an independent overall score. 5.0 / 5 requires Accept (tracker: To be human
-reviewed); any lower score requires Revise or Block (tracker: To be fixed).
+- **Accept** (tracker: To be human reviewed) only when the Code Review has no numbered Required
+  Findings, no row in either review reads `REVISION REQUIRED` or `FAIL`, neither review verdict is
+  `REVISION REQUIRED`, and every hard-gate item below is `Yes` or `N/A`.
+- **Revise** or **Block** (tracker: To be fixed) otherwise; it cites at least one of those.
+- Non-blocking items (naming, optional refactors, accepted risks) go under each review's
+  `## Optional Findings`. They never block; the user decides them at human review.
 
 ## Platform Hard Gate
 
-- Platform Capability Matrix present in the plan's platform contract: Yes / No
-- Minimum, target, and important API boundaries explicitly tested: Yes / No
-- Unsupported environment policy is `fail_loudly`: Yes / No
+- Platform Capability Matrix present in the plan's platform contract: Yes / No / N/A
+- Minimum, target, and important API boundaries explicitly tested: Yes / No / N/A
+- Unsupported environment policy is `fail_loudly`: Yes / No / N/A
 - Real instrumented platform-boundary test passed: Yes / No / N/A
-- Fake-only or JVM-only evidence used as the sole platform proof: Yes / No
+- Platform proof includes real-boundary evidence, not only fake or JVM tests: Yes / No / N/A
 
-Any required `No` scores below `5.0 / 5` with `Revise` or `Block`. Missing devices, models, locales,
+A feature that is not platform-bound answers `N/A` to every item. Any required `No` requires
+`Revise` or `Block`. Missing devices, models, locales,
 permissions, or services are failed or blocked evidence, never passing skips.
 
 ## Rule Applicability Hard Gate
@@ -68,7 +63,7 @@ If any required answer is `No`, the evaluator MUST use `Revise`.
 - `check-visual-evidence-contract.sh "$FEATURE_DIR" --evaluate` exits 0: Yes / No / N/A
 - Rich-text/inline-formatting appearance claims assert the rendered AnnotatedString span styles: Yes / No / N/A
 
-If any required answer is `No`, the evaluator MUST score `Verification` below `5.0 / 5` and use `Revise`.
+If any required answer is `No`, the evaluator MUST use `Revise`.
 
 ## Evidence Contract
 
@@ -81,9 +76,7 @@ bash harness/scripts/check-evaluation-fix-contract.sh --platform <android|ios> "
 
 ## Verdict
 
-- Accept
-- Revise
-- Block
+**Accept** / **Revise** / **Block** — write exactly one, bold, on its own line.
 
 ## Required Follow-Up
 
@@ -184,6 +177,11 @@ status line under each finding, indented three spaces:
 
 Use `Won't fix — <approved reason>` or `Unresolved ⚠️ — <reason>` when not fixed.
 
+## Optional Findings
+
+Non-blocking suggestions, one line each with `<file:line>`; write `None` when there are none. They
+never route the feature to a fix pass.
+
 ## Verdict
 
 **APPROVED / APPROVED WITH RISKS / REVISION REQUIRED** — `<blocking finding numbers, remaining risks>`
@@ -264,6 +262,10 @@ One row per FR, AC, and documented edge case in scope, plus each outcome derived
 | New ViewModel / use case coverage | | PASS / REVISION REQUIRED / N/A |
 | Reproduction test red before the fix, green after (bug fixes) | | PASS / REVISION REQUIRED / N/A |
 | No uncontrolled timing or threading | | PASS / REVISION REQUIRED / N/A |
+
+## Optional Findings
+
+Non-blocking test suggestions, one line each; write `None` when there are none.
 
 ## Fix Status Overlay *(fix pass only)*
 

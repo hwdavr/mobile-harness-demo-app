@@ -1,7 +1,8 @@
 # Stage Profile — Harness Fix
 
-`record-stage.py --fix` records these rows (Scope = `fix`); they appear once a fix pass records its
-first stage. `check-evaluation-fix-contract.sh --fix` requires all six Complete or N/A.
+Legacy (before 2026-12-12). `harness-fix` now defines a definition of done and records no stages;
+its evidence lives in `summary.md` `## Fix Pass`. These rows render only for a workspace that already
+has `record-stage.py --fix` receipts (Scope = `fix`), and no gate requires them.
 
 | Stage | Status | Timestamp | Notes |
 |---|---|---|---|

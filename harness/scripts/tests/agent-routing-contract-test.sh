@@ -52,8 +52,11 @@ check_routing_contract() {
         required_roles='planner tester' ;;
       harness-evaluation.md)
         required_roles='evaluator' ;;
-      harness-fix.md|sliced-lane-generator.md)
+      sliced-lane-generator.md)
         required_roles='implementer tester evaluator' ;;
+      harness-fix.md)
+        # Definition-of-done workflow like standard-change: one implementer, no per-stage delegation.
+        required_roles='implementer' ;;
     esac
     for role in $required_roles; do
       rg -Fq "\`$role\`" "$workflow_dir/$workflow" \
@@ -61,8 +64,13 @@ check_routing_contract() {
     done
     rg -Fq 'agent-routing.md' "$workflow_dir/$workflow" \
       && { fail_test "$workflow still depends on agent-routing.md"; return 1; }
-    rg -Fq "$contract_link" "$workflow_dir/$workflow" \
-      || { fail_test "$workflow does not link the delegation contract"; return 1; }
+    if [ "$workflow" = harness-fix.md ]; then
+      rg -Fq "$contract_link" "$workflow_dir/$workflow" \
+        && { fail_test "$workflow has no stages and must not require per-stage delegation"; return 1; }
+    else
+      rg -Fq "$contract_link" "$workflow_dir/$workflow" \
+        || { fail_test "$workflow does not link the delegation contract"; return 1; }
+    fi
     rg -Fq 'If required delegation' "$workflow_dir/$workflow" \
       && { fail_test "$workflow restates the delegation contract instead of linking it"; return 1; }
   done

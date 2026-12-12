@@ -13,10 +13,10 @@ Read, in order: `AGENTS.md`, the workflow, the approved `intent.md` and `specs/`
 legacy workspace also has `test-plan.md` and `feature_list.json`. Apply the AGENTS
 non-negotiable rules and the workflow’s selected-rule and verification requirements.
 
-After Stage 5, update the Harness Feature Tracker in `docs/product/product.md` with the required score-based transition:
-- If the overall score is 5.0/5 (perfect) -> transition the feature status from "To be reviewed" to "To be human reviewed".
-- If the overall score is less than 5.0/5 (not perfect) -> transition the feature status from "To be reviewed" to "To be fixed". This routes the feature back to the Generator to resolve every finding in the Code Review and Test Review parts of review.md before human review.
-- Update the date to today and add the evaluation verdict (Accept/Revise/Block) and overall score to the notes column.
+After Stage 5, update the Harness Feature Tracker in `docs/product/product.md` with the required verdict-based transition:
+- Accept (no blocking finding, every hard-gate item Yes or N/A) -> transition the feature status from "To be reviewed" to "To be human reviewed".
+- Revise or Block -> transition the feature status from "To be reviewed" to "To be fixed". This routes the feature back to the Generator to resolve every blocking finding in the Code Review and Test Review parts of review.md before human review.
+- Update the date to today and add the evaluation verdict (Accept/Revise/Block) and the blocking/optional finding counts to the notes column.
 - Run bash harness/scripts/check-feature-lifecycle.sh after the tracker update.
 
 Execute Stages 1..5 now. Begin with Stage 1 (Read the Baselines).

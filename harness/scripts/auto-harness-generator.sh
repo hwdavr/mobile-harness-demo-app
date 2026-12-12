@@ -6,10 +6,10 @@
 #   - "In Progress" / "Awaiting implementation approval" -> implement a slice
 #     via the sliced-lane-generator workflow (Stages 1..9).
 #   - "To be reviewed" -> evaluate via the harness-evaluation workflow
-#     (Stages 1..5). The Evaluator then applies a score-based transition:
-#       overall 5.0/5  -> "To be human reviewed"
-#       overall < 5.0  -> "To be fixed"
-#   - "To be fixed" -> run the Generator's Fix Mode Pipeline to resolve every
+#     (Stages 1..5). The Evaluator then applies a verdict-based transition:
+#       Accept         -> "To be human reviewed"
+#       Revise / Block -> "To be fixed"
+#   - "To be fixed" -> run harness-fix (definition of done) to resolve every blocking
 #     code_review / test_review finding, then transition to "To be human reviewed".
 #
 # Tries codex first; if codex's token/quota is exhausted (or codex is not

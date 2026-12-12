@@ -1,7 +1,7 @@
 # App Navigation and Settings
 
 **Capability ID**: `app-navigation-and-settings`
-**Updated**: 2026-12-06
+**Updated**: 2026-12-12
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -12,11 +12,15 @@ Navigate primary destinations and configure the app.
 ## Requirements
 
 ### Requirement: FR-001 Navigate primary destinations
-The app SHALL navigate primary destinations as described below.
+The Android and iOS apps SHALL make Home, Folders, and Settings available to signed-in users.
 
 #### Scenario: AC-001 Navigate primary destinations
-- **WHEN** the user selects Home, Folders or Settings
-- **THEN** the app opens Notes, Folders or Settings respectively.
+- **WHEN** a signed-in user selects Home, Folders or Settings
+- **THEN** the corresponding screen is visible and its tab is identified as selected.
+
+#### Scenario: AC-007 Reselect the current tab
+- **WHEN** a signed-in user selects the already selected tab
+- **THEN** that tab remains selected and its current screen remains visible.
 
 ### Requirement: FR-002 Identify the signed-in profile
 The Android and iOS apps SHALL identify the current signed-in account in the Settings Account section.

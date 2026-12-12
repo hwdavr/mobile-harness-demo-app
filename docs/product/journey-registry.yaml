@@ -14,7 +14,7 @@ journeys:
     test_method: switchTabsAndReturn
     gradle_selector: "com.example.notesapp.AppTabsJourneyTest#switchTabsAndReturn"
     boundary: "MainActivity launch root with a seeded signed-in session (Hilt-replaced browser gateway, in-memory store); tab selection returns to Home"
-    post_return_assertion: "Home sample content visible and Home tab selected"
+    post_return_assertion: "Home screen visible after returning from Settings"
 
   - id: J-AUTH-ENTRY-ANDROID
     platform: android

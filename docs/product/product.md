@@ -68,7 +68,6 @@ Each delivered capability is listed here; its requirements live in `requirements
 | Note Sharing & Access Control | [note-sharing.md](requirements/note-sharing.md) |
 | Notion Notes | [notion-notes.md](requirements/notion-notes.md) |
 | Onboarding | [onboarding.md](requirements/onboarding.md) |
-| Sample Tabs | [sample-tabs.md](requirements/sample-tabs.md) |
 | Settings Tab | [settings-tab.md](requirements/settings-tab.md) |
 | Tables | [tables.md](requirements/tables.md) |
 | Voice Notes | [voice-notes.md](requirements/voice-notes.md) |

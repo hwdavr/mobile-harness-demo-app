@@ -1,5 +1,11 @@
 # Sample Tabs
 
+> Retired from the active product requirements on 2026-12-12. This is the historical
+> specification for the first release. Current requirements are in
+> [App Navigation and Settings](../../product/requirements/app-navigation-and-settings.md),
+> [Home](../../product/requirements/home-tab.md), [Folders](../../product/requirements/folders-tab.md),
+> and [Settings](../../product/requirements/settings-tab.md).
+
 **Capability ID**: `sample-tabs`
 **Updated**: 2026-12-09
 

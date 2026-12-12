@@ -50,6 +50,12 @@ line), iOS equivalent, parity decision (`exact port` / `platform adaptation` / `
 and any data-layer or contract gap. Record every source-rendered UI component's presence separately from its
 behavior; `deferred` describes action behavior and never authorizes removing a visible component.
 
+**Function comparison.** Run `python3 harness/scripts/lib/duplication.py --compare --android <feature's Android folder> --ios <its iOS folder>`
+([setup](../../harness/tools/harness-tools.md#android-to-ios-comparison)). Add every Android function it
+lists without an iOS counterpart to `android_logic_map.md`, as a row or with the reason it is out of
+scope. The comparison is a lead list; parity is still proven by tests. Without jscpd or its model,
+record `jscpd compare: missing (not run) — <reason>` in `android_logic_map.md`.
+
 **Reusing Android planning.** Find the Android feature's workspace through its tracker row, or, once
 delivered, `docs/product/requirements/<capability>.md` and its `docs/changes/` entry. The iOS port still gets
 its own dated workspace, because the gates read one `implementation-plan.md` and `summary.md` per workspace.

@@ -81,9 +81,12 @@ Android `./gradlew ktlintFormat`; iOS `swiftlint --fix`.
 For any remaining failures or warnings:
 - Analyze the platform static-analysis and lint reports (Android `detekt` / Android Lint; iOS `swiftlint` / Xcode build output).
 - Review architecture, UI-framework, localization, and navigation check outputs.
-- If jscpd is installed, add `--jscpd-report` to the Code Quality Fix command for an
-  [optional duplication report](../../../harness/tools/harness-tools.md#jscpd). Verify matches
-  in source and prioritize repeated blocks touched by the change.
+- **Duplication gate** (when jscpd is installed): add `--jscpd-gate --jscpd-report` to the Code
+  Quality Fix command ([jscpd guide](../../../harness/tools/harness-tools.md#jscpd)). It fails on
+  clones added since the Verify Baseline commit, renamed copies included. Remove them at the root,
+  never with ignore patterns. An unavoidable clone needs user approval recorded in `summary.md`.
+  Without jscpd, record `jscpd gate: missing (not run)`, never PASS. Similar functions and
+  complexity in the report are advisory leads.
 - Fix root causes, do not suppress rules.
 
 ### 4. Record Results

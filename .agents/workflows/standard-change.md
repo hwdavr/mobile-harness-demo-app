@@ -83,7 +83,9 @@ screenshot without assertions meets nothing.
 2. **Gates**: from each app root, `bash harness/scripts/check-full-source-rules.sh` and the platform
    build, unit-test (non-zero executed count), and lint commands in its `AGENTS.md`; the coverage gate
    when a ViewModel or use case is added; every gate a `Required` row triggers (L10N checker, API
-   contract checks, analytics validator, `check-journey-registry.sh` for a new route).
+   contract checks, analytics validator, `check-journey-registry.sh` for a new route); the jscpd
+   new-clone gate when jscpd is installed
+   (`python3 harness/scripts/lib/duplication.py --platform <app> --new-since <app commit before the change>`).
 3. **Runtime evidence**: when `SUI` is `Required`, the `ui-verification` conformance review for each
    new or changed state with the user's approval per state; a platform-bound behavior gets its real
    on-device boundary test (rule `RUNTIME-EVIDENCE`). A missing build, device, or capture is Blocked,

@@ -59,5 +59,5 @@ python3 harness/scripts/lib/duplication.py --platform android
 python3 harness/scripts/lib/duplication.py --platform ios
 ```
 
-See the [jscpd guide](harness/tools/harness-tools.md#jscpd) for report locations
-and the optional Code Quality Fix integration.
+See the [jscpd guide](harness/tools/harness-tools.md#jscpd) for the new-clone gate, the report
+locations, and the Android-to-iOS function comparison (`--compare`).

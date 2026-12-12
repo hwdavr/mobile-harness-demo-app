@@ -48,19 +48,49 @@ with an approved backend and label those results as AI-inferred.
 ## jscpd
 
 [jscpd](https://jscpd.dev/reference/cli) detects duplicated code locally. Install it with
-`npm install -g jscpd@5` and confirm that `jscpd --version` works.
+`npm install -g jscpd@5` (5.4 or later) and confirm that `jscpd --version` works. All commands run
+from the repository root; a scan failure or a missing tool returns 2, never a silent pass.
+
+### New-clone gate
+
+```sh
+python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage 'Code Quality Fix' \
+  --platform android --slice US-1 --jscpd-gate
+python3 harness/scripts/lib/duplication.py --platform ios --new-since <app-commit>
+```
+
+The gate fails (exit 1) only on clones **added** since a base commit of that app's repository; the
+duplication that already existed never blocks. `--jscpd-gate` uses the app commit of the scope's
+Verify Baseline receipt, or `--jscpd-base REF`; with neither it fails. It matches renamed copies too
+(`--ignore-identifiers --ignore-literals --ignore-annotations`) and ignores clones made only of
+`import` lines. The report is `.scratch/jscpd/<platform>/jscpd-new.json`, and each added clone is
+printed with both locations. Remove the duplication; an exception needs user approval recorded in
+the change's evidence.
+
+### Advisory report
 
 ```sh
 python3 harness/scripts/lib/duplication.py --platform android
-python3 harness/scripts/lib/duplication.py --platform ios
 python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage 'Code Quality Fix' \
   --platform ios --jscpd-report
 ```
 
-Each run scans one app's production source for its language and writes
-`.scratch/jscpd/<platform>/jscpd-report.json`. It prints matching ranges in the terminal.
-Review matches against the code and prioritize blocks touched by the current change.
+Writes to `.scratch/jscpd/<platform>/`: `jscpd-report.json` and `.md` (exact clones),
+`jscpd-similar.json` (functions with a similar structure and near-miss clones with up to 3 changed
+lines; test files are left out), and `jscpd-complexity.json` (the ten most complex files). Review
+matches against the code and prioritize blocks touched by the current change. Nothing here blocks.
 
-Duplicates are advisory and a scan failure returns nonzero. The optional report runs outside the
-stage receipt and works with `--slice` during an explicit Code Quality Fix run. The platform lint,
-architecture and coverage checks still run through the existing gates.
+### Android-to-iOS comparison
+
+```sh
+jscpd --semantic-download          # once: CodeRankEmbed, 548 MB from huggingface.co
+python3 harness/scripts/lib/duplication.py --compare \
+  --android android/app/src/main/java/com/example/notesapp/ui/folders \
+  --ios ios/NotesTakingAppiOS/Views/Tabs
+```
+
+Pairs each Android function with its closest iOS function by meaning, using the local embedding
+model (nothing leaves the machine), and lists the functions on either side without a counterpart.
+Without `--android`/`--ios` it compares the whole apps. Writes `.scratch/jscpd/compare/` (JSON and
+Markdown). The result is a lead list for `android_logic_map.md`: a missing counterpart is a
+candidate gap to check, not proof of one, and parity is still proven by tests.

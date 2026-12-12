@@ -22,6 +22,7 @@ tools:
     setup: harness/tools/harness-tools.md#graphify
 
   jscpd:
-    optional_for: [code-quality-fix]
+    optional_for: [code-quality-fix, android-to-ios-migration]
     check: jscpd --version
+    # --compare also needs the local embedding model once: jscpd --semantic-download (548 MB).
     setup: harness/tools/harness-tools.md#jscpd

@@ -4,6 +4,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -20,10 +21,14 @@ sys.path.insert(0, str(SCRIPTS / "lib"))
 import duplication
 
 class OptionalToolsTests(unittest.TestCase):
-    def test_quality_stage_only_scans_duplicates_when_requested(self):
+    def _stage_gate(self):
         spec = importlib.util.spec_from_file_location("run_stage_gate", SCRIPTS / "run-stage-gate.py")
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
+        return gate
+
+    def test_quality_stage_only_scans_duplicates_when_requested(self):
+        gate = self._stage_gate()
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), \
                 patch.object(gate.sg, "run_gate", return_value=SimpleNamespace(status="passed", line=lambda: "PASS")), \
                 patch.object(duplication, "report", return_value=2) as report:
@@ -34,6 +39,29 @@ class OptionalToolsTests(unittest.TestCase):
             report.assert_not_called()
             self.assertEqual(gate.main([*args, "--jscpd-report"]), 2)
             report.assert_called_once_with("ios")
+
+    def test_quality_stage_gate_compares_with_the_verify_baseline_app_commit(self):
+        gate = self._stage_gate()
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()), \
+                patch.object(gate.sg, "run_gate", return_value=SimpleNamespace(status="passed", line=lambda: "PASS")), \
+                patch.object(duplication, "new_clones", return_value=1) as new_clones:
+            ws = Path(tmp) / ".scratch" / "feature"
+            (ws / "evidence").mkdir(parents=True)
+            args = [str(ws), "--stage", "Code Quality Fix", "--platform", "android", "--slice", "US-1"]
+            # No Verify Baseline receipt and no --jscpd-base: the gate fails loudly instead of skipping.
+            self.assertEqual(gate.main([*args, "--jscpd-gate"]), 1)
+            new_clones.assert_not_called()
+            (ws / "evidence" / "stage-receipts.jsonl").write_text("\n".join(json.dumps(r) for r in (
+                {"stage": "Verify Baseline", "scope": "US-1", "platform": "android", "app_commit": "old1"},
+                {"stage": "Verify Baseline", "scope": "US-1", "platform": "ios", "app_commit": "ios1"},
+                {"stage": "Verify Baseline", "scope": "US-1", "platform": "android", "app_commit": "base2"},
+            )) + "\n")
+            self.assertEqual(gate.main([*args, "--jscpd-gate"]), 1)
+            new_clones.assert_called_with("android", "base2")
+            self.assertEqual(gate.main([*args, "--jscpd-gate", "--jscpd-base", "abc"]), 1)
+            new_clones.assert_called_with("android", "abc")
+            new_clones.return_value = 0
+            self.assertEqual(gate.main([*args, "--jscpd-gate"]), 0)
 
     def test_graph_refresh_scope_and_stale_fallback(self):
         with TemporaryDirectory() as tmp:
@@ -114,26 +142,97 @@ else:
             with self.subTest(platform=platform), TemporaryDirectory() as tmp, \
                     redirect_stdout(StringIO()), redirect_stderr(StringIO()):
                 root = Path(tmp)
-                report = root / ".scratch" / "jscpd" / platform / "jscpd-report.json"
+                output = root / ".scratch" / "jscpd" / platform
+                seen = []
 
                 def scanner(command, **kwargs):
                     self.assertEqual(kwargs["cwd"], root)
                     self.assertEqual(command[-1], source)
                     self.assertEqual(command[command.index("--format") + 1], language)
-                    self.assertIn("--fail-on-empty", command)
-                    self.assertFalse(report.exists())
-                    report.parent.mkdir(parents=True)
-                    report.write_text("{}")
+                    name = command[command.index("--report-name") + 1] if "--report-name" in command else (
+                        "jscpd-complexity" if "--complexity" in command else "jscpd-report")
+                    receipt = output / f"{name}.json"
+                    self.assertFalse(receipt.exists())
+                    seen.append(name)
+                    receipt.parent.mkdir(parents=True, exist_ok=True)
+                    receipt.write_text('{"duplicates": []}')
 
                 with patch.object(duplication, "ROOT", root), \
                         patch.object(duplication.subprocess, "run", side_effect=scanner):
                     self.assertEqual(duplication.report(platform), 0)
-                    self.assertTrue(report.exists())
+                self.assertEqual(seen, ["jscpd-report", "jscpd-similar", "jscpd-complexity"])
                 with patch.object(duplication, "ROOT", root), \
                         patch.object(duplication.subprocess, "run"):
                     self.assertEqual(duplication.report(platform), 2)
-                    self.assertFalse(report.exists())
+                    self.assertFalse((output / "jscpd-report.json").exists())
 
+    def test_new_clone_gate_fails_only_on_added_code_clones(self):
+        def clone(first, second, fragment, is_new):
+            return {"kind": "renamed", "lines": 6, "isNew": is_new, "fragment": fragment,
+                    "firstFile": {"name": first, "start": 1, "end": 6},
+                    "secondFile": {"name": second, "start": 10, "end": 15}}
+
+        imports = "import a.B\nimport a.C\n"
+        code = "fun a() {\n  val x = 1\n}\n"
+        cases = (
+            ("old clones only", [clone("A.kt", "B.kt", code, False)], 0),
+            ("new import block only", [clone("A.kt", "B.kt", imports, True)], 0),
+            ("new code clone", [clone("A.kt", "B.kt", code, True), clone("C.kt", "D.kt", imports, True)], 1),
+        )
+        for label, clones, expected in cases:
+            with self.subTest(label), TemporaryDirectory() as tmp, \
+                    redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()):
+                root = Path(tmp)
+                receipt = root / ".scratch" / "jscpd" / "android" / "jscpd-new.json"
+
+                def run(command, **kwargs):
+                    if command[0] == "git":
+                        self.assertEqual(kwargs["cwd"], root / "android")
+                        self.assertEqual(command[-1], "base1^{commit}")
+                        return SimpleNamespace(returncode=0)
+                    self.assertEqual(kwargs["cwd"], root / "android")
+                    self.assertEqual(command[-1], "app/src/main")
+                    for flag in ("--ignore-identifiers", "--ignore-literals", "--ignore-annotations"):
+                        self.assertIn(flag, command)
+                    self.assertEqual(command[command.index("--baseline-from-ref") + 1], "base1")
+                    receipt.parent.mkdir(parents=True, exist_ok=True)
+                    receipt.write_text(json.dumps({"duplicates": clones}))
+
+                with patch.object(duplication, "ROOT", root), \
+                        patch.object(duplication.subprocess, "run", side_effect=run):
+                    self.assertEqual(duplication.new_clones("android", "base1"), expected)
+                if expected:
+                    self.assertIn("android/app/src/main/A.kt:1-6", out.getvalue())
+                    self.assertNotIn("C.kt", out.getvalue())
+
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            missing_ref = subprocess.CalledProcessError(1, ["git"])
+            with patch.object(duplication, "ROOT", Path(tmp)), \
+                    patch.object(duplication.subprocess, "run", side_effect=missing_ref):
+                self.assertEqual(duplication.new_clones("ios", "nope"), 2)
+
+    def test_compare_pairs_android_and_ios_sources_and_fails_loudly(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()) as err:
+            root = Path(tmp)
+            for path in ("android/app/src/main", "ios/NotesTakingAppiOS"):
+                (root / path).mkdir(parents=True)
+            receipt = root / ".scratch" / "jscpd" / "compare" / "jscpd-compare.json"
+
+            def scanner(command, **kwargs):
+                self.assertEqual(command[:4], ["jscpd", "--compare", "android/app/src/main", "ios/NotesTakingAppiOS"])
+                receipt.parent.mkdir(parents=True, exist_ok=True)
+                receipt.write_text("{}")
+
+            with patch.object(duplication, "ROOT", root), \
+                    patch.object(duplication.subprocess, "run", side_effect=scanner):
+                self.assertEqual(duplication.compare(), 0)
+            no_model = subprocess.CalledProcessError(1, ["jscpd"])
+            with patch.object(duplication, "ROOT", root), \
+                    patch.object(duplication.subprocess, "run", side_effect=no_model):
+                self.assertEqual(duplication.compare(), 2)
+            self.assertIn("--semantic-download", err.getvalue())
+            with patch.object(duplication, "ROOT", root):
+                self.assertEqual(duplication.compare("android/missing", None), 2)
 
 if __name__ == "__main__":
     unittest.main()

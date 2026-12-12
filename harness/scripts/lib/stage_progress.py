@@ -159,8 +159,14 @@ def expected_rows(ws: Path, receipts: list[dict]) -> list[tuple[str, str]]:
         rows += [(FEATURE_SCOPE, s) for s in profile_stages(profile)]
     else:
         rows += [(FEATURE_SCOPE, s) for s in profile_stages("harness-planning")]
+        generator_stages = profile_stages("sliced-lane-generator")
+        retired_install = "Install App To Device"
+        recorded_installs = {r.get("scope") for r in receipts if r["stage"] == retired_install}
         for sid in slice_ids(ws):
-            rows += [(sid, s) for s in profile_stages("sliced-lane-generator")]
+            rows += [(sid, s) for s in generator_stages]
+            # Retiring the stage must not reorder already committed slice summaries.
+            if sid in recorded_installs and retired_install not in generator_stages:
+                rows.append((sid, retired_install))
     if any(r.get("scope") == FIX_SCOPE for r in receipts):
         rows += [(FIX_SCOPE, s) for s in profile_stages("harness-fix")]
     for r in receipts:  # stages recorded outside the profile still show (e.g. an extra slice)

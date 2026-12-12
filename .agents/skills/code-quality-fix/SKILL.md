@@ -81,6 +81,9 @@ Android `./gradlew ktlintFormat`; iOS `swiftlint --fix`.
 For any remaining failures or warnings:
 - Analyze the platform static-analysis and lint reports (Android `detekt` / Android Lint; iOS `swiftlint` / Xcode build output).
 - Review architecture, UI-framework, localization, and navigation check outputs.
+- If jscpd is installed, add `--jscpd-report` to the Code Quality Fix command for an
+  [optional duplication report](../../../harness/tools/harness-tools.md#jscpd). Verify matches
+  in source and prioritize repeated blocks touched by the change.
 - Fix root causes, do not suppress rules.
 
 ### 4. Record Results

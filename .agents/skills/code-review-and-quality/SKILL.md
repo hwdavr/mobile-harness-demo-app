@@ -53,6 +53,8 @@ Does the change fit the system's design?
 - Does it follow existing patterns or introduce a new one? If new, is it justified?
 - Does it maintain clean module boundaries?
 - Is there code duplication that should be shared?
+- When configured, use [Graphify](../../../harness/tools/harness-tools.md#graphify) to find reusable code
+  and trace spec anchors. Verify candidates against the approved requirements and actual source.
 - Are dependencies flowing in the right direction (no circular dependencies)?
 - Is the abstraction level appropriate (not over-engineered, not too coupled)?
 

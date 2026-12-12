@@ -101,6 +101,19 @@ row "Fix Orient" fix Complete
 row "Fix Re-verify" fix Pending
 rec --status | grep -q "slices 1/2 passing, next US-2" || fail "--status must report slice progress"
 
+# A retired stage retains its original position only for slices with an existing receipt.
+printf '%s\n' '{"stage":"Install App To Device","scope":"US-1","platform":"ios","status":"complete","time":"2026-01-02T01:00:00Z"}' \
+  >> "$WS/evidence/stage-receipts.jsonl"
+rec --render >/dev/null
+awk -F ' *\\| *' '
+  $2 == "Clean Exit" && $3 == "US-1" { exitRow = NR }
+  $2 == "Install App To Device" && $3 == "US-1" { installRow = NR }
+  $2 == "Orient" && $3 == "US-2" { nextRow = NR }
+  END { if (!exitRow || installRow != exitRow + 1 || nextRow != installRow + 1) exit 1 }
+' "$WS/summary.md" || fail "the historical install row must stay at the end of its slice"
+! grep -q "| Install App To Device | US-2 |" "$WS/summary.md" ||
+  fail "a retired stage must not return for a slice without receipts"
+
 # --- bug fix profile and legacy import -----------------------------------------
 new_ws 2026-01-01-fix-crash bugfix
 touch "$WS/test-plan.md"   # written before 2026-12-09: the bug-fixing-legacy profile

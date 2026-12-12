@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import stage_gates as sg  # noqa: E402
 import stage_progress as sp  # noqa: E402
+import duplication  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
@@ -27,7 +28,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--platform", choices=sg.PLATFORMS)
     ap.add_argument("--slice")
     ap.add_argument("--due", action="store_true")
+    ap.add_argument("--jscpd-report", action="store_true", help="Report duplicate code with local jscpd")
     args = ap.parse_args(argv)
+    if args.jscpd_report and (args.stage != "Code Quality Fix" or not args.platform or args.due):
+        ap.error("--jscpd-report requires --stage 'Code Quality Fix' and --platform")
     ws = Path(args.workspace).resolve()
     if not ws.is_dir() or ws.parent.name != ".scratch":
         print(f"FAIL: {args.workspace} is not a .scratch/<YYYY-MM-DD>-<feature-id> workspace", file=sys.stderr)
@@ -52,7 +56,11 @@ def main(argv: list[str]) -> int:
         return 1
     for r in results:
         print(r.line())
-    return 1 if any(r.status in ("failed", "blocked") for r in results) else 0
+    failed = any(r.status in ("failed", "blocked") for r in results)
+    if args.jscpd_report:
+        status = duplication.report(args.platform)
+        return 1 if failed else status
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

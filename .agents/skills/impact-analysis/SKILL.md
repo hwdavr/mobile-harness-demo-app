@@ -32,6 +32,8 @@ model is fine); only the recorded result counts.
 3. **Code, per affected app.** Record the entry points and the layers touched (UI, ViewModel, use case,
    repository, data), then the **other users** of what changes: call sites, shared components, routes,
    string keys, persisted data. Note where Android and iOS are built differently today.
+   If configured, use [Graphify](../../../harness/tools/harness-tools.md#graphify) for scoped caller and
+   dependency leads. Confirm the relevant edges in source and use native search for gaps.
 4. **Contracts.** Check whichever the anchors reach: `sharedContracts/openapi.yaml`,
    `docs/product/journey-registry.yaml`, analytics event definitions, the Component Registry in
    `docs/product/design_system.md`, and localized strings. Absent ones are `none`.

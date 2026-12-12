@@ -61,7 +61,7 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 
 - Specification and design approved by the user, 2026-12-10, including assumptions A1–A5. Plan approval pending.
 - Resolved: the earlier `analyze` blocker (US-2 listing `folders-tab.md#FR-002` without a delta) is closed; the delta FR-016 is now in `specs/folders-tab.md`.
-- Open for the user: `sample-tabs.md` AC-004 (illustrative Folders search content) needs an approved spec delta to retire the search wording.
+- Resolved on 2026-12-12: the user retired the first-version Sample Tabs requirements after the real Home and Folders tabs replaced them.
 
 ## Product Requirement Reconciliation
 
@@ -75,7 +75,7 @@ sliced-lane slice adds a `## Slice <ID>` section (see the end of this template).
 | `docs/product/requirements/folders-tab.md` | the folder tree and any Shared section are shown again | Retain | `folders-tab.md` FR-002 AC-006 | Folders search journey tests (clear restores tree). |
 | `docs/product/requirements/folders-and-collections.md` | matching owned and shared items are included | Confirm unchanged | `folders-and-collections.md` FR-002 AC-002; FR-016 AC-053 excludes archived items as a refinement | `FoldersSearchIntegrationTest` and `TreeSearchTest`. Confirmed: archived items are excluded by FR-016 AC-053, a refinement. |
 | `docs/product/requirements/note-management.md` | the matching note is included in the results | Confirm unchanged | `note-management.md` FR-003 AC-003 | Confirmed: Folders search integration tests cover title and body matching. |
-| `docs/product/requirements/sample-tabs.md` | the existing illustrative content remains visible in the corresponding tab | Retain | Stale for search only: the Folders search view now shows real results. Retirement needs an approved spec delta, so it is not edited here. | Blocked: a user-approved delta is needed to remove the search wording from `sample-tabs.md`. |
+| `docs/product/requirements/sample-tabs.md` | the existing illustrative content remains visible in the corresponding tab | Retire | Historical snapshot: `docs/changes/2026-11-30-sample-tabs/sample-tabs.md`. Current Folders search: `folders-tab.md` FR-016. | The user confirmed that the first-version spec is retired on 2026-12-12. Existing Android and iOS search journey evidence covers the real results. |
 
 ## Stage Evidence
 
@@ -398,5 +398,5 @@ Other iOS evidence, all in this workspace:
 | UI (design system, semantics/test tags, conformance review) | PASS | Conformance review of all 11 states approved by the user on 2026-12-11; capture hashes in `ui_verification.json` |
 | PLATFORM (capability matrix; real boundary tests on the declared runtime) | PASS | Keyboard open and dismiss boundary tests on emulator-5554 and iPhone 16e pass the IME checkers |
 
-Blocked follow-up (recorded in the Product Requirement Reconciliation table): `sample-tabs.md` AC-004 still describes the illustrative Folders search content; it needs a user-approved spec delta.
+The Sample Tabs follow-up is closed by the retirement recorded above. The Android US-2 commit receipt now identifies `b5dd155` on main. It has the same parent and file tree as the original `7801c5c` receipt, so this correction does not change the reviewed source.
 

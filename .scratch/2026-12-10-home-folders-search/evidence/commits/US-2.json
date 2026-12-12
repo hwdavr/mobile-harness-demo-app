@@ -1,7 +1,7 @@
 {
   "android": {
     "base": "73535e35cf3e82e1d6407d940aaf76d0144149fe",
-    "commit": "7801c5c606f74b2f51a9ed66683da706ca2004e2",
+    "commit": "b5dd155f4b0ea50d1b5044c1b3acedc98d4f1f6d",
     "paths": [
       "app/src/androidTest/assets/search-items.json",
       "app/src/androidTest/java/com/example/notesapp/FoldersSearchJourneyTest.kt",

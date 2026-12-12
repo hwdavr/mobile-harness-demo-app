@@ -71,6 +71,29 @@ class ProductDocsContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown capability"):
             module.check(self.root, summary=summary)
 
+    def test_retired_claim_requires_an_explicit_matching_archive(self):
+        archive = self.root / "docs/changes/retired/old-tabs.md"
+        archive.parent.mkdir(parents=True)
+        archive.write_text(
+            "> Retired from the active product requirements on 2026-12-12.\n"
+            "**Capability ID**: `old-tabs`\nThe tab shows sample notes.\n"
+        )
+        summary = self.root / "summary.md"
+        table = (
+            "## Product Requirement Reconciliation\n\n"
+            "| Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |\n"
+            "|---|---|---|---|---|\n"
+            "| docs/product/requirements/old-tabs.md | The tab shows sample notes. | Retire | Retired capability | Historical requirement verified in the archive. |\n"
+        )
+        summary.write_text(table)
+        self.assertEqual(module.check(self.root, summary=summary), 1)
+        summary.write_text(table.replace("| Retire |", "| Retain |"))
+        with self.assertRaisesRegex(ValueError, "unknown capability"):
+            module.check(self.root, summary=summary)
+        summary.write_text(table.replace("sample notes", "sample folders"))
+        with self.assertRaisesRegex(ValueError, "unknown capability"):
+            module.check(self.root, summary=summary)
+
     def test_reconciliation_rejects_replaced_claim_left_in_capability(self):
         summary = self.root / "summary.md"
         summary.write_text(

@@ -6,6 +6,11 @@
 > [Home](../../product/requirements/home-tab.md), [Folders](../../product/requirements/folders-tab.md),
 > and [Settings](../../product/requirements/settings-tab.md).
 
+The completed [Folder Collections](../../../.scratch/2026-12-09-folder-collections/intent.md)
+and [Folders Tree and Sheets](../../../.scratch/2026-12-09-folders-tree-sheets/intent.md)
+records modified FR-002. This snapshot preserves the requirement and scenario IDs used to
+validate those records after retirement.
+
 **Capability ID**: `sample-tabs`
 **Updated**: 2026-12-09
 

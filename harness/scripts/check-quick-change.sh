@@ -39,6 +39,7 @@ sys.path.insert(0, sys.argv.pop(1))
 import harness_platform  # noqa: E402
 import ui_report  # noqa: E402
 import test_tags  # noqa: E402
+from retired_capabilities import archive_for  # noqa: E402
 
 ADAPTER = harness_platform.load(os.environ["HARNESS_PLATFORM"])
 QC = ADAPTER.QUICK_CHANGE
@@ -292,11 +293,13 @@ if MODE == "standard":
                 fail("a SEC override needs an independent review report (evaluator): 'Review: independent: <existing path>'")
         for p in std_specs:
             living = std_root / "docs/product/requirements" / p.name
+            archived = archive_for(std_root, p.name) if not living.is_file() else None
+            published = archived or living
             d = p.read_text()
-            lt = living.read_text() if living.is_file() else ""
+            lt = published.read_text() if published.is_file() else ""
             missing = (set(FR_ID.findall(d)) - set(FR_ID.findall(lt))) | (set(AC_ID.findall(d)) - set(AC_ID.findall(lt)))
             if missing:
-                fail(f"specs/{p.name}: {', '.join(sorted(missing))} not in docs/product/requirements/{p.name}; run archive-change.py")
+                fail(f"specs/{p.name}: {', '.join(sorted(missing))} not in {published.relative_to(std_root)}; run archive-change.py")
         if sui:
             states = ui_states(change_dir)
             if not states:

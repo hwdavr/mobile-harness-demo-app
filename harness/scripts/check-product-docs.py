@@ -6,6 +6,9 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from retired_capabilities import archive_for
+
 RECONCILIATION_COLUMNS = [
     "Capability file",
     "Existing claim reviewed",
@@ -61,7 +64,6 @@ def check_requirement_reconciliation(root, summary):
         if (
             not capability_ref.startswith("docs/product/requirements/")
             or not capability_path.is_relative_to(requirements_dir)
-            or not capability_path.is_file()
             or capability_path.name == "README.md"
         ):
             fail(f"{summary_path.name}: unknown capability in reconciliation table: {capability_ref}")
@@ -78,8 +80,12 @@ def check_requirement_reconciliation(root, summary):
         if claim_key in seen_claims:
             fail(f"{summary_path.name}: duplicate prior claim in reconciliation table: {capability_ref}")
         seen_claims.add(claim_key)
-        capability_text = re.sub(r"\s+", " ", capability_path.read_text()).casefold()
         prior_claim = normalize_claim(existing_claim)
+        if not capability_path.is_file():
+            archived = archive_for(root, capability_path.name) if disposition == "Retire" else None
+            if not archived or prior_claim not in normalize_claim(archived.read_text()):
+                fail(f"{summary_path.name}: unknown capability in reconciliation table: {capability_ref}")
+        capability_text = normalize_claim(capability_path.read_text()) if capability_path.is_file() else ""
         if disposition in {"Replace", "Retire"} and prior_claim in capability_text:
             fail(f"{summary_path.name}: stale claim marked {disposition} still appears in {capability_ref}: {existing_claim}")
         if disposition in {"Retain", "Confirm unchanged"} and prior_claim not in capability_text:

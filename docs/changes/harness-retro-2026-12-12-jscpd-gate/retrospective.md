@@ -47,10 +47,13 @@ is recorded `missing (not run)`, never passed.
 - Real runs: `duplication.py --platform android --new-since HEAD` → exit 1 with 5 renamed clones in
   uncommitted Android edits; `duplication.py --platform ios` → exit 0, three reports written;
   `duplication.py --compare` → exit 2, "model … is not downloaded yet".
-- Full `harness/scripts/tests/` run: see the session record.
+- Full `harness/scripts/tests/` run: all pass except `instruction-budget` (the 25,000 limit lives
+  on `harness/lighter-evaluation`) and the known Android-build fixture in `run-platform-gate-tests.sh`.
+- `duplication.py --compare` with the CodeRankEmbed model: exit 0 in 15 s; wrote
+  `.scratch/jscpd/compare/jscpd-compare.json` and `.md`. Android 75/173 functions and iOS 76/169
+  have a counterpart; logic layers pair well (FoldersViewModel 14/15, TreeSearch 3/3), Compose and
+  SwiftUI view functions pair poorly because the two UI frameworks split views differently.
 
 ## Remaining risk
 
-- `--compare` has not run against the real model (548 MB download not yet approved); its JSON file
-  name `jscpd-compare.json` is assumed and fails loudly if wrong.
 - The gate is a workflow step: the hook's automatic Code Quality Fix receipt does not run jscpd.

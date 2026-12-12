@@ -94,3 +94,19 @@ model (nothing leaves the machine), and lists the functions on either side witho
 Without `--android`/`--ios` it compares the whole apps. Writes `.scratch/jscpd/compare/` (JSON and
 Markdown). The result is a lead list for `android_logic_map.md`: a missing counterpart is a
 candidate gap to check, not proof of one, and parity is still proven by tests.
+
+Known blind spots, each seen on this project (2026-12-12); check them before recording a gap:
+
+- **Logic in a different layer.** Android keeps session state in `DefaultSessionRepository` and its
+  `AuthViewModel` only maps it for the screen; the iOS `AuthViewModel` holds that state itself. The
+  mapping functions have no iOS twin, and iOS `signOut` pairs with the Android repository instead.
+- **Declarations without a body.** Retrofit endpoints in an `interface` (Android `NotesService`) are
+  not functions to the comparison; only the hand-written iOS calls are, so the iOS side looks
+  unmatched.
+- **The same job in different libraries.** Moshi's `JsonWriter` and Swift's `Encoder`, or OkHttp and
+  `URLSession` setup, do the same work in code too different to pair.
+- **UI code.** Compose and SwiftUI split a screen into functions differently, so view files score
+  low even when the screen is fully ported.
+
+Read the paired files side by side: in these cases the behavior matched, and the real differences
+(a response-size cap and timeouts set differently) only showed up by reading the code.

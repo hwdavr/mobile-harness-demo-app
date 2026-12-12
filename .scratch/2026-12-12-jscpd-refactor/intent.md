@@ -3,7 +3,7 @@
 **Mode**: rigorous
 **Kind**: refactor
 **Author**: user
-**Status**: Approved — user, 2026-12-12
+**Status**: Archived — 2026-12-12
 **Input**: "Start to fix the issue for jscpd report using harness router skill."
 **UI scope**: Yes — Android onboarding, restoring, Home, Folders, Settings and item-action surfaces; iOS Home and Folders surfaces, including item-action sheets and affected review previews.
 

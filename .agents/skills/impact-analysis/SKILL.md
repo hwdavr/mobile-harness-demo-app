@@ -34,6 +34,10 @@ model is fine); only the recorded result counts.
    string keys, persisted data. Note where Android and iOS are built differently today.
    If configured, use [Graphify](../../../harness/tools/harness-tools.md#graphify) for scoped caller and
    dependency leads. Confirm the relevant edges in source and use native search for gaps.
+   **Reuse:** for each component, use case, repository method, or helper the request implies,
+   search each affected app for an existing one that already does the job (Graphify's reuse
+   discovery when configured, otherwise native search) and confirm it in source. Record what to
+   reuse or extend; a new one is justified only when nothing fits.
 4. **Contracts.** Check whichever the anchors reach: `sharedContracts/openapi.yaml`,
    `docs/product/journey-registry.yaml`, analytics event definitions, the Component Registry in
    `docs/product/design_system.md`, and localized strings. Absent ones are `none`.
@@ -61,6 +65,7 @@ approved contract must stay true while the code is written. A subsection with no
 
 - **Anchors**: <screens, routes, entities, strings, APIs, events>
 - **Code**: <android: screens and components — role; other users> / <ios: …>
+- **Reuse**: <existing components / use cases / helpers to reuse or extend, or none found — what was searched>
 - **Related requirements (must not regress)**: <capability>.md#AC-###, …
 - **Contracts**: <openapi / journey / analytics / components / strings, or none — reason>
 - **Existing tests**: <behavior already covered; gaps>

@@ -15,7 +15,7 @@ tools:
     setup: .agents/skills/api-mocking/references/usage.md
 
   graphify:
-    enabled: false
+    enabled: true
     html_node_limit: 10000
     optional_for: [impact-analysis, code-review]
     check: graphify --version

@@ -535,10 +535,20 @@ def validate_component_usage(plan, reused_by_stage, project_root):
     sources = ""
     for name in ui_files:
         candidates = [project_root / name] + list((project_root / ADAPTER.MAIN_SOURCE_DIR).rglob(Path(name).name))
-        path = next((c for c in candidates if c.is_file()), None)
+        path = next((c for c in candidates if c.is_file() or c.is_dir()), None)
         if path is None:
             fail(f"UI file named in the plan's Project Structure does not exist: {name}")
-        sources += path.read_text(encoding="utf-8")
+        if path.is_file():
+            source_files = [path]
+        else:
+            suffixes = {"android": {".kt", ".java"}, "ios": {".swift"}}.get(PLATFORM, set())
+            source_files = sorted(
+                source for source in path.rglob("*")
+                if source.is_file() and source.suffix in suffixes
+            )
+            if not source_files:
+                fail(f"UI directory named in the plan's Project Structure contains no {PLATFORM} source files: {name}")
+        sources += "\n".join(source.read_text(encoding="utf-8") for source in source_files)
     for stage, components in sorted(reused_by_stage.items()):
         for component in sorted(components):
             if not re.search(rf"\b{re.escape(component)}\s*\(", sources):

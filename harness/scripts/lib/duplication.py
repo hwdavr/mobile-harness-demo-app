@@ -12,6 +12,7 @@ Reports go to .scratch/jscpd/<platform>/ and .scratch/jscpd/compare/.
 """
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -88,15 +89,83 @@ def _location(app_source, side):
     return f"{app_source}/{side['name']}:{side['start']}-{side['end']}"
 
 
-def new_clones(platform, base_ref):
+def _canonical_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def _report_content_sha256(data):
+    """Hash all report content except jscpd's volatile scan timestamp."""
+    stable = dict(data)
+    statistics = stable.get("statistics")
+    if isinstance(statistics, dict):
+        stable["statistics"] = {key: value for key, value in statistics.items() if key != "detectionDate"}
+    return hashlib.sha256(_canonical_json(stable)).hexdigest()
+
+
+def _clone_fingerprint(clone):
+    """Stable identity for one clone pair, including source windows and matched content."""
+    identity = {
+        "kind": clone.get("kind"),
+        "lines": clone.get("lines"),
+        "fragment": clone.get("fragment"),
+        "firstFile": {key: clone.get("firstFile", {}).get(key) for key in ("name", "start", "end")},
+        "secondFile": {key: clone.get("secondFile", {}).get(key) for key in ("name", "start", "end")},
+    }
+    return hashlib.sha256(_canonical_json(identity)).hexdigest()
+
+
+def _check_exception_manifest(manifest_path, platform, base_commit, report, added):
+    """Return None when a manifest exactly approves this report's new clone set."""
+    try:
+        manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return f"cannot read exception manifest {manifest_path}: {exc}"
+    if not isinstance(manifest, dict) or manifest.get("version") != 1:
+        return "exception manifest must be a version 1 JSON object"
+    if manifest.get("platform") != platform:
+        return f"exception manifest platform must be {platform}"
+    if manifest.get("base_commit") != base_commit:
+        return f"exception manifest base_commit does not match scanned commit {base_commit}"
+    if manifest.get("report_content_sha256") != _report_content_sha256(report):
+        return "exception manifest report_content_sha256 does not match the current jscpd report"
+    if not manifest.get("approved_by") or not manifest.get("approved_on") or not manifest.get("approval_reason"):
+        return "exception manifest must record approved_by, approved_on, and approval_reason"
+    exceptions = manifest.get("exceptions")
+    if not isinstance(exceptions, list) or not exceptions:
+        return "exception manifest must contain a non-empty exceptions array"
+    try:
+        approved = {}
+        for item in exceptions:
+            fingerprint = item["fingerprint"]
+            if fingerprint in approved:
+                return f"exception manifest repeats fingerprint {fingerprint}"
+            if not item.get("reason"):
+                return f"exception {fingerprint} has no reason"
+            approved[fingerprint] = item
+        actual = {_clone_fingerprint(clone) for clone in added}
+    except (KeyError, TypeError, AttributeError) as exc:
+        return f"invalid exception manifest or clone record: {exc}"
+    if set(approved) != actual:
+        missing = sorted(actual - set(approved))
+        stale = sorted(set(approved) - actual)
+        detail = []
+        if missing:
+            detail.append(f"unapproved clone fingerprints: {', '.join(missing)}")
+        if stale:
+            detail.append(f"stale exception fingerprints: {', '.join(stale)}")
+        return "; ".join(detail)
+    return None
+
+
+def new_clones(platform, base_ref, exceptions_path=None):
     """Gate: fail when the app's sources gained clones (renamed copies included) since base_ref."""
     source, language = SOURCE_SCOPES[platform]
     app = APP_ROOTS[platform]
     app_source = source[len(app) + 1:]
     app_root = ROOT / app
     try:
-        subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}"],
-                       cwd=app_root, check=True, capture_output=True, timeout=30)
+        resolved = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{base_ref}^{{commit}}"],
+                                 cwd=app_root, check=True, capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         print(f"jscpd gate: '{base_ref}' is not a commit of the {app}/ repository", file=sys.stderr)
         return 2
@@ -110,14 +179,27 @@ def new_clones(platform, base_ref):
         print(f"jscpd gate failed to scan {platform}: {error}", file=sys.stderr)
         return 2
     try:
-        clones = json.loads(receipt.read_text())["duplicates"]
+        report = json.loads(receipt.read_text(encoding="utf-8"))
+        clones = report["duplicates"]
     except (ValueError, KeyError) as exc:
         print(f"jscpd gate: unreadable report {receipt}: {exc}", file=sys.stderr)
         return 2
     added = [c for c in clones if c.get("isNew") and not _import_only(c)]
     shown = receipt.relative_to(ROOT)
     if not added:
+        if exceptions_path:
+            print("FAIL jscpd gate: an exception manifest was supplied but this report has no new clones; "
+                  "remove or refresh the stale manifest", file=sys.stderr)
+            return 1
         print(f"PASS jscpd gate ({platform}): no clones added since {base_ref} ({shown})")
+        return 0
+    if exceptions_path:
+        error = _check_exception_manifest(exceptions_path, platform, resolved.stdout.strip(), report, added)
+        if error:
+            print(f"FAIL jscpd gate ({platform}): {error}", file=sys.stderr)
+            return 1
+        print(f"PASS jscpd gate ({platform}): {len(added)} new clone(s) exactly match approved exceptions "
+              f"({shown})")
         return 0
     print(f"FAIL jscpd gate ({platform}): {len(added)} clone(s) added since {base_ref} ({shown})")
     for clone in added:
@@ -152,16 +234,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--platform", choices=SOURCE_SCOPES)
     parser.add_argument("--new-since", metavar="REF", help="gate: fail on clones added since REF")
+    parser.add_argument("--exceptions", metavar="JSON", help="approved, report-bound clone exceptions for --new-since")
     parser.add_argument("--compare", action="store_true", help="compare Android and iOS functions")
     parser.add_argument("--android", metavar="PATH", help="Android folder for --compare")
     parser.add_argument("--ios", metavar="PATH", help="iOS folder for --compare")
     args = parser.parse_args()
     if args.compare:
-        if args.platform or args.new_since:
-            parser.error("--compare takes no --platform or --new-since")
+        if args.platform or args.new_since or args.exceptions:
+            parser.error("--compare takes no --platform, --new-since, or --exceptions")
         sys.exit(compare(args.android, args.ios))
     if not args.platform:
         parser.error("--platform is required unless --compare is given")
     if args.android or args.ios:
         parser.error("--android and --ios go with --compare")
-    sys.exit(new_clones(args.platform, args.new_since) if args.new_since else report(args.platform))
+    if args.exceptions and not args.new_since:
+        parser.error("--exceptions requires --new-since")
+    sys.exit(new_clones(args.platform, args.new_since, args.exceptions) if args.new_since else report(args.platform))

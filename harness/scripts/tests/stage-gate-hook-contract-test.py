@@ -20,8 +20,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS / "lib"))
+import stage_gates  # noqa: E402
+
 HOOK = SCRIPTS / "claude_hooks.py"
 RECORD = SCRIPTS / "record-stage.py"
 GATE = SCRIPTS / "run-stage-gate.py"
@@ -37,6 +41,19 @@ for arg in "$(basename "$0")" "$@"; do
 done
 echo "BUILD SUCCESSFUL"
 '''
+
+
+class StageGateEnvironmentTest(unittest.TestCase):
+    def test_app_gate_process_receives_common_harness_root(self):
+        common_root = Path(tempfile.mkdtemp(prefix="stage-gate-common-root-")).resolve()
+        try:
+            with patch.dict(os.environ, {"HARNESS_COMMON_ROOT": ""}):
+                for platform in ("android", "ios"):
+                    with self.subTest(platform=platform):
+                        self.assertEqual(stage_gates.gate_env(platform, common_root)["HARNESS_COMMON_ROOT"],
+                                         str(common_root))
+        finally:
+            common_root.rmdir()
 
 
 class StageGateHookTest(unittest.TestCase):

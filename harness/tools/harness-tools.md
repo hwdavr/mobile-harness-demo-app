@@ -56,6 +56,9 @@ from the repository root; a scan failure or a missing tool returns 2, never a si
 ```sh
 python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage 'Code Quality Fix' \
   --platform android --slice US-1 --jscpd-gate
+python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage 'Code Quality Fix' \
+  --platform ios --slice US-2 --jscpd-gate \
+  --jscpd-exceptions "$FEATURE_DIR/evidence/jscpd-exceptions-ios.json"
 python3 harness/scripts/lib/duplication.py --platform ios --new-since <app-commit>
 ```
 
@@ -65,7 +68,14 @@ Verify Baseline receipt, or `--jscpd-base REF`; with neither it fails. It matche
 (`--ignore-identifiers --ignore-literals --ignore-annotations`) and ignores clones made only of
 `import` lines. The report is `.scratch/jscpd/<platform>/jscpd-new.json`, and each added clone is
 printed with both locations. Remove the duplication; an exception needs user approval recorded in
-the change's evidence.
+the change's evidence. The gate fails by default. With `--jscpd-exceptions`, it passes only when a
+version 1 JSON manifest records the same platform, resolved base commit, every new clone's
+fingerprint and reason, user/date approval, and the current report-content SHA-256. The content hash
+covers the entire JSON report except jscpd's volatile `statistics.detectionDate`. Clone fingerprints
+include both source windows and the matched fragment. The manifest must list the complete new-clone
+set exactly: extra, missing, changed, or stale clones fail. A raw report file SHA-256 can still be
+recorded alongside the manifest as evidence, but it is not used by the gate because the scan timestamp
+changes on every run. The report hash is computed by `duplication._report_content_sha256`.
 
 ### Advisory report
 

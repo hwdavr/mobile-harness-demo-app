@@ -111,6 +111,58 @@ expect_preview(PREVIEW.replace('#Preview("editor-empty")', '#Preview("editor-emp
                "uses a fixed or size-that-fits layout")
 expect_preview(PREVIEW.replace('#Preview("editor-empty")', '#Preview("editor-empty", traits: .sizeThatFitsLayout)'),
                "uses a fixed or size-that-fits layout")
+# Deterministic review fixtures may wrap the production screen in a helper; trace the helper call
+# rather than rejecting the valid preview because its body does not spell EditorScreen directly.
+HELPER_PREVIEW = '''import SwiftUI
+
+private func editorReviewContent() -> some View {
+    EditorScreen().environment(EditorFixtures.empty)
+}
+
+#Preview("editor-empty") {
+    editorReviewContent()
+}
+'''
+expect_preview(HELPER_PREVIEW, None)
+expect_preview(HELPER_PREVIEW.replace("EditorScreen()", "EditorToolbar()"), "renders no production screen")
+TYPE_HELPER_PREVIEW = '''import SwiftUI
+
+private struct EditorReviewScene {}
+
+private extension EditorReviewScene {
+    var content: some View { EditorScreen().environment(EditorFixtures.empty) }
+}
+
+#Preview("editor-empty") {
+    let scene = EditorReviewScene()
+    scene.content
+}
+'''
+expect_preview(TYPE_HELPER_PREVIEW, None)
+expect_preview(TYPE_HELPER_PREVIEW.replace("EditorScreen()", "EditorToolbar()"), "renders no production screen")
+# Shared preview fixtures may live in another file under ReviewPreviews. Follow only helpers reached
+# from the named preview, while resolving those helpers across the preview source directory.
+shared_source = root / "${APP_TARGET}/ReviewPreviews/SharedEditorReviewFixtures.swift"
+shared_source.write_text('''import SwiftUI
+
+private func sharedEditorReviewContent() -> some View {
+    EditorScreen().environment(EditorFixtures.empty)
+}
+''')
+expect_preview(PREVIEW.replace("EditorScreen()", "sharedEditorReviewContent()"), None)
+shared_source.write_text(shared_source.read_text().replace("EditorScreen()", "EditorToolbar()"))
+expect_preview(PREVIEW.replace("EditorScreen()", "sharedEditorReviewContent()"), "renders no production screen")
+# Trace the helper's actual body, not a default closure in its parameter list.
+DEFAULT_CLOSURE_HELPER = '''import SwiftUI
+
+private func sharedEditorReviewContent(completion: (() -> Void)? = {}) -> some View {
+    EditorScreen().environment(EditorFixtures.empty)
+}
+'''
+shared_source.write_text(DEFAULT_CLOSURE_HELPER)
+expect_preview(PREVIEW.replace("EditorScreen()", "sharedEditorReviewContent()"), None)
+shared_source.write_text(DEFAULT_CLOSURE_HELPER.replace("EditorScreen()", "EditorToolbar()"))
+expect_preview(PREVIEW.replace("EditorScreen()", "sharedEditorReviewContent()"), "renders no production screen")
 # A preview file that does not declare the named preview yet is left to the test-source existence check.
 expect_preview("import SwiftUI\n", None)
 print("PASS: iOS screen-frame captures render a production screen through Swiftshot, or are keyboard-open XCUITest captures.")

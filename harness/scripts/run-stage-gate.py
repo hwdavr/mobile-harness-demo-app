@@ -52,11 +52,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--jscpd-report", action="store_true", help="Report duplicate code with local jscpd")
     ap.add_argument("--jscpd-gate", action="store_true", help="Fail on clones added since the Verify Baseline commit")
     ap.add_argument("--jscpd-base", metavar="REF", help="App commit to compare with instead of the Verify Baseline one")
+    ap.add_argument("--jscpd-exceptions", metavar="JSON", help="approved report-bound exceptions for --jscpd-gate")
     args = ap.parse_args(argv)
     if (args.jscpd_report or args.jscpd_gate) and (args.stage != "Code Quality Fix" or not args.platform or args.due):
         ap.error("--jscpd-report and --jscpd-gate require --stage 'Code Quality Fix' and --platform")
     if args.jscpd_base and not args.jscpd_gate:
         ap.error("--jscpd-base goes with --jscpd-gate")
+    if args.jscpd_exceptions and not args.jscpd_gate:
+        ap.error("--jscpd-exceptions goes with --jscpd-gate")
     ws = Path(args.workspace).resolve()
     if not ws.is_dir() or ws.parent.name != ".scratch":
         print(f"FAIL: {args.workspace} is not a .scratch/<YYYY-MM-DD>-<feature-id> workspace", file=sys.stderr)
@@ -64,6 +67,7 @@ def main(argv: list[str]) -> int:
     if args.due == bool(args.stage or args.platform or args.slice):
         print("FAIL: give --due, or --stage with --platform (and --slice for a slice)", file=sys.stderr)
         return 2
+    defer_receipt = bool(args.jscpd_report or args.jscpd_gate)
     try:
         if args.due:
             gates = sg.due(ws)
@@ -75,12 +79,11 @@ def main(argv: list[str]) -> int:
         if not gates:
             print("No stage gate due.")
             return 0
-        results = [sg.run_gate(ws, stage, scope, platform) for stage, scope, platform in gates]
+        results = [sg.run_gate(ws, stage, scope, platform,
+                               record=not defer_receipt) for stage, scope, platform in gates]
     except sp.ProgressError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
-    for r in results:
-        print(r.line())
     failed = any(r.status in ("failed", "blocked") for r in results)
     status = 0
     if args.jscpd_gate:
@@ -89,10 +92,18 @@ def main(argv: list[str]) -> int:
             print("FAIL: --jscpd-gate needs a Verify Baseline receipt with an app commit, or --jscpd-base REF",
                   file=sys.stderr)
             status = 1
+        elif args.jscpd_exceptions:
+            status = max(status, duplication.new_clones(args.platform, base, args.jscpd_exceptions))
         else:
             status = max(status, duplication.new_clones(args.platform, base))
     if args.jscpd_report:
         status = max(status, duplication.report(args.platform))
+    if defer_receipt and not failed and status == 0:
+        for result in results:
+            if result.status == "complete":
+                sg.record_gate_success(ws, result)
+    for result in results:
+        print(result.line())
     return 1 if failed else status
 
 

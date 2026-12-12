@@ -142,8 +142,8 @@ listed here fails the UI contract.
 
 | Component | Pen component | Composable | Required testTag | Wraps Material |
 |-----------|---------------|------------|------------------|----------------|
-
-No Android components are registered yet. Add a row in the same approved change that creates the component.
+| Sheet heading | Existing sheet headings | `ui/components/SheetHeading.kt` | Caller supplies existing heading tag | None |
+| Sheet cancel button | Existing sheet controls | `ui/components/SheetHeading.kt` | Caller supplies existing button tag | None |
 
 ### iOS Component Registry
 
@@ -153,7 +153,7 @@ reads this table (keep the header exactly).
 | Component | Pen component | SwiftUI view | Required accessibilityIdentifier | Wraps SwiftUI |
 |-----------|---------------|--------------|----------------------------------|---------------|
 
-No iOS components are registered yet. Add a row in the same approved change that creates the component.
+| Sheet cancel button | Existing sheet controls | `Views/Tabs/ItemActionSheets.swift` | Caller supplies existing button identifier | None |
 
 ### Components To Port
 

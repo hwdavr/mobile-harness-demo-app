@@ -63,6 +63,29 @@ class OptionalToolsTests(unittest.TestCase):
             new_clones.return_value = 0
             self.assertEqual(gate.main([*args, "--jscpd-gate"]), 0)
 
+    def test_jscpd_failure_does_not_record_code_quality_as_complete(self):
+        gate = self._stage_gate()
+        quality_result = SimpleNamespace(status="complete", line=lambda: "PASS", command="quality checks")
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()), \
+                patch.object(gate.sg, "run_gate", return_value=quality_result) as run_gate, \
+                patch.object(gate.sg, "record_gate_success") as record_success, \
+                patch.object(duplication, "new_clones", return_value=1):
+            ws = Path(tmp) / ".scratch" / "feature"
+            (ws / "evidence").mkdir(parents=True)
+            args = [str(ws), "--stage", "Code Quality Fix", "--platform", "ios", "--slice", "US-2",
+                    "--jscpd-gate", "--jscpd-base", "base1"]
+
+            self.assertEqual(gate.main(args), 1)
+            run_gate.assert_called_once_with(ws.resolve(), "Code Quality Fix", "US-2", "ios", record=False)
+            record_success.assert_not_called()
+
+            run_gate.reset_mock()
+            record_success.reset_mock()
+            with patch.object(duplication, "new_clones", return_value=0):
+                self.assertEqual(gate.main(args), 0)
+            run_gate.assert_called_once_with(ws.resolve(), "Code Quality Fix", "US-2", "ios", record=False)
+            record_success.assert_called_once_with(ws.resolve(), quality_result)
+
     def test_graph_refresh_scope_and_stale_fallback(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -210,6 +233,73 @@ else:
             with patch.object(duplication, "ROOT", Path(tmp)), \
                     patch.object(duplication.subprocess, "run", side_effect=missing_ref):
                 self.assertEqual(duplication.new_clones("ios", "nope"), 2)
+
+    def test_new_clone_gate_accepts_only_exact_report_bound_exceptions(self):
+        commit = "a" * 40
+
+        def clone(first, second, start, fragment):
+            lines = len(fragment.splitlines())
+            return {"kind": "renamed", "lines": lines, "isNew": True, "fragment": fragment,
+                    "firstFile": {"name": first, "start": start, "end": start + lines - 1},
+                    "secondFile": {"name": second, "start": start + 10, "end": start + 9 + lines}}
+
+        approved_clone = clone("A.swift", "B.swift", 1, "#Preview { view(.ready) }\n")
+        added_clone = clone("C.swift", "D.swift", 20, "#Preview { view(.loading) }\n")
+        base_report = {"duplicates": [approved_clone], "statistics": {"detectionDate": "first"}}
+        exception_path_rel = ".scratch/feature/evidence/jscpd-exceptions-ios.json"
+
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+            root = Path(tmp)
+            app = root / "ios"
+            app.mkdir()
+            receipt = root / ".scratch" / "jscpd" / "ios" / "jscpd-new.json"
+            manifest_path = root / exception_path_rel
+            manifest_path.parent.mkdir(parents=True)
+            manifest = {
+                "version": 1,
+                "platform": "ios",
+                "base_commit": commit,
+                "report_content_sha256": duplication._report_content_sha256(base_report),
+                "approved_by": "user (hwdavr)",
+                "approved_on": "2026-12-12",
+                "approval_reason": "Mandatory named review previews share declaration structure.",
+                "exceptions": [{
+                    "fingerprint": duplication._clone_fingerprint(approved_clone),
+                    "reason": "The named preview declarations are required SwiftUI capture targets.",
+                }],
+            }
+            manifest_path.write_text(json.dumps(manifest))
+            current_report = dict(base_report)
+
+            def run(command, **kwargs):
+                if command[0] == "git":
+                    return SimpleNamespace(returncode=0, stdout=f"{commit}\n")
+                receipt.parent.mkdir(parents=True, exist_ok=True)
+                receipt.write_text(json.dumps(current_report))
+                return SimpleNamespace(returncode=0)
+
+            with patch.object(duplication, "ROOT", root), \
+                    patch.object(duplication.subprocess, "run", side_effect=run):
+                self.assertEqual(duplication.new_clones("ios", "base1"), 1)
+                self.assertIn("FAIL jscpd gate (ios)", out.getvalue())
+                err.seek(0)
+                err.truncate(0)
+
+                self.assertEqual(duplication.new_clones("ios", "base1", manifest_path), 0)
+                self.assertIn("exactly match approved exceptions", out.getvalue())
+
+                current_report = {"duplicates": [approved_clone, added_clone],
+                                  "statistics": {"detectionDate": "second"}}
+                self.assertEqual(duplication.new_clones("ios", "base1", manifest_path), 1)
+                self.assertIn("report_content_sha256 does not match", err.getvalue())
+
+                err.seek(0)
+                err.truncate(0)
+                current_report = base_report
+                manifest["base_commit"] = "b" * 40
+                manifest_path.write_text(json.dumps(manifest))
+                self.assertEqual(duplication.new_clones("ios", "base1", manifest_path), 1)
+                self.assertIn("base_commit does not match", err.getvalue())
 
     def test_compare_pairs_android_and_ios_sources_and_fails_loudly(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()) as err:

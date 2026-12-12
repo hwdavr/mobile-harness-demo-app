@@ -69,8 +69,10 @@ def gate_commands(platform: str, stage: str) -> list[list[str]]:
     raise sp.ProgressError(f"unknown platform {platform}")
 
 
-def gate_env(platform: str) -> dict[str, str]:
+def gate_env(platform: str, common_root: Path) -> dict[str, str]:
     env = dict(os.environ)
+    if not env.get("HARNESS_COMMON_ROOT"):
+        env["HARNESS_COMMON_ROOT"] = str(common_root.resolve())
     if platform == "android" and not env.get("JAVA_HOME") and ANDROID_STUDIO_JDK.is_dir():
         env["JAVA_HOME"] = str(ANDROID_STUDIO_JDK)  # the JDK the agents export by hand today
     return env
@@ -159,12 +161,15 @@ class GateResult:
     platform: str
     status: str  # complete | reused | failed | blocked
     log: str = ""
+    command: str = ""
+    recorded: bool = True
     findings: list[str] = field(default_factory=list)
 
     def line(self) -> str:
         where = f"{self.stage}{' [' + self.scope + ']' if self.scope != sp.FEATURE_SCOPE else ''} ({self.platform})"
         if self.status == "complete":
-            return f"{where}: PASS, recorded by the harness · log {self.log}"
+            receipt = "recorded by the harness" if self.recorded else "checks passed; receipt deferred"
+            return f"{where}: PASS, {receipt} · log {self.log}"
         if self.status == "reused":
             return f"{where}: PASS, reused: {self.findings[0]}"
         verdict = "BLOCKED, recorded as blocked" if self.status == "blocked" else "FAIL, not recorded"
@@ -175,9 +180,24 @@ def _slug(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
 
 
-def run_gate(ws: Path, stage: str, scope: str, platform: str) -> GateResult:
+def record_gate_success(ws: Path, result: GateResult) -> None:
+    """Append the success receipt after every required stage check has passed."""
+    if result.status != "complete":
+        raise sp.ProgressError(f"cannot record {result.stage} gate with status {result.status}")
+    workspace = sp.ws_rel(ws)
+    log_rel = result.log.removeprefix(f"{workspace}/")
+    sp.append_receipt(ws, result.stage, "complete", scope=result.scope, platform=result.platform,
+                      command=result.command, note=f"run by harness · log {log_rel}")
+    result.recorded = True
+    if sp.summary_path(ws).is_file():
+        sp.render(ws)
+
+
+def run_gate(ws: Path, stage: str, scope: str, platform: str, *, record: bool = True) -> GateResult:
     if stage not in GATED:
         raise sp.ProgressError(f"no harness-run gate for stage '{stage}'")
+    if not record and stage != CODE_QUALITY:
+        raise sp.ProgressError("only Code Quality Fix may defer its success receipt")
     root = ws.parent.parent
     app = root / platform
     if not app.is_dir():
@@ -203,7 +223,7 @@ def run_gate(ws: Path, stage: str, scope: str, platform: str) -> GateResult:
             fh.write(f"$ (cd {platform} && {shown})\n")
             fh.flush()
             try:
-                proc = subprocess.run(cmd, cwd=app, env=gate_env(platform), capture_output=True, text=True,
+                proc = subprocess.run(cmd, cwd=app, env=gate_env(platform, root), capture_output=True, text=True,
                                       timeout=GATE_TIMEOUT)
                 code, out = proc.returncode, (proc.stdout + proc.stderr)
             except FileNotFoundError as exc:
@@ -215,11 +235,11 @@ def run_gate(ws: Path, stage: str, scope: str, platform: str) -> GateResult:
                 failed.append((shown, code, out))
     command_text = " && ".join(" ".join(c) for c in commands)
     if not failed:
-        sp.append_receipt(ws, stage, "complete", scope=scope, platform=platform,
-                          command=f"cd {platform} && {command_text}", note=f"run by harness · log {log_rel}")
-        if sp.summary_path(ws).is_file():
-            sp.render(ws)
-        return GateResult(stage, scope, platform, "complete", log=f"{sp.ws_rel(ws)}/{log_rel}")
+        result = GateResult(stage, scope, platform, "complete", log=f"{sp.ws_rel(ws)}/{log_rel}",
+                            command=f"cd {platform} && {command_text}", recorded=record)
+        if record:
+            record_gate_success(ws, result)
+        return result
     findings = []
     for shown, code, out in failed:
         tail = [ln for ln in out.strip().splitlines() if ln.strip()][-FINDING_LINES:]

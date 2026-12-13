@@ -3,7 +3,7 @@
 **Mode**: rigorous
 **Kind**: refactor
 **Author**: user
-**Status**: Archived — 2026-12-12
+**Status**: Archived — 2026-12-12; scope amendment approved — 2026-12-13
 **Input**: "Start to fix the issue for jscpd report using harness router skill."
 **UI scope**: Yes — Android onboarding, restoring, Home, Folders, Settings and item-action surfaces; iOS Home and Folders surfaces, including item-action sheets and affected review previews.
 
@@ -47,7 +47,9 @@ A person continues to use Home, Folders and item actions with the same content, 
 
 **Why this priority**: These are existing, frequently used journeys.
 **Independent Test**: Verify affected rendered states and actions, including loading, failure and session changes, and compare report dispositions on both platforms; review conformance to approved references.
-**Requirements**: home-tab.md#FR-007, home-tab.md#FR-008, home-tab.md#FR-009, folders-tab.md#FR-006, folders-tab.md#FR-008, folders-tab.md#FR-010, note-sharing.md#FR-005, intent.md#SC-001, intent.md#SC-002, intent.md#SC-003, intent.md#SC-004
+**Requirements**: home-tab.md#FR-007, home-tab.md#FR-008, home-tab.md#FR-009, folders-tab.md#FR-006, folders-tab.md#FR-008, folders-tab.md#FR-010, note-sharing.md#FR-005 (limited to affected read-only item-action behavior in AC-023/024), intent.md#SC-001, intent.md#SC-002, intent.md#SC-003, intent.md#SC-004
+
+**Scope qualification**: Note Sharing AC-014/015 (Home Shared filter) and AC-016 (editor access controls) are pre-existing product gaps. They remain separate follow-up requirements and are not implementation or acceptance claims for this behavior-preserving refactor.
 
 ## Key Entities
 
@@ -65,6 +67,7 @@ A person continues to use Home, Folders and item actions with the same content, 
 **Out of scope**
 
 - New product behavior, new design states, visual changes, contract changes, unrelated cleanup, and changes to report thresholds or exclusions.
+- Note Sharing FR-005 AC-014/015 Home Shared filtering and AC-016 editor access behavior. These remain separate follow-up gaps; this change neither implements them nor claims them as verified.
 
 **Assumptions**
 
@@ -78,6 +81,7 @@ A person continues to use Home, Folders and item actions with the same content, 
 |---|---|---|---|
 | Scope | All actionable UI and non-UI findings on both platforms | Non-UI findings only | User expanded the revised scope to include UI findings. |
 | Product behavior | Preserve it | Change journeys or visuals | Refactoring is the requested outcome. |
+| Note Sharing FR-005 scope | Verify only the affected read-only action behavior in AC-023/024; leave AC-014/015 and AC-016 as separate follow-up gaps | Implement the Home Shared filter and editor behavior in this change | The user approved preserving the refactor scope and leaving the pre-existing gaps for follow-up (2026-12-13). |
 
 ## Baseline Scope Inventory
 
@@ -100,6 +104,10 @@ None.
 - Q: What is the scope of the first implementation plan? → A: Non-UI refactors on both platforms; retain UI findings for follow-up. The prior broader specification approval does not approve this revised specification.
 
 - Q: Should the revised scope include UI findings? → A: Include UI and non-UI changes on both platforms, preserving behavior and visuals, with exactly two user stories. The prior specification approvals do not approve this revision.
+
+### Session 2026-12-13
+
+- Q: How should the pre-existing Note Sharing FR-005 mismatch be handled in this behavior-preserving refactor? → A: Amend the contract to leave AC-014/015 (Home Shared filter) and AC-016 (editor access behavior) as separate follow-up gaps; do not expand this refactor to implement them.
 
 ## Review Checklist
 

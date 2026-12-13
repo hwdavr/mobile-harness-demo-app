@@ -127,7 +127,7 @@ validate_evidence() {
   while IFS= read -r bundle; do
     [ -n "$bundle" ] || continue
     [ -d "$bundle" ] || fail "evidence references missing result bundle $bundle"
-  done < <(jq -r '.features[]? | (.evidence // [])[]? | .result // "" | (try capture("result bundle (?<path>[^[:space:]]+)").path) // empty' "$FEATURE_JSON")
+  done < <(jq -r '.features[]? | (.evidence // [])[]? | .result // "" | (try capture("result bundle .*?(?<path>[^[:space:]`]+[.]xcresult)(?:`|[[:space:].,;)]|$)").path) // empty' "$FEATURE_JSON")
 }
 
 validate_acceptance_evidence() {

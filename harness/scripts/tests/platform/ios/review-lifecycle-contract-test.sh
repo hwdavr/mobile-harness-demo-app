@@ -164,6 +164,18 @@ write_valid_evaluator_rubric
 write_valid_fix_reports
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
+# Narrative prefixes and Markdown formatting must resolve the actual bundle path.
+mkdir -p "$FIXTURE_ROOT/present.xcresult"
+write_feature "result bundle copied to \`$FIXTURE_ROOT/present.xcresult\`"
+write_valid_evaluator_rubric
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+write_feature "result bundle copied to \`$FIXTURE_ROOT/missing.xcresult\`"
+write_valid_evaluator_rubric
+expect_failure "evidence references missing result bundle $FIXTURE_ROOT/missing.xcresult" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+write_feature
+write_valid_evaluator_rubric
+
 sed 's/### Overall: 5.0/### Overall: 4.9/' \
   "$FEATURE_DIR/evaluator-rubric.md" > "$FEATURE_DIR/evaluator-rubric.tmp"
 mv "$FEATURE_DIR/evaluator-rubric.tmp" "$FEATURE_DIR/evaluator-rubric.md"

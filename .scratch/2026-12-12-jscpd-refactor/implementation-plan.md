@@ -5,15 +5,19 @@
 **Workflow**: harness-planning
 **Lane**: sliced
 **Date**: 2026-12-12
-**Status**: Approved — user, 2026-12-12
+**Status**: Approved — user, 2026-12-12; scope amendment approved — user, 2026-12-13
 
 ## Product Requirements
 
 | Artifact | Capability file | Requirement IDs | Approved SHA-256 | Approved by / date |
 |---|---|---|---|---|
-| `intent.md` | — | SC-001; SC-002; SC-003; SC-004 | N/A — rigorous refactor | user, 2026-12-12 |
+| `intent.md` | — | SC-001; SC-002; SC-003; SC-004 | N/A — rigorous refactor | user, 2026-12-12; scope amendment, user 2026-12-13 |
 
 Existing capabilities: `docs/product/requirements/authentication.md`, `docs/product/requirements/note-management.md`, `docs/product/requirements/folders-tab.md`, `docs/product/requirements/home-tab.md`, `docs/product/requirements/note-sharing.md`, `docs/product/requirements/folders-and-collections.md`.
+
+### Approved scope amendment — 2026-12-13
+
+The user approved keeping Note Sharing FR-005 AC-014/015 (Home Shared filtering) and AC-016 (editor access controls) as separate follow-up gaps. This refactor preserves current behavior and makes no implementation or verification claim for those outcomes. Note Sharing FR-005 is referenced here only for the affected read-only item-action behavior in AC-023/024. The existing capability requirements remain unchanged for follow-up work.
 
 ## Summary
 
@@ -122,6 +126,7 @@ Keep existing state representations, transitions, and values for loading, conten
 | SC-002 | `intent.md` | Explain remaining duplicate fragments | US-2 | report comparison and review | In scope |
 | SC-003 | `intent.md` | Preserve behavior and appearance | US-1 | integration, unit, UI | In scope |
 | SC-004 | `intent.md` | Execute regression, conformance and quality gates | US-2 | unit, integration, device, UI review | In scope |
+| Note Sharing FR-005 AC-014/015/016 | `docs/product/requirements/note-sharing.md` | Home Shared filter and editor access behavior | — | Follow-up | Out of scope by user-approved scope amendment; remain separate gaps, not implementation or acceptance claims here |
 
 ## Platform Capability & Environment Contract
 

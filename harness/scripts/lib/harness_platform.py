@@ -45,6 +45,8 @@ REQUIRED = (
     "QUICK_CHANGE", "UI_CONTRACT",
     # tests found by the tags in their comments (lib/test_tags.py)
     "TEST_TAGS",
+    # diff detectors for the rule registry's triggers (lib/rule_triggers.py)
+    "RULE_TRIGGERS",
 )
 
 

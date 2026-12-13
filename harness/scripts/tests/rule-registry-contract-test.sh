@@ -68,6 +68,16 @@ for line in text.splitlines():
     if current and match:
         base = {"common": ".agents/rules", "android": "android/.agents/rules", "ios": "ios/.agents/rules"}[match.group(1)]
         (root / base / match.group(2)).write_text(f"# {current}\n")
+# What the enforcement policy points at: every check's script and skill, and a detector per trigger.
+for kind, name in re.findall(r"^    (script|skill): (\S+)$", text, re.M):
+    target = root / (f"harness/scripts/{name}" if kind == "script" else f".agents/skills/{name}/SKILL.md")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("fixture\n")
+triggers = {name.strip() for group in re.findall(r"^    triggers: \[(.*)\]$", text, re.M) for name in group.split(",")}
+for platform in ("android", "ios"):
+    (root / platform / "harness").mkdir()
+    (root / platform / "harness/platform_adapter.py").write_text(
+        f"RULE_TRIGGERS = {{name: [] for name in {sorted(triggers - {'openapi_change'})}}}\n")
 PY
   printf '%s\n' "$root"
 }
@@ -109,7 +119,37 @@ rm "$MATRIX/.agents/rules/analytics-rules.md"
 expect_failure "missing Rule Applicability ID" "Rule Applicability IDs must be registered with matrix: true: ANL" \
   python3 "$RESOLVER" --root "$MATRIX" --check
 
-# 4. Instruction files name rules by registered ID, never by an ambiguous path.
+# 4. Enforcement policy: every trigger can fire and every check can run, or the registry is rejected.
+policy_case() {  # <name> <expected message> <text in the registry> <replacement>
+  local root
+  root="$(make_fixture "$1")"
+  python3 - "$root/.agents/project-rules.yml" "$3" "$4" <<'PY'
+import sys, pathlib
+path, old, new = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+text = path.read_text()
+assert text.count(old) == 1, f"fixture text occurs {text.count(old)} times: {old}"
+path.write_text(text.replace(old, new))
+PY
+  expect_failure "$1" "$2" python3 "$RESOLVER" --root "$root" --check
+}
+policy_case trigger-without-detector "trigger dto_shape has no android detector" ", dto_change]" ", dto_shape]"
+policy_case undefined-check "enforcement names undefined checks: contract-check" "[contract-validation," "[contract-check,"
+policy_case policy-without-triggers "rule ANL must set triggers and enforcement together" "    triggers: [analytics_change]
+" ""
+policy_case conditional-without-policy "conditional Rule Applicability rule ANL needs triggers and enforcement" \
+  "    triggers: [analytics_change]
+    enforcement: [analytics-event-review]
+" ""
+policy_case repeated-trigger "the list repeats a name" "[ui_view_change]" "[ui_view_change, ui_view_change]"
+policy_case unknown-check-kind "check journey-tests kind must be one of" "routes
+    kind: test" "routes
+    kind: manual"
+policy_case missing-script "names harness/scripts/check-nav.sh, which neither" "    script: check-navigation-rules.sh" "    script: check-nav.sh"
+policy_case missing-skill "names skill no-such-skill, which neither" "    skill: security-and-hardening" "    skill: no-such-skill"
+policy_case missing-with-script "check contract-validation must have exactly: kind, status, title" "    status: missing" "    status: missing
+    script: check-x.sh"
+
+# 5. Instruction files name rules by registered ID, never by an ambiguous path.
 python3 - "$PROJECT_ROOT" <<'PY' || fail "instruction files must name rules by registered ID through .agents/project-rules.yml"
 import re, subprocess, sys
 from pathlib import Path

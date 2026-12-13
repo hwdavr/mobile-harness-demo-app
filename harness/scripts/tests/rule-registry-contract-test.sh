@@ -146,8 +146,8 @@ policy_case unknown-check-kind "check journey-tests kind must be one of" "routes
     kind: manual"
 policy_case missing-script "names harness/scripts/check-nav.sh, which neither" "    script: check-navigation-rules.sh" "    script: check-nav.sh"
 policy_case missing-skill "names skill no-such-skill, which neither" "    skill: security-and-hardening" "    skill: no-such-skill"
-policy_case missing-with-script "check contract-validation must have exactly: kind, status, title" "    status: missing" "    status: missing
-    script: check-x.sh"
+policy_case missing-with-script "check contract-validation must have exactly: kind, status, title" "    script: check-api-contract.py" "    script: check-api-contract.py
+    status: missing"
 
 # 5. Instruction files name rules by registered ID, never by an ambiguous path.
 python3 - "$PROJECT_ROOT" <<'PY' || fail "instruction files must name rules by registered ID through .agents/project-rules.yml"

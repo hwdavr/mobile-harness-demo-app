@@ -160,7 +160,16 @@ class RequiredChecks(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertTrue(result.stdout.startswith("REPORT ONLY"))
                 self.assertEqual("CONFLICT API: triggered by dto_change" in result.stdout, conflict)
-                self.assertRegex(result.stdout, r"contract-validation — .* \[missing \(not run\)\]")
+                self.assertRegex(result.stdout, r"contract-validation — .* \[command: check-api-contract.py\]")
+
+    def test_a_check_that_does_not_exist_is_reported_as_missing(self):
+        registry = self.root / ".agents/project-rules.yml"
+        script = "    script: check-api-contract.py\n"
+        self.assertEqual(registry.read_text().count(script), 1)
+        registry.write_text(registry.read_text().replace(script, "    status: missing\n"))
+        self.commit("android", {KT + "data/Api.kt": "class ItemDto(val a: Int)"})
+        self.write("android", {KT + "data/Api.kt": "class ItemDto(val b: Int)"})
+        self.assertRegex(self.run_script("android").stdout, r"contract-validation — .* \[missing \(not run\)\]")
 
     def test_unreadable_input_fails_loudly(self):
         self.commit("android", {"README.md": "a"})

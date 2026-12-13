@@ -172,7 +172,7 @@ checks:
   contract-validation:
     title: App DTOs and calls match sharedContracts/openapi.yaml
     kind: command
-    status: missing
+    script: check-api-contract.py
   integration-tests:
     title: Integration tests of the changed endpoints with shared JSON scenarios
     kind: test

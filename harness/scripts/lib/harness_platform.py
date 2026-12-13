@@ -47,6 +47,8 @@ REQUIRED = (
     "TEST_TAGS",
     # diff detectors for the rule registry's triggers (lib/rule_triggers.py)
     "RULE_TRIGGERS",
+    # API calls and DTOs compared with sharedContracts/openapi.yaml (check-api-contract.py)
+    "api_client_model",
 )
 
 

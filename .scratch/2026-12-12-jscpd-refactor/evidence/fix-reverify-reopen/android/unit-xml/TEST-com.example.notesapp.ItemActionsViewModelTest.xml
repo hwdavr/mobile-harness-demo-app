@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.ItemActionsViewModelTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:59" hostname="Huangs-MacBook-Pro.local" time="0.021">
+  <properties/>
+  <testcase name="renameFailureKeepsTheFieldForRetry" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.003"/>
+  <testcase name="moveFailureAllowsRetryAndBackLeavesPickerOnly" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.002"/>
+  <testcase name="saveIsIgnoredWhileSaving" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="busyRowBlocksDismissAndSecondAction" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.001"/>
+  <testcase name="moveSelectsOnlyOtherDestinationsAndSendsOneRequest" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.011"/>
+  <testcase name="readOnlyOrUnversionedTargetsDoNothing" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="openShowsTheActionsSheet" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="sessionEndedResultLeavesTheStateToTheSessionReset" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="movePickerShowsLoadingUntilTheTreeArrives" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.001"/>
+  <testcase name="renameNeedsAChangedNonBlankName" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="destinationsLoadFailureRetries" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="favoriteSendsTheOppositeAndAnnounces" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.001"/>
+  <testcase name="favoriteOrArchiveFailureShowsTheDialog" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="sessionChangeClosesEverything" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.001"/>
+  <testcase name="moveListsDestinationsWithoutTheItemSubtree" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="backClosesThePickerButNotWhileMoving" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.001"/>
+  <testcase name="moveToTheTopLevelSendsNullParent" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <testcase name="descriptionIsFolderOnlyAndMayBeCleared" classname="com.example.notesapp.ItemActionsViewModelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.OnboardingStructureTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:28:01" hostname="Huangs-MacBook-Pro.local" time="0.36">
+  <properties/>
+  <testcase name="testHomeSignedIn" classname="com.example.notesapp.OnboardingStructureTest" time="0.035"/>
+  <testcase name="testHomeEmptyTitles" classname="com.example.notesapp.OnboardingStructureTest" time="0.024"/>
+  <testcase name="testOnboardingAuthenticationPending" classname="com.example.notesapp.OnboardingStructureTest" time="0.023"/>
+  <testcase name="testHomeLoadingTitles" classname="com.example.notesapp.OnboardingStructureTest" time="0.022"/>
+  <testcase name="testOnboardingReady" classname="com.example.notesapp.OnboardingStructureTest" time="0.017"/>
+  <testcase name="testLaunchRestoringSession" classname="com.example.notesapp.OnboardingStructureTest" time="0.019"/>
+  <testcase name="testSettingsSignedInProfileUnavailable" classname="com.example.notesapp.OnboardingStructureTest" time="0.02"/>
+  <testcase name="testSettingsSigningOut" classname="com.example.notesapp.OnboardingStructureTest" time="0.024"/>
+  <testcase name="testSettingsSignedInSingleIdentity" classname="com.example.notesapp.OnboardingStructureTest" time="0.021"/>
+  <testcase name="testSettingsSignedIn" classname="com.example.notesapp.OnboardingStructureTest" time="0.018"/>
+  <testcase name="testOnboardingAuthenticationError" classname="com.example.notesapp.OnboardingStructureTest" time="0.026"/>
+  <testcase name="testHomeLoadedTitles" classname="com.example.notesapp.OnboardingStructureTest" time="0.025"/>
+  <testcase name="testSettingsSignOutError" classname="com.example.notesapp.OnboardingStructureTest" time="0.02"/>
+  <testcase name="testOnboardingSessionExpired" classname="com.example.notesapp.OnboardingStructureTest" time="0.02"/>
+  <testcase name="testHomeTitleLoadError" classname="com.example.notesapp.OnboardingStructureTest" time="0.02"/>
+  <testcase name="testFoldersSignedInPreview" classname="com.example.notesapp.OnboardingStructureTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

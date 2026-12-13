@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.HomeViewModelTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:59" hostname="Huangs-MacBook-Pro.local" time="0.515">
+  <properties/>
+  <testcase name="retryReloadsPreviewsAfterFailure" classname="com.example.notesapp.HomeViewModelTest" time="0.022"/>
+  <testcase name="foldersNewestFirst" classname="com.example.notesapp.HomeViewModelTest" time="0.014"/>
+  <testcase name="sessionChangeRejectsStale" classname="com.example.notesapp.HomeViewModelTest" time="0.032"/>
+  <testcase name="selectingTheSelectedFolderKeepsItSelected" classname="com.example.notesapp.HomeViewModelTest" time="0.022"/>
+  <testcase name="mergedChangeReloadsHome" classname="com.example.notesapp.HomeViewModelTest" time="0.025"/>
+  <testcase name="aNewSessionSelectsAllNotes" classname="com.example.notesapp.HomeViewModelTest" time="0.023"/>
+  <testcase name="allNotesExposesNoFolderName" classname="com.example.notesapp.HomeViewModelTest" time="0.012"/>
+  <testcase name="emptyBody" classname="com.example.notesapp.HomeViewModelTest" time="0.022"/>
+  <testcase name="sharedFailure" classname="com.example.notesapp.HomeViewModelTest" time="0.022"/>
+  <testcase name="allNotePreviews" classname="com.example.notesapp.HomeViewModelTest" time="0.024"/>
+  <testcase name="sessionEndedResultKeepsHomeInLoadingState" classname="com.example.notesapp.HomeViewModelTest" time="0.013"/>
+  <testcase name="blankTitle" classname="com.example.notesapp.HomeViewModelTest" time="0.021"/>
+  <testcase name="selectingBeforeTheLoadOrAnUnknownFolderIsIgnored" classname="com.example.notesapp.HomeViewModelTest" time="0.012"/>
+  <testcase name="zeroCount" classname="com.example.notesapp.HomeViewModelTest" time="0.024"/>
+  <testcase name="recursiveCounts" classname="com.example.notesapp.HomeViewModelTest" time="0.024"/>
+  <testcase name="readOnlyNoteTargetCannotChange" classname="com.example.notesapp.HomeViewModelTest" time="0.014"/>
+  <testcase name="noFolders" classname="com.example.notesapp.HomeViewModelTest" time="0.019"/>
+  <testcase name="sharedLoading" classname="com.example.notesapp.HomeViewModelTest" time="0.025"/>
+  <testcase name="retryDoesNothingWhenThereIsNoError" classname="com.example.notesapp.HomeViewModelTest" time="0.018"/>
+  <testcase name="retrySharedLoad" classname="com.example.notesapp.HomeViewModelTest" time="0.023"/>
+  <testcase name="retryAfterAFailedLoadSelectsAllNotes" classname="com.example.notesapp.HomeViewModelTest" time="0.015"/>
+  <testcase name="sameSharedLoading" classname="com.example.notesapp.HomeViewModelTest" time="0.019"/>
+  <testcase name="allNotesCountStaysTheTotalWhileAFolderIsSelected" classname="com.example.notesapp.HomeViewModelTest" time="0.015"/>
+  <testcase name="selectingAFolderExposesItsName" classname="com.example.notesapp.HomeViewModelTest" time="0.011"/>
+  <testcase name="signingOutClearsLoadedHomeStateAndDoesNotLoadAnotherPreview" classname="com.example.notesapp.HomeViewModelTest" time="0.011"/>
+  <testcase name="noNotes" classname="com.example.notesapp.HomeViewModelTest" time="0.019"/>
+  <testcase name="targetCarriesTheNoteFields" classname="com.example.notesapp.HomeViewModelTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

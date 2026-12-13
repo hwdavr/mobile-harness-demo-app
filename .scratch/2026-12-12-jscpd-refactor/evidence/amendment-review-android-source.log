@@ -1,0 +1,186 @@
+
+>> Architecture rules (full source)
+
+======================================================
+  Architecture Rules Checker
+======================================================
+  Source root: /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android/app/src/main/java
+  Files scanned: 52
+    UI files    : 23
+    Domain files: 14
+    Data files  : 12
+  NOTE: Import-based layer boundaries remain owned by Detekt.
+  Rule: UI Composable DAO calls
+    ✓ No violations
+  Rule: UI Composable repository/use-case calls
+    ✓ No violations
+  Rule: Domain/data imports from UI
+    ✓ No violations
+  Rule: Android imports in domain layer
+    ✓ No violations
+  Rule: UI state references in data layer
+    ✓ No violations
+  Rule: ViewModel Retrofit API calls
+    ✓ No violations
+  Rule: Scattered StateFlow<Boolean> properties
+    ✓ No violations
+  Rule: Permanent one-off event state
+    ✓ No violations
+  Rule: Context in domain constructors
+    ✓ No violations
+  Rule: RepositoryImpl Hilt scoping
+    ✓ No violations
+  Rule: Fully-qualified names used inline
+    ✓ No violations
+  Rule: Direct Retrofit calls in ViewModels
+    ✓ No violations
+  Rule: Business branches inside Composables
+    ✓ No violations
+  Rule: ViewModels without tests
+    ✓ No violations
+  Rule: Misplaced layer classes and mappers
+    ✓ No violations
+  Rule: New suppression directives
+    ✓ No violations
+
+======================================================
+  ✓ All architecture rules passed — 0 violations
+======================================================
+PASS: Architecture rules (full source)
+
+>> Compose rules (full source)
+
+======================================================
+  Compose Rules Checker
+======================================================
+  Source root: /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android/app/src/main/java
+  Files scanned: 52
+  Rule: Hardcoded colors
+    ✓ No violations
+  Rule: Interactive elements without a testTag
+    ✓ No violations
+  Rule: ViewModel inside *Content composables
+    ✓ No violations
+  Rule: Repository/use-case calls inside Composables
+    ✓ No violations
+  Rule: Dynamic testTag values
+    ✓ No violations
+  Rule: Column + forEach instead of LazyColumn
+    ✓ No violations
+
+======================================================
+  ✓ All Compose rules passed — 0 violations
+======================================================
+PASS: Compose rules (full source)
+
+>> Localization rules (full source)
+
+======================================================
+  Localization Rules Checker
+======================================================
+  Source root: /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android/app/src/main/java
+  Files scanned: 52
+  Rule: Hardcoded strings in Text()
+    ✓ No violations
+  Rule: Hardcoded strings in Composable parameters
+    ✓ No violations
+  Rule: Hardcoded local UI string variables
+    ✓ No violations
+  Rule: Null contentDescription on interactive icons
+    ✓ No violations
+
+======================================================
+  ✓ All localization rules passed — 0 violations
+======================================================
+PASS: Localization rules (full source)
+
+>> Navigation rules (full source)
+
+======================================================
+  Navigation Rules Checker
+======================================================
+  Project root: /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android
+  Rule: Required navigation source files
+    ✓ No violations
+  Rule: Destinations declaration
+    ✓ No violations
+  Rule: Raw route literals
+    ✓ No violations
+  Rule: Raw route prefixes
+    ✓ No violations
+  Rule: Encoded dynamic route arguments
+    ✓ No violations
+  Rule: Route argument defaults
+    ✓ No violations
+  Rule: Production navigation test mounting
+    ✓ No violations
+
+======================================================
+  ✓ All navigation rules passed — 0 violations
+======================================================
+PASS: Navigation rules (full source)
+
+>> Edge-to-edge insets (full source)
+PASS: every screen composable accounts for system-bar insets
+PASS: Edge-to-edge insets (full source)
+
+>> Edge-to-edge insets contract
+PASS: edge-to-edge inset contract
+PASS: Edge-to-edge insets contract
+
+>> Test assertion rules (full test source)
+
+======================================================
+  Test Assertions Quality Checker
+======================================================
+  Test roots: /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android/app/src/test, /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android/app/src/androidTest
+  Files scanned: 49
+  Rule: Semantic rendering assertions
+    ✓ No violations
+
+======================================================
+  ✓ All test assertion quality rules passed — 0 violations
+======================================================
+PASS: Test assertion rules (full test source)
+
+>> Android UI-test HTTP boundary
+PASS: Android instrumented-test fixture state is test-target-owned and uses a fail-closed local HTTP boundary
+PASS: Android UI-test HTTP boundary
+
+>> Android UI-test HTTP boundary contract
+PASS: Android instrumented-test fixture state is test-target-owned and uses a fail-closed local HTTP boundary
+PASS: Android instrumented-test fixture state is test-target-owned and uses a fail-closed local HTTP boundary
+PASS: Android instrumented-test fixture state is test-target-owned and uses a fail-closed local HTTP boundary
+PASS: Android instrumented-test fixture state is test-target-owned and uses a fail-closed local HTTP boundary
+PASS: Android instrumented-test HTTP boundary checker rejects production fixtures and incomplete lifecycle
+PASS: Android UI-test HTTP boundary contract
+
+>> AI security rules
+# AI Security Rules Report
+
+- Status: **PASS**
+- Root: `/Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/android`
+- High-severity findings: **0**
+
+The report intentionally contains only rule IDs, paths, line numbers, and redacted remediation text.
+
+No high-severity AI/WebView boundary findings detected.
+PASS: AI security rules
+PASS: AI security rules
+
+>> AI security rule contract
+AI security report written to /var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/build/reports/ai-security/safe.md
+PASS: AI security rules
+FAIL AISEC-CLEARTEXT /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/AndroidManifest.xml:1 — App-wide cleartext traffic must be disabled.
+FAIL AISEC-MERMAID-SECURITY-LEVEL /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/assets/mermaid/index.html:1 — Mermaid must use strict security mode for untrusted diagram text.
+FAIL AISEC-WEBVIEW-JAVASCRIPT /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:5 — The inline renderer must not enable JavaScript.
+FAIL AISEC-WEBVIEW-FILE-ACCESS /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:6 — The inline renderer must not allow file access.
+FAIL AISEC-WEBVIEW-DOM-STORAGE /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:7 — The inline renderer must not enable DOM storage.
+FAIL AISEC-OUTPUT-HTML-SINK /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:8 — Untrusted model output must not flow directly into an HTML sink.
+FAIL AISEC-WEBVIEW-NETWORK-LOADS /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:9 — The inline renderer must keep network loads blocked.
+FAIL AISEC-AI-INPUT-LOGGING /private/var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/src/main/java/com/example/notesapp/Unsafe.kt:10 — AI inputs and credentials must not be written to logs.
+AI security report written to /var/folders/78/x4m8zhsd6bg5ckgr59vc_szm0000gn/T/ai-security-rules.oDwxXI/app/build/reports/ai-security/unsafe.json
+PASS: AI security rule contract tests
+PASS: AI security rule contract
+
+PASS: full-source rules bundle (all checkers passed)

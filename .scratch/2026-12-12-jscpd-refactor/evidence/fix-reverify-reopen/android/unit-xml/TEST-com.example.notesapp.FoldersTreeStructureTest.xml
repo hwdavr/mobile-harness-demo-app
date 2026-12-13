@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.FoldersTreeStructureTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:58" hostname="Huangs-MacBook-Pro.local" time="0.416">
+  <properties/>
+  <testcase name="addSheet" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.119"/>
+  <testcase name="addNameFailed" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.088"/>
+  <testcase name="addNameFolder" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.051"/>
+  <testcase name="treeEmpty" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.025"/>
+  <testcase name="treeReady" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.034"/>
+  <testcase name="treeFailed" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.026"/>
+  <testcase name="treeLoading" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.028"/>
+  <testcase name="addNameNote" classname="com.example.notesapp.FoldersTreeStructureTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

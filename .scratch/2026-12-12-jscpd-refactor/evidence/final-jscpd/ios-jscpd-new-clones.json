@@ -1,0 +1,1249 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 91,
+        "endLoc": {
+          "column": 44,
+          "line": 91,
+          "position": 3796
+        },
+        "name": "AppServices.swift",
+        "start": 73,
+        "startLoc": {
+          "column": 8,
+          "line": 73,
+          "position": 3281
+        }
+      },
+      "format": "swift",
+      "fragment": "        )\n    }\n\n    func makeHomeViewModel(\n        identity: SessionIdentity,\n        onSessionEnded: @escaping (SessionIdentity) -> Void\n    ) -> HomeViewModel {\n        HomeViewModel(\n            identity: identity,\n            repository: noteTitleRepository,\n            onSessionEnded: onSessionEnded\n        )\n    }\n\n    func makeFoldersViewModel(\n        identity: SessionIdentity,\n        onSessionEnded: @escaping (SessionIdentity) -> Void\n    ) -> FoldersViewModel {\n        FoldersViewModel(identity: identity, repository: collectionsRepository, onSessionEnded: onSessionEnded)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 99,
+        "endLoc": {
+          "column": 31,
+          "line": 99,
+          "position": 4094
+        },
+        "name": "AppServices.swift",
+        "start": 84,
+        "startLoc": {
+          "column": 8,
+          "line": 84,
+          "position": 3589
+        }
+      },
+      "tokens": 57
+    },
+    {
+      "firstFile": {
+        "end": 21,
+        "endLoc": {
+          "column": 50,
+          "line": 21,
+          "position": 763
+        },
+        "name": "Data/Notes/DefaultItemActions.swift",
+        "start": 13,
+        "startLoc": {
+          "column": 8,
+          "line": 13,
+          "position": 389
+        }
+      },
+      "format": "swift",
+      "fragment": "        for identity: SessionIdentity\n    ) async throws -> Bool {\n        var grant = try await protectedGrant { try await credentials.accessGrant(for: identity) }\n        var replayed = false\n        while true {\n            let response: MutationResponse\n            do {\n                response = try await service.changeItem(\n                    accessToken: grant.accessToken,",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 9,
+      "secondFile": {
+        "end": 22,
+        "endLoc": {
+          "column": 85,
+          "line": 22,
+          "position": 899
+        },
+        "name": "Data/Notes/DefaultNoteTitleRepository.swift",
+        "start": 16,
+        "startLoc": {
+          "column": 18,
+          "line": 16,
+          "position": 544
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 47,
+        "endLoc": {
+          "column": 22,
+          "line": 47,
+          "position": 1894
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 41,
+        "startLoc": {
+          "column": 78,
+          "line": 41,
+          "position": 1636
+        }
+      },
+      "format": "swift",
+      "fragment": "    enum CodingKeys: String, CodingKey { case parentId, name, content, sortKey, deviceId }\n\n    func encode(to encoder: Encoder) throws {\n        var container = encoder.container(keyedBy: CodingKeys.self)\n        try container.encode(parentId, forKey: .parentId)\n        try container.encode(name, forKey: .name)\n        try container.encodeIfPresent(content, forKey: .content)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 7,
+      "secondFile": {
+        "end": 95,
+        "endLoc": {
+          "column": 22,
+          "line": 95,
+          "position": 3386
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 89,
+        "startLoc": {
+          "column": 64,
+          "line": 89,
+          "position": 3111
+        }
+      },
+      "tokens": 53
+    },
+    {
+      "firstFile": {
+        "end": 180,
+        "endLoc": {
+          "column": 5,
+          "line": 180,
+          "position": 6769
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 168,
+        "startLoc": {
+          "column": 87,
+          "line": 168,
+          "position": 6273
+        }
+      },
+      "format": "swift",
+      "fragment": "                  let items = try? JSONDecoder().decode([NoteItemDTO].self, from: data.body) else {\n                Logger.network.error(\"notes response rejected: malformed body\")\n                throw NotesServiceError.malformedBody\n            }\n            return .items(items)\n        case 401:\n            Logger.network.notice(\"notes request unauthorized\")\n            return .unauthorized\n        default:\n            Logger.network.notice(\"notes request failed: status \\(http.statusCode)\")\n            throw NotesServiceError.unexpectedStatus(http.statusCode)\n        }\n    }",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 13,
+      "secondFile": {
+        "end": 228,
+        "endLoc": {
+          "column": 5,
+          "line": 228,
+          "position": 8977
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 216,
+        "startLoc": {
+          "column": 87,
+          "line": 216,
+          "position": 8469
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 203,
+        "endLoc": {
+          "column": 18,
+          "line": 203,
+          "position": 7746
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 194,
+        "startLoc": {
+          "column": 8,
+          "line": 194,
+          "position": 7201
+        }
+      },
+      "format": "swift",
+      "fragment": "        case .favorite(let isFavorite):\n            suffix = \"/favorite\"\n            body = FavoriteItemRequestDTO(isFavorite: isFavorite, deviceId: deviceID, lastSyncedVersion: version)\n        case .rename(let name):\n            suffix = \"/rename\"\n            body = RenameItemRequestDTO(name: name, deviceId: deviceID, lastSyncedVersion: version)\n        case .description(let content):\n            suffix = \"/content\"\n            body = UpdateItemContentRequestDTO(content: content, deviceId: deviceID, lastSyncedVersion: version)\n        case .move(let parentId):",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 10,
+      "secondFile": {
+        "end": 206,
+        "endLoc": {
+          "column": 21,
+          "line": 206,
+          "position": 7918
+        },
+        "name": "Data/Notes/NotesService.swift",
+        "start": 197,
+        "startLoc": {
+          "column": 8,
+          "line": 197,
+          "position": 7388
+        }
+      },
+      "tokens": 84
+    },
+    {
+      "firstFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 74,
+          "line": 18,
+          "position": 1219
+        },
+        "name": "DesignSystem/AppColors.swift",
+        "start": 11,
+        "startLoc": {
+          "column": 62,
+          "line": 11,
+          "position": 638
+        }
+      },
+      "format": "swift",
+      "fragment": "    static let yellow = Color(red: 1, green: 241 / 255, blue: 204 / 255)\n    static let mintStroke = Color(red: 20 / 255, green: 144 / 255, blue: 106 / 255)\n    static let gray = Color(red: 230 / 255, green: 234 / 255, blue: 242 / 255)\n    static let search = Color(red: 230 / 255, green: 234 / 255, blue: 242 / 255)\n    static let searchIcon = Color(red: 142 / 255, green: 149 / 255, blue: 155 / 255)\n    static let avatar = Color(red: 232 / 255, green: 195 / 255, blue: 157 / 255)\n    static let iconNotebook = Color(red: 104 / 255, green: 99 / 255, blue: 128 / 255)\n    static let iconNote = Color(red: 20 / 255, green: 144 / 255, blue: 106 / 255)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 8,
+      "secondFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 73,
+          "line": 19,
+          "position": 1300
+        },
+        "name": "DesignSystem/AppColors.swift",
+        "start": 12,
+        "startLoc": {
+          "column": 73,
+          "line": 12,
+          "position": 722
+        }
+      },
+      "tokens": 169
+    },
+    {
+      "firstFile": {
+        "end": 16,
+        "endLoc": {
+          "column": 73,
+          "line": 16,
+          "position": 1051
+        },
+        "name": "DesignSystem/AppColors.swift",
+        "start": 11,
+        "startLoc": {
+          "column": 62,
+          "line": 11,
+          "position": 638
+        }
+      },
+      "format": "swift",
+      "fragment": "    static let yellow = Color(red: 1, green: 241 / 255, blue: 204 / 255)\n    static let mintStroke = Color(red: 20 / 255, green: 144 / 255, blue: 106 / 255)\n    static let gray = Color(red: 230 / 255, green: 234 / 255, blue: 242 / 255)\n    static let search = Color(red: 230 / 255, green: 234 / 255, blue: 242 / 255)\n    static let searchIcon = Color(red: 142 / 255, green: 149 / 255, blue: 155 / 255)\n    static let avatar = Color(red: 232 / 255, green: 195 / 255, blue: 157 / 255)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 76,
+          "line": 14,
+          "position": 866
+        },
+        "name": "DesignSystem/ThemeColors.swift",
+        "start": 9,
+        "startLoc": {
+          "column": 73,
+          "line": 9,
+          "position": 442
+        }
+      },
+      "tokens": 121
+    },
+    {
+      "firstFile": {
+        "end": 30,
+        "endLoc": {
+          "column": 113,
+          "line": 30,
+          "position": 1227
+        },
+        "name": "Domain/Auth/Session.swift",
+        "start": 25,
+        "startLoc": {
+          "column": 4,
+          "line": 25,
+          "position": 902
+        }
+      },
+      "format": "swift",
+      "fragment": "    }\n\n    private static func sanitize(_ value: String?) -> String? {\n        guard let value else { return nil }\n        let printable = value.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }\n        let trimmed = String(String.UnicodeScalarView(printable)).trimmingCharacters(in: .whitespacesAndNewlines)",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 47,
+        "endLoc": {
+          "column": 113,
+          "line": 47,
+          "position": 2032
+        },
+        "name": "Domain/Notes/NoteTitle.swift",
+        "start": 42,
+        "startLoc": {
+          "column": 4,
+          "line": 42,
+          "position": 1707
+        }
+      },
+      "tokens": 65
+    },
+    {
+      "firstFile": {
+        "end": 26,
+        "endLoc": {
+          "column": 102,
+          "line": 26,
+          "position": 827
+        },
+        "name": "ReviewPreviews/AppTabsReviewPreviews.swift",
+        "start": 15,
+        "startLoc": {
+          "column": 4,
+          "line": 15,
+          "position": 484
+        }
+      },
+      "format": "swift",
+      "fragment": "    }\n}\n\n@MainActor private func reviewHomeModel() -> HomeViewModel {\n    HomeViewModel(\n        identity: SessionIdentity(subject: \"review\", generation: UUID()),\n        repository: ReviewNoteTitles(),\n        onSessionEnded: { _ in }\n    )\n}\n\nprivate let reviewAccount = AccountDisplayModel(name: \"Alex Morgan\", email: \"alex.morgan@example.com\")",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 12,
+      "secondFile": {
+        "end": 34,
+        "endLoc": {
+          "column": 114,
+          "line": 34,
+          "position": 1722
+        },
+        "name": "ReviewPreviews/HomeFolderFilterReviewPreviews.swift",
+        "start": 23,
+        "startLoc": {
+          "column": 4,
+          "line": 23,
+          "position": 1347
+        }
+      },
+      "tokens": 56
+    },
+    {
+      "firstFile": {
+        "end": 46,
+        "endLoc": {
+          "column": 1,
+          "line": 46,
+          "position": 1283
+        },
+        "name": "ReviewPreviews/AppTabsReviewPreviews.swift",
+        "start": 28,
+        "startLoc": {
+          "column": 0,
+          "line": 28,
+          "position": 829
+        }
+      },
+      "format": "swift",
+      "fragment": "#Preview(\"app-home-selected\") {\n    MainTabsScreen(\n        model: appTabsReviewModel(.home),\n        homeModel: reviewHomeModel(),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n}\n\n#Preview(\"app-folders-selected\") {\n    MainTabsScreen(\n        model: appTabsReviewModel(.folders),\n        homeModel: reviewHomeModel(),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n}",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 19,
+      "secondFile": {
+        "end": 56,
+        "endLoc": {
+          "column": 1,
+          "line": 56,
+          "position": 1516
+        },
+        "name": "ReviewPreviews/AppTabsReviewPreviews.swift",
+        "start": 38,
+        "startLoc": {
+          "column": 0,
+          "line": 38,
+          "position": 1054
+        }
+      },
+      "tokens": 74
+    },
+    {
+      "firstFile": {
+        "end": 161,
+        "endLoc": {
+          "column": 1,
+          "line": 161,
+          "position": 5200
+        },
+        "name": "ReviewPreviews/AppTabsReviewPreviews.swift",
+        "start": 113,
+        "startLoc": {
+          "column": 4,
+          "line": 113,
+          "position": 3989
+        }
+      },
+      "format": "swift",
+      "fragment": "    )\n}\n\n#Preview(\"loading\") {\n    MainTabsScreen(\n        homeModel: homeReviewModel(for: .loading),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n        .environment(\\.reviewStaticProgress, true)\n}\n#Preview(\"populated\") {\n    MainTabsScreen(\n        homeModel: homeReviewModel(for: .populated),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n        .environment(\\.reviewStaticProgress, true)\n}\n#Preview(\"empty-folders\") {\n    MainTabsScreen(\n        homeModel: homeReviewModel(for: .emptyFolders),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n        .environment(\\.reviewStaticProgress, true)\n}\n#Preview(\"empty-notes\") {\n    MainTabsScreen(\n        homeModel: homeReviewModel(for: .emptyNotes),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n        .environment(\\.reviewStaticProgress, true)\n}\n#Preview(\"load-error\") {\n    MainTabsScreen(\n        homeModel: homeReviewModel(for: .failure),\n        account: reviewAccount,\n        signOutStatus: .idle,\n        onSignOut: {}\n    )\n        .environment(\\.reviewStaticProgress, true)\n}\n#Preview(\"note-with-empty-body\") {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 49,
+      "secondFile": {
+        "end": 170,
+        "endLoc": {
+          "column": 1,
+          "line": 170,
+          "position": 5451
+        },
+        "name": "ReviewPreviews/AppTabsReviewPreviews.swift",
+        "start": 123,
+        "startLoc": {
+          "column": 49,
+          "line": 123,
+          "position": 4226
+        }
+      },
+      "tokens": 213
+    },
+    {
+      "firstFile": {
+        "end": 197,
+        "endLoc": {
+          "column": 1,
+          "line": 197,
+          "position": 6884
+        },
+        "name": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+        "start": 189,
+        "startLoc": {
+          "column": 0,
+          "line": 189,
+          "position": 6432
+        }
+      },
+      "format": "swift",
+      "fragment": "}\n\n#Preview(\"folders-collections-ready\") { collectionsReviewPreview(.ready) }\n#Preview(\"folders-collections-loading\") { collectionsReviewPreview(.loading) }\n#Preview(\"folders-collections-failed\") { collectionsReviewPreview(.failed) }\n#Preview(\"collection-all-notes\") { collectionsReviewPreview(.allNotes) }\n#Preview(\"collection-favorites\") { collectionsReviewPreview(.favorites) }\n#Preview(\"collection-archive\") { collectionsReviewPreview(.archive) }\n#Preview(\"collection-favorites-empty\") { collectionsReviewPreview(.emptyFavorites) }",
+      "isNew": true,
+      "kind": "renamed",
+      "lines": 9,
+      "secondFile": {
+        "end": 198,
+        "endLoc": {
+          "column": 1,
+          "line": 198,
+          "position": 6969
+        },
+        "name": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+        "start": 191,
+        "startLoc": {
+          "column": 73,
+          "line": 191,
+          "position": 6508
+        }
+      },
+      "tokens": 74
+    },
+    {
+      "firstFile": {
+        "end": 196,
+        "endLoc": {
+          "column": 32,
+          "line": 196,
+          "position": 6845
+        },
+        "name": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+        "start": 191,
+        "startLoc": {
+          "column": 71,
+          "line": 191,
+          "position": 6506
+        }
+      },
+      "format": "swift",
+      "fragment": "#Preview(\"folders-collections-ready\") { collectionsReviewPreview(.ready) }\n#Preview(\"folders-collections-loading\") { collectionsReviewPreview(.loading) }\n#Preview(\"folders-collections-failed\") { collectionsReviewPreview(.failed) }\n#Preview(\"collection-all-notes\") { collectionsReviewPreview(.allNotes) }\n#Preview(\"collection-favorites\") { collectionsReviewPreview(.favorites) }\n#Preview(\"collection-archive\") { collectionsReviewPreview(.archive) }",
+      "isNew": true,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 90,
+        "endLoc": {
+          "column": 28,
+          "line": 90,
+          "position": 3477
+        },
+        "name": "ReviewPreviews/OnboardingReviewPreviews.swift",
+        "start": 85,
+        "startLoc": {
+          "column": 104,
+          "line": 85,
+          "position": 3114
+        }
+      },
+      "tokens": 56
+    },
+    {
+      "firstFile": {
+        "end": 196,
+        "endLoc": {
+          "column": 32,
+          "line": 196,
+          "position": 6845
+        },
+        "name": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+        "start": 191,
+        "startLoc": {
+          "column": 71,
+          "line": 191,
+          "position": 6506
+        }
+      },
+      "format": "swift",
+      "fragment": "#Preview(\"folders-collections-ready\") { collectionsReviewPreview(.ready) }\n#Preview(\"folders-collections-loading\") { collectionsReviewPreview(.loading) }\n#Preview(\"folders-collections-failed\") { collectionsReviewPreview(.failed) }\n#Preview(\"collection-all-notes\") { collectionsReviewPreview(.allNotes) }\n#Preview(\"collection-favorites\") { collectionsReviewPreview(.favorites) }\n#Preview(\"collection-archive\") { collectionsReviewPreview(.archive) }",
+      "isNew": true,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 95,
+        "endLoc": {
+          "column": 39,
+          "line": 95,
+          "position": 3825
+        },
+        "name": "ReviewPreviews/OnboardingReviewPreviews.swift",
+        "start": 90,
+        "startLoc": {
+          "column": 81,
+          "line": 90,
+          "position": 3530
+        }
+      },
+      "tokens": 56
+    },
+    {
+      "firstFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 11,
+          "line": 18,
+          "position": 1017
+        },
+        "name": "ReviewPreviews/HomeFolderFilterReviewPreviews.swift",
+        "start": 13,
+        "startLoc": {
+          "column": 8,
+          "line": 13,
+          "position": 642
+        }
+      },
+      "format": "swift",
+      "fragment": "        let folders = [\n            FolderPreview(id: \"empty\", name: \"Empty\", updatedAt: Date(timeIntervalSince1970: 3), noteCount: 0),\n            FolderPreview(id: \"root\", name: \"Projects\", updatedAt: Date(timeIntervalSince1970: 2), noteCount: 2),\n            FolderPreview(id: \"nested\", name: \"Plans\", updatedAt: Date(timeIntervalSince1970: 1), noteCount: 1)\n        ]\n        let titles: [NoteTitle?] = [",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 19,
+        "endLoc": {
+          "column": 10,
+          "line": 19,
+          "position": 640
+        },
+        "name": "ReviewPreviews/SearchReviewPreviews.swift",
+        "start": 13,
+        "startLoc": {
+          "column": 11,
+          "line": 13,
+          "position": 278
+        }
+      },
+      "tokens": 76
+    },
+    {
+      "firstFile": {
+        "end": 177,
+        "endLoc": {
+          "column": 1,
+          "line": 177,
+          "position": 6946
+        },
+        "name": "ReviewPreviews/SearchReviewPreviews.swift",
+        "start": 172,
+        "startLoc": {
+          "column": 72,
+          "line": 172,
+          "position": 6588
+        }
+      },
+      "format": "swift",
+      "fragment": "#Preview(\"home-search-typing\") { searchReviewPreview(.home, query: \"pla\") }\n#Preview(\"home-search-results\") { searchReviewPreview(.home, query: \"plan\") }\n#Preview(\"home-search-no-matches\") { searchReviewPreview(.home, query: \"zebra\") }\n#Preview(\"home-search-loading\") { searchReviewPreview(.home, outcome: .loading, query: \"plan\") }\n#Preview(\"home-search-failed\") { searchReviewPreview(.home, outcome: .failure, query: \"plan\") }\n#Preview(\"folders-search-idle\") { searchReviewPreview(.folders, idleTree: true) }",
+      "isNew": true,
+      "kind": "renamed",
+      "lines": 6,
+      "secondFile": {
+        "end": 182,
+        "endLoc": {
+          "column": 1,
+          "line": 182,
+          "position": 7405
+        },
+        "name": "ReviewPreviews/SearchReviewPreviews.swift",
+        "start": 177,
+        "startLoc": {
+          "column": 78,
+          "line": 177,
+          "position": 7023
+        }
+      },
+      "tokens": 77
+    },
+    {
+      "firstFile": {
+        "end": 163,
+        "endLoc": {
+          "column": 54,
+          "line": 163,
+          "position": 5995
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 153,
+        "startLoc": {
+          "column": 0,
+          "line": 153,
+          "position": 5690
+        }
+      },
+      "format": "swift",
+      "fragment": "}\n\n#Preview(\"folders-folder-actions-enabled\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-note-actions-enabled\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 11,
+      "secondFile": {
+        "end": 170,
+        "endLoc": {
+          "column": 54,
+          "line": 170,
+          "position": 6194
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 160,
+        "startLoc": {
+          "column": 0,
+          "line": 160,
+          "position": 5895
+        }
+      },
+      "tokens": 56
+    },
+    {
+      "firstFile": {
+        "end": 169,
+        "endLoc": {
+          "column": 37,
+          "line": 169,
+          "position": 6139
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 157,
+        "startLoc": {
+          "column": 38,
+          "line": 157,
+          "position": 5839
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.open(ReviewTargets.personal)\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-note-actions-enabled\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.itinerary)\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-actions-pending\") {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 13,
+      "secondFile": {
+        "end": 265,
+        "endLoc": {
+          "column": 31,
+          "line": 265,
+          "position": 8838
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 253,
+        "startLoc": {
+          "column": 26,
+          "line": 253,
+          "position": 8553
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 180,
+        "endLoc": {
+          "column": 11,
+          "line": 180,
+          "position": 6472
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 164,
+        "startLoc": {
+          "column": 39,
+          "line": 164,
+          "position": 6043
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.open(ReviewTargets.itinerary)\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-actions-pending\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .pending) {\n        $0.open(ReviewTargets.personal)\n        $0.archive()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 188,
+        "endLoc": {
+          "column": 11,
+          "line": 188,
+          "position": 6695
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 172,
+        "startLoc": {
+          "column": 19,
+          "line": 172,
+          "position": 6264
+        }
+      },
+      "tokens": 86
+    },
+    {
+      "firstFile": {
+        "end": 180,
+        "endLoc": {
+          "column": 11,
+          "line": 180,
+          "position": 6472
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 164,
+        "startLoc": {
+          "column": 39,
+          "line": 164,
+          "position": 6043
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.open(ReviewTargets.itinerary)\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-actions-pending\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .pending) {\n        $0.open(ReviewTargets.personal)\n        $0.archive()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 234,
+        "endLoc": {
+          "column": 11,
+          "line": 234,
+          "position": 8014
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 218,
+        "startLoc": {
+          "column": 24,
+          "line": 218,
+          "position": 7570
+        }
+      },
+      "tokens": 86
+    },
+    {
+      "firstFile": {
+        "end": 185,
+        "endLoc": {
+          "column": 1,
+          "line": 185,
+          "position": 6544
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 170,
+        "startLoc": {
+          "column": 4,
+          "line": 170,
+          "position": 6144
+        }
+      },
+      "format": "swift",
+      "fragment": "    MainTabsScreen(scene: SheetReviewScene(.folders, .pending) {\n        $0.open(ReviewTargets.personal)\n        $0.archive()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-failed\") {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 16,
+      "secondFile": {
+        "end": 280,
+        "endLoc": {
+          "column": 1,
+          "line": 280,
+          "position": 9237
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 266,
+        "startLoc": {
+          "column": 4,
+          "line": 266,
+          "position": 8843
+        }
+      },
+      "tokens": 83
+    },
+    {
+      "firstFile": {
+        "end": 190,
+        "endLoc": {
+          "column": 11,
+          "line": 190,
+          "position": 6761
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 171,
+        "startLoc": {
+          "column": 38,
+          "line": 171,
+          "position": 6243
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.open(ReviewTargets.personal)\n        $0.archive()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-failed\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .failing) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()\n        $0.changeValue(\"Personal Trips\")\n        $0.save()",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 20,
+      "secondFile": {
+        "end": 208,
+        "endLoc": {
+          "column": 11,
+          "line": 208,
+          "position": 7297
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 189,
+        "startLoc": {
+          "column": 39,
+          "line": 189,
+          "position": 6748
+        }
+      },
+      "tokens": 102
+    },
+    {
+      "firstFile": {
+        "end": 186,
+        "endLoc": {
+          "column": 44,
+          "line": 186,
+          "position": 6623
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 172,
+        "startLoc": {
+          "column": 8,
+          "line": 172,
+          "position": 6253
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.archive()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startRename()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-rename-failed\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .failing) {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 15,
+      "secondFile": {
+        "end": 259,
+        "endLoc": {
+          "column": 44,
+          "line": 259,
+          "position": 8696
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 245,
+        "startLoc": {
+          "column": 8,
+          "line": 245,
+          "position": 8309
+        }
+      },
+      "tokens": 74
+    },
+    {
+      "firstFile": {
+        "end": 205,
+        "endLoc": {
+          "column": 30,
+          "line": 205,
+          "position": 7191
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 189,
+        "startLoc": {
+          "column": 22,
+          "line": 189,
+          "position": 6731
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.changeValue(\"Personal Trips\")\n        $0.save()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-description-sheet\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.personal)\n        $0.startDescription()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-description-failed\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .failing) {\n        $0.open(ReviewTargets.personal)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 17,
+      "secondFile": {
+        "end": 252,
+        "endLoc": {
+          "column": 30,
+          "line": 252,
+          "position": 8517
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 236,
+        "startLoc": {
+          "column": 17,
+          "line": 236,
+          "position": 8067
+        }
+      },
+      "tokens": 89
+    },
+    {
+      "firstFile": {
+        "end": 218,
+        "endLoc": {
+          "column": 25,
+          "line": 218,
+          "position": 7571
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 208,
+        "startLoc": {
+          "column": 11,
+          "line": 208,
+          "position": 7297
+        }
+      },
+      "format": "swift",
+      "fragment": "        $0.save()\n    })\n    .environment(\\.reviewStaticProgress, true)\n}\n\n#Preview(\"folders-move-picker\") {\n    MainTabsScreen(scene: SheetReviewScene(.folders, .ready) {\n        $0.open(ReviewTargets.itinerary)\n        $0.openMove()\n        await loaded($0)\n        $0.select(\"work\")",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 11,
+      "secondFile": {
+        "end": 236,
+        "endLoc": {
+          "column": 25,
+          "line": 236,
+          "position": 8075
+        },
+        "name": "ReviewPreviews/SheetActionsReviewPreviews.swift",
+        "start": 226,
+        "startLoc": {
+          "column": 11,
+          "line": 226,
+          "position": 7788
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 109,
+        "endLoc": {
+          "column": 43,
+          "line": 109,
+          "position": 3876
+        },
+        "name": "ViewModels/FoldersViewModel.swift",
+        "start": 102,
+        "startLoc": {
+          "column": 4,
+          "line": 102,
+          "position": 3447
+        }
+      },
+      "format": "swift",
+      "fragment": "    var isSearching: Bool { !SearchQuery(searchQuery).isBlank }\n\n    @ObservationIgnored private let identity: SessionIdentity\n    @ObservationIgnored private let repository: CollectionsRepository\n    @ObservationIgnored private let onSessionEnded: (SessionIdentity) -> Void\n    @ObservationIgnored private var loadTask: Task<Void, Never>?\n    @ObservationIgnored private var requestID = 0\n    @ObservationIgnored private var visible = false",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 8,
+      "secondFile": {
+        "end": 47,
+        "endLoc": {
+          "column": 42,
+          "line": 47,
+          "position": 1970
+        },
+        "name": "ViewModels/HomeViewModel.swift",
+        "start": 40,
+        "startLoc": {
+          "column": 4,
+          "line": 40,
+          "position": 1544
+        }
+      },
+      "tokens": 52
+    },
+    {
+      "firstFile": {
+        "end": 342,
+        "endLoc": {
+          "column": 13,
+          "line": 342,
+          "position": 12380
+        },
+        "name": "ViewModels/FoldersViewModel.swift",
+        "start": 334,
+        "startLoc": {
+          "column": 8,
+          "line": 334,
+          "position": 11990
+        }
+      },
+      "format": "swift",
+      "fragment": "        loadTask = Task { [repository, identity] in\n            let outcome: Result<NoteCollections, NoteTitleError>\n            do {\n                outcome = .success(try await repository.loadCollections(for: identity))\n            } catch let error as NoteTitleError {\n                outcome = .failure(error)\n            } catch {\n                outcome = .failure(.unavailable)\n            }",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 9,
+      "secondFile": {
+        "end": 285,
+        "endLoc": {
+          "column": 13,
+          "line": 285,
+          "position": 9678
+        },
+        "name": "ViewModels/ItemActionsViewModel.swift",
+        "start": 277,
+        "startLoc": {
+          "column": 8,
+          "line": 277,
+          "position": 9290
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 351,
+        "endLoc": {
+          "column": 23,
+          "line": 351,
+          "position": 12699
+        },
+        "name": "ViewModels/FoldersViewModel.swift",
+        "start": 343,
+        "startLoc": {
+          "column": 12,
+          "line": 343,
+          "position": 12393
+        }
+      },
+      "format": "swift",
+      "fragment": "            self.finish(outcome, request: request)\n        }\n    }\n\n    private func finish(_ outcome: Result<NoteCollections, NoteTitleError>, request: Int) {\n        guard request == requestID, !Task.isCancelled else { return }\n        switch outcome {\n        case .success(let collections):\n            ownedSearch = TreeSearch(collections.tree)",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 9,
+      "secondFile": {
+        "end": 173,
+        "endLoc": {
+          "column": 24,
+          "line": 173,
+          "position": 6491
+        },
+        "name": "ViewModels/HomeViewModel.swift",
+        "start": 165,
+        "startLoc": {
+          "column": 12,
+          "line": 165,
+          "position": 6192
+        }
+      },
+      "tokens": 57
+    },
+    {
+      "firstFile": {
+        "end": 69,
+        "endLoc": {
+          "column": 51,
+          "line": 69,
+          "position": 2788
+        },
+        "name": "Views/Auth/OnboardingScreen.swift",
+        "start": 63,
+        "startLoc": {
+          "column": 33,
+          "line": 63,
+          "position": 2453
+        }
+      },
+      "format": "swift",
+      "fragment": "                .frame(height: 40)\n            Button(action: onAccountAction) {\n                Text(\"onboarding_create_account_button_label\")\n                    .font(.system(size: 14, weight: .medium))\n                    .foregroundStyle(ThemeColors.onPrimary)\n                    .frame(width: 194, height: 58)\n                    .background(ThemeColors.primary.opacity(isPending ? 0.4 : 1), in: Capsule())",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 7,
+      "secondFile": {
+        "end": 275,
+        "endLoc": {
+          "column": 51,
+          "line": 275,
+          "position": 12497
+        },
+        "name": "Views/Tabs/HomeScreen.swift",
+        "start": 269,
+        "startLoc": {
+          "column": 59,
+          "line": 269,
+          "position": 12184
+        }
+      },
+      "tokens": 52
+    },
+    {
+      "firstFile": {
+        "end": 95,
+        "endLoc": {
+          "column": 33,
+          "line": 95,
+          "position": 3527
+        },
+        "name": "Views/Tabs/AppComponents.swift",
+        "start": 87,
+        "startLoc": {
+          "column": 8,
+          "line": 87,
+          "position": 3215
+        }
+      },
+      "format": "swift",
+      "fragment": "        } label: {\n            Image(systemName: \"xmark\")\n                .font(.system(size: 12))\n                .foregroundStyle(ThemeColors.textSecondary)\n                .frame(width: 48, height: 48)\n                .contentShape(Rectangle())\n        }\n        .buttonStyle(.plain)\n        .accessibilityLabel(Text(\"search_clear_button_label\"))",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 9,
+      "secondFile": {
+        "end": 224,
+        "endLoc": {
+          "column": 47,
+          "line": 224,
+          "position": 10414
+        },
+        "name": "Views/Tabs/HomeScreen.swift",
+        "start": 216,
+        "startLoc": {
+          "column": 20,
+          "line": 216,
+          "position": 10001
+        }
+      },
+      "tokens": 58
+    },
+    {
+      "firstFile": {
+        "end": 104,
+        "endLoc": {
+          "column": 32,
+          "line": 104,
+          "position": 4229
+        },
+        "name": "Views/Tabs/FoldersTree.swift",
+        "start": 97,
+        "startLoc": {
+          "column": 12,
+          "line": 97,
+          "position": 3839
+        }
+      },
+      "format": "swift",
+      "fragment": "            Button { actions.onOptions(row.id) } label: {\n                Image(systemName: \"ellipsis\")\n                    .font(.system(size: 14))\n                    .foregroundStyle(AppColors.secondary)\n                    .frame(width: TreeRowMetrics.moreWidth, height: TreeRowMetrics.height)\n                    .contentShape(TreeRowMetrics.moreHit)\n            }\n            .accessibilityLabel(Text(\"folders_options_for_label \\(label)\"))",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 8,
+      "secondFile": {
+        "end": 114,
+        "endLoc": {
+          "column": 26,
+          "line": 114,
+          "position": 4773
+        },
+        "name": "Views/Tabs/FoldersTree.swift",
+        "start": 107,
+        "startLoc": {
+          "column": 16,
+          "line": 107,
+          "position": 4377
+        }
+      },
+      "tokens": 64
+    },
+    {
+      "firstFile": {
+        "end": 62,
+        "endLoc": {
+          "column": 27,
+          "line": 62,
+          "position": 3372
+        },
+        "name": "Views/Tabs/SettingsScreen.swift",
+        "start": 53,
+        "startLoc": {
+          "column": 16,
+          "line": 53,
+          "position": 2949
+        }
+      },
+      "format": "swift",
+      "fragment": "                }\n                Color.clear.frame(height: 20)\n                sectionTitle(\"settings_connected_apps_heading\").frame(height: 17, alignment: .leading)\n                Color.clear.frame(height: 5)\n                AppCard(\n                    color: .white,\n                    spacing: 12,\n                    insets: EdgeInsets(top: 12, leading: 16, bottom: 16, trailing: 16)\n                ) {\n                    HStack(spacing: 12) {",
+      "isNew": false,
+      "kind": "renamed",
+      "lines": 10,
+      "secondFile": {
+        "end": 87,
+        "endLoc": {
+          "column": 24,
+          "line": 87,
+          "position": 4763
+        },
+        "name": "Views/Tabs/SettingsScreen.swift",
+        "start": 78,
+        "startLoc": {
+          "column": 16,
+          "line": 78,
+          "position": 4350
+        }
+      },
+      "tokens": 72
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-12T13:39:06.211Z",
+    "formats": {
+      "swift": {
+        "clones": 32,
+        "duplicatedLines": 388,
+        "duplicatedTokens": 2455,
+        "lines": 6475,
+        "newClones": 4,
+        "newDuplicatedLines": 23,
+        "percentage": 5.992277992277993,
+        "percentageTokens": 6.4141084258654475,
+        "sources": 52,
+        "tokens": 38275
+      }
+    },
+    "total": {
+      "clones": 32,
+      "duplicatedLines": 388,
+      "duplicatedTokens": 2455,
+      "lines": 6475,
+      "newClones": 4,
+      "newDuplicatedLines": 23,
+      "percentage": 5.992277992277993,
+      "percentageTokens": 6.4141084258654475,
+      "sources": 52,
+      "tokens": 38275
+    }
+  }
+}

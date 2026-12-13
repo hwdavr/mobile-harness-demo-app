@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.DefaultCollectionsRepositoryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:57" hostname="Huangs-MacBook-Pro.local" time="0.106">
+  <properties/>
+  <testcase name="mapsCollectionsNewestFirst" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.021"/>
+  <testcase name="createFromAnotherSessionSendsNothing" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.006"/>
+  <testcase name="anotherSessionSendsNothing" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.004"/>
+  <testcase name="failuresKeepTheSession" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.032"/>
+  <testcase name="renewalOutcomes" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.005"/>
+  <testcase name="createFailuresKeepTheSession" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.014"/>
+  <testcase name="buildsOwnedActiveTree" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.004"/>
+  <testcase name="createBodies" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.006"/>
+  <testcase name="renewsAndReplaysOnce" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.004"/>
+  <testcase name="sortKeysAppendAfterSiblings" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.004"/>
+  <testcase name="createRenewsAndReplaysOnce" classname="com.example.notesapp.DefaultCollectionsRepositoryTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

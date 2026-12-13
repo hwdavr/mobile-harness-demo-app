@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:28:03" hostname="Huangs-MacBook-Pro.local" time="0.438">
+  <properties/>
+  <testcase name="foldersDescriptionSheet" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.042"/>
+  <testcase name="homeNoteOptionsPending" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.036"/>
+  <testcase name="foldersMovePickerFailed" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.026"/>
+  <testcase name="foldersMovePicker" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.021"/>
+  <testcase name="foldersRenameSheet" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.033"/>
+  <testcase name="foldersMovePickerLoading" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.022"/>
+  <testcase name="foldersDescriptionFailed" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.033"/>
+  <testcase name="foldersMovePickerEmpty" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.022"/>
+  <testcase name="foldersFolderActionsEnabled" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.025"/>
+  <testcase name="foldersNoteActionsEnabled" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.027"/>
+  <testcase name="foldersActionsPending" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.029"/>
+  <testcase name="homeNoteOptionsEnabled" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.028"/>
+  <testcase name="foldersActionErrorDialog" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.028"/>
+  <testcase name="homeRenameSheet" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.03"/>
+  <testcase name="foldersRenameFailed" classname="com.example.notesapp.roborazzi.SheetActionsReviewCaptureTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

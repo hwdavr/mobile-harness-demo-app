@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:28:02" hostname="Huangs-MacBook-Pro.local" time="0.153">
+  <properties/>
+  <testcase name="emptyBody" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.04"/>
+  <testcase name="emptyNotes" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.02"/>
+  <testcase name="emptyFolders" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.023"/>
+  <testcase name="populated" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.023"/>
+  <testcase name="loading" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.026"/>
+  <testcase name="loadError" classname="com.example.notesapp.roborazzi.AppTabsReviewCaptureTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

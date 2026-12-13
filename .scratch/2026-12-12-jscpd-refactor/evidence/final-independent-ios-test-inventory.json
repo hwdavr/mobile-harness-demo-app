@@ -1,0 +1,2921 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "FCD67129-0FD4-411B-A8D5-81D9C8889A31",
+      "deviceName" : "iPhone 16e",
+      "modelName" : "iPhone 16e",
+      "osBuildNumber" : "23F77",
+      "osVersion" : "26.5",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "0.037s",
+                  "durationInSeconds" : 0.03742480278015137,
+                  "name" : "selectsEachDestination()",
+                  "nodeIdentifier" : "TabSelectionViewModelTests/selectsEachDestination()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TabSelectionViewModelTests/selectsEachDestination()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.037s",
+                  "durationInSeconds" : 0.037223100662231445,
+                  "name" : "startsOnHome()",
+                  "nodeIdentifier" : "TabSelectionViewModelTests/startsOnHome()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TabSelectionViewModelTests/startsOnHome()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.039s",
+                  "durationInSeconds" : 0.038886070251464844,
+                  "name" : "reselectingHomeRetainsSelection()",
+                  "nodeIdentifier" : "TabSelectionViewModelTests/reselectingHomeRetainsSelection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TabSelectionViewModelTests/reselectingHomeRetainsSelection()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "TabSelectionViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TabSelectionViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.1636362075805664,
+                  "name" : "testOverlappingSignInIsIgnoredWhileAttemptIsPending()",
+                  "nodeIdentifier" : "AuthViewModelTests/testOverlappingSignInIsIgnoredWhileAttemptIsPending()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testOverlappingSignInIsIgnoredWhileAttemptIsPending()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.087s",
+                  "durationInSeconds" : 0.08661484718322754,
+                  "name" : "testRestoreWithASavedSessionShowsTheAccountProfile()",
+                  "nodeIdentifier" : "AuthViewModelTests/testRestoreWithASavedSessionShowsTheAccountProfile()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testRestoreWithASavedSessionShowsTheAccountProfile()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11854887008666992,
+                  "name" : "testSignOutFailureKeepsTheAccountAndAllowsRetry()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignOutFailureKeepsTheAccountAndAllowsRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignOutFailureKeepsTheAccountAndAllowsRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08887195587158203,
+                  "name" : "testAccountDisplayModelKeepsOnlyDisplayValues()",
+                  "nodeIdentifier" : "AuthViewModelTests/testAccountDisplayModelKeepsOnlyDisplayValues()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testAccountDisplayModelKeepsOnlyDisplayValues()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.087s",
+                  "durationInSeconds" : 0.0868539810180664,
+                  "name" : "testRestoreRunsOnlyOnce()",
+                  "nodeIdentifier" : "AuthViewModelTests/testRestoreRunsOnlyOnce()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testRestoreRunsOnlyOnce()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.086s",
+                  "durationInSeconds" : 0.08585786819458008,
+                  "name" : "testSignOutWithoutAnActiveAccountDoesNothing()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignOutWithoutAnActiveAccountDoesNothing()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignOutWithoutAnActiveAccountDoesNothing()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08864903450012207,
+                  "name" : "testSignInSuccessShowsTheTabsWithTheAccountProfile()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignInSuccessShowsTheTabsWithTheAccountProfile()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignInSuccessShowsTheTabsWithTheAccountProfile()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.087s",
+                  "durationInSeconds" : 0.08713197708129883,
+                  "name" : "testSignOutReturnsToOnboardingAndClearsTheAccount()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignOutReturnsToOnboardingAndClearsTheAccount()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignOutReturnsToOnboardingAndClearsTheAccount()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.087s",
+                  "durationInSeconds" : 0.08687996864318848,
+                  "name" : "testSignInFailureShowsRecoverableOnboardingError()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignInFailureShowsRecoverableOnboardingError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignInFailureShowsRecoverableOnboardingError()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.088s",
+                  "durationInSeconds" : 0.08815908432006836,
+                  "name" : "testSignInDismissedReturnsToOnboardingReady()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignInDismissedReturnsToOnboardingReady()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignInDismissedReturnsToOnboardingReady()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.085s",
+                  "durationInSeconds" : 0.08532309532165527,
+                  "name" : "testRestoreWithoutASavedSessionShowsOnboarding()",
+                  "nodeIdentifier" : "AuthViewModelTests/testRestoreWithoutASavedSessionShowsOnboarding()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testRestoreWithoutASavedSessionShowsOnboarding()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.085s",
+                  "durationInSeconds" : 0.08533692359924316,
+                  "name" : "testSignInIsIgnoredWhenAnAccountIsAlreadySignedIn()",
+                  "nodeIdentifier" : "AuthViewModelTests/testSignInIsIgnoredWhenAnAccountIsAlreadySignedIn()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests/testSignInIsIgnoredWhenAnAccountIsAlreadySignedIn()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AuthViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.0316619873046875,
+                  "name" : "everyWordMatchesInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeIdentifier" : "SearchQueryTests/everyWordMatchesInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SearchQueryTests/everyWordMatchesInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.031742095947265625,
+                  "name" : "caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeIdentifier" : "SearchQueryTests/caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SearchQueryTests/caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.03158903121948242,
+                  "name" : "aNoteWithOneMissingWordDoesNotMatch()",
+                  "nodeIdentifier" : "SearchQueryTests/aNoteWithOneMissingWordDoesNotMatch()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SearchQueryTests/aNoteWithOneMissingWordDoesNotMatch()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "SearchQueryTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SearchQueryTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.1s",
+                  "durationInSeconds" : 0.10260295867919922,
+                  "name" : "buildsOwnedActiveTree()",
+                  "nodeIdentifier" : "FoldersTreeTests/buildsOwnedActiveTree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/buildsOwnedActiveTree()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.17s",
+                  "durationInSeconds" : 0.1724240779876709,
+                  "name" : "testCreateBodies()",
+                  "nodeIdentifier" : "FoldersTreeTests/testCreateBodies()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/testCreateBodies()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.18s",
+                  "durationInSeconds" : 0.1768808364868164,
+                  "name" : "createFailureKeepsSheetAndRetries()",
+                  "nodeIdentifier" : "FoldersTreeTests/createFailureKeepsSheetAndRetries()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/createFailureKeepsSheetAndRetries()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08945012092590332,
+                  "name" : "targetsForTheActionsSheet()",
+                  "nodeIdentifier" : "FoldersTreeTests/targetsForTheActionsSheet()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/targetsForTheActionsSheet()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16395902633666992,
+                  "name" : "createAtTopLevelStartsAfterRoots()",
+                  "nodeIdentifier" : "FoldersTreeTests/createAtTopLevelStartsAfterRoots()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/createAtTopLevelStartsAfterRoots()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16154193878173828,
+                  "name" : "expandCollapseAndResetOnOpen()",
+                  "nodeIdentifier" : "FoldersTreeTests/expandCollapseAndResetOnOpen()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/expandCollapseAndResetOnOpen()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.1627211570739746,
+                  "name" : "emptyLoadingAndFailedTree()",
+                  "nodeIdentifier" : "FoldersTreeTests/emptyLoadingAndFailedTree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/emptyLoadingAndFailedTree()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11891984939575195,
+                  "name" : "sortKeysAppendAfterSiblings()",
+                  "nodeIdentifier" : "FoldersTreeTests/sortKeysAppendAfterSiblings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/sortKeysAppendAfterSiblings()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16210198402404785,
+                  "name" : "refreshAfterAMoveExpandsTheDestination()",
+                  "nodeIdentifier" : "FoldersTreeTests/refreshAfterAMoveExpandsTheDestination()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/refreshAfterAMoveExpandsTheDestination()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16358590126037598,
+                  "name" : "createRequiresNameAndAppends()",
+                  "nodeIdentifier" : "FoldersTreeTests/createRequiresNameAndAppends()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/createRequiresNameAndAppends()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16219186782836914,
+                  "name" : "sessionEndsDuringCreate()",
+                  "nodeIdentifier" : "FoldersTreeTests/sessionEndsDuringCreate()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests/sessionEndsDuringCreate()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersTreeTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersTreeTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.15611481666564941,
+                  "name" : "everySharedSearchReturnsItsExpectedNotes()",
+                  "nodeIdentifier" : "HomeSearchIntegrationTests/everySharedSearchReturnsItsExpectedNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchIntegrationTests/everySharedSearchReturnsItsExpectedNotes()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.1561260223388672,
+                  "name" : "bodyMatchBeyondThePreviewStaysInTheList()",
+                  "nodeIdentifier" : "HomeSearchIntegrationTests/bodyMatchBeyondThePreviewStaysInTheList()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchIntegrationTests/bodyMatchBeyondThePreviewStaysInTheList()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HomeSearchIntegrationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchIntegrationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08949518203735352,
+                  "name" : "blankTitle()",
+                  "nodeIdentifier" : "HomeViewModelTests/blankTitle()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/blankTitle()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.12068700790405273,
+                  "name" : "testSelectingTheSelectedFolderKeepsItSelected()",
+                  "nodeIdentifier" : "HomeViewModelTests/testSelectingTheSelectedFolderKeepsItSelected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testSelectingTheSelectedFolderKeepsItSelected()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.09s",
+                  "durationInSeconds" : 0.08958101272583008,
+                  "name" : "noNotes()",
+                  "nodeIdentifier" : "HomeViewModelTests/noNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/noNotes()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.12073493003845215,
+                  "name" : "testHomeWithoutNotesShowsTheEmptyState()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeWithoutNotesShowsTheEmptyState()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeWithoutNotesShowsTheEmptyState()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.056s",
+                  "durationInSeconds" : 0.05561089515686035,
+                  "name" : "recursiveCounts()",
+                  "nodeIdentifier" : "HomeViewModelTests/recursiveCounts()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/recursiveCounts()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.0890500545501709,
+                  "name" : "zeroCount()",
+                  "nodeIdentifier" : "HomeViewModelTests/zeroCount()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/zeroCount()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16161203384399414,
+                  "name" : "testRetryAfterAFailedLoadSelectsAllNotes()",
+                  "nodeIdentifier" : "HomeViewModelTests/testRetryAfterAFailedLoadSelectsAllNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testRetryAfterAFailedLoadSelectsAllNotes()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08887410163879395,
+                  "name" : "testAllNotesExposesNoFolderName()",
+                  "nodeIdentifier" : "HomeViewModelTests/testAllNotesExposesNoFolderName()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testAllNotesExposesNoFolderName()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.14095091819763184,
+                  "name" : "testSelectingAFolderExposesItsName()",
+                  "nodeIdentifier" : "HomeViewModelTests/testSelectingAFolderExposesItsName()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testSelectingAFolderExposesItsName()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16240382194519043,
+                  "name" : "retrySharedLoad()",
+                  "nodeIdentifier" : "HomeViewModelTests/retrySharedLoad()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/retrySharedLoad()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11850214004516602,
+                  "name" : "testHomeChangedSessionDropsTheResultQuietly()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeChangedSessionDropsTheResultQuietly()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeChangedSessionDropsTheResultQuietly()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.1181800365447998,
+                  "name" : "testHomeRetryIsIgnoredUnlessTheLastLoadFailed()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeRetryIsIgnoredUnlessTheLastLoadFailed()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeRetryIsIgnoredUnlessTheLastLoadFailed()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.089s",
+                  "durationInSeconds" : 0.08861398696899414,
+                  "name" : "sharedLoading()",
+                  "nodeIdentifier" : "HomeViewModelTests/sharedLoading()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/sharedLoading()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16170215606689453,
+                  "name" : "testHomeRecoverableFailureOffersRetryThatLoadsAgain()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeRecoverableFailureOffersRetryThatLoadsAgain()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeRecoverableFailureOffersRetryThatLoadsAgain()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11944389343261719,
+                  "name" : "testAllNotesCountStaysTheTotalWhileAFolderIsSelected()",
+                  "nodeIdentifier" : "HomeViewModelTests/testAllNotesCountStaysTheTotalWhileAFolderIsSelected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testAllNotesCountStaysTheTotalWhileAFolderIsSelected()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.088s",
+                  "durationInSeconds" : 0.08824801445007324,
+                  "name" : "emptyBody()",
+                  "nodeIdentifier" : "HomeViewModelTests/emptyBody()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/emptyBody()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.1404709815979004,
+                  "name" : "sharedFailure()",
+                  "nodeIdentifier" : "HomeViewModelTests/sharedFailure()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/sharedFailure()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.14068007469177246,
+                  "name" : "testHomeShowsLoadedTitlesAndLabelsBlankTitles()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeShowsLoadedTitlesAndLabelsBlankTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeShowsLoadedTitlesAndLabelsBlankTitles()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11777496337890625,
+                  "name" : "testSelectingBeforeTheLoadOrAnUnknownFolderIsIgnored()",
+                  "nodeIdentifier" : "HomeViewModelTests/testSelectingBeforeTheLoadOrAnUnknownFolderIsIgnored()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testSelectingBeforeTheLoadOrAnUnknownFolderIsIgnored()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11791682243347168,
+                  "name" : "foldersNewestFirst()",
+                  "nodeIdentifier" : "HomeViewModelTests/foldersNewestFirst()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/foldersNewestFirst()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11913418769836426,
+                  "name" : "testHomeLoadIfNeededStartsOnlyOneLoadPerSession()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeLoadIfNeededStartsOnlyOneLoadPerSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeLoadIfNeededStartsOnlyOneLoadPerSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10767507553100586,
+                  "name" : "allNotePreviews()",
+                  "nodeIdentifier" : "HomeViewModelTests/allNotePreviews()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/allNotePreviews()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12877798080444336,
+                  "name" : "testHomeEndedSessionReturnsToIdleAndNotifiesTheOwner()",
+                  "nodeIdentifier" : "HomeViewModelTests/testHomeEndedSessionReturnsToIdleAndNotifiesTheOwner()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/testHomeEndedSessionReturnsToIdleAndNotifiesTheOwner()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12864398956298828,
+                  "name" : "sessionChangeRejectsStale()",
+                  "nodeIdentifier" : "HomeViewModelTests/sessionChangeRejectsStale()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/sessionChangeRejectsStale()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.1278209686279297,
+                  "name" : "sameSharedLoading()",
+                  "nodeIdentifier" : "HomeViewModelTests/sameSharedLoading()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/sameSharedLoading()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.1278378963470459,
+                  "name" : "noFolders()",
+                  "nodeIdentifier" : "HomeViewModelTests/noFolders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests/noFolders()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HomeViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.14038991928100586,
+                  "name" : "testAuthenticationPreserveASessionDuringTemporaryFailure()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testAuthenticationPreserveASessionDuringTemporaryFailure()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testAuthenticationPreserveASessionDuringTemporaryFailure()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.088s",
+                  "durationInSeconds" : 0.08806109428405762,
+                  "name" : "testHomePreviewExtractsReadableBody()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testHomePreviewExtractsReadableBody()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testHomePreviewExtractsReadableBody()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.054s",
+                  "durationInSeconds" : 0.05377197265625,
+                  "name" : "testHomePreviewAssignsNotesToTheirFolderAncestors()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testHomePreviewAssignsNotesToTheirFolderAncestors()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testHomePreviewAssignsNotesToTheirFolderAncestors()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.052s",
+                  "durationInSeconds" : 0.05195498466491699,
+                  "name" : "testBaselineReportInventoryAndFreshReportAreCoveredByDispositions()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testBaselineReportInventoryAndFreshReportAreCoveredByDispositions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testBaselineReportInventoryAndFreshReportAreCoveredByDispositions()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.086s",
+                  "durationInSeconds" : 0.08584785461425781,
+                  "name" : "countsDeepDescendantsOnceAndTerminatesFolderCycles()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/countsDeepDescendantsOnceAndTerminatesFolderCycles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/countsDeepDescendantsOnceAndTerminatesFolderCycles()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16102194786071777,
+                  "name" : "testAuthenticationShareRenewalAcrossConcurrentRequests()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testAuthenticationShareRenewalAcrossConcurrentRequests()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testAuthenticationShareRenewalAcrossConcurrentRequests()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.13980507850646973,
+                  "name" : "testAuthenticationIgnoreStaleSessionResults()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testAuthenticationIgnoreStaleSessionResults()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testAuthenticationIgnoreStaleSessionResults()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.159376859664917,
+                  "name" : "testAuthenticationPreserveRenewalCredentials()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/testAuthenticationPreserveRenewalCredentials()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/testAuthenticationPreserveRenewalCredentials()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.054s",
+                  "durationInSeconds" : 0.0535891056060791,
+                  "name" : "loadsMixedItems()",
+                  "nodeIdentifier" : "NotesSessionIntegrationTests/loadsMixedItems()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests/loadsMixedItems()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "NotesSessionIntegrationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/NotesSessionIntegrationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.047s",
+                  "durationInSeconds" : 0.04676389694213867,
+                  "name" : "testAuthenticationReadTheActiveAccountProfile()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testAuthenticationReadTheActiveAccountProfile()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testAuthenticationReadTheActiveAccountProfile()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.067s",
+                  "durationInSeconds" : 0.06700015068054199,
+                  "name" : "testSignInWithMissingConfigurationFailsClosed()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testSignInWithMissingConfigurationFailsClosed()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testSignInWithMissingConfigurationFailsClosed()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.065s",
+                  "durationInSeconds" : 0.06547880172729492,
+                  "name" : "testAuthorizationRejectedStoresNoSession()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testAuthorizationRejectedStoresNoSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testAuthorizationRejectedStoresNoSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.067s",
+                  "durationInSeconds" : 0.066925048828125,
+                  "name" : "testKeychainSessionStoreRoundTripsTheCompleteSession()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testKeychainSessionStoreRoundTripsTheCompleteSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testKeychainSessionStoreRoundTripsTheCompleteSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.065s",
+                  "durationInSeconds" : 0.06545019149780273,
+                  "name" : "testFirstSessionStorageFailureDoesNotPublishASession()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testFirstSessionStorageFailureDoesNotPublishASession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testFirstSessionStorageFailureDoesNotPublishASession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.034s",
+                  "durationInSeconds" : 0.03446793556213379,
+                  "name" : "testSignInDismissedByTheUserStoresNoSession()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testSignInDismissedByTheUserStoresNoSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testSignInDismissedByTheUserStoresNoSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.034s",
+                  "durationInSeconds" : 0.03448891639709473,
+                  "name" : "testSignOutRemovesTheStoredSessionAfterHostedLogout()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testSignOutRemovesTheStoredSessionAfterHostedLogout()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testSignOutRemovesTheStoredSessionAfterHostedLogout()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.066s",
+                  "durationInSeconds" : 0.06555700302124023,
+                  "name" : "testSignOutFailureKeepsTheActiveSession()",
+                  "nodeIdentifier" : "AuthSessionIntegrationTests/testSignOutFailureKeepsTheActiveSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests/testSignOutFailureKeepsTheActiveSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AuthSessionIntegrationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/AuthSessionIntegrationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16196608543395996,
+                  "name" : "homeTargetsCarryTheNoteFieldsAndRefreshReloads()",
+                  "nodeIdentifier" : "SheetActionsTests/homeTargetsCarryTheNoteFieldsAndRefreshReloads()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/homeTargetsCarryTheNoteFieldsAndRefreshReloads()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11934995651245117,
+                  "name" : "dismissingIdleNoteActionsClosesSheetWithoutChangingItem()",
+                  "nodeIdentifier" : "SheetActionsTests/dismissingIdleNoteActionsClosesSheetWithoutChangingItem()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/dismissingIdleNoteActionsClosesSheetWithoutChangingItem()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16133809089660645,
+                  "name" : "busyRowBlocksDismissAndSecondAction()",
+                  "nodeIdentifier" : "SheetActionsTests/busyRowBlocksDismissAndSecondAction()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/busyRowBlocksDismissAndSecondAction()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.1614360809326172,
+                  "name" : "destinationLoadFailureCanRetry()",
+                  "nodeIdentifier" : "SheetActionsTests/destinationLoadFailureCanRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/destinationLoadFailureCanRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.16118788719177246,
+                  "name" : "renameNeedsAChangedNameAndKeepsTheFieldOnFailure()",
+                  "nodeIdentifier" : "SheetActionsTests/renameNeedsAChangedNameAndKeepsTheFieldOnFailure()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/renameNeedsAChangedNameAndKeepsTheFieldOnFailure()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.11828398704528809,
+                  "name" : "favoriteSendsTheOppositeAndReportsTheChange()",
+                  "nodeIdentifier" : "SheetActionsTests/favoriteSendsTheOppositeAndReportsTheChange()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/favoriteSendsTheOppositeAndReportsTheChange()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.15914011001586914,
+                  "name" : "readOnlyOrUnversionedTargetsDoNothing()",
+                  "nodeIdentifier" : "SheetActionsTests/readOnlyOrUnversionedTargetsDoNothing()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/readOnlyOrUnversionedTargetsDoNothing()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10748505592346191,
+                  "name" : "moveListsDestinationsWithoutTheItemSubtree()",
+                  "nodeIdentifier" : "SheetActionsTests/moveListsDestinationsWithoutTheItemSubtree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/moveListsDestinationsWithoutTheItemSubtree()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10762715339660645,
+                  "name" : "failureShowsTheDialog()",
+                  "nodeIdentifier" : "SheetActionsTests/failureShowsTheDialog()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/failureShowsTheDialog()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.150068998336792,
+                  "name" : "moveSelectsAnotherDestinationAndSendsOneRequest()",
+                  "nodeIdentifier" : "SheetActionsTests/moveSelectsAnotherDestinationAndSendsOneRequest()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/moveSelectsAnotherDestinationAndSendsOneRequest()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12864112854003906,
+                  "name" : "descriptionIsFolderOnlyAndMayBeCleared()",
+                  "nodeIdentifier" : "SheetActionsTests/descriptionIsFolderOnlyAndMayBeCleared()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/descriptionIsFolderOnlyAndMayBeCleared()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12874507904052734,
+                  "name" : "movePickerLoadsThenOffersOnlyMyNotesWithoutFolders()",
+                  "nodeIdentifier" : "SheetActionsTests/movePickerLoadsThenOffersOnlyMyNotesWithoutFolders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/movePickerLoadsThenOffersOnlyMyNotesWithoutFolders()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12880897521972656,
+                  "name" : "unchangedTextKeepsTheSaveError()",
+                  "nodeIdentifier" : "SheetActionsTests/unchangedTextKeepsTheSaveError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/unchangedTextKeepsTheSaveError()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14967799186706543,
+                  "name" : "moveFailureStaysOnThePickerAndBackCloses()",
+                  "nodeIdentifier" : "SheetActionsTests/moveFailureStaysOnThePickerAndBackCloses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/moveFailureStaysOnThePickerAndBackCloses()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.11s",
+                  "durationInSeconds" : 0.10667109489440918,
+                  "name" : "endedSessionIsReported()",
+                  "nodeIdentifier" : "SheetActionsTests/endedSessionIsReported()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests/endedSessionIsReported()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "SheetActionsTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/SheetActionsTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.03165578842163086,
+                  "name" : "ancestorsOfAMatchAreKeptAndOpenUnlessCollapsed()",
+                  "nodeIdentifier" : "TreeSearchTests/ancestorsOfAMatchAreKeptAndOpenUnlessCollapsed()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests/ancestorsOfAMatchAreKeptAndOpenUnlessCollapsed()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.031s",
+                  "durationInSeconds" : 0.031250953674316406,
+                  "name" : "everyWordMustAppearInAFieldInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeIdentifier" : "TreeSearchTests/everyWordMustAppearInAFieldInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests/everyWordMustAppearInAFieldInAnyOrderAndAsPartOfALongerWord()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.03156614303588867,
+                  "name" : "siblingsKeepTheListOrderAndNothingIsRanked()",
+                  "nodeIdentifier" : "TreeSearchTests/siblingsKeepTheListOrderAndNothingIsRanked()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests/siblingsKeepTheListOrderAndNothingIsRanked()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.031s",
+                  "durationInSeconds" : 0.031231164932250977,
+                  "name" : "caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeIdentifier" : "TreeSearchTests/caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests/caseAndAccentsAreIgnoredOnBothSides()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.032s",
+                  "durationInSeconds" : 0.031651973724365234,
+                  "name" : "aFolderMatchesOnlyWhenEveryWordIsInItsName()",
+                  "nodeIdentifier" : "TreeSearchTests/aFolderMatchesOnlyWhenEveryWordIsInItsName()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests/aFolderMatchesOnlyWhenEveryWordIsInItsName()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "TreeSearchTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/TreeSearchTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.037s",
+                  "durationInSeconds" : 0.037358999252319336,
+                  "name" : "moveToTheTopLevelEncodesAnExplicitNullParent()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/moveToTheTopLevelEncodesAnExplicitNullParent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/moveToTheTopLevelEncodesAnExplicitNullParent()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.1287229061126709,
+                  "name" : "unauthorizedRenewsAndReplaysOnce()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/unauthorizedRenewsAndReplaysOnce()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/unauthorizedRenewsAndReplaysOnce()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.042s",
+                  "durationInSeconds" : 0.04162001609802246,
+                  "name" : "noResponseLeavesTheNoteInPlace()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/noResponseLeavesTheNoteInPlace()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/noResponseLeavesTheNoteInPlace()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.039s",
+                  "durationInSeconds" : 0.038655996322631836,
+                  "name" : "deleteBodyCarriesTheDeviceAndSyncedVersion()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/deleteBodyCarriesTheDeviceAndSyncedVersion()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/deleteBodyCarriesTheDeviceAndSyncedVersion()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.072s",
+                  "durationInSeconds" : 0.07167911529541016,
+                  "name" : "conflictAnswerLeavesTheNoteInPlace()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/conflictAnswerLeavesTheNoteInPlace()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/conflictAnswerLeavesTheNoteInPlace()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.04s",
+                  "durationInSeconds" : 0.04020094871520996,
+                  "name" : "deviceIdentifierIsCreatedOnceAndKept()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/deviceIdentifierIsCreatedOnceAndKept()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/deviceIdentifierIsCreatedOnceAndKept()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.071s",
+                  "durationInSeconds" : 0.07104182243347168,
+                  "name" : "mergedAnswerArchivesWithOneDeleteRequest()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/mergedAnswerArchivesWithOneDeleteRequest()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/mergedAnswerArchivesWithOneDeleteRequest()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14642691612243652,
+                  "name" : "rejectedReplayEndsTheSession()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/rejectedReplayEndsTheSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/rejectedReplayEndsTheSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.072s",
+                  "durationInSeconds" : 0.07202911376953125,
+                  "name" : "httpErrorLeavesTheNoteInPlace()",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/httpErrorLeavesTheNoteInPlace()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/httpErrorLeavesTheNoteInPlace()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03379082679748535,
+                      "name" : "200, \"{\"status\":\"queued\",\"item\":null}\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03391003608703613,
+                      "name" : "200, \"not json\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03447389602661133,
+                      "name" : "404, \"\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.034s",
+                  "durationInSeconds" : 0.0340582529703776,
+                  "name" : "clientErrorUndecodableOrUnknownAnswerLeavesTheNoteInPlace(status:body:)",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/clientErrorUndecodableOrUnknownAnswerLeavesTheNoteInPlace(status:body:)",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/clientErrorUndecodableOrUnknownAnswerLeavesTheNoteInPlace(status:body:)",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "duration" : "0.024s",
+                      "durationInSeconds" : 0.023851871490478516,
+                      "name" : ".archive, \"DELETE\", \"/v1/items/note-1\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03436398506164551,
+                      "name" : ".description(\"Text\"), \"PATCH\", \"/v1/items/note-1/content\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03371000289916992,
+                      "name" : ".favorite(true), \"PATCH\", \"/v1/items/note-1/favorite\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.024s",
+                      "durationInSeconds" : 0.023825883865356445,
+                      "name" : ".move(parentId: Optional(\"work\")), \"PATCH\", \"/v1/items/note-1/move\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    },
+                    {
+                      "duration" : "0.034s",
+                      "durationInSeconds" : 0.03362607955932617,
+                      "name" : ".rename(\"New\"), \"PATCH\", \"/v1/items/note-1/rename\"",
+                      "nodeType" : "Arguments",
+                      "result" : "Passed"
+                    }
+                  ],
+                  "duration" : "0.03s",
+                  "durationInSeconds" : 0.029875564575195312,
+                  "name" : "eachChangeSendsOneRequest(change:method:path:)",
+                  "nodeIdentifier" : "ItemActionsIntegrationTests/eachChangeSendsOneRequest(change:method:path:)",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests/eachChangeSendsOneRequest(change:method:path:)",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "ItemActionsIntegrationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/ItemActionsIntegrationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12729716300964355,
+                  "name" : "aSessionChangeDiscardsTheQueryAndItsResults()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/aSessionChangeDiscardsTheQueryAndItsResults()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/aSessionChangeDiscardsTheQueryAndItsResults()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.1481180191040039,
+                  "name" : "aCreateFromTheResultsClearsTheQueryAndShowsTheNewItemInTheTree()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/aCreateFromTheResultsClearsTheQueryAndShowsTheNewItemInTheTree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/aCreateFromTheResultsClearsTheQueryAndShowsTheNewItemInTheTree()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12739014625549316,
+                  "name" : "aQueryTypedWhileItemsLoadIsKeptAndShowsNoResultsYet()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/aQueryTypedWhileItemsLoadIsKeptAndShowsNoResultsYet()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/aQueryTypedWhileItemsLoadIsKeptAndShowsNoResultsYet()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14812207221984863,
+                  "name" : "aFailedLoadKeepsTheQueryAndRetryShowsTheResults()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/aFailedLoadKeepsTheQueryAndRetryShowsTheResults()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/aFailedLoadKeepsTheQueryAndRetryShowsTheResults()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.13s",
+                  "durationInSeconds" : 0.12732887268066406,
+                  "name" : "collapsedFoldersAreSearchedWithoutOpeningThemInTheTree()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/collapsedFoldersAreSearchedWithoutOpeningThemInTheTree()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/collapsedFoldersAreSearchedWithoutOpeningThemInTheTree()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.2s",
+                  "durationInSeconds" : 0.19841504096984863,
+                  "name" : "aSessionEndedOrChangedCreateDiscardsTheQueryAndResults()",
+                  "nodeIdentifier" : "FoldersSearchViewModelTests/aSessionEndedOrChangedCreateDiscardsTheQueryAndResults()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests/aSessionEndedOrChangedCreateDiscardsTheQueryAndResults()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersSearchViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14922285079956055,
+                  "name" : "serverErrorIsReportedAsUnavailable()",
+                  "nodeIdentifier" : "FoldersViewModelTests/serverErrorIsReportedAsUnavailable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/serverErrorIsReportedAsUnavailable()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14743614196777344,
+                  "name" : "mappingDropsUnusableItemsAndOrdersNewestFirst()",
+                  "nodeIdentifier" : "FoldersViewModelTests/mappingDropsUnusableItemsAndOrdersNewestFirst()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/mappingDropsUnusableItemsAndOrdersNewestFirst()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.1491551399230957,
+                  "name" : "testReloadsOnOpen()",
+                  "nodeIdentifier" : "FoldersViewModelTests/testReloadsOnOpen()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/testReloadsOnOpen()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14914608001708984,
+                  "name" : "testFailureAndRetry()",
+                  "nodeIdentifier" : "FoldersViewModelTests/testFailureAndRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/testFailureAndRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14727401733398438,
+                  "name" : "testCountsPerCollection()",
+                  "nodeIdentifier" : "FoldersViewModelTests/testCountsPerCollection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/testCountsPerCollection()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.16s",
+                  "durationInSeconds" : 0.15677714347839355,
+                  "name" : "testSessionChangeDiscards()",
+                  "nodeIdentifier" : "FoldersViewModelTests/testSessionChangeDiscards()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/testSessionChangeDiscards()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14963197708129883,
+                  "name" : "rejectedRenewalEndsTheSession()",
+                  "nodeIdentifier" : "FoldersViewModelTests/rejectedRenewalEndsTheSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/rejectedRenewalEndsTheSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.15s",
+                  "durationInSeconds" : 0.14902496337890625,
+                  "name" : "testLoadingState()",
+                  "nodeIdentifier" : "FoldersViewModelTests/testLoadingState()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests/testLoadingState()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.1442251205444336,
+                  "name" : "matchesAppearUnderTheirParentFoldersAndSharedMatchesUnderShared()",
+                  "nodeIdentifier" : "FoldersSearchIntegrationTests/matchesAppearUnderTheirParentFoldersAndSharedMatchesUnderShared()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchIntegrationTests/matchesAppearUnderTheirParentFoldersAndSharedMatchesUnderShared()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.14417290687561035,
+                  "name" : "anItemAppearsOnceAndFolderDescriptionsAreNotSearched()",
+                  "nodeIdentifier" : "FoldersSearchIntegrationTests/anItemAppearsOnceAndFolderDescriptionsAreNotSearched()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchIntegrationTests/anItemAppearsOnceAndFolderDescriptionsAreNotSearched()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.14378094673156738,
+                  "name" : "archivedFoldersAndNotesAreExcludedFromResults()",
+                  "nodeIdentifier" : "FoldersSearchIntegrationTests/archivedFoldersAndNotesAreExcludedFromResults()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchIntegrationTests/archivedFoldersAndNotesAreExcludedFromResults()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersSearchIntegrationTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/FoldersSearchIntegrationTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.12417793273925781,
+                  "name" : "queryNarrowsEachFilterAndStaysInTheField()",
+                  "nodeIdentifier" : "HomeSearchViewModelTests/queryNarrowsEachFilterAndStaysInTheField()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests/queryNarrowsEachFilterAndStaysInTheField()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.1446211338043213,
+                  "name" : "queryIsKeptWhileFailedAndAppliesAfterRetry()",
+                  "nodeIdentifier" : "HomeSearchViewModelTests/queryIsKeptWhileFailedAndAppliesAfterRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests/queryIsKeptWhileFailedAndAppliesAfterRetry()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.1428079605102539,
+                  "name" : "blankQueryShowsTheWholeSelectedList()",
+                  "nodeIdentifier" : "HomeSearchViewModelTests/blankQueryShowsTheWholeSelectedList()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests/blankQueryShowsTheWholeSelectedList()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.12s",
+                  "durationInSeconds" : 0.12417006492614746,
+                  "name" : "matchesKeepTheOrderOfTheSelectedList()",
+                  "nodeIdentifier" : "HomeSearchViewModelTests/matchesKeepTheOrderOfTheSelectedList()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests/matchesKeepTheOrderOfTheSelectedList()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0.14s",
+                  "durationInSeconds" : 0.1444530487060547,
+                  "name" : "sessionEndDiscardsTheQueryAndReportsTheSession()",
+                  "nodeIdentifier" : "HomeSearchViewModelTests/sessionEndDiscardsTheQueryAndReportsTheSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests/sessionEndDiscardsTheQueryAndReportsTheSession()",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HomeSearchViewModelTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests/HomeSearchViewModelTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "NotesTakingAppiOSTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        },
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.984055995941162,
+                  "name" : "testAppNavigationAndSettingsIdentifyTheSignedInProfile()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppNavigationAndSettingsIdentifyTheSignedInProfile()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppNavigationAndSettingsIdentifyTheSignedInProfile",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.256371974945068,
+                  "name" : "testAppNavigationAndSettingsSelectTheSettingsTab()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppNavigationAndSettingsSelectTheSettingsTab()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppNavigationAndSettingsSelectTheSettingsTab",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.316275954246521,
+                  "name" : "testAppNavigationAndSettingsSignOutFails()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppNavigationAndSettingsSignOutFails()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppNavigationAndSettingsSignOutFails",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.108144044876099,
+                  "name" : "testAppNavigationAndSettingsSignOutFromSettings()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppNavigationAndSettingsSignOutFromSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppNavigationAndSettingsSignOutFromSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.339049935340881,
+                  "name" : "testAppTabsKeepTheTabsBehindOnboarding()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsKeepTheTabsBehindOnboarding()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsKeepTheTabsBehindOnboarding",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.527297019958496,
+                  "name" : "testAppTabsOpenTheSignedInTabs()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsOpenTheSignedInTabs()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsOpenTheSignedInTabs",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.5846779346466064,
+                  "name" : "testAppTabsRemoveIllustrativeHomeNotes()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsRemoveIllustrativeHomeNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsRemoveIllustrativeHomeNotes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.702484965324402,
+                  "name" : "testAppTabsRemoveSignedOutAccountPlaceholders()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsRemoveSignedOutAccountPlaceholders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsRemoveSignedOutAccountPlaceholders",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.163182020187378,
+                  "name" : "testAppTabsReselectTheCurrentTab()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsReselectTheCurrentTab()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsReselectTheCurrentTab",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.66266405582428,
+                  "name" : "testAppTabsSelectATab()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsSelectATab()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsSelectATab",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.274044036865234,
+                  "name" : "testAppTabsUnrelatedSecondaryActionsRemainInactive()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsUnrelatedSecondaryActionsRemainInactive()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsUnrelatedSecondaryActionsRemainInactive",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.243600964546204,
+                  "name" : "testAppTabsViewRetainedIllustrativeContent()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAppTabsViewRetainedIllustrativeContent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAppTabsViewRetainedIllustrativeContent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.058085083961487,
+                  "name" : "testAuthenticationDiscardTheEarlierAccountProfile()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAuthenticationDiscardTheEarlierAccountProfile()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationDiscardTheEarlierAccountProfile",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.729405045509338,
+                  "name" : "testAuthenticationRestoreAccountProfileDetails()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAuthenticationRestoreAccountProfileDetails()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationRestoreAccountProfileDetails",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.906463027000427,
+                  "name" : "testAuthenticationRestoreASavedSession()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAuthenticationRestoreASavedSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationRestoreASavedSession",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.73766005039215,
+                  "name" : "testAuthenticationSignInAndStoreCredentials()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAuthenticationSignInAndStoreCredentials()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationSignInAndStoreCredentials",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.152515888214111,
+                  "name" : "testAuthenticationSignOut()",
+                  "nodeIdentifier" : "AccountJourneyTests/testAuthenticationSignOut()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationSignOut",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.700557112693787,
+                  "name" : "testOnboardingAuthenticationFails()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingAuthenticationFails()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingAuthenticationFails",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.6651850938797,
+                  "name" : "testOnboardingAvoidOverlappingAuthenticationAttempts()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingAvoidOverlappingAuthenticationAttempts()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingAvoidOverlappingAuthenticationAttempts",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.7206220626831055,
+                  "name" : "testOnboardingCancelAuthentication()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingCancelAuthentication()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingCancelAuthentication",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.721235036849976,
+                  "name" : "testOnboardingCreateAnAccount()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingCreateAnAccount()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingCreateAnAccount",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.658347010612488,
+                  "name" : "testOnboardingEnterHomeAfterAuthentication()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingEnterHomeAfterAuthentication()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingEnterHomeAfterAuthentication",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.748090028762817,
+                  "name" : "testOnboardingLogInToAnExistingAccount()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingLogInToAnExistingAccount()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingLogInToAnExistingAccount",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.386175990104675,
+                  "name" : "testOnboardingShowOnboardingToSignedOutUsers()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingShowOnboardingToSignedOutUsers()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingShowOnboardingToSignedOutUsers",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.366654992103577,
+                  "name" : "testOnboardingViewTheIntroduction()",
+                  "nodeIdentifier" : "AccountJourneyTests/testOnboardingViewTheIntroduction()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingViewTheIntroduction",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.744503974914551,
+                  "name" : "testSettingsTabEmailAvailableAlone()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabEmailAvailableAlone()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabEmailAvailableAlone",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.761059045791626,
+                  "name" : "testSettingsTabNameAndEmailHaveTheSameText()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabNameAndEmailHaveTheSameText()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabNameAndEmailHaveTheSameText",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.7427719831466675,
+                  "name" : "testSettingsTabNameAvailableAlone()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabNameAvailableAlone()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabNameAvailableAlone",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.792972087860107,
+                  "name" : "testSettingsTabProfileUnavailable()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabProfileUnavailable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabProfileUnavailable",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.762726068496704,
+                  "name" : "testSettingsTabShowNameAndEmail()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabShowNameAndEmail()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabShowNameAndEmail",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.009621977806091,
+                  "name" : "testSettingsTabSignOutIsPending()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabSignOutIsPending()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabSignOutIsPending",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.0337289571762085,
+                  "name" : "testSettingsTabSuccessfulSignOut()",
+                  "nodeIdentifier" : "AccountJourneyTests/testSettingsTabSuccessfulSignOut()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests/testSettingsTabSuccessfulSignOut",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AccountJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AccountJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.406349062919617,
+                  "name" : "testLaunchShowsHome()",
+                  "nodeIdentifier" : "AppTabsJourneyTests/testLaunchShowsHome()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests/testLaunchShowsHome",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.629382014274597,
+                  "name" : "testReselectCurrentTab()",
+                  "nodeIdentifier" : "AppTabsJourneyTests/testReselectCurrentTab()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests/testReselectCurrentTab",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.119593977928162,
+                  "name" : "testSampleContentIsVisible()",
+                  "nodeIdentifier" : "AppTabsJourneyTests/testSampleContentIsVisible()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests/testSampleContentIsVisible",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.473242044448853,
+                  "name" : "testSecondaryContentIsNotInteractive()",
+                  "nodeIdentifier" : "AppTabsJourneyTests/testSecondaryContentIsNotInteractive()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests/testSecondaryContentIsNotInteractive",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.376797914505005,
+                  "name" : "testSwitchTabsAndReturn()",
+                  "nodeIdentifier" : "AppTabsJourneyTests/testSwitchTabsAndReturn()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests/testSwitchTabsAndReturn",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AppTabsJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.0997079610824585,
+                  "name" : "testEmptyBody()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testEmptyBody()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testEmptyBody",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.681432008743286,
+                  "name" : "testEmptyFolders()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testEmptyFolders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testEmptyFolders",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.708113074302673,
+                  "name" : "testEmptyNotes()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testEmptyNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testEmptyNotes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.375916957855225,
+                  "name" : "testFolderPreviewCardsHaveConsistentHeight()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testFolderPreviewCardsHaveConsistentHeight()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testFolderPreviewCardsHaveConsistentHeight",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.869984030723572,
+                  "name" : "testFolders()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testFolders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testFolders",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.659990072250366,
+                  "name" : "testHome()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testHome()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testHome",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.486417055130005,
+                  "name" : "testLoadError()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testLoadError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testLoadError",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.034584045410156,
+                  "name" : "testLoading()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testLoading()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testLoading",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.466001033782959,
+                  "name" : "testPopulated()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testPopulated()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testPopulated",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.863641977310181,
+                  "name" : "testSettings()",
+                  "nodeIdentifier" : "AppTabsStructureTests/testSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests/testSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AppTabsStructureTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AppTabsStructureTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.225731015205383,
+                  "name" : "testAuthenticationNoRenewalCredential()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testAuthenticationNoRenewalCredential()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testAuthenticationNoRenewalCredential",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.316241025924683,
+                  "name" : "testAuthenticationRecoverAnUnauthorizedRequest()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testAuthenticationRecoverAnUnauthorizedRequest()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testAuthenticationRecoverAnUnauthorizedRequest",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.269636034965515,
+                  "name" : "testAuthenticationRequireLoginAfterDefinitiveRenewalRejection()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testAuthenticationRequireLoginAfterDefinitiveRenewalRejection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testAuthenticationRequireLoginAfterDefinitiveRenewalRejection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.221207976341248,
+                  "name" : "testAuthenticationRetryIsRejected()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testAuthenticationRetryIsRejected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testAuthenticationRetryIsRejected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.459208011627197,
+                  "name" : "testHomeFolderFilterAllNotesCardLeadsRecentFolders()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterAllNotesCardLeadsRecentFolders()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterAllNotesCardLeadsRecentFolders",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.717305898666382,
+                  "name" : "testHomeFolderFilterEmptyFolderShowsNoNotes()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterEmptyFolderShowsNoNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterEmptyFolderShowsNoNotes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.391626000404358,
+                  "name" : "testHomeFolderFilterHeadingNamesTheSelectedFolder()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterHeadingNamesTheSelectedFolder()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterHeadingNamesTheSelectedFolder",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.7671730518341064,
+                  "name" : "testHomeFolderFilterLongFolderNameKeepsTheHeadingOnOneLine()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterLongFolderNameKeepsTheHeadingOnOneLine()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterLongFolderNameKeepsTheHeadingOnOneLine",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.602337956428528,
+                  "name" : "testHomeFolderFilterParentIncludesSubfolderNotes()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterParentIncludesSubfolderNotes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterParentIncludesSubfolderNotes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.023805022239685,
+                  "name" : "testHomeFolderFilterReselectingAllNotesRestoresEveryNote()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterReselectingAllNotesRestoresEveryNote()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterReselectingAllNotesRestoresEveryNote",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.488702058792114,
+                  "name" : "testHomeFolderFilterSelectedFolderSurvivesATabSwitch()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectedFolderSurvivesATabSwitch()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectedFolderSurvivesATabSwitch",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.435052037239075,
+                  "name" : "testHomeFolderFilterSelectedStatesMatchTheDesignBounds()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectedStatesMatchTheDesignBounds()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectedStatesMatchTheDesignBounds",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.761254072189331,
+                  "name" : "testHomeFolderFilterSelectingAFolderFiltersTheNotesBelow()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectingAFolderFiltersTheNotesBelow()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterSelectingAFolderFiltersTheNotesBelow",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.02078902721405,
+                  "name" : "testHomeFolderFilterTappingTheSelectedFolderKeepsItSelected()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeFolderFilterTappingTheSelectedFolderKeepsItSelected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeFolderFilterTappingTheSelectedFolderKeepsItSelected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.580457925796509,
+                  "name" : "testHomeNoteArchiveFailureShowsAlertAndKeepsTheNote()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeNoteArchiveFailureShowsAlertAndKeepsTheNote()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeNoteArchiveFailureShowsAlertAndKeepsTheNote",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.6530100107193,
+                  "name" : "testHomeNoteArchiveInFlightShowsProgressAndLocksTheRow()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeNoteArchiveInFlightShowsProgressAndLocksTheRow()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeNoteArchiveInFlightShowsProgressAndLocksTheRow",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.854297995567322,
+                  "name" : "testHomeNoteArchiveOptionsSheetOffersArchive()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeNoteArchiveOptionsSheetOffersArchive()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeNoteArchiveOptionsSheetOffersArchive",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.271665096282959,
+                  "name" : "testHomeReadOnlyNoteOptionsAreAllDisabled()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testHomeReadOnlyNoteOptionsAreAllDisabled()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testHomeReadOnlyNoteOptionsAreAllDisabled",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.623631954193115,
+                  "name" : "testNoteManagementClearVisibleTitlesOnSessionChange()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementClearVisibleTitlesOnSessionChange()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementClearVisibleTitlesOnSessionChange",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.575053095817566,
+                  "name" : "testNoteManagementDiscardTitlesOnSessionChange()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementDiscardTitlesOnSessionChange()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementDiscardTitlesOnSessionChange",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.348387002944946,
+                  "name" : "testNoteManagementDisplayAnEmptyList()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementDisplayAnEmptyList()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementDisplayAnEmptyList",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.477946996688843,
+                  "name" : "testNoteManagementDisplayAvailableNoteTitles()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementDisplayAvailableNoteTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementDisplayAvailableNoteTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.675710916519165,
+                  "name" : "testNoteManagementLoadNoteTitles()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementLoadNoteTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementLoadNoteTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.909106016159058,
+                  "name" : "testNoteManagementRetryLoadingTitles()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementRetryLoadingTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementRetryLoadingTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.437615036964417,
+                  "name" : "testNoteManagementReturnToHomeWithinTheSameSession()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementReturnToHomeWithinTheSameSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementReturnToHomeWithinTheSameSession",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.530088901519775,
+                  "name" : "testNoteManagementShowARecoverableLoadError()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testNoteManagementShowARecoverableLoadError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementShowARecoverableLoadError",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.209331035614014,
+                  "name" : "testTabReturnPreservesContent()",
+                  "nodeIdentifier" : "AuthenticatedHomeJourneyTests/testTabReturnPreservesContent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testTabReturnPreservesContent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "AuthenticatedHomeJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.201627969741821,
+                  "name" : "testAllNotesRowsMatchTheDesign()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testAllNotesRowsMatchTheDesign()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testAllNotesRowsMatchTheDesign",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.130424976348877,
+                  "name" : "testArchiveRowsMatchTheDesign()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testArchiveRowsMatchTheDesign()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testArchiveRowsMatchTheDesign",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.158748030662537,
+                  "name" : "testBackReturnsToTiles()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testBackReturnsToTiles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testBackReturnsToTiles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.190611004829407,
+                  "name" : "testEmptyCollection()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testEmptyCollection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testEmptyCollection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.098644971847534,
+                  "name" : "testEmptyMessageIsCentred()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testEmptyMessageIsCentred()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testEmptyMessageIsCentred",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.843623042106628,
+                  "name" : "testFailedShowsTheMessageAndRetryUnderTheTiles()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testFailedShowsTheMessageAndRetryUnderTheTiles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testFailedShowsTheMessageAndRetryUnderTheTiles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.0798540115356445,
+                  "name" : "testListRowsMatchTheDesign()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testListRowsMatchTheDesign()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testListRowsMatchTheDesign",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.823535084724426,
+                  "name" : "testLoadingTilesAreDisabledWithProgress()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testLoadingTilesAreDisabledWithProgress()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testLoadingTilesAreDisabledWithProgress",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.643229007720947,
+                  "name" : "testOpenEachCollection()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testOpenEachCollection()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testOpenEachCollection",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.869631052017212,
+                  "name" : "testReadyTilesMatchTheDesign()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testReadyTilesMatchTheDesign()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testReadyTilesMatchTheDesign",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.83298397064209,
+                  "name" : "testRowsAreReadOnly()",
+                  "nodeIdentifier" : "FolderCollectionsJourneyTests/testRowsAreReadOnly()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests/testRowsAreReadOnly",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FolderCollectionsJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FolderCollectionsJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.457710027694702,
+                  "name" : "testFocusingTheFieldOpensTheKeyboardAboveTheFieldAndHidesTheTabBar()",
+                  "nodeIdentifier" : "FoldersSearchJourneyTests/testFocusingTheFieldOpensTheKeyboardAboveTheFieldAndHidesTheTabBar()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testFocusingTheFieldOpensTheKeyboardAboveTheFieldAndHidesTheTabBar",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "37s",
+                  "durationInSeconds" : 37.40222907066345,
+                  "name" : "testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches()",
+                  "nodeIdentifier" : "FoldersSearchJourneyTests/testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "37s",
+                  "durationInSeconds" : 37.048709988594055,
+                  "name" : "testResultRowsOpenAndCloseOpenSheetsAndKeepTheSharedLimits()",
+                  "nodeIdentifier" : "FoldersSearchJourneyTests/testResultRowsOpenAndCloseOpenSheetsAndKeepTheSharedLimits()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testResultRowsOpenAndCloseOpenSheetsAndKeepTheSharedLimits",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1m 11s",
+                  "durationInSeconds" : 71.96725904941559,
+                  "name" : "testTappingNearTheEdgeOfAdjacentRowsOpensTheTouchedRow()",
+                  "nodeIdentifier" : "FoldersSearchJourneyTests/testTappingNearTheEdgeOfAdjacentRowsOpensTheTouchedRow()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testTappingNearTheEdgeOfAdjacentRowsOpensTheTouchedRow",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.410565972328186,
+                  "name" : "testTheSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery()",
+                  "nodeIdentifier" : "FoldersSearchJourneyTests/testTheSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testTheSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersSearchJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "3m 6s",
+                  "durationInSeconds" : 186.48353004455566,
+                  "name" : "testFoldersFailureShowsOneErrorWithOneRetryAndKeepsTheQuery()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testFoldersFailureShowsOneErrorWithOneRetryAndKeepsTheQuery()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testFoldersFailureShowsOneErrorWithOneRetryAndKeepsTheQuery",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.249434947967529,
+                  "name" : "testFoldersIdleShowsTheFieldAndTheTreeWithoutAClearButton()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testFoldersIdleShowsTheFieldAndTheTreeWithoutAClearButton()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testFoldersIdleShowsTheFieldAndTheTreeWithoutAClearButton",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.092148065567017,
+                  "name" : "testFoldersLoadingShowsTheProgressInTheResultsAreaWhileItemsLoad()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testFoldersLoadingShowsTheProgressInTheResultsAreaWhileItemsLoad()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testFoldersLoadingShowsTheProgressInTheResultsAreaWhileItemsLoad",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.140405058860779,
+                  "name" : "testFoldersNoMatchesShowsTheEmptyMessageAndNoRows()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testFoldersNoMatchesShowsTheEmptyMessageAndNoRows()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testFoldersNoMatchesShowsTheEmptyMessageAndNoRows",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.588740944862366,
+                  "name" : "testHomeFailureShowsOneErrorWithOneRetryAndKeepsTheQuery()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeFailureShowsOneErrorWithOneRetryAndKeepsTheQuery()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeFailureShowsOneErrorWithOneRetryAndKeepsTheQuery",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.7141910791397095,
+                  "name" : "testHomeIdleShowsTheFieldWithoutAClearButton()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeIdleShowsTheFieldWithoutAClearButton()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeIdleShowsTheFieldWithoutAClearButton",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.594874024391174,
+                  "name" : "testHomeLoadingShowsTheProgressWithTheQueryKept()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeLoadingShowsTheProgressWithTheQueryKept()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeLoadingShowsTheProgressWithTheQueryKept",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.739674091339111,
+                  "name" : "testHomeNoMatchesShowsTheSearchEmptyMessage()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeNoMatchesShowsTheSearchEmptyMessage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeNoMatchesShowsTheSearchEmptyMessage",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.2623929977417,
+                  "name" : "testHomeResultsShowTheFieldWithTheQueryUnfocused()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeResultsShowTheFieldWithTheQueryUnfocused()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeResultsShowTheFieldWithTheQueryUnfocused",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.768768072128296,
+                  "name" : "testHomeTypingShowsTheFocusedFieldWithTheQueryAndTheClearButton()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testHomeTypingShowsTheFocusedFieldWithTheQueryAndTheClearButton()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testHomeTypingShowsTheFocusedFieldWithTheQueryAndTheClearButton",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.519080996513367,
+                  "name" : "testResultRowsShowTheTreeIconAndNameWithoutAnExcerptAndTheUntitledLabel()",
+                  "nodeIdentifier" : "FoldersSearchStructureTests/testResultRowsShowTheTreeIconAndNameWithoutAnExcerptAndTheUntitledLabel()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests/testResultRowsShowTheTreeIconAndNameWithoutAnExcerptAndTheUntitledLabel",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersSearchStructureTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersSearchStructureTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.345240950584412,
+                  "name" : "testAddSheetOpensAndDismisses()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testAddSheetOpensAndDismisses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testAddSheetOpensAndDismisses",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.40330195426941,
+                  "name" : "testCreateFolderAppearsExpandedUnderItsParent()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testCreateFolderAppearsExpandedUnderItsParent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testCreateFolderAppearsExpandedUnderItsParent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.986225962638855,
+                  "name" : "testCreateNoteAtTopLevelSendsEmptyContent()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testCreateNoteAtTopLevelSendsEmptyContent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testCreateNoteAtTopLevelSendsEmptyContent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.715313076972961,
+                  "name" : "testEmptyTreeShowsTheMessage()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testEmptyTreeShowsTheMessage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testEmptyTreeShowsTheMessage",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.023545980453491,
+                  "name" : "testExpandCollapseAndNoteDoesNothing()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testExpandCollapseAndNoteDoesNothing()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testExpandCollapseAndNoteDoesNothing",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.079354047775269,
+                  "name" : "testFailedCreateKeepsTheSheetWithErrorAndRetry()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testFailedCreateKeepsTheSheetWithErrorAndRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testFailedCreateKeepsTheSheetWithErrorAndRetry",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.817347049713135,
+                  "name" : "testFailedTreeShowsRetryAndNoRows()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testFailedTreeShowsRetryAndNoRows()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testFailedTreeShowsRetryAndNoRows",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.801167011260986,
+                  "name" : "testFolderActionsSheetOffersActionsAndDismisses()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testFolderActionsSheetOffersActionsAndDismisses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testFolderActionsSheetOffersActionsAndDismisses",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.256296992301941,
+                  "name" : "testImeDismissKeepsSheetOpenAndRestoresGeometry()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testImeDismissKeepsSheetOpenAndRestoresGeometry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testImeDismissKeepsSheetOpenAndRestoresGeometry",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.661229014396667,
+                  "name" : "testImeOpenKeepsSheetButtonsAboveKeyboard()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testImeOpenKeepsSheetButtonsAboveKeyboard()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testImeOpenKeepsSheetButtonsAboveKeyboard",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.897233009338379,
+                  "name" : "testLoadingTreeDisablesAddAndShowsNoRows()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testLoadingTreeDisablesAddAndShowsNoRows()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testLoadingTreeDisablesAddAndShowsNoRows",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "19s",
+                  "durationInSeconds" : 19.920759081840515,
+                  "name" : "testLongMoveTreeScrollsAboveTheFailureMessage()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testLongMoveTreeScrollsAboveTheFailureMessage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testLongMoveTreeScrollsAboveTheFailureMessage",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.168748021125793,
+                  "name" : "testNoteActionsSheetHasNoDescriptionAndDismisses()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testNoteActionsSheetHasNoDescriptionAndDismisses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testNoteActionsSheetHasNoDescriptionAndDismisses",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.8753310441970825,
+                  "name" : "testTreeRowsMatchTheDesign()",
+                  "nodeIdentifier" : "FoldersTreeJourneyTests/testTreeRowsMatchTheDesign()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests/testTreeRowsMatchTheDesign",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "FoldersTreeJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/FoldersTreeJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.720905065536499,
+                  "name" : "testHomeSearchAcceptsAQueryWhileTheListLoads()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchAcceptsAQueryWhileTheListLoads()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchAcceptsAQueryWhileTheListLoads",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.968536019325256,
+                  "name" : "testHomeSearchClearRestoresTheWholeList()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchClearRestoresTheWholeList()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchClearRestoresTheWholeList",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.477257013320923,
+                  "name" : "testHomeSearchFocusOpensTheKeyboardAboveTheFieldAndHidesTheTabBarAndAddButton()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchFocusOpensTheKeyboardAboveTheFieldAndHidesTheTabBarAndAddButton()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchFocusOpensTheKeyboardAboveTheFieldAndHidesTheTabBarAndAddButton",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.295107960700989,
+                  "name" : "testHomeSearchSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchSearchKeyDismissesTheKeyboardRestoresTheTabBarAndKeepsTheQuery",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.552399039268494,
+                  "name" : "testHomeSearchTypingNarrowsTheNotesAsTheUserTypes()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchTypingNarrowsTheNotesAsTheUserTypes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchTypingNarrowsTheNotesAsTheUserTypes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.2783719301223755,
+                  "name" : "testHomeSearchWithNoMatchShowsTheSearchEmptyMessage()",
+                  "nodeIdentifier" : "HomeSearchJourneyTests/testHomeSearchWithNoMatchShowsTheSearchEmptyMessage()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests/testHomeSearchWithNoMatchShowsTheSearchEmptyMessage",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "HomeSearchJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/HomeSearchJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.836004018783569,
+                  "name" : "testFoldersSignedInPreview()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testFoldersSignedInPreview()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testFoldersSignedInPreview",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.573637008666992,
+                  "name" : "testHomeEmptyTitles()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testHomeEmptyTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testHomeEmptyTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.8229310512542725,
+                  "name" : "testHomeLoadedTitles()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testHomeLoadedTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testHomeLoadedTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.757009029388428,
+                  "name" : "testHomeLoadingTitles()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testHomeLoadingTitles()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testHomeLoadingTitles",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.552250981330872,
+                  "name" : "testHomeSignedIn()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testHomeSignedIn()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testHomeSignedIn",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.711513996124268,
+                  "name" : "testHomeTitleLoadError()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testHomeTitleLoadError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testHomeTitleLoadError",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.299219012260437,
+                  "name" : "testLaunchRestoringSession()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testLaunchRestoringSession()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testLaunchRestoringSession",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.668586015701294,
+                  "name" : "testOnboardingAuthenticationError()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testOnboardingAuthenticationError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testOnboardingAuthenticationError",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.710726022720337,
+                  "name" : "testOnboardingAuthenticationPending()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testOnboardingAuthenticationPending()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testOnboardingAuthenticationPending",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "5s",
+                  "durationInSeconds" : 5.368629097938538,
+                  "name" : "testOnboardingReady()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testOnboardingReady()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testOnboardingReady",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "4s",
+                  "durationInSeconds" : 4.438516020774841,
+                  "name" : "testOnboardingSessionExpired()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testOnboardingSessionExpired()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testOnboardingSessionExpired",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.090083956718445,
+                  "name" : "testSettingsSignedIn()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testSettingsSignedIn()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testSettingsSignedIn",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.026903986930847,
+                  "name" : "testSettingsSignedInProfileUnavailable()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testSettingsSignedInProfileUnavailable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testSettingsSignedInProfileUnavailable",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "6s",
+                  "durationInSeconds" : 6.991076946258545,
+                  "name" : "testSettingsSignedInSingleIdentity()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testSettingsSignedInSingleIdentity()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testSettingsSignedInSingleIdentity",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.308498024940491,
+                  "name" : "testSettingsSigningOut()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testSettingsSigningOut()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testSettingsSigningOut",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.553584098815918,
+                  "name" : "testSettingsSignOutError()",
+                  "nodeIdentifier" : "OnboardingStructureTests/testSettingsSignOutError()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests/testSettingsSignOutError",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "OnboardingStructureTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/OnboardingStructureTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.770846009254456,
+                  "name" : "testStructureOfActionErrorDialog()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfActionErrorDialog()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfActionErrorDialog",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "13s",
+                  "durationInSeconds" : 13.698336958885193,
+                  "name" : "testStructureOfDescriptionSheet()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfDescriptionSheet()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfDescriptionSheet",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.80088496208191,
+                  "name" : "testStructureOfEmptyMovePicker()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfEmptyMovePicker()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfEmptyMovePicker",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.100101947784424,
+                  "name" : "testStructureOfFailedDescription()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfFailedDescription()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfFailedDescription",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.935603976249695,
+                  "name" : "testStructureOfFailedMove()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfFailedMove()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfFailedMove",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "22s",
+                  "durationInSeconds" : 22.052330017089844,
+                  "name" : "testStructureOfFailedRename()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfFailedRename()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfFailedRename",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.639695048332214,
+                  "name" : "testStructureOfFolderActions()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfFolderActions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfFolderActions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.201635956764221,
+                  "name" : "testStructureOfHomeNoteOptions()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfHomeNoteOptions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfHomeNoteOptions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "13s",
+                  "durationInSeconds" : 13.24597704410553,
+                  "name" : "testStructureOfHomeRenameSheet()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfHomeRenameSheet()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfHomeRenameSheet",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.785891890525818,
+                  "name" : "testStructureOfLoadingMovePicker()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfLoadingMovePicker()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfLoadingMovePicker",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.512598991394043,
+                  "name" : "testStructureOfMovePicker()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfMovePicker()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfMovePicker",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.017222046852112,
+                  "name" : "testStructureOfNoteActions()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfNoteActions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfNoteActions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.732441067695618,
+                  "name" : "testStructureOfPendingFolderActions()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfPendingFolderActions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfPendingFolderActions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.687780022621155,
+                  "name" : "testStructureOfPendingHomeNoteOptions()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfPendingHomeNoteOptions()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfPendingHomeNoteOptions",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "14s",
+                  "durationInSeconds" : 14.817214965820312,
+                  "name" : "testStructureOfRenameSheet()",
+                  "nodeIdentifier" : "SheetActionsJourneyStructureTests/testStructureOfRenameSheet()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests/testStructureOfRenameSheet",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "SheetActionsJourneyStructureTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            },
+            {
+              "children" : [
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.65047299861908,
+                  "name" : "testArchiveRemovesTheFolder()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testArchiveRemovesTheFolder()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testArchiveRemovesTheFolder",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.033609986305237,
+                  "name" : "testDescriptionIsSavedAsContent()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testDescriptionIsSavedAsContent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testDescriptionIsSavedAsContent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.187887072563171,
+                  "name" : "testFailedRenameKeepsTheEnteredNameWithRetry()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testFailedRenameKeepsTheEnteredNameWithRetry()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testFailedRenameKeepsTheEnteredNameWithRetry",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.743633031845093,
+                  "name" : "testFavoriteSendsOneRequestAndCloses()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testFavoriteSendsOneRequestAndCloses()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testFavoriteSendsOneRequestAndCloses",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.92401397228241,
+                  "name" : "testImeDismissDescriptionKeepsSheetOpen()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testImeDismissDescriptionKeepsSheetOpen()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testImeDismissDescriptionKeepsSheetOpen",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.287674069404602,
+                  "name" : "testImeDismissRenameKeepsSheetOpen()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testImeDismissRenameKeepsSheetOpen()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testImeDismissRenameKeepsSheetOpen",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.900160074234009,
+                  "name" : "testImeOpenDescriptionKeepsButtonsAboveKeyboard()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testImeOpenDescriptionKeepsButtonsAboveKeyboard()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testImeOpenDescriptionKeepsButtonsAboveKeyboard",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.596763014793396,
+                  "name" : "testImeOpenRenameKeepsButtonsAboveKeyboard()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testImeOpenRenameKeepsButtonsAboveKeyboard()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testImeOpenRenameKeepsButtonsAboveKeyboard",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "11s",
+                  "durationInSeconds" : 11.946994066238403,
+                  "name" : "testMoveToTopLevelSendsNullParent()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testMoveToTopLevelSendsNullParent()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testMoveToTopLevelSendsNullParent",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "12s",
+                  "durationInSeconds" : 12.059962034225464,
+                  "name" : "testRenameAppliesTheNewName()",
+                  "nodeIdentifier" : "SheetActionsJourneyTests/testRenameAppliesTheNewName()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests/testRenameAppliesTheNewName",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "SheetActionsJourneyTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests/SheetActionsJourneyTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "NotesTakingAppiOSUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NotesTakingAppiOS/NotesTakingAppiOSUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "NotesTakingAppiOS",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.FoldersSearchStructureTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:58" hostname="Huangs-MacBook-Pro.local" time="0.061">
+  <properties/>
+  <testcase name="resultRowsShowTheTreeIconAndNameWithoutAnExcerptAndAnUntitledLabel" classname="com.example.notesapp.FoldersSearchStructureTest" time="0.03"/>
+  <testcase name="aQueryWithNoMatchShowsTheEmptyMessageAndNoRows" classname="com.example.notesapp.FoldersSearchStructureTest" time="0.017"/>
+  <testcase name="progressShowsInTheResultsAreaWhileTheItemsLoad" classname="com.example.notesapp.FoldersSearchStructureTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

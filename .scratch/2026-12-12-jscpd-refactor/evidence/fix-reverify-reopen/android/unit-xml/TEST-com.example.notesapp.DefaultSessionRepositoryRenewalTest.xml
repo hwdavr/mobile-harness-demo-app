@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.DefaultSessionRepositoryRenewalTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:57" hostname="Huangs-MacBook-Pro.local" time="0.068">
+  <properties/>
+  <testcase name="testRenewalAfterSignOutEndsWithoutRetry" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.008"/>
+  <testcase name="testExpireStillEndsTheSessionWhenTheStoreCannotClear" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testTemporaryRenewalFailureKeepsTheStoredCredentials" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.009"/>
+  <testcase name="testRenewalRejectedRequiresSignInAndClearsTheSession" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.005"/>
+  <testcase name="testRenewalAlreadyCommittedByAnEarlierCallReusesTheNewerCredential" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.005"/>
+  <testcase name="testRejectEndsOnlyTheMatchingCredential" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testRenewalPersistenceFailureKeepsThePriorCredentials" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testRenewalEncryptionFailureKeepsThePriorCredentials" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.003"/>
+  <testcase name="testRenewWithoutARefreshTokenRequiresSignIn" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testRenewalCannotStartIsTreatedAsTemporary" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testSignOutClearFailureMarksTheSessionAsFailed" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.005"/>
+  <testcase name="testExpireIgnoresAnotherGeneration" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testRestoreRunsOnlyOnce" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <testcase name="testRenewalCommitsRotatedCredentialsBeforeReturning" classname="com.example.notesapp.DefaultSessionRepositoryRenewalTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

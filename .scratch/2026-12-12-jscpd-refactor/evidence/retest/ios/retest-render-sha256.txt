@@ -1,0 +1,9 @@
+92026a830000154dad06ec37191f1745157bc180cc6b5e5e3816481aff19dfbd  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folder-border-populated.png
+309befa68805b84066514f53b69f2ca18b72a05e352e43984cde12f4d19c5675  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-add-name-failed.png
+bb93b23496c87064a6ffb3d9927fdb44521fcebfc5269649eb455e3da0632271  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-add-name-folder.png
+72ddbdd848cd75398bce54d26397498a0a64093c807c016f3afda9a694798493  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-folder-actions-enabled.png
+dfd35eb92b17ce73d316f4b91725dd03b906015d467a32cf06f2b28b134d1947  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-rename-failed.png
+dbd4d941162293cfdce794924eba9a98ea9e61ba5d79b137de10abab503f72cb  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-search-idle.png
+dbd4d941162293cfdce794924eba9a98ea9e61ba5d79b137de10abab503f72cb  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/folders-tree-ready.png
+81ae4cd47810917702618f86b5a9bff6b37620ec3c623c3a61d78137f719f23e  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/home-rename-sheet.png
+fa6c3b70e97d7216cb7720d70939941a862aaf1370d99b2bfbfe759e7f3f3301  .scratch/2026-12-12-jscpd-refactor/evidence/retest/ios/signed-in-account.png

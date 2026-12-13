@@ -1,0 +1,71 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 30,
+        "endLoc": {
+          "column": 113,
+          "line": 30,
+          "position": 1227
+        },
+        "name": "Domain/Auth/Session.swift",
+        "start": 25,
+        "startLoc": {
+          "column": 4,
+          "line": 25,
+          "position": 902
+        }
+      },
+      "format": "swift",
+      "fragment": "    }\n\n    private static func sanitize(_ value: String?) -> String? {\n        guard let value else { return nil }\n        let printable = value.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }\n        let trimmed = String(String.UnicodeScalarView(printable)).trimmingCharacters(in: .whitespacesAndNewlines)",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 47,
+        "endLoc": {
+          "column": 113,
+          "line": 47,
+          "position": 2032
+        },
+        "name": "Domain/Notes/NoteTitle.swift",
+        "start": 42,
+        "startLoc": {
+          "column": 4,
+          "line": 42,
+          "position": 1707
+        }
+      },
+      "tokens": 65
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-12T12:24:01.330Z",
+    "formats": {
+      "swift": {
+        "clones": 1,
+        "duplicatedLines": 6,
+        "duplicatedTokens": 65,
+        "lines": 6475,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.09266409266409266,
+        "percentageTokens": 0.16982364467668193,
+        "sources": 52,
+        "tokens": 38275
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 6,
+      "duplicatedTokens": 65,
+      "lines": 6475,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.09266409266409266,
+      "percentageTokens": 0.16982364467668193,
+      "sources": 52,
+      "tokens": 38275
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.FolderCollectionsStructureTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:58" hostname="Huangs-MacBook-Pro.local" time="0.284">
+  <properties/>
+  <testcase name="archiveShowsAFolderRowAndANoteCard" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.089"/>
+  <testcase name="allNotesCardsMatchTheDesign" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.03"/>
+  <testcase name="failedShowsTheMessageAndRetryUnderTheTiles" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.036"/>
+  <testcase name="favoritesFolderRowPrecedesTheNoteCards" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.037"/>
+  <testcase name="readyTilesMatchTheDesign" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.036"/>
+  <testcase name="emptyFavoritesShowsTheCentredMessage" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.022"/>
+  <testcase name="loadingTilesAreDisabledWithProgress" classname="com.example.notesapp.FolderCollectionsStructureTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

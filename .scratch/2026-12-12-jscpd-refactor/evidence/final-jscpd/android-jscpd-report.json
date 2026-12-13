@@ -1,0 +1,1325 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 47,
+          "line": 13,
+          "position": 721
+        },
+        "name": "java/com/example/notesapp/data/notes/repository/DefaultCollectionsRepository.kt",
+        "start": 8,
+        "startLoc": {
+          "column": 0,
+          "line": 8,
+          "position": 335
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import com.example.notesapp.data.notes.remote.NotesConfigurationException\nimport com.example.notesapp.data.notes.remote.NotesService\nimport com.example.notesapp.domain.auth.repository.AccessSnapshot\nimport com.example.notesapp.domain.auth.repository.ProtectedRequestSession\nimport com.example.notesapp.domain.auth.repository.RenewalResult\nimport com.example.notesapp.domain.notes.model.CollectionItemType",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 12,
+        "endLoc": {
+          "column": 47,
+          "line": 12,
+          "position": 654
+        },
+        "name": "java/com/example/notesapp/data/notes/repository/DefaultNoteTitleRepository.kt",
+        "start": 7,
+        "startLoc": {
+          "column": 0,
+          "line": 7,
+          "position": 268
+        }
+      },
+      "tokens": 83
+    },
+    {
+      "firstFile": {
+        "end": 26,
+        "endLoc": {
+          "column": 23,
+          "line": 26,
+          "position": 1231
+        },
+        "name": "java/com/example/notesapp/data/notes/repository/DefaultCollectionsRepository.kt",
+        "start": 17,
+        "startLoc": {
+          "column": 0,
+          "line": 17,
+          "position": 943
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import com.squareup.moshi.JsonDataException\nimport java.io.IOException\nimport javax.inject.Inject\nimport javax.inject.Provider\nimport javax.inject.Singleton\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.withContext\nimport retrofit2.HttpException\n\nprivate const val TAG = \"NotesApp/Collections\"",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 28,
+        "endLoc": {
+          "column": 23,
+          "line": 28,
+          "position": 1364
+        },
+        "name": "java/com/example/notesapp/data/notes/repository/DefaultItemActionsRepository.kt",
+        "start": 19,
+        "startLoc": {
+          "column": 0,
+          "line": 19,
+          "position": 1076
+        }
+      },
+      "tokens": 53
+    },
+    {
+      "firstFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 42,
+          "line": 10,
+          "position": 422
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 36,
+          "line": 1,
+          "position": 36
+        }
+      },
+      "format": "kotlin",
+      "fragment": "package com.example.notesapp.ui.auth.screen\n\nimport androidx.compose.foundation.background\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.fillMaxSize",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 42,
+          "line": 10,
+          "position": 425
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersTree.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 39,
+          "line": 1,
+          "position": 39
+        }
+      },
+      "tokens": 77
+    },
+    {
+      "firstFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 42,
+          "line": 8,
+          "position": 327
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+        "start": 3,
+        "startLoc": {
+          "column": 0,
+          "line": 3,
+          "position": 45
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.background\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 11,
+        "endLoc": {
+          "column": 42,
+          "line": 11,
+          "position": 444
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionTiles.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 162
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 42,
+          "line": 8,
+          "position": 327
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+        "start": 3,
+        "startLoc": {
+          "column": 0,
+          "line": 3,
+          "position": 45
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.background\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 9,
+        "endLoc": {
+          "column": 42,
+          "line": 9,
+          "position": 366
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/AppComponents.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 84
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 42,
+          "line": 10,
+          "position": 422
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 91
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.fillMaxSize",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 12,
+        "endLoc": {
+          "column": 42,
+          "line": 12,
+          "position": 506
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 175
+        }
+      },
+      "tokens": 67
+    },
+    {
+      "firstFile": {
+        "end": 38,
+        "endLoc": {
+          "column": 27,
+          "line": 38,
+          "position": 1783
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+        "start": 32,
+        "startLoc": {
+          "column": 0,
+          "line": 32,
+          "position": 1473
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.semantics.LiveRegionMode\nimport androidx.compose.ui.semantics.Role\nimport androidx.compose.ui.semantics.liveRegion\nimport androidx.compose.ui.semantics.semantics\nimport androidx.compose.ui.text.font.FontWeight\nimport androidx.compose.ui.text.style.TextAlign",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 37,
+        "endLoc": {
+          "column": 27,
+          "line": 37,
+          "position": 1683
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 31,
+        "startLoc": {
+          "column": 0,
+          "line": 31,
+          "position": 1373
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 37,
+          "line": 17,
+          "position": 747
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/RestoringScreen.kt",
+        "start": 10,
+        "startLoc": {
+          "column": 0,
+          "line": 10,
+          "position": 405
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.material3.CircularProgressIndicator\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.platform.testTag\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.semantics.LiveRegionMode",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 16,
+        "endLoc": {
+          "column": 37,
+          "line": 16,
+          "position": 691
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSearchResults.kt",
+        "start": 9,
+        "startLoc": {
+          "column": 0,
+          "line": 9,
+          "position": 349
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 27,
+          "line": 17,
+          "position": 737
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/RestoringScreen.kt",
+        "start": 11,
+        "startLoc": {
+          "column": 0,
+          "line": 11,
+          "position": 465
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.platform.testTag\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.semantics.LiveRegionMode",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 27,
+          "line": 18,
+          "position": 769
+        },
+        "name": "java/com/example/notesapp/ui/components/SheetHeading.kt",
+        "start": 12,
+        "startLoc": {
+          "column": 0,
+          "line": 12,
+          "position": 497
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 16,
+        "endLoc": {
+          "column": 31,
+          "line": 16,
+          "position": 695
+        },
+        "name": "java/com/example/notesapp/ui/auth/screen/RestoringScreen.kt",
+        "start": 11,
+        "startLoc": {
+          "column": 0,
+          "line": 11,
+          "position": 465
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.platform.testTag\nimport androidx.compose.ui.res.stringResource",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 31,
+          "line": 25,
+          "position": 1108
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionListScreen.kt",
+        "start": 20,
+        "startLoc": {
+          "column": 0,
+          "line": 20,
+          "position": 878
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 9,
+        "endLoc": {
+          "column": 35,
+          "line": 9,
+          "position": 382
+        },
+        "name": "java/com/example/notesapp/ui/components/SheetHeading.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 93
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.shape.RoundedCornerShape",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 17,
+        "endLoc": {
+          "column": 35,
+          "line": 17,
+          "position": 757
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 12,
+        "startLoc": {
+          "column": 0,
+          "line": 12,
+          "position": 468
+        }
+      },
+      "tokens": 57
+    },
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 42,
+          "line": 13,
+          "position": 580
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionListScreen.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 181
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.offset",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 15,
+        "endLoc": {
+          "column": 42,
+          "line": 15,
+          "position": 652
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionTiles.kt",
+        "start": 8,
+        "startLoc": {
+          "column": 0,
+          "line": 8,
+          "position": 253
+        }
+      },
+      "tokens": 79
+    },
+    {
+      "firstFile": {
+        "end": 11,
+        "endLoc": {
+          "column": 42,
+          "line": 11,
+          "position": 474
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionListScreen.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 181
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 42,
+          "line": 8,
+          "position": 338
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/FoldersScreen.kt",
+        "start": 3,
+        "startLoc": {
+          "column": 0,
+          "line": 3,
+          "position": 45
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 11,
+        "endLoc": {
+          "column": 42,
+          "line": 11,
+          "position": 474
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionListScreen.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 181
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 22,
+        "endLoc": {
+          "column": 42,
+          "line": 22,
+          "position": 991
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt",
+        "start": 17,
+        "startLoc": {
+          "column": 0,
+          "line": 17,
+          "position": 698
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 32,
+        "endLoc": {
+          "column": 47,
+          "line": 32,
+          "position": 1416
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionListScreen.kt",
+        "start": 27,
+        "startLoc": {
+          "column": 0,
+          "line": 27,
+          "position": 1170
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.ui.text.font.FontWeight\nimport androidx.compose.ui.text.style.TextOverflow\nimport androidx.compose.ui.unit.dp\nimport androidx.compose.ui.unit.sp\nimport com.example.notesapp.R\nimport com.example.notesapp.domain.notes.model.CollectionKind",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 79,
+        "endLoc": {
+          "column": 47,
+          "line": 79,
+          "position": 3773
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 74,
+        "startLoc": {
+          "column": 0,
+          "line": 74,
+          "position": 3527
+        }
+      },
+      "tokens": 65
+    },
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 42,
+          "line": 13,
+          "position": 546
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionTiles.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 34,
+          "line": 6,
+          "position": 196
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.background\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 11,
+        "endLoc": {
+          "column": 42,
+          "line": 11,
+          "position": 468
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/AppComponents.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 34,
+          "line": 4,
+          "position": 118
+        }
+      },
+      "tokens": 69
+    },
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 42,
+          "line": 13,
+          "position": 546
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/CollectionTiles.kt",
+        "start": 7,
+        "startLoc": {
+          "column": 0,
+          "line": 7,
+          "position": 208
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.fillMaxWidth",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 12,
+        "endLoc": {
+          "column": 42,
+          "line": 12,
+          "position": 510
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 6,
+        "startLoc": {
+          "column": 0,
+          "line": 6,
+          "position": 172
+        }
+      },
+      "tokens": 67
+    },
+    {
+      "firstFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 42,
+          "line": 10,
+          "position": 411
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 39,
+          "line": 1,
+          "position": 39
+        }
+      },
+      "format": "kotlin",
+      "fragment": "package com.example.notesapp.ui.folders.screen\n\nimport androidx.annotation.DrawableRes\nimport androidx.compose.foundation.background\nimport androidx.compose.foundation.border\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 42,
+          "line": 10,
+          "position": 408
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 36,
+          "line": 1,
+          "position": 36
+        }
+      },
+      "tokens": 71
+    },
+    {
+      "firstFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 42,
+          "line": 13,
+          "position": 561
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 87
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.background\nimport androidx.compose.foundation.border\nimport androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.Arrangement\nimport androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.WindowInsets\nimport androidx.compose.foundation.layout.fillMaxWidth",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 20,
+        "endLoc": {
+          "column": 42,
+          "line": 20,
+          "position": 924
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 11,
+        "startLoc": {
+          "column": 0,
+          "line": 11,
+          "position": 450
+        }
+      },
+      "tokens": 93
+    },
+    {
+      "firstFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 42,
+          "line": 18,
+          "position": 826
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 13,
+        "startLoc": {
+          "column": 0,
+          "line": 13,
+          "position": 519
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.imePadding\nimport androidx.compose.foundation.layout.navigationBars\nimport androidx.compose.foundation.layout.padding",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 26,
+        "endLoc": {
+          "column": 42,
+          "line": 26,
+          "position": 1243
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 21,
+        "startLoc": {
+          "column": 0,
+          "line": 21,
+          "position": 936
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 27,
+        "endLoc": {
+          "column": 34,
+          "line": 27,
+          "position": 1298
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 22,
+        "startLoc": {
+          "column": 0,
+          "line": 22,
+          "position": 996
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.shape.RoundedCornerShape\nimport androidx.compose.foundation.text.BasicTextField\nimport androidx.compose.foundation.text.KeyboardActions\nimport androidx.compose.foundation.text.KeyboardOptions\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.ButtonDefaults",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 25,
+        "endLoc": {
+          "column": 34,
+          "line": 25,
+          "position": 1190
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/AppComponents.kt",
+        "start": 20,
+        "startLoc": {
+          "column": 0,
+          "line": 20,
+          "position": 888
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 38,
+        "endLoc": {
+          "column": 32,
+          "line": 38,
+          "position": 1837
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 31,
+        "startLoc": {
+          "column": 0,
+          "line": 31,
+          "position": 1483
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.material3.Text\nimport androidx.compose.material3.rememberModalBottomSheetState\nimport androidx.compose.runtime.Composable\nimport androidx.compose.runtime.LaunchedEffect\nimport androidx.compose.runtime.getValue\nimport androidx.compose.runtime.mutableStateOf\nimport androidx.compose.runtime.remember\nimport androidx.compose.runtime.setValue",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 51,
+        "endLoc": {
+          "column": 32,
+          "line": 51,
+          "position": 2510
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 44,
+        "startLoc": {
+          "column": 0,
+          "line": 44,
+          "position": 2156
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 51,
+        "endLoc": {
+          "column": 32,
+          "line": 51,
+          "position": 2419
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 46,
+        "startLoc": {
+          "column": 0,
+          "line": 46,
+          "position": 2152
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.ui.platform.testTag\nimport androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.semantics.Role\nimport androidx.compose.ui.semantics.contentDescription\nimport androidx.compose.ui.semantics.semantics\nimport androidx.compose.ui.text.TextStyle",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 30,
+        "endLoc": {
+          "column": 32,
+          "line": 30,
+          "position": 1323
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersTree.kt",
+        "start": 25,
+        "startLoc": {
+          "column": 0,
+          "line": 25,
+          "position": 1056
+        }
+      },
+      "tokens": 59
+    },
+    {
+      "firstFile": {
+        "end": 54,
+        "endLoc": {
+          "column": 32,
+          "line": 54,
+          "position": 2557
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 47,
+        "startLoc": {
+          "column": 0,
+          "line": 47,
+          "position": 2196
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.ui.res.stringResource\nimport androidx.compose.ui.semantics.Role\nimport androidx.compose.ui.semantics.contentDescription\nimport androidx.compose.ui.semantics.semantics\nimport androidx.compose.ui.text.TextStyle\nimport androidx.compose.ui.text.font.FontWeight\nimport androidx.compose.ui.text.input.ImeAction\nimport androidx.compose.ui.unit.dp",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 48,
+        "endLoc": {
+          "column": 32,
+          "line": 48,
+          "position": 2250
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/AppComponents.kt",
+        "start": 41,
+        "startLoc": {
+          "column": 0,
+          "line": 41,
+          "position": 1889
+        }
+      },
+      "tokens": 83
+    },
+    {
+      "firstFile": {
+        "end": 59,
+        "endLoc": {
+          "column": 31,
+          "line": 59,
+          "position": 2777
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 54,
+        "startLoc": {
+          "column": 0,
+          "line": 54,
+          "position": 2525
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.ui.unit.dp\nimport androidx.compose.ui.unit.sp\nimport com.example.notesapp.R\nimport com.example.notesapp.domain.notes.model.CollectionItemType\nimport com.example.notesapp.ui.components.SheetHeading\nimport com.example.notesapp.ui.folders.viewmodel.FoldersSheetUi",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 81,
+        "endLoc": {
+          "column": 31,
+          "line": 81,
+          "position": 3878
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 76,
+        "startLoc": {
+          "column": 0,
+          "line": 76,
+          "position": 3626
+        }
+      },
+      "tokens": 63
+    },
+    {
+      "firstFile": {
+        "end": 65,
+        "endLoc": {
+          "column": 111,
+          "line": 65,
+          "position": 3136
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+        "start": 60,
+        "startLoc": {
+          "column": 0,
+          "line": 60,
+          "position": 2810
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import com.example.notesapp.ui.tabs.screen.AppIcon\nimport com.example.notesapp.ui.tabs.screen.SheetActionRow\nimport com.example.notesapp.ui.tabs.screen.SheetErrorText\nimport com.example.notesapp.ui.theme.AppColors\n\n// The bottom sheet over the Folders tab, in the approved edge-attached iOS style: `background` fill, 28 dp top",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 91,
+        "endLoc": {
+          "column": 6,
+          "line": 91,
+          "position": 4422
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 87,
+        "startLoc": {
+          "column": 0,
+          "line": 87,
+          "position": 4202
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 15,
+        "endLoc": {
+          "column": 35,
+          "line": 15,
+          "position": 667
+        },
+        "name": "java/com/example/notesapp/ui/folders/screen/FoldersTree.kt",
+        "start": 8,
+        "startLoc": {
+          "column": 0,
+          "line": 8,
+          "position": 288
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.layout.width\nimport androidx.compose.foundation.shape.CircleShape",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 14,
+        "endLoc": {
+          "column": 35,
+          "line": 14,
+          "position": 629
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/FoldersScreen.kt",
+        "start": 7,
+        "startLoc": {
+          "column": 0,
+          "line": 7,
+          "position": 250
+        }
+      },
+      "tokens": 77
+    },
+    {
+      "firstFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 41,
+          "line": 8,
+          "position": 352
+        },
+        "name": "java/com/example/notesapp/ui/folders/viewmodel/FoldersViewModel.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 39,
+          "line": 1,
+          "position": 39
+        }
+      },
+      "format": "kotlin",
+      "fragment": "package com.example.notesapp.ui.folders.viewmodel\n\nimport androidx.lifecycle.ViewModel\nimport androidx.lifecycle.viewModelScope\nimport com.example.notesapp.domain.auth.model.SessionState\nimport com.example.notesapp.domain.auth.repository.SessionRepository\nimport com.example.notesapp.domain.notes.ItemChangeBus\nimport com.example.notesapp.domain.notes.model.CollectionItem",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 41,
+          "line": 8,
+          "position": 350
+        },
+        "name": "java/com/example/notesapp/ui/items/viewmodel/ItemActionsViewModel.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 37,
+          "line": 1,
+          "position": 37
+        }
+      },
+      "tokens": 65
+    },
+    {
+      "firstFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 47,
+          "line": 8,
+          "position": 358
+        },
+        "name": "java/com/example/notesapp/ui/folders/viewmodel/FoldersViewModel.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 39,
+          "line": 1,
+          "position": 39
+        }
+      },
+      "format": "kotlin",
+      "fragment": "package com.example.notesapp.ui.folders.viewmodel\n\nimport androidx.lifecycle.ViewModel\nimport androidx.lifecycle.viewModelScope\nimport com.example.notesapp.domain.auth.model.SessionState\nimport com.example.notesapp.domain.auth.repository.SessionRepository\nimport com.example.notesapp.domain.notes.ItemChangeBus\nimport com.example.notesapp.domain.notes.model.CollectionItem",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 8,
+        "endLoc": {
+          "column": 47,
+          "line": 8,
+          "position": 356
+        },
+        "name": "java/com/example/notesapp/ui/notes/viewmodel/HomeViewModel.kt",
+        "start": 1,
+        "startLoc": {
+          "column": 37,
+          "line": 1,
+          "position": 37
+        }
+      },
+      "tokens": 67
+    },
+    {
+      "firstFile": {
+        "end": 29,
+        "endLoc": {
+          "column": 32,
+          "line": 29,
+          "position": 1473
+        },
+        "name": "java/com/example/notesapp/ui/folders/viewmodel/FoldersViewModel.kt",
+        "start": 20,
+        "startLoc": {
+          "column": 0,
+          "line": 20,
+          "position": 1056
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import com.example.notesapp.ui.items.viewmodel.ItemTarget\nimport dagger.hilt.android.lifecycle.HiltViewModel\nimport javax.inject.Inject\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.flow.MutableStateFlow\nimport kotlinx.coroutines.flow.StateFlow\nimport kotlinx.coroutines.flow.asStateFlow\nimport kotlinx.coroutines.flow.distinctUntilChanged\nimport kotlinx.coroutines.flow.map\nimport kotlinx.coroutines.launch",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 10,
+      "secondFile": {
+        "end": 24,
+        "endLoc": {
+          "column": 32,
+          "line": 24,
+          "position": 1168
+        },
+        "name": "java/com/example/notesapp/ui/notes/viewmodel/HomeViewModel.kt",
+        "start": 15,
+        "startLoc": {
+          "column": 0,
+          "line": 15,
+          "position": 751
+        }
+      },
+      "tokens": 82
+    },
+    {
+      "firstFile": {
+        "end": 29,
+        "endLoc": {
+          "column": 32,
+          "line": 29,
+          "position": 1473
+        },
+        "name": "java/com/example/notesapp/ui/folders/viewmodel/FoldersViewModel.kt",
+        "start": 21,
+        "startLoc": {
+          "column": 0,
+          "line": 21,
+          "position": 1114
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import dagger.hilt.android.lifecycle.HiltViewModel\nimport javax.inject.Inject\nimport kotlinx.coroutines.Job\nimport kotlinx.coroutines.flow.MutableStateFlow\nimport kotlinx.coroutines.flow.StateFlow\nimport kotlinx.coroutines.flow.asStateFlow\nimport kotlinx.coroutines.flow.distinctUntilChanged\nimport kotlinx.coroutines.flow.map\nimport kotlinx.coroutines.launch",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 24,
+        "endLoc": {
+          "column": 32,
+          "line": 24,
+          "position": 1179
+        },
+        "name": "java/com/example/notesapp/ui/items/viewmodel/ItemActionsViewModel.kt",
+        "start": 16,
+        "startLoc": {
+          "column": 0,
+          "line": 16,
+          "position": 820
+        }
+      },
+      "tokens": 68
+    },
+    {
+      "firstFile": {
+        "end": 10,
+        "endLoc": {
+          "column": 35,
+          "line": 10,
+          "position": 443
+        },
+        "name": "java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 85
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.animation.core.LinearEasing\nimport androidx.compose.animation.core.RepeatMode\nimport androidx.compose.animation.core.animateFloat\nimport androidx.compose.animation.core.infiniteRepeatable\nimport androidx.compose.animation.core.rememberInfiniteTransition\nimport androidx.compose.animation.core.tween\nimport androidx.compose.foundation.Canvas",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 13,
+        "endLoc": {
+          "column": 35,
+          "line": 13,
+          "position": 548
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt",
+        "start": 7,
+        "startLoc": {
+          "column": 0,
+          "line": 7,
+          "position": 190
+        }
+      },
+      "tokens": 67
+    },
+    {
+      "firstFile": {
+        "end": 11,
+        "endLoc": {
+          "column": 42,
+          "line": 11,
+          "position": 491
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/FoldersScreen.kt",
+        "start": 4,
+        "startLoc": {
+          "column": 0,
+          "line": 4,
+          "position": 99
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.Column\nimport androidx.compose.foundation.layout.PaddingValues\nimport androidx.compose.foundation.layout.Row\nimport androidx.compose.foundation.layout.Spacer\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.padding",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 15,
+        "endLoc": {
+          "column": 42,
+          "line": 15,
+          "position": 663
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 8,
+        "startLoc": {
+          "column": 0,
+          "line": 8,
+          "position": 271
+        }
+      },
+      "tokens": 79
+    },
+    {
+      "firstFile": {
+        "end": 28,
+        "endLoc": {
+          "column": 35,
+          "line": 28,
+          "position": 1290
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt",
+        "start": 23,
+        "startLoc": {
+          "column": 0,
+          "line": 23,
+          "position": 1003
+        }
+      },
+      "format": "kotlin",
+      "fragment": "import androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.height\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.foundation.layout.padding\nimport androidx.compose.foundation.layout.size\nimport androidx.compose.foundation.layout.width",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 6,
+      "secondFile": {
+        "end": 18,
+        "endLoc": {
+          "column": 35,
+          "line": 18,
+          "position": 804
+        },
+        "name": "java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+        "start": 13,
+        "startLoc": {
+          "column": 0,
+          "line": 13,
+          "position": 517
+        }
+      },
+      "tokens": 57
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-12-12T12:01:07.602Z",
+    "formats": {
+      "kotlin": {
+        "clones": 34,
+        "duplicatedLines": 250,
+        "duplicatedTokens": 2255,
+        "lines": 5967,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 4.189710072063013,
+        "percentageTokens": 5.3982237330333,
+        "sources": 49,
+        "tokens": 41773
+      }
+    },
+    "total": {
+      "clones": 34,
+      "duplicatedLines": 250,
+      "duplicatedTokens": 2255,
+      "lines": 5967,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 4.189710072063013,
+      "percentageTokens": 5.3982237330333,
+      "sources": 49,
+      "tokens": 41773
+    }
+  }
+}

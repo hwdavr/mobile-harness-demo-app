@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "80f498241559a7d739fe6daa12f5a1ff0d893fe6",
+  "report_content_sha256": "1149ede2fa2f96fad970497d1dccacb11bf15113ff6280ec2a62c3fc52145a06",
+  "approved_by": "user (hwdavr)",
+  "approved_on": "2026-12-12",
+  "approval_reason": "User approved retaining the four exact iOS #Preview clone windows and the report-bound gate exception on 2026-12-12.",
+  "exceptions": [
+    {
+      "fingerprint": "c2cb72c7800c64976ceef2608fc93006e1c1d9e8e27634ec9a50e01dcbe8b55a",
+      "kind": "renamed",
+      "lines": 9,
+      "first_file": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+      "first_lines": [
+        189,
+        197
+      ],
+      "second_file": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+      "second_lines": [
+        191,
+        198
+      ],
+      "reason": "Required named SwiftUI review-preview declarations are compile-time capture targets; shared scene, factory, and fixture setup has already been extracted. The repeated declaration windows cannot be consolidated without losing named capture targets."
+    },
+    {
+      "fingerprint": "2488c332a3c36a8f060267f9687a858f1c7c7dd0ba55ae05fe023b169ea1fc0d",
+      "kind": "renamed",
+      "lines": 6,
+      "first_file": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+      "first_lines": [
+        191,
+        196
+      ],
+      "second_file": "ReviewPreviews/OnboardingReviewPreviews.swift",
+      "second_lines": [
+        85,
+        90
+      ],
+      "reason": "Required named SwiftUI review-preview declarations are compile-time capture targets; shared scene, factory, and fixture setup has already been extracted. The repeated declaration windows cannot be consolidated without losing named capture targets."
+    },
+    {
+      "fingerprint": "95c031c7b7f5ef958c73cbdf1a28093e865e213b2cacaa3869588c7ec3b029b2",
+      "kind": "renamed",
+      "lines": 6,
+      "first_file": "ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+      "first_lines": [
+        191,
+        196
+      ],
+      "second_file": "ReviewPreviews/OnboardingReviewPreviews.swift",
+      "second_lines": [
+        90,
+        95
+      ],
+      "reason": "Required named SwiftUI review-preview declarations are compile-time capture targets; shared scene, factory, and fixture setup has already been extracted. The repeated declaration windows cannot be consolidated without losing named capture targets."
+    },
+    {
+      "fingerprint": "2c8bb7cdf8e6529f83ee39e4a3908075683318c53c158f19de2d4a7f4d92f34d",
+      "kind": "renamed",
+      "lines": 6,
+      "first_file": "ReviewPreviews/SearchReviewPreviews.swift",
+      "first_lines": [
+        172,
+        177
+      ],
+      "second_file": "ReviewPreviews/SearchReviewPreviews.swift",
+      "second_lines": [
+        177,
+        182
+      ],
+      "reason": "Required named SwiftUI review-preview declarations are compile-time capture targets; shared scene, factory, and fixture setup has already been extracted. The repeated declaration windows cannot be consolidated without losing named capture targets."
+    }
+  ]
+}

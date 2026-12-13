@@ -1,0 +1,9 @@
+folder-border-populated 0
+folders-tree-ready 0
+folders-add-name-folder 0
+folders-add-name-failed 0
+folders-folder-actions-enabled 0
+folders-rename-failed 0
+home-rename-sheet 0
+folders-search-idle 0
+signed-in-account 0

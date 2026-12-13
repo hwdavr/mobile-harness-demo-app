@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.SearchQueryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:28:01" hostname="Huangs-MacBook-Pro.local" time="0.0">
+  <properties/>
+  <testcase name="caseAndAccentsAreIgnoredOnBothSides" classname="com.example.notesapp.SearchQueryTest" time="0.0"/>
+  <testcase name="everyWordMatchesInAnyOrderAndAsPartOfALongerWord" classname="com.example.notesapp.SearchQueryTest" time="0.0"/>
+  <testcase name="aNoteWithOneMissingWordDoesNotMatch" classname="com.example.notesapp.SearchQueryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

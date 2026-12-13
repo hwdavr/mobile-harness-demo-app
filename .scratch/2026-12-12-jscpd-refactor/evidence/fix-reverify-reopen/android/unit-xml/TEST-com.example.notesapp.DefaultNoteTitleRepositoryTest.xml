@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.notesapp.DefaultNoteTitleRepositoryTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:27:57" hostname="Huangs-MacBook-Pro.local" time="0.093">
+  <properties/>
+  <testcase name="testServerErrorFailsWithoutRenewal" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.008"/>
+  <testcase name="testLoadPreviewRejectedReplayEndsSession" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.007"/>
+  <testcase name="testMissingNotesConfigurationFailsWithoutSendingARequest" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.005"/>
+  <testcase name="testLoadForAnotherGenerationEnds" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testLoadMapsTitlesAndDropsItemsWithoutIdentity" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.005"/>
+  <testcase name="testLoadPreviewUnauthorizedWithRenewalReplaysOnce" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testLoadPreviewUnavailableRenewalFails" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testSessionChangeWhileRequestRunsDiscardsTheResult" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testLoadPreviewDiscardsResponseWhenSessionEndsDuringRequest" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testRenewalForAnEndedSessionEndsWithoutReplay" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testTemporaryRenewalFailureFailsWithoutReplay" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.006"/>
+  <testcase name="testLoadPreviewWithoutMatchingSessionReturnsSessionEnded" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testTransportErrorFails" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testUndecodableBodyFails" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.003"/>
+  <testcase name="testRenewalRequiringSignInEndsWithoutReplay" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testLoadPreviewMapsUniqueFoldersAndRecursiveNoteCounts" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testReplayServerErrorFailsWithoutAnotherAttempt" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <testcase name="testLoadWithoutACurrentSessionEnds" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.005"/>
+  <testcase name="testReplayRejectedAgainEndsTheSession" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.006"/>
+  <testcase name="testUnauthorizedWithRenewalReplaysOnceWithTheRenewedToken" classname="com.example.notesapp.DefaultNoteTitleRepositoryTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+d507c376882893d0c1c837c284491abeb52ea84963b18bb4e594d5783b75a850  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folder-border-populated.png
+5ed68f34923d83fdefb2d54e94de836d6957acfd619f0778ac8509e7b62d1e58  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-add-name-failed.png
+fccd6d33e21436c52d419e0e95bf192e0c3d8c50338cdf7d9dc6007f8d73035b  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-add-name-folder.png
+4633d413912cda7587cd572c0c89c2f90f4d10aefd456a2d14e999b7b9a26a9b  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-folder-actions-enabled.png
+9ff965d695f47e1280774679dabc650b82f56771cce6faf63f80692c8b66a3a3  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-rename-failed.png
+0664da01f27f43ff3160e907fcd44ae24a32693a9e9aeffe34ccfb12f585b0a5  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-search-idle.png
+0664da01f27f43ff3160e907fcd44ae24a32693a9e9aeffe34ccfb12f585b0a5  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/folders-tree-ready.png
+ea8c5cd6f40f165dd31c3bcdf1a03a1834dba916a0971d37418d2e1d60011f93  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/home-rename-sheet.png
+513978612e8f8063d0fb680e29ffb861d056e42d2dbf7cfb60da36714c3e76b9  /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-12-jscpd-refactor/evidence/android/ui/signed-in-account.png

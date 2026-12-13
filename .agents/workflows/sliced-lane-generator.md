@@ -11,6 +11,11 @@ orchestrator for the rest. An `evaluator` reviews completed evidence through
 [harness-evaluation](harness-evaluation.md).
 Delegate one fresh subagent per stage and follow [delegation](../agents/delegation.md).
 
+**One slice per session.** Run each slice in a session that has not already run planning or another
+slice. If this one has, stop before Orient and ask the user to open a new session with
+`Continue <feature-id> with sliced-lane-generator`. Continue here only if the user says so. The
+receipts, `tasks.md`, and `summary.md` carry all the state.
+
 Read and follow Product documentation flow (rule `PRODUCT-DOCS`). Load affected living capability
 requirements before scoping or reviewing this change. Dated complex-change contracts and evidence
 belong under `.scratch/`.
@@ -88,8 +93,12 @@ Implement only the layers and conditional rules the slice selects, including tes
 infrastructure when the slice owns a deterministic loopback boundary. UI follows
 `docs/product/design_system.md` plus approved exceptions; production ViewModels/repositories stay
 unaware of fixture selection. Implementation comes first: no feature-level RED/TDD stage.
-Gate: each affected app builds (`./gradlew assembleDebug` / `xcodebuild … build`). Record
-`--stage Implement` per platform with the build as its command.
+Gate: the build, lint, source rules, and jscpd new-clone check pass before any device test. This
+command runs them and records the stage, per platform:
+`python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage Implement --platform <android|ios> --slice "$FEATURE_ID"`.
+Approved clones need `--jscpd-exceptions <manifest>` ([jscpd guide](../../harness/tools/harness-tools.md#jscpd)).
+Without jscpd the receipt records the check as missing, never passed. Rerun the gate after every later
+production-code fix, before retesting.
 
 ### Stage 5 — Test
 
@@ -100,6 +109,8 @@ layer it names. Add `### Production Journey` when the slice's Journey required i
 every row. Rows name no test file, method, or command: tag each test with what it covers
 (`harness/scripts/lib/test_tags.py`).
 
+- Before the first device or simulator run, and again after editing test code, run the Implement gate
+  with `--no-record` and fix its findings in the tests. A lint fix after a device run invalidates it.
 - The primary acceptance test exercises the production entry point; an isolated helper or use-case
   test cannot substitute for user-visible or cross-layer behavior. A slice that owns a loopback HTTP
   server drives the shipped app HTTP client path, asserts redacted server receipts, and fails on
@@ -174,4 +185,7 @@ first unchecked task in `tasks.md`, and this section; there is no handoff file. 
 run the slice relies on by its full `.qa-artifacts/<run>` path in `summary.md`, and run
 `python3 harness/scripts/prune-harness-artifacts.py --apply`. A prune failure is reported in the
 slice section, not blocking.
+
+Then stop. Tell the user what is next, and that it needs a new session: the next slice, or
+[harness-evaluation](harness-evaluation.md) when every slice passes.
 

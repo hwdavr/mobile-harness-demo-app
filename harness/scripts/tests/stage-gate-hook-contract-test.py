@@ -6,7 +6,8 @@ Invariant: Code Quality Fix and Verify Baseline are recorded complete only after
 exits 0 on the current app source, or — for Verify Baseline — when the app source is byte-identical
 to the source a complete Test and Code Quality Fix already proved. A gate runs only when the stage
 before it is recorded, never twice on unchanged source, and a failing or missing command is never a
-pass.
+pass. In the sliced lane, Implement stays complete only when the build, lint, source rules, and
+new-clone check passed, so those findings are fixed before any device test.
 
 The fixture app is a git checkout with stub `gradlew`, `check-full-source-rules.sh`, and
 `check-coverage.sh` scripts that
@@ -33,6 +34,8 @@ WS = ".scratch/2026-12-03-demo"
 CODE_QUALITY_CALLS = ["gradlew ktlintCheck detekt lintDebug", "check-full-source-rules.sh ",
                       "gradlew koverLog :app:koverXmlReportDebug",
                       "check-coverage.sh app/build/reports/kover/reportDebug.xml"]
+
+IMPLEMENT_CALLS = ["gradlew ktlintCheck detekt lintDebug", "check-full-source-rules.sh ", "gradlew assembleDebug"]
 
 STUB = r'''#!/bin/sh
 echo "$(basename "$0") $*" >> "$STUB_LOG"
@@ -148,9 +151,8 @@ class StageGateHookTest(unittest.TestCase):
         self.assertEqual(self.receipts("Code Quality Fix"), [])
 
     def test_other_stages_and_commands_trigger_nothing(self):
-        for stage in ("Implement", "Orient"):
-            code, out = self.record(stage)
-            self.assertEqual((code, self.calls()), (0, []), f"{stage}: {out}")
+        code, out = self.record("Orient")
+        self.assertEqual((code, self.calls()), (0, []), out)
         self.assertEqual(self.hook(f"ls {WS}"), (0, ""))
 
     def test_read_only_command_naming_a_gate_script_runs_no_gates(self):
@@ -202,6 +204,93 @@ class StageGateHookTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Code Quality Fix (android): PASS", out)
         self.assertEqual(self.calls(), CODE_QUALITY_CALLS)
+
+    # --- Implement: quality checks before device tests ---
+
+    def implement_fixture(self):
+        """An app commit for the clone baseline, a stub clone check, and a stub jscpd on PATH."""
+        app = self.root / "android"
+        git = ["git", "-C", str(app), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "base"], check=True)
+        base = subprocess.run([*git, "rev-parse", "--short", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        clones = self.root / "harness/scripts/lib/duplication.py"
+        clones.parent.mkdir(parents=True)
+        clones.write_text("import os, sys\n"
+                          "open(os.environ['STUB_LOG'], 'a').write('duplication.py ' + ' '.join(sys.argv[1:]) + '\\n')\n"
+                          "sys.exit(1 if 'clones' in os.environ['STUB_FAIL'] else 0)\n")
+        tools = self.root / "bin"
+        tools.mkdir()
+        (tools / "jscpd").write_text("#!/bin/sh\n")
+        (tools / "jscpd").chmod(0o755)
+        self.env["PATH"] = f"{tools}{os.pathsep}{self.env['PATH']}"
+        self.record("Setup")  # Verify Baseline records the base app commit
+        self.calls()
+        return f"duplication.py --platform android --new-since {base}"
+
+    def implement(self, *args, **env):
+        r = subprocess.run([sys.executable, str(GATE), WS, "--stage", "Implement", "--platform", "android",
+                            "--slice", "US-1", *args], cwd=self.root, env={**self.env, **env}, text=True, capture_output=True)
+        return r.returncode, r.stdout + r.stderr
+
+    def test_implement_gate_checks_quality_and_clones_then_records(self):
+        clone_call = self.implement_fixture()
+        code, out = self.implement()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.calls(), [*IMPLEMENT_CALLS, clone_call])
+        self.assertEqual(self.receipts("Implement")[-1]["status"], "complete")
+
+    def test_implement_gate_blocks_on_lint_or_new_clones(self):
+        self.implement_fixture()
+        for failure in ("lintDebug", "clones"):
+            with self.subTest(failure):
+                code, out = self.implement(STUB_FAIL=failure)
+                self.assertEqual(code, 1, out)
+                self.assertIn("Implement [US-1] (android): BLOCKED", out)
+                self.assertEqual(self.receipts("Implement")[-1]["status"], "blocked")
+
+    def test_implement_recorded_with_only_a_build_still_runs_the_gate(self):
+        clone_call = self.implement_fixture()
+        code, out = self.record("Implement", STUB_FAIL="clones")
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.receipts("Implement")[-1]["status"], "blocked", "the hand-made receipt must not stand")
+        self.calls()
+        code, out = self.record("Implement")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.calls(), [*IMPLEMENT_CALLS, clone_call])
+        self.assertTrue(self.receipts("Implement")[-1]["note"].startswith("run by harness"))
+        code, out = self.record("Implement")  # same source, already proven by the harness
+        self.assertEqual((code, self.calls()), (0, []), out)
+
+    def test_implement_check_without_receipt_for_new_test_code(self):
+        self.implement_fixture()
+        before = (self.ws / "evidence/stage-receipts.jsonl").read_text()
+        self.assertEqual(self.implement("--no-record")[0], 0)
+        code, out = self.implement("--no-record", STUB_FAIL="ktlintCheck")
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL, not recorded", out)
+        self.assertEqual((self.ws / "evidence/stage-receipts.jsonl").read_text(), before)
+
+    def test_implement_passes_approved_clone_exceptions(self):
+        clone_call = self.implement_fixture()
+        code, out = self.implement("--jscpd-exceptions", f"{WS}/evidence/exceptions.json")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.calls()[-1], f"{clone_call} --exceptions ../{WS}/evidence/exceptions.json")
+
+    def test_implement_without_jscpd_records_the_check_as_missing(self):
+        self.implement_fixture()
+        with patch.object(stage_gates.shutil, "which", return_value=None), patch.dict(os.environ, self.env):
+            result = stage_gates.run_gate(self.ws, "Implement", "US-1", "android")
+        self.assertEqual(result.status, "complete")
+        self.assertIn("jscpd gate: missing (not run)", result.line())
+        self.assertIn("jscpd gate: missing (not run)", self.receipts("Implement")[-1]["note"])
+
+    def test_implement_without_a_baseline_commit_fails(self):
+        self.implement_fixture()
+        (self.ws / "evidence/stage-receipts.jsonl").unlink()
+        code, out = self.implement()
+        self.assertEqual(code, 1, out)
+        self.assertIn("needs a Verify Baseline receipt", out)
 
 
 class InvokesStageGateTest(unittest.TestCase):

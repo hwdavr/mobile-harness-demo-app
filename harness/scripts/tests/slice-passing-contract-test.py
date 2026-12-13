@@ -35,7 +35,7 @@ class SlicePassingTest(unittest.TestCase):
         scripts = self.root / "harness/scripts"
         shutil.copytree(SCRIPTS / "lib", scripts / "lib")
         shutil.copytree(SCRIPTS.parent / "templates/summary-profiles", self.root / "harness/templates/summary-profiles")
-        for name in ("check-slice-passing.py", "record-stage.py"):
+        for name in ("check-slice-passing.py", "record-stage.py", "spec_change.py"):
             shutil.copy(SCRIPTS / name, scripts / name)
         for name in CHECKERS:
             (scripts / name).write_text(STUB)

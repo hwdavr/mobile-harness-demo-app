@@ -62,6 +62,10 @@ python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage 'Code Quality F
 python3 harness/scripts/lib/duplication.py --platform ios --new-since <app-commit>
 ```
 
+In the sliced lane, `--stage Implement` always runs this check, before device tests; add
+`--jscpd-exceptions` there for approved clones. Without jscpd its receipt says
+`jscpd gate: missing (not run)`.
+
 The gate fails (exit 1) only on clones **added** since a base commit of that app's repository; the
 duplication that already existed never blocks. `--jscpd-gate` uses the app commit of the scope's
 Verify Baseline receipt, or `--jscpd-base REF`; with neither it fails. It matches renamed copies too

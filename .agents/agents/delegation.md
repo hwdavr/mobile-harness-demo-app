@@ -11,10 +11,18 @@ owns how the work is handed over and reported back.
 - The orchestrator starts a **fresh** subagent for each stage the workflow assigns to a role (one
   planner for Specify, a new planner for UX Design, another for Implementation Plan). It never
   hands a finished subagent the next stage; close it once its report is in. Each round of the
-  [Test-fix loop](#test-fix-loop) uses new subagents. A two-platform stage may use one subagent per
-  platform.
+  [Test-fix loop](#test-fix-loop) uses new subagents.
+- A two-platform Test stage, UI-verification captures included, uses one subagent per platform.
+  Other two-platform stages may.
+- Keep each context small (about 100k tokens). When a stage outgrows it, the subagent records what is
+  done in `summary.md` and reports `Blocked` with the remaining rows; a fresh one finishes them.
 - **Brief**: workflow, stage, `FEATURE_DIR`, platform(s), and the paths to read. Never paste file
   contents, earlier reports, or the conversation; the workspace on disk is the handoff.
+- **The orchestrator does not do a role's work.** When a gate fails, it hands a fresh subagent of that
+  stage's role the gate command, its exit code, and the log path. It does not open logs, source,
+  or captures to diagnose. For a user decision on captures, it relays their paths.
+- **Waiting**: start the subagent or command, then wait for it to finish (`AGENTS.md`, "Wait once").
+  Do not message a running subagent for status.
 - If delegation or the requested model is unavailable, block the stage and report it; never
   silently substitute. Record requested and actual models in stage evidence when available.
 - The evaluator is fresh and independent: it neither implemented nor tested the change. If one is
@@ -24,7 +32,8 @@ owns how the work is handed over and reported back.
 
 A tester never edits production source (the hooks deny it). When a test fails because of
 production code, the tester stops with `Blocked` and reports the failing test ID, command, and
-error. The orchestrator starts a fresh `implementer` briefed with that report only; once it reports,
+error. The orchestrator starts a fresh `implementer` briefed with that report only. In the sliced lane
+it reruns the [Implement gate](../workflows/sliced-lane-generator.md#stage-4--implement). Once it reports,
 a fresh `tester` re-runs the stage. Allow at most 3 fix rounds per stage unless the workflow sets its
 own limit, then record the stage `--blocked`. A failure caused by the test itself is the tester's
 to fix.

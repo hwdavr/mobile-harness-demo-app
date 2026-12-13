@@ -9,7 +9,7 @@ complete on every platform.
 | Orient | Pending | — | | orchestrator |
 | Setup | Pending / N/A | — | Runtime readiness when required. | orchestrator |
 | Verify Baseline | Pending | — | | orchestrator |
-| Implement | Pending | — | Runs before Test. | implementer |
+| Implement | Pending | — | Build, lint, source rules, and new-clone check pass before Test. | implementer |
 | Test | Pending | — | Writes the slice's `### Tests` in `summary.md`; post-implementation GREEN verification. | tester |
 | Code Quality Fix | Pending | — | | implementer |
 | Update State | Pending | — | | orchestrator |

@@ -38,6 +38,14 @@ for lane in sliced-lane-generator; do
 done
 grep -q '^## Test-fix loop$' "$CONTRACT" || fail "delegation.md must define the Test-fix loop"
 
+# --- Token cost: waiting, context size, and quality checks before device tests ------------
+GENERATOR="$PROJECT_ROOT/.agents/workflows/sliced-lane-generator.md"
+grep -q "^- \*\*Wait once, don't poll\*\*" "$PROJECT_ROOT/AGENTS.md" || fail "AGENTS.md must own the Wait once rule"
+grep -q '`AGENTS.md`, "Wait once"' "$CONTRACT" || fail "delegation.md must point to the Wait once rule"
+grep -q '^\*\*One slice per session\.\*\*' "$GENERATOR" || fail "the generator must run one slice per session"
+grep -q 'run-stage-gate.py "$FEATURE_DIR" --stage Implement ' "$GENERATOR" || fail "the generator must record Implement with the harness gate"
+grep -q 'with `--no-record`' "$GENERATOR" || fail "new test code must be checked before device runs"
+
 grep -q 'Use a fresh `planner` for each of Specify and Implementation Plan, and a fresh `designer` for UX Design.' \
   "$PROJECT_ROOT/.agents/workflows/harness-planning.md" ||
   fail "harness-planning must assign a fresh planner per planning stage and a fresh designer for UX Design"

@@ -1,7 +1,7 @@
 # AGENTS.md
 Read this index, then the platform index of each app you change, then the workflow. Keep it under 120 lines.
 ## Project
-Notes app for Android and iOS; treat it as a production product, not a demo. This repo holds the **common** harness.
+Production notes app for Android and iOS. This repo holds the **common** harness.
 Apps live in `android/` and `ios/`, each with its own platform index, rules, skills, and gates. A change to both apps loads both indexes and keeps one `.scratch/` workspace here.
 ## Context Loading — L1 / L2 / L3
 | Layer | When | What to load |
@@ -18,24 +18,24 @@ Reconcile all ten triggers in requirements/planning/review; implementation follo
 ## Harness Structure
 | Folder | Purpose |
 |--------|---------|
-| `.agents/workflows/` | **Start here.** Task workflows for both platforms. |
+| `.agents/workflows/` | **Start here.** Task workflows. |
 | `.agents/project-rules.yml` | Rule ID → file registry. |
 | `.agents/rules/`, `.agents/skills/` | Platform-neutral rules and stage guides; platform ones live in each app's `.agents/`. |
 | `.agents/gates/` | CI and review/release checklists. |
 | `harness/templates/` | Output formats for plans, reviews, tests. |
 | `harness/scripts/` | Common checks and workflow gates; app checks: `<app>/harness/scripts/`. |
-| `.scratch/<YYYY-MM-DD>-<feature-id>/` | Dated workspace per feature/bug fix: plans, summary, design, evidence. |
+| `.scratch/<YYYY-MM-DD>-<feature-id>/` | Dated workspace per change: plans, summary, design, evidence. |
 | `docs/product/requirements/` | One file per capability (delivered behavior); a change's spec is its `intent.md` and `specs/` deltas. |
-| `docs/knowledge/` | Past bugs, pitfalls, architecture decisions (L3). |
-| `docs/changes/` | Audit trail — one directory per delivered change. |
+| `docs/knowledge/` | Past bugs, pitfalls, architecture decisions. |
+| `docs/changes/` | One directory per delivered change. |
 | `docs/product/product.md` | Capabilities and the authoritative Harness Feature Tracker. |
 
-A `harness/scripts/<name>` path is this repo's when the script exists here (run from this root; workflow gates take `--platform <android|ios>`); otherwise it is the app's, run from `<app>/`.
+A `harness/scripts/<name>` path is this repo's when the script exists here (run from this root; workflow gates take `--platform <android|ios>`); otherwise it is the app's, run from `<app>/`. Platform indexes hold build/test commands and concrete APIs.
 ## Agent Roles
 Planner, Implementer, Tester, Evaluator; workflows own assignment, stages, approvals, and gates.
-When spawning a subagent, use `fork_turns="none"` and include the task, relevant context, constraints, and evidence paths in its handoff.
+Spawn subagents with `fork_turns="none"`; hand off the task, relevant context, constraints, and evidence paths.
 Claude Code: `.claude/agents/`; other clients use equivalent roles from `.agents/agents/`.
-## Workflow Routing — Mandatory Step Before Any Task
+## Workflow Routing — Mandatory
 Before any task, identify its type and platform(s), then read the matching workflow or direct skill **in full**.
 
 | Task type | Read this file first |
@@ -47,23 +47,22 @@ Before any task, identify its type and platform(s), then read the matching workf
 | Independent review: bug fix, standard, ad-hoc / sliced lane | `.agents/agents/evaluator.md` / `.agents/workflows/harness-evaluation.md` |
 | Plan, approve, and execute feature acceptance | `.agents/workflows/feature-acceptance.md` (then `exploratory-qa`) |
 | UI-only mobile exploration | `.agents/skills/dogfood/SKILL.md` |
-| App-build QA with scenario reports or network capture/mocks | `.agents/skills/exploratory-qa/SKILL.md` (reuses `dogfood`) |
+| App-build QA with scenario reports or network capture/mocks | `.agents/skills/exploratory-qa/SKILL.md` |
 | Harness documentation, rule, gate, or evidence changes | `.agents/skills/harness-retrospective/SKILL.md` |
 | App-side analytics event contracts | `.agents/skills/analytics-event-validator/SKILL.md` |
 | Controlled REST/GraphQL responses during mobile QA | `.agents/skills/api-mocking/SKILL.md` (WireMock) |
 | Port Android behavior or UI to iOS | `.agents/workflows/android-to-ios-migration.md` |
 
-## Skills Index (`.agents/skills/`; platform skills are listed in each platform index)
+## Skills Index (`.agents/skills/`; platform skills: platform indexes)
 - **Planning & Requirements**: `impact-analysis`, `spec-driven-development`, `feature-specification`, `implementation-plan`
 - **UX & Design**: `ux-design`, `ui-design-tool`, `design-to-ui`
 - **Implementation**: platform `*-implementation`, `*-ui-layer`
-- **Bug Fixing**: `bug-fixing` (RED reproduction → approved Fix Plan → GREEN verification)
+- **Bug Fixing**: `bug-fixing`
 - **Testing & Verification**: `test-design`, `ui-verification`, `shared-json-scenarios` + platform `*-testing`, `*-unit-test`
 - **Review & Quality**: `code-quality-fix`, `code-review-and-quality` + platform `*-code-review`, `*-test-review`, `*-code-quality-checks`
 - **Session & Knowledge**: `context-management`, `knowledge-capture`, `documentation-and-adrs`, `karpathy-guidelines`
 
 ## Non-negotiable Rules
-Platform indexes name the concrete APIs.
 - **No secrets in source code** — use the platform's untracked secrets config
 - **No business logic in UI views**
 - **No DTOs outside the data layer**
@@ -82,9 +81,8 @@ Platform indexes name the concrete APIs.
 - **Approval evidence lives on disk**, never memory: approved `intent.md` and any required `specs/` deltas in the dated `.scratch/` workspace.
 - **Validate lifecycle state** — run `bash harness/scripts/check-feature-lifecycle.sh` before selecting tracked work and after each tracker transition.
 - **Completion requires executed evidence** — in `intent.md` `## Result` (fast, standard) or `summary.md` per stage (rigorous); do not duplicate matrices or acceptance criteria.
+- **Wait once, don't poll** — run any command over a minute in the background and wait for it to finish; without notifications, check at most every 3 minutes. Never probe with `du`, `ps`, or `tail`.
 - **Fix root causes; no suppressions** without explicit user approval of a documented false positive.
 - **Instruction-file changes require approval** — before editing `.agents/rules/`, `.agents/workflows/`, or `.agents/skills/`, present the exact file list and proposed changes and get explicit user approval. Approval applies only to listed files; ask again if scope changes. This covers the apps' `.agents/` too. Hooks block these edits only in unattended runs.
 - **Fix instruction mismatches through a PR** to the authoritative source (common here, platform in the app repo). Fix harness bugs immediately; log recurring risks in `docs/knowledge/pitfalls/`.
 - **Product docs** — follow rule `PRODUCT-DOCS`; `archive-change.py` merges the `.scratch/` spec after delivery; keep `docs/product/product.md` current.
-
-Build/test commands are in each platform index.

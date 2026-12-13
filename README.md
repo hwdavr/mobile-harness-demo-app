@@ -138,7 +138,7 @@ jscpd runs locally on each app's production sources, in three roles:
 
 | Role | Command | Blocks? |
 |---|---|---|
-| **New-clone gate** — fails only on clones *added* since the slice's Verify Baseline commit, so existing duplication never blocks. Catches renamed copies too (identifiers, literals, and annotations ignored), and skips clones made only of `import` lines. | `run-stage-gate.py … --stage 'Code Quality Fix' --jscpd-gate` | Yes |
+| **New-clone gate** — fails only on clones *added* since the slice's Verify Baseline commit, so existing duplication never blocks. Catches renamed copies too (identifiers, literals, and annotations ignored), and skips clones made only of `import` lines. | `run-stage-gate.py … --stage Implement` (sliced lane), or `--stage 'Code Quality Fix' --jscpd-gate` | Yes |
 | **Report** — exact clones (JSON + Markdown), functions with a similar structure, near-miss clones with a few changed lines, and the ten most complex files. | `duplication.py --platform android\|ios` | No |
 | **Android ↔ iOS compare** — pairs each Android function with its closest iOS function by meaning (a local embedding model; nothing leaves the machine) and lists the ones without a counterpart. Used in the [migration workflow](.agents/workflows/android-to-ios-migration.md). | `duplication.py --compare` | No |
 

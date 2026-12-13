@@ -19,7 +19,7 @@ requirement:
 | **Integration** | Repository → use case → ViewModel data flow, API parsing, errors, retry, cache — against shared JSON API scenarios used by both apps | JVM / Mac |
 | **UI conformance** | Every UI state looks like its approved design and has all its test IDs in place | Robolectric / Swiftshot, no device |
 | **On-device UI** | Rendering, gestures, navigation, and lifecycle on a real runtime | Emulator / simulator |
-| **Journey** | Every registered route is reachable from the production app entry, end to end | Emulator / simulator |
+| **Journey** | A subset of on-device UI tests: critical user journeys, registered in `journey-registry.yaml`, launched from the real app entry with real gestures, then rerun as the regression suite | Emulator / simulator |
 | **Platform boundary** | Real OS behavior: permissions, SDKs, locales, device capabilities | Real emulator / simulator / device |
 | **Exploration** | The installed QA build meets its acceptance criteria, then the agent probes edge cases and recovery within a time budget | Installed app, driven by the agent |
 

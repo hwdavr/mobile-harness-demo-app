@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-13
-**Status**: In Progress — next: US-1 Update State (Blocked)
+**Status**: In Progress — next: US-1 Clean Exit (Pending)
 **Feature ID**: note-editor
 **Workspace**: `.scratch/2026-12-13-note-editor/`
 
@@ -23,7 +23,7 @@
 | Implement | US-1 | android, ios | Complete | 2026-12-15 09:13 | run by harness · log evidence/stage-gates/us-1-implement-ios.log |
 | Test | US-1 | android, ios | Complete | 2026-12-15 11:53 | Fresh 21-row acceptance, 17 UI methods, 133 unit tests and 7 registered journeys pass; iOS 18 remains an appr… |
 | Code Quality Fix | US-1 | android, ios | Complete | 2026-12-15 12:21 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
-| Update State | US-1 | all | Blocked | 2026-12-15 12:22 | Product-docs gate rejects Replace claims retained until all slices are delivered; reconcile per-slice disposi… |
+| Update State | US-1 | all | Complete | 2026-12-15 23:01 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | — | Pending | — |  |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
@@ -660,3 +660,29 @@ The iOS testing, unit-test, and UI-test skills were read in full; the Skill invo
 - The selected US-1 XCUITest command in `evidence/test-results/ios/US1-acceptance-final-20261215.log` passed 17 distinct methods covering all 21 mapped acceptance rows on iPhone 16e/iOS 26.5. The matching `.xcresult` is in the same directory. All 7 registered journeys passed; log `evidence/logs/US-1/ios-journey-registry-revalidation-final-20261215.log`, result `evidence/test-results/ios/US1-journey-registry-final-20261215.xcresult`.
 - Acceptance traceability evaluation (21 rows), platform evidence, production journey contract and assertion quality all exited 0. Logs: `evidence/logs/US-1/ios-{traceability,platform,journey-contract,assertions}-revalidation-final-20261215.log`. iOS 18 remains an approved exception and was not run. No production source was edited. The Skill invocation interface was unavailable; the complete iOS testing, UI test and unit test skills were read directly.
 - The refreshed Test receipt and strict iOS slice check passed. The source fingerprint change required a fresh Code Quality Fix gate: it passed with 176 UI and 133 Swift tests, 92.53% overall coverage (2404/2598), full source rules and jscpd. Log: `evidence/stage-gates/us-1-code-quality-fix-ios.log`.
+
+## US-1 Slice Close-out
+
+Committed through `commit-slice.py`: android `b5de468`, ios `f2e7074`, common `15ac1b8` (manifest `evidence/commits/US-1.json`). T001–T004 are checked in `tasks.md`; `check-slice-passing.py` passes on both platforms and the Update State receipt is recorded.
+
+### Completion Checks
+
+- Core checks:
+  - Build passes: both Code Quality Fix gates exited 0 (`evidence/stage-gates/us-1-code-quality-fix-android.log`, `…-ios.log`).
+  - Lint and static analysis pass: `ktlintCheck`, `detekt` and `lintDebug` on Android; `swiftlint` on iOS, inside the same gates.
+  - `check-full-source-rules.sh` passes on the complete tree on both platforms, inside the same gates.
+  - Tests ran with non-zero counts: Android 71 scoped JVM and 38 instrumented tests; iOS 133 unit and 17 UI methods. Coverage: Android 80.10% (1429/1784), iOS 92.53% (2404/2598), both above the 80% threshold.
+  - Dummy-code scan found no placeholder or stub in Android main sources; jscpd passed in both gates; no suppression or secret was added.
+  - The diff stays within US-1: draft persistence, read-only unsupported content, inert deferred toolbar, More sheet with disabled mutations, and the Folders entry changes. Remote save, creation from Folders and enabled More actions remain in US-2.
+  - No orphan artifact: raw run output is under `.qa-artifacts`/`evidence/`, which are pruned under rule `RETENTION`.
+
+| Trigger | Result | Evidence or `N/A — <reason>` |
+|---|---|---|
+| API | N/A | US-1 makes no remote mutation; the backend contract is task T005 in US-2. |
+| ROOM | N/A | The drafts use encrypted local stores, not Room; draft restart persistence is covered by TC-US-1-24 (Android) and TC-US-1-37 (iOS). |
+| NAV | PASS (qualified) | `check-journey-registry.sh --validate` exits 0 on both platforms with `J-NOTE-EDITOR-DRAFT-ANDROID` and `J-NOTE-EDITOR-DRAFT-IOS`. Both journey methods passed in the fresh Test-stage runs. `--run-all` was last run before these two entries were added (7/7 on each platform) and was not rerun with them. |
+| UI | PASS | Conformance to the approved candidate frames and the user's 2026-12-14 approval; registered components reused; stable test tags covered by the structure and UI tests. |
+| PLATFORM | PASS with approved exceptions | Android API 33 and iOS 26.5 boundary tests pass. Android API 24 and API 34 and iOS 18 are user-approved exceptions that were not run; they are not PASS. |
+| OBS | PASS | Diagnostics redaction covered by `EditorViewModelTest` and the iOS unit tests; no note data is logged. |
+| RESET | N/A | No scoped reset or data-deletion behavior is introduced; Discard removes only the failed draft. |
+| ADR | N/A | No new architecture decision in US-1; US-2 owns the backend contract decision. |

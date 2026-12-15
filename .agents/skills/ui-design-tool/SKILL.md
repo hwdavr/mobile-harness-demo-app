@@ -49,7 +49,9 @@ Whatever the tool, the run must:
 ## 3. Feature delivery
 
 When invoked by `ux-design` (harness-planning Stage 2), require the `UI_contract.md` inventory gate
-to pass first. For each contract state, create one top-level screen frame at the state's Viewport,
+to pass first. Reuse one state and frame across platforms when their visible state is equivalent;
+platform-specific visible differences require their own states. For each distinct contract state,
+create one top-level screen frame at the state's Viewport,
 following the common-component reuse rule in `ux-design`, then fill the row: `Design source` (the configured
 `source`), `Design node ID`, `Design node role` = `screen-frame`, and `Design image` (the PNG export
 at `design/mockup_<screen_state>.png`), then extract its layout (contract item 6).

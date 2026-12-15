@@ -18,6 +18,11 @@ Create and validate this inventory after requirements clarification and before P
 UI_contract.md is the UI state contract for both ad-hoc and complex workflows. The actual visual
 design lives in the Pen file. This table is the change's only screen-state inventory.
 
+For a cross-platform change, optionally add a first `Platform` column with `both`, `android`, or
+`ios`. Record equivalent states once as `both`; use platform-specific rows only for visible
+differences. Add the same column to IME State Coverage when keyboard states differ. Each platform
+gate checks its own rows and shared rows, and requires its own runtime evidence.
+
 Define every screen/state, viewport, visible regions, named controls, reused registered components,
 deterministic fixture, and plan stage. The Viewport is the Pen frame's logical size in dp; the
 review capture is rendered at exactly that size and density. Loading, empty, error, selected, disabled, overlays, and keyboard

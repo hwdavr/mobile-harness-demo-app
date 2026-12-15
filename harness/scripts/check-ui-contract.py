@@ -83,7 +83,7 @@ def heading_index(lines, heading):
     return None
 
 
-def table(path, heading, columns, allow_empty=False):
+def table(path, heading, columns, allow_empty=False, platform_column=False, all_platforms=False):
     if not path.is_file():
         fail(f"missing {path}")
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -101,6 +101,8 @@ def table(path, heading, columns, allow_empty=False):
         if all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
             continue
         rows.append(cells)
+    if rows and platform_column and rows[0] == ["Platform", *columns]:
+        columns = ["Platform", *columns]
     if not rows or rows[0] != columns:
         fail(f"{path} ## {heading} needs columns: {', '.join(columns)}")
     if len(rows) < 2 and not allow_empty:
@@ -108,7 +110,14 @@ def table(path, heading, columns, allow_empty=False):
     for row in rows[1:]:
         if len(row) != len(columns) or any(not cell or "<" in cell or ">" in cell for cell in row):
             fail(f"{path} ## {heading} has an incomplete or placeholder row")
-    return [dict(zip(columns, row)) for row in rows[1:]]
+    result = [dict(zip(columns, row)) for row in rows[1:]]
+    if platform_column and columns[0] == "Platform":
+        for row in result:
+            if row["Platform"] not in {"android", "ios", "both"}:
+                fail(f"{path} ## {heading} Platform must be android, ios, or both")
+        if not all_platforms:
+            result = [row for row in result if row["Platform"] in {PLATFORM, "both"}]
+    return result
 
 
 def component_names(value):
@@ -240,7 +249,7 @@ def ime_states(contract, rows):
         if input_screens:
             fail("editable text input requires ## IME State Coverage with closed, open, and dismissed designs")
         return []
-    inventory = table(contract, "IME State Coverage", IME_COLUMNS)
+    inventory = table(contract, "IME State Coverage", IME_COLUMNS, platform_column=True)
     by_state = {(row["Screen"], row["State ID"]): row for row in rows}
     seen = set()
     for item in inventory:
@@ -382,7 +391,13 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
     if inventory_only and (plan or report or runtime):
         fail("--inventory cannot validate planning or runtime evidence")
     project_root = (project_root or Path.cwd()).resolve()
-    rows = table(contract, "Screen States", STATE_COLUMNS)
+    all_rows = table(contract, "Screen States", STATE_COLUMNS, platform_column=True, all_platforms=True)
+    rows = table(contract, "Screen States", STATE_COLUMNS, platform_column=True)
+    if not rows:
+        fail(f"UI contract has no states for {PLATFORM}")
+    all_stages = [row["Plan stage"] for row in all_rows]
+    if len(set(all_stages)) != len(all_stages):
+        fail("invalid or duplicate plan stage across platforms")
     known_components = registry(design_system) if design_system else None
     states, nodes, images, fixtures, stages = set(), set(), set(), set(), set()
     reused_by_stage = {}
@@ -450,7 +465,7 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
             fail(f"invalid or duplicate plan stage: {stage}")
         stages.add(stage)
 
-    validate_variants(contract, rows)
+    validate_variants(contract, all_rows)
     inventory = ime_states(contract, rows)
     ime_runtime(inventory, test_plan, runtime, project_root, contract.parent)
     # A legacy spec (design.md) listed Screen States; UI_contract.md is now the only inventory.
@@ -462,10 +477,13 @@ def validate(contract, spec, plan, report, test_plan=None, runtime=False, projec
     if plan:
         plan_rows = table(plan, "UI State Stages", PLAN_COLUMNS)
         plan_stages = {row["Stage ID"] for row in plan_rows}
-        if len(plan_stages) != len(plan_rows) or stages != plan_stages:
-            fail(f"UI plan stages differ from contract: missing {sorted(stages - plan_stages)}, extra {sorted(plan_stages - stages)}")
+        all_stage_set = set(all_stages)
+        if len(plan_stages) != len(plan_rows) or all_stage_set != plan_stages:
+            fail(f"UI plan stages differ from contract: missing {sorted(all_stage_set - plan_stages)}, extra {sorted(plan_stages - all_stage_set)}")
         for plan_row in plan_rows:
             stage = plan_row["Stage ID"]
+            if stage not in stages:
+                continue
             if component_names(plan_row["Reused registered components"]) != reused_by_stage.get(stage, set()):
                 fail(f"UI plan stage {stage} reused components differ from UI_contract.md")
     verification = {}

@@ -41,6 +41,10 @@ Inspect relevant screens/controls on each affected platform and the clarified re
 screen/state before creating or editing design frames: loading, empty, ready, error, selected,
 disabled, overlay, and keyboard variants where applicable.
 
+For equivalent Android and iOS states, use one shared state and design reference by default.
+Create platform-specific states only for visible differences, such as a native keyboard. Verify
+the shared state on each affected platform; shared artwork does not replace runtime evidence.
+
 For every row, settle its stable state ID, viewport, primary content, state-specific and persistent
 controls, reused registered components (or `Pending`), deterministic runtime fixture, and plan
 stage ID. The viewport is the design frame's logical dp size; the later review capture renders at it. Fill State Details

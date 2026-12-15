@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-13
-**Status**: In Progress — next: US-1 Clean Exit (Pending)
+**Status**: In Progress — next: US-2 Orient (Pending)
 **Feature ID**: note-editor
 **Workspace**: `.scratch/2026-12-13-note-editor/`
 
@@ -24,7 +24,7 @@
 | Test | US-1 | android, ios | Complete | 2026-12-15 11:53 | Fresh 21-row acceptance, 17 UI methods, 133 unit tests and 7 registered journeys pass; iOS 18 remains an appr… |
 | Code Quality Fix | US-1 | android, ios | Complete | 2026-12-15 12:21 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
 | Update State | US-1 | all | Complete | 2026-12-15 23:01 | bash harness/scripts/check-feature-lifecycle.sh |
-| Clean Exit | US-1 | — | Pending | — |  |
+| Clean Exit | US-1 | all | Complete | 2026-12-15 23:02 | .scratch/2026-12-13-note-editor/summary.md |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
 | Verify Baseline | US-2 | — | Pending | — |  |

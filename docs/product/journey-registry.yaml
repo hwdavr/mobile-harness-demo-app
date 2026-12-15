@@ -181,3 +181,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/FoldersSearchJourneyTests/testMoveFromTheResultsReturnsWithTheQueryAndTheUpdatedMatches"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and the search-items.json includeDeleted=true fixture over loopback; the move PATCH is answered by the loopback server with a merged status and the moved item; hosted Auth0 is mock-verified (user-approved exception 2026-12-02) and the live Notes host is not verified"
     post_return_assertion: "The search field still holds the query plan, the moved note is listed under Travel Plans, and a second more gesture reopens its sheet and Back returns to the results"
+
+  - id: J-NOTE-EDITOR-DRAFT-ANDROID
+    platform: android
+    description: "Open the editor from Home, type body text, wait for the pending-sync draft status, return to Home and reopen the draft"
+    introduced_by: note-editor/US-1
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt
+    test_method: homeDraftPersistsAcrossEditorReturnAndReopen
+    gradle_selector: "com.example.notesapp.NoteEditorJourneyTest#homeDraftPersistsAcrossEditorReturnAndReopen"
+    boundary: "MainActivity launch root with a seeded signed-in session and the shipping encrypted local draft store; no remote save exists in US-1; cold restart and account isolation are covered by separate instrumented invocations, and API 24 and API 34 are approved exceptions that were not run"
+    post_return_assertion: "Home shows the local draft and the reopened editor retains the body and the pending-sync status"
+
+  - id: J-NOTE-EDITOR-DRAFT-IOS
+    platform: ios
+    description: "Create a draft from Home with the system keyboard, return to Home, terminate and relaunch the app, then reopen the draft"
+    introduced_by: note-editor/US-1
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorDraftJourneyTests.swift
+    test_method: testHomeDraftPersistsAcrossRestartWithSystemKeyboard
+    xcode_selector: "NotesTakingAppiOSUITests/EditorDraftJourneyTests/testHomeDraftPersistsAcrossRestartWithSystemKeyboard"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and the shipping encrypted local draft store; no remote save exists in US-1; iOS 18 is an approved exception that was not run"
+    post_return_assertion: "Home shows the recovered draft and reopening it shows the original title, body and pending-sync status"

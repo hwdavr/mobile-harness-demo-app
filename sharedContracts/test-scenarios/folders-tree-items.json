@@ -1,0 +1,70 @@
+{
+  "id": "folders-tree-items",
+  "description": "Folders tree fixture with an owned note nested under Work.",
+  "apiMocks": [
+    {
+      "method": "GET",
+      "path": "/v1/items",
+      "query": {
+        "includeDeleted": "true"
+      },
+      "status": 200,
+      "response": [
+        {
+          "id": "work",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Work",
+          "content": "",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-05-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "plan",
+          "userId": "fixture-account",
+          "type": "note",
+          "parentId": "work",
+          "name": "Roadmap",
+          "content": "Quarterly milestones",
+          "sortKey": "a0",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-05-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        },
+        {
+          "id": "ideas",
+          "userId": "fixture-account",
+          "type": "folder",
+          "parentId": null,
+          "name": "Ideas",
+          "content": "",
+          "sortKey": "a1",
+          "version": 1,
+          "deviceId": "fixture-device",
+          "lastSyncedVersion": 1,
+          "createdAt": "2026-01-01T00:00:00Z",
+          "updatedAt": "2026-05-01T00:00:00Z",
+          "deletedAt": null,
+          "isFavorite": false,
+          "isShared": false,
+          "accessRole": "full_access"
+        }
+      ]
+    }
+  ]
+}

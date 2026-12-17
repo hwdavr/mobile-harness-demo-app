@@ -15,11 +15,11 @@ Approved scope: [implementation-plan.md](implementation-plan.md) `## Slices` · 
 
 **Slice**: `US-2`
 
-- [ ] T005 [US-2] [API] [SEC] Deliver the approved backend specification (`NotesAppBackend/docs/product/2026-12-16-note-editor-sync/spec_v1.md`) with real PostgreSQL evidence for atomic version-checked saves and retry-safe creation; align `sharedContracts/openapi.yaml` and shared scenarios.
-- [ ] T010 [US-2] [SUI] [SEC] Classify stored content as editable or read-only and save editable notes as unformatted documents, keeping paragraph ids (note-editor AC-040, AC-041).
-- [ ] T006 [US-2] [API] [OBS] [SEC] Synchronize local drafts and reconcile save failure, unknown outcomes, conflicts, account changes and exact-generation cleanup without stale overwrites or duplicate notes (note-editor AC-017, AC-018, AC-019, AC-020, AC-021, AC-024, AC-025, AC-026, AC-027).
-- [ ] T007 [US-2] [SUI] [L10N] [NAV] [API] [SEC] Enable eligible More actions with save coordination, permission gates, preserved drafts and failure recovery (note-editor AC-032, AC-034, AC-035; folders-tab AC-059).
-- [ ] T008 [US-2] [NAV] [L10N] [API] [SEC] Create notes from Folders and retain creation results and search context behavior (folders-tab AC-026, AC-027, AC-028, AC-029, AC-030, AC-060).
+- [x] T005 [US-2] [API] [SEC] Deliver the approved backend specification (`NotesAppBackend/docs/product/2026-12-16-note-editor-sync/spec_v1.md`) with real PostgreSQL evidence for atomic version-checked saves and retry-safe creation; align `sharedContracts/openapi.yaml` and shared scenarios. (android uncommitted (commit pending user approval), ios uncommitted (commit pending user approval))
+- [x] T010 [US-2] [SUI] [SEC] Classify stored content as editable or read-only and save editable notes as unformatted documents, keeping paragraph ids (note-editor AC-040, AC-041). (android uncommitted (commit pending user approval), ios uncommitted (commit pending user approval))
+- [x] T006 [US-2] [API] [OBS] [SEC] Synchronize local drafts and reconcile save failure, unknown outcomes, conflicts, account changes and exact-generation cleanup without stale overwrites or duplicate notes (note-editor AC-017, AC-018, AC-019, AC-020, AC-021, AC-024, AC-025, AC-026, AC-027, AC-042). (android uncommitted (commit pending user approval), ios uncommitted (commit pending user approval))
+- [x] T007 [US-2] [SUI] [L10N] [NAV] [API] [SEC] Enable eligible More actions with save coordination, permission gates, preserved drafts and failure recovery (note-editor AC-032, AC-034, AC-035; folders-tab AC-059). (android uncommitted (commit pending user approval), ios uncommitted (commit pending user approval))
+- [x] T008 [US-2] [NAV] [L10N] [API] [SEC] Create notes from Folders and retain creation results and search context behavior (folders-tab AC-026, AC-027, AC-028, AC-029, AC-030, AC-060). (android uncommitted (commit pending user approval), ios uncommitted (commit pending user approval))
 - [ ] T009 [US-2] [NAV] Complete final quality gates, independent review and Product Document Update.
 
 ## Slices

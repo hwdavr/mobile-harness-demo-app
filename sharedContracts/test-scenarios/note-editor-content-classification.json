@@ -1,0 +1,109 @@
+{
+  "id": "note-editor-content-classification",
+  "description": "Which stored content the plain-text editor may edit (note-editor AC-040, AC-041). Editable cases list the lines shown.",
+  "cases": [
+    {
+      "name": "empty",
+      "content": "",
+      "editable": true,
+      "lines": [
+        ""
+      ]
+    },
+    {
+      "name": "bare text",
+      "content": "Legacy body",
+      "editable": true,
+      "lines": [
+        "Legacy body"
+      ]
+    },
+    {
+      "name": "bare text with newlines",
+      "content": "One\n\nThree",
+      "editable": true,
+      "lines": [
+        "One",
+        "",
+        "Three"
+      ]
+    },
+    {
+      "name": "bare JSON scalar",
+      "content": "123",
+      "editable": true,
+      "lines": [
+        "123"
+      ]
+    },
+    {
+      "name": "plain document",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"First\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Second\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "First",
+        "Second"
+      ]
+    },
+    {
+      "name": "plain document with empty line",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"First\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"paragraph\",\"children\":[{\"text\":\"\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-3\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Third\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "First",
+        "",
+        "Third"
+      ]
+    },
+    {
+      "name": "rich marks",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Bold\",\"marks\":[\"bold\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "checked block",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Done\",\"marks\":[]}],\"checked\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "non-paragraph block",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"heading\",\"children\":[{\"text\":\"Head\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "unknown key",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Extra\",\"marks\":[]}],\"checked\":false,\"color\":\"red\"}]}",
+      "editable": false
+    },
+    {
+      "name": "unknown version",
+      "content": "{\"version\":2,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Later\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "JSON-like version text",
+      "content": "{\"version\":\"draft\"}",
+      "editable": false
+    },
+    {
+      "name": "JSON-like blocks text",
+      "content": "{\"blocks\":\"draft\"}",
+      "editable": false
+    },
+    {
+      "name": "JSON array",
+      "content": "[\"a\"]",
+      "editable": false
+    },
+    {
+      "name": "malformed object",
+      "content": "{\"version\":1,",
+      "editable": false
+    },
+    {
+      "name": "bracketed text that is not JSON",
+      "content": "[ ] todo",
+      "editable": false
+    }
+  ]
+}

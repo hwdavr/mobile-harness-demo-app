@@ -207,3 +207,55 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorDraftJourneyTests/testHomeDraftPersistsAcrossRestartWithSystemKeyboard"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and the shipping encrypted local draft store; no remote save exists in US-1; iOS 18 is an approved exception that was not run"
     post_return_assertion: "Home shows the recovered draft and reopening it shows the original title, body and pending-sync status"
+
+  - id: J-NOTE-EDITOR-SAVE-ANDROID
+    platform: android
+    description: "Edit a Home note's title and body, wait for the saved status, return to Home and reopen the note"
+    introduced_by: note-editor/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorSyncJourneyTest.kt
+    test_method: productionJourneyEditedTitleAndBodyReturnToHomeAndReopenWithoutDraft
+    gradle_selector: "com.example.notesapp.NoteEditorSyncJourneyTest#productionJourneyEditedTitleAndBodyReturnToHomeAndReopenWithoutDraft"
+    boundary: "MainActivity launch root with a seeded signed-in session and the shipping encrypted draft store; the save PATCH is answered by the loopback fixture from note-editor-sync-save.json (saved); the backend is not deployed and no live host is verified"
+    post_return_assertion: "Home shows the saved title and the reopened editor shows the saved body with no pending-sync status"
+
+  - id: J-NOTE-EDITOR-SAVE-IOS
+    platform: ios
+    description: "Edit a Home note's title and body, wait for the saved status, return to Home and reopen the note"
+    introduced_by: note-editor/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorSaveJourneyTests.swift
+    test_method: testProductionJourneyEditedNoteReturnsToHomeAndReopensWithoutPendingSync
+    xcode_selector: "NotesTakingAppiOSUITests/EditorSaveJourneyTests/testProductionJourneyEditedNoteReturnsToHomeAndReopensWithoutPendingSync"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and the shipping encrypted draft store; the save PATCH is answered by the loopback fixture from note-editor-sync-save.json (saved); the backend is not deployed and no live host is verified; iOS 18 is an approved exception that was not run"
+    post_return_assertion: "Home shows the saved title and the reopened editor shows the saved body with no pending-sync status"
+
+  - id: J-NOTE-EDITOR-FOLDERS-CREATE-ANDROID
+    platform: android
+    description: "Create a note from the Folders add sheet, land in the editor, return to Folders and see the note under its expanded folder"
+    introduced_by: note-editor/US-2
+    destinations:
+      - Folders
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/FoldersTreeJourneyTest.kt
+    test_method: productionJourneyCreatedNoteReturnsToFoldersUnderItsExpandedFolder
+    gradle_selector: "com.example.notesapp.FoldersTreeJourneyTest#productionJourneyCreatedNoteReturnsToFoldersUnderItsExpandedFolder"
+    boundary: "MainActivity launch root with a seeded signed-in session; the create POST is answered by the loopback fixture from note-editor-create-replay.json (created); the backend is not deployed and no live host is verified"
+    post_return_assertion: "The Folders tree lists the created note one level under its still-expanded folder"
+
+  - id: J-NOTE-EDITOR-FOLDERS-CREATE-IOS
+    platform: ios
+    description: "Create a note from the Folders add sheet, land in the editor, return to Folders and see the note under its expanded folder"
+    introduced_by: note-editor/US-2
+    destinations:
+      - Folders
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorFoldersCreateJourneyTests.swift
+    test_method: testProductionJourneyCreatedNoteReturnsToFoldersUnderItsExpandedFolder
+    xcode_selector: "NotesTakingAppiOSUITests/EditorFoldersCreateJourneyTests/testProductionJourneyCreatedNoteReturnsToFoldersUnderItsExpandedFolder"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the create POST is answered by the loopback fixture from note-editor-create-replay.json (created); the backend is not deployed and no live host is verified; iOS 18 is an approved exception that was not run"
+    post_return_assertion: "The Folders tree lists the created note one level under its still-expanded folder"

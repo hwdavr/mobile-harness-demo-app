@@ -1,0 +1,64 @@
+{
+  "id": "note-editor-create-replay",
+  "description": "Note creation with a client ID: created, already created, and ID in use. Each mock is one outcome selected by name.",
+  "apiMocks": [
+    {
+      "name": "created",
+      "method": "POST",
+      "path": "/v1/notes",
+      "query": {},
+      "status": 201,
+      "response": {
+        "id": "note-sync",
+        "userId": "fixture-account",
+        "type": "note",
+        "parentId": null,
+        "name": "Plan",
+        "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"First\",\"marks\":[]}],\"checked\":false}]}",
+        "sortKey": "a0",
+        "version": 1,
+        "deviceId": "fixture-device",
+        "lastSyncedVersion": 0,
+        "createdAt": "2026-01-01T00:00:00Z",
+        "updatedAt": "2026-05-01T00:00:00Z",
+        "deletedAt": null,
+        "isFavorite": false,
+        "isShared": false,
+        "accessRole": "full_access"
+      }
+    },
+    {
+      "name": "already-created",
+      "method": "POST",
+      "path": "/v1/notes",
+      "query": {},
+      "status": 200,
+      "response": {
+        "id": "note-sync",
+        "userId": "fixture-account",
+        "type": "note",
+        "parentId": null,
+        "name": "Plan",
+        "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"First\",\"marks\":[]}],\"checked\":false}]}",
+        "sortKey": "a0",
+        "version": 1,
+        "deviceId": "fixture-device",
+        "lastSyncedVersion": 0,
+        "createdAt": "2026-01-01T00:00:00Z",
+        "updatedAt": "2026-05-01T00:00:00Z",
+        "deletedAt": null,
+        "isFavorite": false,
+        "isShared": false,
+        "accessRole": "full_access"
+      }
+    },
+    {
+      "name": "id-in-use",
+      "method": "POST",
+      "path": "/v1/notes",
+      "query": {},
+      "status": 409,
+      "response": "note id already in use"
+    }
+  ]
+}

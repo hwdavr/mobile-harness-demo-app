@@ -4,7 +4,7 @@ Capability index and lifecycle tracker for the notes app. The Android app lives 
 `android/` and the iOS app in `ios/`; both share this tracker,
 `docs/product/requirements/`, and `sharedContracts/`.
 
-*Document last updated: 2026-12-13*
+*Document last updated: 2026-12-18*
 
 | Section | Purpose |
 |---------|---------|

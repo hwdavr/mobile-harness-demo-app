@@ -172,6 +172,10 @@ paths:
       tags: [Notes]
       summary: Create a note
       operationId: createNote
+      description: >-
+        Repeating a create with the same client ID, name, content, parent and
+        sort key returns the existing note with 200. Any other reuse of an ID
+        returns 409 without item data.
       security:
         - bearerAuth: []
       requestBody:
@@ -181,6 +185,12 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateNoteRequest"
       responses:
+        "200":
+          description: The note already exists from an identical create
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
         "201":
           description: Note created
           content:
@@ -315,6 +325,47 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /v1/notes/{itemID}:
+    patch:
+      tags: [Notes]
+      summary: Save a note's title and body together
+      description: >-
+        Writes only if the note is still at expectedVersion. A stale request
+        whose name and content already match returns 200 without writing.
+      operationId: saveNote
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/ItemID"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveNoteRequest"
+      responses:
+        "200":
+          description: Saved, or already saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MutationResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The caller has read-only access
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: unauthorized
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -992,6 +1043,29 @@ components:
           type: integer
           format: int64
           example: 8
+
+    SaveNoteRequest:
+      type: object
+      required:
+        - name
+        - content
+        - deviceId
+        - expectedVersion
+      properties:
+        name:
+          type: string
+          example: Shopping
+        content:
+          type: string
+          example: Milk\nEggs\nBread
+        deviceId:
+          type: string
+          example: ios_abc
+        expectedVersion:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 12
 
     UpdateNoteContentRequest:
       type: object

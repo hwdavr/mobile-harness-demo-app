@@ -78,7 +78,10 @@ def gate_commands(platform: str, stage: str) -> list[list[str]]:
             return [lint, SOURCE_RULES, ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "build"]]
         return [lint, SOURCE_RULES, simulator,
                 ["rm", "-rf", IOS_COVERAGE_BUNDLE],  # xcodebuild refuses an existing result bundle
-                ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "test", "-enableCodeCoverage", "YES",
+                # Unit target only: check-coverage.sh excludes views, design system, previews and UI-test
+                # support, so UI tests add no measured coverage and their full run exceeds GATE_TIMEOUT.
+                ["xcodebuild", *adapter.XCODEBUILD_DESTINATION, "test",
+                 f"-only-testing:{adapter.UNIT_TEST_TARGET}", "-enableCodeCoverage", "YES",
                  "-resultBundlePath", IOS_COVERAGE_BUNDLE],
                 [*COVERAGE, IOS_COVERAGE_BUNDLE,
                  *(arg for target in adapter.COVERAGE_OPTIONAL_EXCLUDED_TARGETS

@@ -52,14 +52,15 @@ bash harness/scripts/check-coverage.sh app/build/reports/kover/reportDebug.xml
 **iOS**
 ```bash
 python3 harness/scripts/check-test-simulator.py 'platform=iOS Simulator,name=iPhone 16e'   # fails unless the simulator is 390 x 844 pt
-xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16e' -derivedDataPath Build test -enableCodeCoverage YES
+xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16e' -derivedDataPath Build test -only-testing:NotesTakingAppiOSTests -enableCodeCoverage YES
 swiftlint
 bash harness/scripts/check-full-source-rules.sh
 bash harness/scripts/check-coverage.sh "$(find Build/Logs/Test -maxdepth 1 -type d -name '*.xcresult' -print -quit)"
 ```
 
 Generate the coverage report in this stage so the coverage checker reads evidence from the
-current source and test state. The Testing skill runs only related tests; repository-wide
+current source and test state. iOS coverage comes from the unit-test target only: the checker excludes
+views, design system, previews and UI-test support, and UI tests are verified in Stage 5. The Testing skill runs only related tests; repository-wide
 coverage is checked here.
 
 `check-full-source-rules.sh` is each app's mandatory bundle — it runs the architecture, UI

@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-13
-**Status**: In Progress — next: US-2 Update State (Pending)
+**Status**: In Progress — next: US-2 Update State (Partial)
 **Feature ID**: note-editor
 **Workspace**: `.scratch/2026-12-13-note-editor/`
 
@@ -31,7 +31,7 @@
 | Implement | US-2 | android, ios | Complete | 2026-12-17 19:27 | run by harness · log evidence/stage-gates/us-2-implement-ios.log |
 | Test | US-2 | android, ios | Complete | 2026-12-18 07:33 | bash harness/scripts/check-acceptance-test-traceability.sh --platform android .scratch/2026-12-13-note-editor… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2026-12-18 07:34 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-android.log |
-| Update State | US-2 | — | Pending | — |  |
+| Update State | US-2 | android | Partial | 2026-12-18 07:44 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
 

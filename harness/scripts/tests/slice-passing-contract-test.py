@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Contract test for check-slice-passing.py (the sliced-lane Strict Verification Gate).
 
-Invariant: a slice may be set to `passing` only when its Test evidence was recorded on the app's
-current source and every evidence checker it owns exits 0; a stale Test receipt, a missing one, or any
-failing checker is never a pass, and every check runs so the output lists every failure.
+Invariant: a slice may be set to `passing` only when its Implement, Test and Code Quality Fix exit
+gates were all recorded on the app's current source and every evidence checker it owns exits 0. The
+slice is built in any order, so a stale or missing exit-gate receipt, or any failing checker, is never a
+pass, and every check runs so the output lists every failure.
 
 The three evidence checkers are stubs that log their arguments, so the test needs no app or device.
 """
@@ -59,10 +60,15 @@ class SlicePassingTest(unittest.TestCase):
                 for i, v in enumerate(visual)]
         (self.ws / "feature_list.json").write_text(json.dumps({"features": rows}))
 
-    def record_test(self, slice_id="US-1"):
-        r = subprocess.run([sys.executable, str(self.record_script), WS, "--stage", "Test", "--platform", "android",
+    def record(self, stage, slice_id="US-1"):
+        r = subprocess.run([sys.executable, str(self.record_script), WS, "--stage", stage, "--platform", "android",
                         "--slice", slice_id, "--", "true"], cwd=self.root, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def record_test(self, slice_id="US-1"):
+        """Record every exit gate (Implement, Test, Code Quality Fix) on the current source."""
+        for stage in ("Implement", "Test", "Code Quality Fix"):
+            self.record(stage, slice_id)
 
     def record_aggregate_test(self, slice_id="US-1"):
         path = self.ws / "evidence/stage-receipts.jsonl"
@@ -116,6 +122,32 @@ class SlicePassingTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("android source changed since Test was recorded", out)
         self.assertEqual(calls, list(CHECKERS[:2]), "the other checks still run and report")
+
+    def test_source_change_after_code_quality_is_not_a_pass(self):
+        self.record_test()
+        (self.root / "android/Main.kt").write_text("fun main() = println()\n")
+        self.record("Implement")
+        self.record("Test")
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("android source changed since Code Quality Fix was recorded", out)
+        self.assertNotIn("since Test was recorded", out)
+
+    def test_tests_first_then_gates_in_order_passes(self):
+        # Build order is free: a Test receipt recorded before any code change is stale, and the
+        # final exit gates re-recorded on the finished source pass.
+        self.record("Test")
+        (self.root / "android/Main.kt").write_text("fun main() = println()\n")
+        self.record_test()
+        code, out, _ = self.check()
+        self.assertEqual(code, 0, out)
+
+    def test_missing_implement_gate_is_not_a_pass(self):
+        self.record("Test")
+        self.record("Code Quality Fix")
+        code, out, _ = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertIn("no complete Implement receipt for US-1 (android)", out)
 
     def test_missing_test_receipt_is_not_a_pass(self):
         self.record_aggregate_test()  # a platformless Test does not satisfy Android

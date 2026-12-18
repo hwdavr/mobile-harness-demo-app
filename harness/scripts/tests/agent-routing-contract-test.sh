@@ -67,6 +67,11 @@ check_routing_contract() {
     if [ "$workflow" = harness-fix.md ]; then
       rg -Fq "$contract_link" "$workflow_dir/$workflow" \
         && { fail_test "$workflow has no stages and must not require per-stage delegation"; return 1; }
+    elif [ "$workflow" = sliced-lane-generator.md ]; then
+      # The sliced lane runs every stage in the orchestrator and delegates only parts of the build,
+      # so it links the contract without the one-subagent-per-stage sentence.
+      rg -Fq 'follows [delegation](../agents/delegation.md) when it does' "$workflow_dir/$workflow" \
+        || { fail_test "$workflow does not link the delegation contract"; return 1; }
     else
       rg -Fq "$contract_link" "$workflow_dir/$workflow" \
         || { fail_test "$workflow does not link the delegation contract"; return 1; }

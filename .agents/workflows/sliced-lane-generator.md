@@ -4,12 +4,13 @@ description: Implement an approved complex Android and/or iOS feature slice thro
 
 # Workflow: Sliced-Lane Generator
 
-The orchestrator (the main session) runs each slice. The Role column of the
-[stage profile](../../harness/templates/summary-profiles/sliced-lane-generator.md) names who runs each
-stage: a fresh `implementer` for Implement and Code Quality Fix, a fresh `tester` for Test, and the
-orchestrator for the rest. An `evaluator` reviews completed evidence through
-[harness-evaluation](harness-evaluation.md).
-Delegate one fresh subagent per stage and follow [delegation](../agents/delegation.md).
+The orchestrator (the main session) runs each slice; the Role column of the
+[stage profile](../../harness/templates/summary-profiles/sliced-lane-generator.md) names it for every
+stage. Orient and Verify Baseline fix the starting point, the slice is then built in any order, and
+the exit gates prove the finished source. The orchestrator may hand self-contained parts of the build to
+`implementer` or `tester` subagents and follows [delegation](../agents/delegation.md) when it does. An
+`evaluator` reviews completed evidence through [harness-evaluation](harness-evaluation.md); the build
+never replaces that independent review.
 
 **One slice per session.** Run each slice in a session that has not already run planning or another
 slice. If this one has, stop before Orient and ask the user to open a new session with
@@ -51,7 +52,7 @@ evidence is recorded. Any failure or unavailable prerequisite is recorded `⚠�
 non-passing, and the workflow must stop before the next stage.
 
 ```text
-Orient → Setup → Verify Baseline → Implement → Test → Code Quality Fix → Update State → Clean Exit
+Orient → Setup → Verify Baseline ⛔ → Build the slice (any order) → Exit gates ⛔ (Implement → Test → Code Quality Fix) → Update State → Clean Exit
 ```
 
 ---
@@ -86,68 +87,74 @@ recorded but this stage is not, run
 `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage "Verify Baseline" --platform <android|ios> --slice "$FEATURE_ID"`.
 A broken baseline is `Blocked`: fix the existing regressions before the slice starts.
 
-### Stage 4 — Implement
+### Stage 4 — Build the slice
 
-**INVOKE** the platform `implementation` skill (`android-implementation` / `ios-implementation`).
-Implement only the layers and conditional rules the slice selects, including test-target
-infrastructure when the slice owns a deterministic loopback boundary. UI follows
-`docs/product/design_system.md` plus approved exceptions; production ViewModels/repositories stay
-unaware of fixture selection. Implementation comes first: no feature-level RED/TDD stage.
-Gate: the build, lint, source rules, and jscpd new-clone check pass before any device test. This
-command runs them and records the stage, per platform:
-`python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage Implement --platform <android|ios> --slice "$FEATURE_ID"`.
-Approved clones need `--jscpd-exceptions <manifest>` ([jscpd guide](../../harness/tools/harness-tools.md#jscpd)).
-Without jscpd the receipt records the check as missing, never passed. Rerun the gate after every later
-production-code fix, before retesting.
+Implement and test the slice in whatever order suits it: test-first, implementation-first, or
+interleaved. **INVOKE** the platform `implementation` and `testing` skills (`android-implementation` /
+`ios-implementation`, `android-testing` / `ios-testing`) for the work they cover; they are tools here,
+not stages. Nothing is recorded during the build. The build is done when every item below holds:
 
-### Stage 5 — Test
-
-**INVOKE** the platform `testing` skill (`android-testing` / `ios-testing`). Write the slice's
-`### Tests` table in `summary.md` ([summary template](../../harness/templates/summary-template.md)):
-one primary test per In scope `AC-###` that the plan's Acceptance Coverage gives this slice, at the
-layer it names. Add `### Production Journey` when the slice's Journey required is Yes, then implement
-every row. Rows name no test file, method, or command: tag each test with what it covers
-(`harness/scripts/lib/test_tags.py`).
-
-- Before the first device or simulator run, and again after editing test code, run the Implement gate
-  with `--no-record` and fix its findings in the tests. A lint fix after a device run invalidates it.
-- The primary acceptance test exercises the production entry point; an isolated helper or use-case
+- **Scope**: only the layers and conditional rules the slice selects, including test-target
+  infrastructure when the slice owns a deterministic loopback boundary. UI follows
+  `docs/product/design_system.md` plus approved exceptions; production ViewModels/repositories stay
+  unaware of fixture selection. Rule `IMPL` holds: no stubs, TODOs, or no-op branches.
+- **Tests table**: the slice's `### Tests` table in `summary.md`
+  ([summary template](../../harness/templates/summary-template.md)) has one primary test per In scope
+  `AC-###` that the plan's Acceptance Coverage gives this slice, at the layer it names, plus
+  `### Production Journey` when the slice's Journey required is Yes, every row implemented. Rows name
+  no test file, method, or command: tag each test with what it covers (`harness/scripts/lib/test_tags.py`).
+- **Production entry point**: the primary acceptance test exercises it; an isolated helper or use-case
   test cannot substitute for user-visible or cross-layer behavior. A slice that owns a loopback HTTP
   server drives the shipped app HTTP client path, asserts redacted server receipts, and fails on
   listener/setup failure.
-- Each real boundary test the plan's platform contract lists that is in the slice's Tests runs on
-  the required runtime against the real shipped OS boundary — never a fake recognizer, off-device
-  intent assertion, or manually emitted callback. An unavailable emulator, device, model, locale,
-  permission, or service fails the command and records `Blocked`/`Revise`, never skipped or passing.
-  A slice that does not own a real-boundary test is not blocked on a later slice's boundary.
-- The slice whose Visual verification is Yes tags each state's tests `state:<State ID>` and **INVOKE**s
-  `ui-verification` for every `UI_contract.md` state: capture at the state's Viewport, structural check, side-by-side review, and
-  the user's decision in `$FEATURE_DIR/ui_verification.json`. No screenshot golden is recorded or
-  compared. Then run `bash harness/scripts/check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`.
-- An acceptance claim that rich text or an inline mark is visibly rendered needs a test that asserts
-  style runs through the semantics/accessibility tree and passes
+- **Real boundary**: each real boundary test the plan's platform contract lists that is in the slice's
+  Tests runs on the required runtime against the real shipped OS boundary — never a fake recognizer,
+  off-device intent assertion, or manually emitted callback. An unavailable emulator, device, model,
+  locale, permission, or service fails the command and records `Blocked`/`Revise`, never skipped or
+  passing. A slice that does not own a real-boundary test is not blocked on a later slice's boundary.
+- **Visual**: the slice whose Visual verification is Yes tags each state's tests `state:<State ID>` and
+  **INVOKE**s `ui-verification` for every `UI_contract.md` state: capture at the state's Viewport,
+  structural check, side-by-side review, and the user's decision in `$FEATURE_DIR/ui_verification.json`.
+  No screenshot golden is recorded or compared. Then run
+  `bash harness/scripts/check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`.
+- **Rendered output**: an acceptance claim that rich text or an inline mark is visibly rendered needs a
+  test that asserts style runs through the semantics/accessibility tree and passes
   `bash harness/scripts/check-rendered-output-contract.sh --platform <android|ios>`; a model assertion
   or screenshot alone is not rendered-output evidence.
+- **Device runs on clean code**: before the first device or simulator run, and again after editing
+  production or test code, run the Implement gate with `--no-record`
+  (`python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage Implement --platform <android|ios> --slice "$FEATURE_ID" --no-record`)
+  and fix its findings. A lint fix after a device run invalidates that run.
 
-Gate: `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --run-all` passes, and
-`bash harness/scripts/check-acceptance-test-traceability.sh --platform <android|ios> "$FEATURE_DIR" --test "$FEATURE_ID"`
-resolves every selected acceptance row to its source method. Record `--stage Test` per platform with
-the traceability check as its command (or `--blocked "<runtime>"`), and write each executed command
-and exit status in the slice's `### Test Evidence` table, plus platform matrix results and any blocked
-runtime. A
-failure caused by production code goes through the
-[Test-fix loop](../agents/delegation.md#test-fix-loop); the Strict Verification Gate's 3-retry limit
-applies.
+A test that fails because of production code is fixed in the build, then retested. When the build is
+delegated, a production-code failure found by a `tester` goes through the
+[Test-fix loop](../agents/delegation.md#test-fix-loop). The Strict Verification Gate's 3-retry limit
+applies to the same failing acceptance test.
 
-### Stage 6 — Code Quality Fix
+### Stage 5 — Exit gates
 
-Recording Test triggers this gate per platform (agent hook; see `harness/scripts/lib/stage_gates.py`):
-lint, the full source-rule bundle (`check-full-source-rules.sh`, never a changed-file invocation), and
-`check-coverage.sh` (80% overall). When it records `Code Quality Fix` for every affected platform, the
-stage is done: spawn no implementer. Otherwise **INVOKE** `code-quality-fix`, fix root causes, and
-rerun `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage "Code Quality Fix" --platform <android|ios> --slice "$FEATURE_ID"`.
+Run the gates in this order on the finished source, per platform. Each gate records its stage only when
+it passes. A code change after any gate makes it and every later gate stale, and
+`check-slice-passing.py` rejects a stale one: rerun from the first stale gate.
 
-### Stage 7 — Update State
+1. **Implement** — build, lint, source rules, and the jscpd new-clone check:
+   `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage Implement --platform <android|ios> --slice "$FEATURE_ID"`.
+   Approved clones need `--jscpd-exceptions <manifest>` ([jscpd guide](../../harness/tools/harness-tools.md#jscpd)).
+   Without jscpd the receipt records the check as missing, never passed.
+2. **Test** — `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --run-all` passes,
+   and `bash harness/scripts/check-acceptance-test-traceability.sh --platform <android|ios> "$FEATURE_DIR" --test "$FEATURE_ID"`
+   resolves every selected acceptance row to its source method. Record `--stage Test` per platform with
+   the traceability check as its command (or `--blocked "<runtime>"`), and write each executed command
+   and exit status in the slice's `### Test Evidence` table, plus platform matrix results and any
+   blocked runtime.
+3. **Code Quality Fix** — recording Test triggers this gate per platform (agent hook; see
+   `harness/scripts/lib/stage_gates.py`): lint, the full source-rule bundle
+   (`check-full-source-rules.sh`, never a changed-file invocation), and `check-coverage.sh` (80%
+   overall). When it records `Code Quality Fix` for every affected platform, the gates are done.
+   Otherwise **INVOKE** `code-quality-fix`, fix root causes, and rerun from the Implement gate (a fix
+   is a code change).
+
+### Stage 6 — Update State
 
 > [!IMPORTANT]
 > **Strict Verification Gate**: the slice passes only when `python3 harness/scripts/check-slice-passing.py --platform <android|ios> "$FEATURE_DIR" "$FEATURE_ID"` exits `0` on every affected platform. A failing acceptance test gets up to 3 fix retries; unresolved after 3 → record `--stage "Update State" --blocked "<reason>"`.
@@ -174,11 +181,11 @@ rerun `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage "Code Qu
 Record `--stage "Update State" -- bash harness/scripts/check-feature-lifecycle.sh` (the receipt
 stores the commit).
 
-### Stage 8 — Clean Exit
+### Stage 7 — Clean Exit
 
 Write `### Completion Checks` in the slice's `summary.md` section from the
-[summary template](../../harness/templates/summary-template.md): each check cites fresh Test and Code
-Quality evidence, and each conditional check that does not apply gives `N/A — <reason>`. Re-run only
+[summary template](../../harness/templates/summary-template.md): each check cites fresh exit-gate
+evidence, and each conditional check that does not apply gives `N/A — <reason>`. Re-run only
 a command invalidated by a later relevant change. The next session resumes from the receipts, the
 first unchecked task in `tasks.md`, and this section; there is no handoff file. Record
 `--stage "Clean Exit" --evidence "$FEATURE_DIR/summary.md"`. Then apply rule `RETENTION`: cite every

@@ -6,8 +6,10 @@
 The slice passes on a platform only when all of these hold, checked in order (every check runs, so
 the output lists every failure):
 
-  1. Fresh Test evidence: the slice's newest complete `Test` receipt for the platform has the app's
-     current `source_sha256`. Source changed since Test → rerun the acceptance tests and record Test.
+  1. Fresh exit gates: the slice's newest `Implement`, `Test` and `Code Quality Fix` receipts for the
+     platform are complete and carry the app's current `source_sha256`. The slice may be built in any
+     order, so this, not stage order, proves all three gates passed on the final code. Source changed
+     since a gate → rerun that gate and every gate after it.
   2. Every acceptance row of the slice's Tests table has successful evidence scoped to its test suite
      in the slice's Test Evidence table in summary.md (legacy: feature_list.json)
      (`check-acceptance-test-traceability.sh --evaluate`).
@@ -36,20 +38,27 @@ PLATFORMS = ("android", "ios")
 TAIL = 15
 
 
-def fresh_test_problem(ws: Path, slice_id: str, platform: str) -> str | None:
+EXIT_GATES = ("Implement", "Test", "Code Quality Fix")
+
+
+def fresh_gate_problem(ws: Path, slice_id: str, platform: str, stage: str, current: str) -> str | None:
+    # A slice may have a later aggregate receipt after platform-specific receipts.
+    # That receipt has no source fingerprint, so it must not supersede this platform's evidence.
+    recs = [r for r in sp.read_receipts(ws)
+            if r["stage"] == stage and r.get("scope") == slice_id and r.get("platform") == platform]
+    if not recs or recs[-1].get("status") != "complete":
+        return f"no complete {stage} receipt for {slice_id} ({platform}); run the {stage} gate"
+    if recs[-1].get("source_sha256") != current:
+        return (f"{platform} source changed since {stage} was recorded at {recs[-1]['time']}; rerun the "
+                f"{stage} gate and every exit gate after it")
+    return None
+
+
+def fresh_gate_problems(ws: Path, slice_id: str, platform: str) -> list[str | None]:
     current = sp.source_fingerprint(ws.parent.parent / platform)
     if not current:
-        return f"cannot fingerprint {platform}/ (not a git checkout); Test evidence freshness is unproven"
-    # A slice may have a later aggregate Test receipt after platform-specific receipts.
-    # That receipt has no source fingerprint, so it must not supersede this platform's evidence.
-    tests = [r for r in sp.read_receipts(ws)
-             if r["stage"] == "Test" and r.get("scope") == slice_id and r.get("platform") == platform]
-    if not tests or tests[-1].get("status") != "complete":
-        return f"no complete Test receipt for {slice_id} ({platform}); record Test first"
-    if tests[-1].get("source_sha256") != current:
-        return (f"{platform} source changed since Test was recorded at {tests[-1]['time']}; rerun the "
-                f"slice's acceptance tests and record Test again")
-    return None
+        return [f"cannot fingerprint {platform}/ (not a git checkout); exit-gate freshness is unproven"]
+    return [fresh_gate_problem(ws, slice_id, platform, stage, current) for stage in EXIT_GATES]
 
 
 def run(cmd: list[str], cwd: Path) -> str | None:
@@ -86,7 +95,7 @@ def main(argv: list[str]) -> int:
         return 2
 
     root, p, ws_arg = ws.parent.parent, ["--platform", args.platform], str(ws)
-    problems = [fresh_test_problem(ws, args.slice_id, args.platform)]
+    problems = fresh_gate_problems(ws, args.slice_id, args.platform)
     problems.append(run(["bash", str(SCRIPTS / "check-acceptance-test-traceability.sh"), *p, ws_arg,
                          "--evaluate", args.slice_id], root))
     problems.append(run(["bash", str(SCRIPTS / "check-platform-evidence.sh"), *p, ws_arg, "--evaluate",
@@ -101,7 +110,7 @@ def main(argv: list[str]) -> int:
         for x in problems:
             print(f"- {x}", file=sys.stderr)
         return 1
-    print(f"PASS: {label} may be set to passing: fresh Test evidence, every acceptance row proven, "
+    print(f"PASS: {label} may be set to passing: fresh Implement, Test and Code Quality Fix gates, every acceptance row proven, "
           f"boundary and visual evidence where owned.")
     return 0
 

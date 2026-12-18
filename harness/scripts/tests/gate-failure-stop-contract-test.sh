@@ -47,9 +47,11 @@ rg -Fq 'A failing required gate keeps the fix pass incomplete.' "$WORKFLOW_DIR/h
 rg -Fq 'Mark the finding `Unresolved ⚠️`' "$WORKFLOW_DIR/harness-fix.md" \
   || fail_test "fix workflow does not stop and surface an unresolvable finding"
 
-require_before sliced-lane-generator.md "### Stage 3 — Verify Baseline" "### Stage 4 — Implement"
-require_before sliced-lane-generator.md "### Stage 4 — Implement" "### Stage 5 — Test"
-require_before sliced-lane-generator.md "check-acceptance-test-traceability.sh" "### Stage 7 — Update State"
+require_before sliced-lane-generator.md "### Stage 3 — Verify Baseline" "### Stage 4 — Build the slice"
+require_before sliced-lane-generator.md "### Stage 4 — Build the slice" "### Stage 5 — Exit gates"
+require_before sliced-lane-generator.md "1. **Implement**" "2. **Test**"
+require_before sliced-lane-generator.md "2. **Test**" "3. **Code Quality Fix**"
+require_before sliced-lane-generator.md "check-acceptance-test-traceability.sh" "### Stage 6 — Update State"
 rg -Fq 'bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> sliced-lane-generator orient "$FEATURE_DIR" "$FEATURE_ID"' "$WORKFLOW_DIR/sliced-lane-generator.md" \
   || fail_test "generator Stage 1 does not validate the selected slice summary"
 require_before harness-fix.md "check-acceptance-test-traceability.sh" "Close: commit the fix"

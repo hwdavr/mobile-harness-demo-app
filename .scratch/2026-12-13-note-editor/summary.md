@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-13
-**Status**: In Progress — next: fix Fix Finalize & Exit (Pending)
+**Status**: Complete
 **Feature ID**: note-editor
 **Workspace**: `.scratch/2026-12-13-note-editor/`
 
@@ -37,7 +37,7 @@
 | Fix Setup & Verify Baseline | fix | android, ios | Complete | 2026-12-18 17:59 | /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2026-12-13-note-editor/evidenc… |
 | Fix Findings | fix | all | Complete | 2026-12-18 19:57 | Waived findings 2 and 6 and Test Review T1-T4 recorded Won't fix by user decision 2026-12-18 |
 | Fix Re-verify | fix | android, ios | Complete | 2026-12-18 19:58 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2026-12-13-note-editor --e… |
-| Fix Finalize & Exit | fix | — | Pending | — |  |
+| Fix Finalize & Exit | fix | android, ios | Complete | 2026-12-18 20:01 | bash harness/scripts/check-evaluation-fix-contract.sh --platform ios .scratch/2026-12-13-note-editor --fix |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance
@@ -1695,17 +1695,17 @@ These runs were rows of the `### Test Evidence` tables. They are history, not ac
 
 ## Fix Pass
 
-Harness-fix pass (2026-12-18) for the evaluator's Revise (3.4/5) of slice US-2. Fix-Stages 1-3 were recorded earlier; Fix-Stage 4 (Re-verify) and Fix-Stage 5 (Finalize & Exit) ran on 2026-12-18. Fix commits: android `0587ecb`, ios `84d9bcd`; the common commit is recorded in `review.md` and in the `Fix Finalize & Exit` receipt. Nothing was pushed.
+Harness-fix pass (2026-12-18) for the evaluator's Revise (3.4/5) of slice US-2. Fix-Stages 1-3 were recorded earlier; Fix-Stage 4 (Re-verify) and Fix-Stage 5 (Finalize & Exit) ran on 2026-12-18. Fix commits: android `45cbc31`, ios `271515d`; the common commit is recorded in `review.md` and in the `Fix Finalize & Exit` receipt. Nothing was pushed.
 
 ### Findings — final statuses (`review.md`)
 
 | # | Item | Final status | Reference |
 |---|---|---|---|
-| 1 | CR-1 iOS unknown-outcome save replay | Fixed ✅ | ios `84d9bcd`; `NoteEditorUnknownSaveTests`, `SyncEditorNote.swift`, `EditorViewModel+Sync.swift` |
+| 1 | CR-1 iOS unknown-outcome save replay | Fixed ✅ | ios `271515d`; `NoteEditorUnknownSaveTests`, `SyncEditorNote.swift`, `EditorViewModel+Sync.swift` |
 | 2 | CR-2 Android focus-loss crash cause; iOS Folders journeys intermittent | Won't fix — see note | Waived by user 2026-12-18. iOS conflict focus-loss fixed in tests; Android crash not reproduced in the final combined run but root cause unproven; iOS FoldersSearch and FoldersCreate intermittent under load, not root-caused |
 | 3 | CR-3 feature-wide traceability (US-1 evidence rows) | Fixed ✅ | `evidence/scripts/android-draft-cold-restart.sh`; TC-US-1-24 and TC-US-1-42..49 suite-scoped rows |
 | 4 | CR-4 iOS `ui_verification.json` build and static entries | Fixed ✅ | `ui_verification.json` (approvals and capture hashes unchanged) |
-| 5 | CR-5 SwiftLint warnings in US-2 code | Fixed ✅ | ios `84d9bcd`; SwiftLint 26 to 18 warnings, none in the four named files |
+| 5 | CR-5 SwiftLint warnings in US-2 code | Fixed ✅ | ios `271515d`; SwiftLint 26 to 18 warnings, none in the four named files |
 | 6 | CR-6 backend branch unreviewed and undeployed | Won't fix — see note | Waived by user 2026-12-18; outside the mobile repos |
 | 7 | CR-7 Test Evidence tables contradict the evaluation contract | Fixed ✅ | Historical rows moved to `## Fix Pass — Historical and superseded runs ...` below the acceptance tables |
 | 8 | T1 AC-034 archive-return and retained-draft outcomes | Won't fix — see note | Waived by user 2026-12-18; edit-blocking half asserted on both platforms |
@@ -1713,7 +1713,7 @@ Harness-fix pass (2026-12-18) for the evaluator's Revise (3.4/5) of slice US-2. 
 | 10 | T3 AC-024 and AC-059 iOS Partial | Won't fix — see note | Waived by user 2026-12-18 |
 | 11 | T4 fixed sleeps in UI tests | Won't fix — see note | Waived by user 2026-12-18; five negative-wait sleeps remain |
 | 12 | T5 feature-wide traceability | Fixed ✅ | `check-acceptance-test-traceability.sh --evaluate` exit 0 on both platforms |
-| 13 | T6 `CloneDispositionAuditTest` needs `HARNESS_COMMON_ROOT` | Fixed ✅ | android `0587ecb`; `app/build.gradle.kts` defaults it |
+| 13 | T6 `CloneDispositionAuditTest` needs `HARNESS_COMMON_ROOT` | Fixed ✅ | android `45cbc31`; `app/build.gradle.kts` defaults it |
 
 Summary: 8 of 13 items are fixed; 5 are waived by user decision (`Won't fix — see note`); 0 unresolved. Unresolved count is zero, so no gate remains failing.
 
@@ -1762,6 +1762,6 @@ No waived flake occurred in these two combined runs (Android 68/68, iOS 49/49). 
 
 ### Commits and scope
 
-- android `0587ecb` and ios `84d9bcd`, both `fix(note-editor): resolve evaluator findings from review.md`.
+- android `45cbc31` and ios `271515d`, both `fix(note-editor): resolve evaluator findings from review.md`.
 - common repo: this summary, `docs/product/product.md`, `tasks.md` (T009), and the android and ios submodule pointers. `UX/NotesApp.fig` and `UX/NotesApp.note-editor-candidate.fig` were not staged.
 - `review.md` is gitignored, so it stays on disk only.

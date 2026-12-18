@@ -105,4 +105,61 @@ write_tracker "$fixture_dir/symlink-escape.md" \
   "| feature-a | Feature A | [.scratch/escape/](../../.scratch/escape/) | Planning | 2026-08-04 | Fixture |"
 expect_failure "$fixture_dir/symlink-escape.md" "must resolve under .scratch"
 
+mkdir -p "$fixture_dir/docs/product/requirements"
+printf '# Requirements\n' > "$fixture_dir/docs/product/requirements/README.md"
+greenfield="$fixture_dir/docs/product/product.md"
+cat > "$greenfield" <<'EOF'
+# Photo Album
+
+**Product approval**: Approved — Fixture user, 2026-12-18
+
+## Product Vision
+
+Help travelers organize photos.
+
+## MVP Scope
+
+Users can organize photos in albums.
+
+## Product Roadmap
+
+| ID | Description | Priority | Platforms | Dependencies | Milestone | Expected Outcome |
+|---|---|---|---|---|---|---|
+| albums | Create albums | High | Android | None | MVP | Travelers group photos by trip. |
+
+## Harness Feature Tracker
+
+<!-- HARNESS_TRACKER_START -->
+| ID | Feature | Workspace | Status | Updated | Notes |
+|---|---|---|---|---|---|
+<!-- HARNESS_TRACKER_END -->
+
+## Capability Index
+
+No delivered capabilities yet.
+EOF
+greenfield_text=$(cat "$greenfield")
+result=$(cd "$fixture_dir" && bash "$VALIDATOR")
+printf '%s\n' "$result" | grep -Fq '0 feature(s), 0 in progress.'
+
+printf '%s\n' "$greenfield_text" | sed '/^|---|---|---|---|---|---|$/d' > "$greenfield"
+expect_failure "$greenfield" "header and separator"
+
+printf '%s\n' "$greenfield_text" | sed '/^\*\*Product approval/d' > "$greenfield"
+expect_failure "$greenfield" "recorded approval"
+
+printf '%s\n' "$greenfield_text" > "$greenfield"
+printf '# Delivered capability\n' > "$fixture_dir/docs/product/requirements/albums.md"
+expect_failure "$greenfield" "no delivered capabilities"
+rm "$fixture_dir/docs/product/requirements/albums.md"
+
+mkdir -p "$fixture_dir/.scratch/albums"
+printf '%s\n' "$greenfield_text" | awk '
+  /^<!-- HARNESS_TRACKER_END -->$/ {
+    print "| albums | Create albums | [.scratch/albums/](../../.scratch/albums/) | Complete | 2026-12-18 | Android. |"
+  }
+  { print }
+' > "$greenfield"
+expect_failure "$greenfield" "has no summary.md"
+
 echo "PASS: feature lifecycle validator rejects invalid tracker states."

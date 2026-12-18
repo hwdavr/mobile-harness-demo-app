@@ -28,6 +28,9 @@ owns `UI_contract.md` and the Pen design).
 ## Load
 
 - L1 rules (skip if already loaded this session).
+- Approved product context and any selected roadmap item per rule `PRODUCT-DOCS`. Reuse
+  confirmed decisions and cite the roadmap ID in `intent.md` when applicable. Resolve the
+  selected feature's own scope and acceptance criteria here.
 - `harness/templates/intent-template.md` and `spec-delta-template.md`.
 - `docs/product/requirements/README.md`, then every affected capability file **in full**.
 - `harness/templates/capability-spec-template.md` when a capability file must be converted.
@@ -42,7 +45,8 @@ under `<workspace>/design/` for UX Design.
 
 ### 2. Set up the workspace
 
-- Choose a lowercase kebab-case `<feature-id>`. Create `.scratch/<YYYY-MM-DD>-<feature-id>/`
+- Reuse the selected roadmap item's ID, or choose a lowercase kebab-case `<feature-id>`.
+  Create `.scratch/<YYYY-MM-DD>-<feature-id>/`
   (local date) with `summary.md` from `harness/templates/summary-template.md` and the
   `harness-planning` stage profile.
 - Add the Harness Feature Tracker row in `docs/product/product.md` (status `Planning`, link label

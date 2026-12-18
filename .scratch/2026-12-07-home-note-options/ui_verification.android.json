@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-12-07-home-note-options/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review: each UI_contract.md state is rendered at its Viewport (the Pen frame's dp size and density) by its review-capture test, shown beside the approved design, checked structurally on the semantics tree, and approved by the user. No screenshot golden is recorded or compared.",
+  "capture": {
+    "renderer": "robolectric",
+    "density": "mdpi",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1.0
+  },
+  "build_and_static_checks": {
+    "build": "PASS",
+    "lint": "PASS",
+    "source_rules": "PASS"
+  },
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-open",
+      "design_image": "design/mockup_home-note-options-open.png",
+      "review_capture": "evidence/android/ui/home-note-options-open.png",
+      "comparison_image": "evidence/android/ui/compare/home-note-options-open.png",
+      "review_capture_test": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#homeNoteOptionsOpen",
+      "structural_check": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#homeNoteOptionsOpenStructure",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-07",
+      "review_notes": "User approved the final recaptured Android open state and accepted the existing card height on 2026-12-07.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-closed",
+      "design_image": "design/mockup_home-note-options-closed.png",
+      "review_capture": "evidence/android/ui/home-note-options-closed.png",
+      "comparison_image": "evidence/android/ui/compare/home-note-options-closed.png",
+      "review_capture_test": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#homeNoteOptionsClosed",
+      "structural_check": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#homeNoteOptionsClosedStructure",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-07",
+      "review_notes": "User accepted existing card height; unselected folder cards remain neutral as requested.",
+      "result": "PASS"
+    }
+  ]
+}

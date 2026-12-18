@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-12-07-archive-home-note-option/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review: each UI_contract.md state is captured on the Android emulator (emulator-5554) with adb screencap during a temporary hold test, shown beside the approved design, checked structurally by Compose semantics tests, and approved by the user. No screenshot golden is recorded or compared.",
+  "capture": {
+    "renderer": "adb exec-out screencap on emulator-5554 (device, not Robolectric)",
+    "density": "emulator default (1080 px wide capture)",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1.0
+  },
+  "build_and_static_checks": {
+    "assembleDebug": "PASS",
+    "lintDebug": "PASS",
+    "ktlintCheck": "PASS",
+    "compose_rules": "PASS"
+  },
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-enabled",
+      "design_image": "design/mockup_home-note-options-archive-enabled.png",
+      "review_capture": "evidence/ui/android/home-note-options-archive-enabled.png",
+      "review_capture_test": "temporary adb screencap hold test HomeArchiveConformanceCaptureTest.kt (source deleted after capture; PNG kept at review_capture)",
+      "structural_check": "android/app/src/androidTest/java/com/example/notesapp/HomeNoteArchiveSheetTest.kt#optionsSheetShowsTheNoteAndItsArchiveRowAsEnabled",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "Capture fixture: the sheet shows the Plans folder with its Nested note, not the frame's Ideas, Work, Travel and Personal folder row. Capture-fixture difference, not an implementation one.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-failed",
+      "design_image": "design/mockup_home-note-options-archive-failed.png",
+      "review_capture": "evidence/ui/android/home-note-options-archive-failed.png",
+      "review_capture_test": "temporary adb screencap hold test HomeArchiveConformanceCaptureTest.kt (source deleted after capture; PNG kept at review_capture)",
+      "structural_check": "android/app/src/androidTest/java/com/example/notesapp/HomeNoteArchiveSheetTest.kt#failedArchiveShowsTheErrorDialogAndOkDismissesIt",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "Matches the frame's title, message and OK button.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-pending",
+      "design_image": "design/mockup_home-note-options-archive-pending.png",
+      "review_capture": "evidence/ui/android/home-note-options-archive-pending.png",
+      "review_capture_test": "temporary adb screencap hold test HomeArchiveConformanceCaptureTest.kt (source deleted after capture; PNG kept at review_capture)",
+      "structural_check": "android/app/src/androidTest/java/com/example/notesapp/HomeNoteArchiveSheetTest.kt#archivingShowsProgressAndLocksTheRow",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "The label stays Archive and a red 270-degree arc replaces the icon. Same fixture difference as the enabled state.",
+      "result": "PASS"
+    }
+  ]
+}

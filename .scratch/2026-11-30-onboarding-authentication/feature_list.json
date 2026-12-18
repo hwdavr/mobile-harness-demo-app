@@ -1,0 +1,401 @@
+{
+  "project": "Notes App (Android and iOS)",
+  "last_updated": "2026-12-01",
+  "rules": {
+    "single_active_feature": true,
+    "passing_requires_evidence": true,
+    "passing_requires_acceptance_test_evidence": true,
+    "passing_requires_noncontradictory_evidence": true,
+    "do_not_skip_verification": true,
+    "passing_requires_all_tasks_done": true
+  },
+  "status_legend": {
+    "not_started": "Work has not begun.",
+    "in_progress": "The feature is the current active task.",
+    "blocked": "Work cannot continue until a documented blocker is resolved.",
+    "passing": "Required verification has passed and evidence is recorded."
+  },
+  "platform_validation": {
+    "required": true,
+    "unsupported_environment_policy": "fail_loudly",
+    "capability_matrix": "platform-capability-matrix.md",
+    "real_boundary_test_required": true,
+    "real_boundary_test_ids": [
+      "TC-US-1-13",
+      "TC-US-2-01",
+      "TC-US-2-15"
+    ],
+    "real_boundary_test_signal": "MainActivity|XCUIApplication|WebAuthProvider|ASWebAuthenticationSession|AndroidKeyStore|Keychain",
+    "platform_targets": {
+      "android": [
+        "app/src/androidTest/java/com/example/notesapp/AccountJourneyTest.kt",
+        "app/src/androidTest/java/com/example/notesapp/AuthenticatedHomeJourneyTest.kt"
+      ],
+      "ios": [
+        "NotesTakingAppiOSUITests/AccountJourneyTests.swift",
+        "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift"
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "US-1",
+      "priority": 1,
+      "area": "auth",
+      "title": "Enter the existing tabs and manage a saved session",
+      "description": "Implement secure browser authentication, local storage and the gated production route before device evidence.",
+      "ui_design": "UI_contract.md#screen-states",
+      "user_visible_behavior": "A user can launch the apps, sign in using hosted Auth0, access the existing tabs, identify the active session in Settings, and sign out.",
+      "affects_ui": true,
+      "requires_visual_verification": false,
+      "production_journey": {
+        "required": true,
+        "reason": "Hosted authentication crosses the real app root and browser callback.",
+        "acceptance_test_id": "TC-US-1-04",
+        "user_actions": "Tap Log in, complete the authorized fixture sign-in, and dismiss browser.",
+        "return_boundary": "Browser callback returns to the app and the secure session is committed.",
+        "post_return_assertion": "Home is selected in the production shell and backing out cannot reveal onboarding.",
+        "platform_targets": {
+          "android": {
+            "production_entry_point": "MainActivity",
+            "test_file": "app/src/androidTest/java/com/example/notesapp/AccountJourneyTest.kt",
+            "test_method": "testOnboardingEnterHomeAfterAuthentication"
+          },
+          "ios": {
+            "production_entry_point": "NotesTakingAppiOSApp / ContentView",
+            "test_file": "NotesTakingAppiOSUITests/AccountJourneyTests.swift",
+            "test_method": "testOnboardingEnterHomeAfterAuthentication"
+          }
+        }
+      },
+      "status": "passing",
+      "acceptance_test_ids": [
+        "TC-US-1-01",
+        "TC-US-1-02",
+        "TC-US-1-03",
+        "TC-US-1-04",
+        "TC-US-1-05",
+        "TC-US-1-06",
+        "TC-US-1-07",
+        "TC-US-1-08",
+        "TC-US-1-09",
+        "TC-US-1-10",
+        "TC-US-1-11",
+        "TC-US-1-12",
+        "TC-US-1-13",
+        "TC-US-1-14",
+        "TC-US-1-16",
+        "TC-US-1-17",
+        "TC-US-1-18",
+        "TC-US-1-19",
+        "TC-US-1-20",
+        "TC-US-1-21",
+        "TC-US-1-22",
+        "TC-US-1-23",
+        "TC-US-1-24",
+        "TC-US-1-25",
+        "TC-US-1-26",
+        "TC-US-1-27",
+        "TC-US-1-28",
+        "TC-US-1-29",
+        "TC-US-1-30",
+        "TC-US-1-31",
+        "TC-US-1-32",
+        "TC-US-1-33",
+        "TC-US-1-34"
+      ],
+      "verification": [
+        "ANDROID_SERIAL=\"$ANDROID_SERIAL\" bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.AccountJourneyTest#testOnboardingEnterHomeAfterAuthentication",
+        "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16e' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/AccountJourneyTests/testOnboardingEnterHomeAfterAuthentication",
+        "See test-plan.md for all acceptance commands and evidence requirements."
+      ],
+      "evidence": [
+        {
+          "test_id": "TC-US-1-13",
+          "exit_status": 0,
+          "executed_command": "bash harness/scripts/run-android-instrumented-tests.sh com.example.notesapp.AccountJourneyTest#testAuthenticationRestoreASavedSession",
+          "log": "android/.qa-artifacts/android-instrumented/20261202T020728Z-48438/com.example.notesapp.AccountJourneyTest_testAuthenticationRestoreASavedSession.log",
+          "artifact": "android/.qa-artifacts/android-instrumented/20261202T020728Z-48438/TEST-com.example.notesapp.AccountJourneyTest_testAuthenticationRestoreASavedSession.xml"
+        },
+        {
+          "test_id": "TC-US-1-13",
+          "platform": "ios",
+          "exit_status": 0,
+          "executed_command": "cd ios && xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination platform=iOS Simulator,id=D3D6FFF4-004C-4541-BB09-1391776102CB -derivedDataPath Build test -only-testing:NotesTakingAppiOSUITests/AccountJourneyTests/testAuthenticationRestoreASavedSession",
+          "log": ".scratch/2026-11-30-onboarding-authentication/evidence/US-1/ios-tc13-direct.log"
+        }
+      ],
+      "notes": "Use the matching operating-system target and retain separate execution evidence for both platforms.",
+      "tasks": [
+        {
+          "id": "T001",
+          "title": "Configure tenant/callback build settings and verify the activity and shipped launch manifest",
+          "file": "android/app/build.gradle.kts, android/app/src/main/AndroidManifest.xml",
+          "done": true
+        },
+        {
+          "id": "T002",
+          "title": "Wire the Auth0 Swift package, allowlisted callback and bundled configuration",
+          "file": "ios/NotesTakingAppiOS.xcodeproj/project.pbxproj, ios/NotesTakingAppiOS.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved, ios/Config/Secrets.example.xcconfig, ios/NotesTakingAppiOS/Info.plist",
+          "done": true
+        },
+        {
+          "id": "T003",
+          "title": "Define Android session domain models and repo contract",
+          "file": "android/app/src/main/java/com/example/notesapp/domain/auth/model/Session.kt, android/app/src/main/java/com/example/notesapp/domain/auth/repository/SessionRepository.kt",
+          "done": true
+        },
+        {
+          "id": "T004",
+          "title": "Define Swift session domain models and repo contract",
+          "file": "ios/NotesTakingAppiOS/Domain/Auth/Session.swift, ios/NotesTakingAppiOS/Domain/Auth/SessionRepository.swift",
+          "done": true
+        },
+        {
+          "id": "T005",
+          "title": "Implement Android browser gateway, protected store and lifecycle repository",
+          "file": "android/app/src/main/java/com/example/notesapp/data/auth/remote/Auth0Gateway.kt, android/app/src/main/java/com/example/notesapp/data/auth/local/AndroidSessionStore.kt, android/app/src/main/java/com/example/notesapp/data/auth/repository/DefaultSessionRepository.kt",
+          "done": true
+        },
+        {
+          "id": "T006",
+          "title": "Implement iOS browser gateway, protected store and lifecycle repository",
+          "file": "ios/NotesTakingAppiOS/Data/Auth/Auth0Gateway.swift, ios/NotesTakingAppiOS/Data/Auth/KeychainSessionStore.swift, ios/NotesTakingAppiOS/Data/Auth/DefaultSessionRepository.swift",
+          "done": true
+        },
+        {
+          "id": "T007",
+          "title": "Wire Hilt and the Android auth root into the shipping activity",
+          "file": "android/app/src/main/java/com/example/notesapp/NotesApplication.kt, android/app/src/main/java/com/example/notesapp/MainActivity.kt, android/app/src/main/java/com/example/notesapp/di/AuthModule.kt, android/app/src/main/java/com/example/notesapp/ui/auth/screen/AuthRoot.kt",
+          "done": true
+        },
+        {
+          "id": "T008",
+          "title": "Wire the iOS app-scoped service container and authenticated root",
+          "file": "ios/NotesTakingAppiOS/AppServices.swift, ios/NotesTakingAppiOS/NotesTakingAppiOSApp.swift, ios/NotesTakingAppiOS/ContentView.swift",
+          "done": true
+        },
+        {
+          "id": "T009",
+          "title": "Render Android onboarding and Settings account display, pending/error and sign-out states",
+          "file": "android/app/src/main/java/com/example/notesapp/ui/auth/viewmodel/AuthViewModel.kt, android/app/src/main/java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt, android/app/src/main/java/com/example/notesapp/ui/sample/screen/SampleTabsScreen.kt, android/app/src/main/java/com/example/notesapp/ui/sample/screen/SampleSettingsScreen.kt, android/app/src/main/java/com/example/notesapp/ui/sample/screen/SampleHomeScreen.kt, android/app/src/main/res/values/strings.xml",
+          "done": true
+        },
+        {
+          "id": "T010",
+          "title": "Render iOS onboarding and Settings account display, pending/error and sign-out states",
+          "file": "ios/NotesTakingAppiOS/ViewModels/AuthViewModel.swift, ios/NotesTakingAppiOS/Views/Auth/OnboardingScreen.swift, ios/NotesTakingAppiOS/Views/Sample/SampleTabsScreen.swift, ios/NotesTakingAppiOS/Views/Sample/SettingsScreen.swift, ios/NotesTakingAppiOS/Views/Sample/HomeScreen.swift, ios/NotesTakingAppiOS/Localizable.xcstrings",
+          "done": true
+        },
+        {
+          "id": "T011",
+          "title": "Add auth endpoint, callback and logout shared fixture cases",
+          "file": "sharedContracts/test-scenarios/auth0-authorization.json, sharedContracts/test-scenarios/auth0-token-grants.json, sharedContracts/test-scenarios/auth0-logout.json",
+          "done": true
+        },
+        {
+          "id": "T012",
+          "title": "Verify Android session model, real browser callback, secure store, upgrade, profile and tab graph",
+          "file": "android/app/src/test/java/com/example/notesapp/AuthSessionIntegrationTest.kt, android/app/src/test/java/com/example/notesapp/AuthViewModelTest.kt, android/app/src/androidTest/java/com/example/notesapp/AccountJourneyTest.kt, android/app/src/androidTest/java/com/example/notesapp/SampleTabsJourneyTest.kt",
+          "done": true
+        },
+        {
+          "id": "T013",
+          "title": "Verify iOS session model, real browser callback, secure store, upgrade, profile and tab graph",
+          "file": "ios/NotesTakingAppiOSTests/AuthSessionIntegrationTests.swift, ios/NotesTakingAppiOSTests/AuthViewModelTests.swift, ios/NotesTakingAppiOSUITests/AccountJourneyTests.swift, ios/NotesTakingAppiOSUITests/SampleTabsJourneyTests.swift",
+          "done": true
+        },
+        {
+          "id": "T014",
+          "title": "Register and run the platform auth-entry journeys and amend the retained tab journey fixtures",
+          "file": "docs/product/journey-registry.yaml",
+          "done": true
+        },
+        {
+          "id": "T027",
+          "title": "Rename the 55 iOS `sample_*` String Catalog keys to the `<screen>_<component>_<type>` form with identical English text and unchanged rendering",
+          "file": "ios/NotesTakingAppiOS/Localizable.xcstrings, ios/NotesTakingAppiOS/Views/Sample/FoldersScreen.swift, ios/NotesTakingAppiOS/Views/Sample/HomeScreen.swift, ios/NotesTakingAppiOS/Views/Sample/SampleComponents.swift, ios/NotesTakingAppiOS/Views/Sample/SampleTabsScreen.swift, ios/NotesTakingAppiOS/Views/Sample/SettingsScreen.swift",
+          "done": true
+        },
+        {
+          "id": "T028",
+          "title": "Declare Android state-driven navigation: `enum class AppScreen` and a host in the shipping activity that branches on every entry (`AppScreen.<entry> ->`), delegating to the existing `AuthRoot` and tab shell",
+          "file": "android/app/src/main/java/com/example/notesapp/ui/navigation/AppScreen.kt, android/app/src/main/java/com/example/notesapp/MainActivity.kt",
+          "done": true
+        },
+        {
+          "id": "T029",
+          "title": "Add the iOS authenticated root `MainTabView` (NavigationStack with typed `navigationDestination(for:)` over real routes only) hosting the existing tab shell",
+          "file": "ios/NotesTakingAppiOS/Views/Main/MainTabView.swift, ios/NotesTakingAppiOS/ContentView.swift, ios/NotesTakingAppiOS/Views/Sample/SampleTabsScreen.swift",
+          "done": true
+        },
+        {
+          "id": "T030",
+          "title": "Add the iOS fail-closed UI-test HTTP boundary: -UITesting-gated loopback launch configuration and the shared `UITestHTTPTestCase` fixture harness, and move fixture-dependent UI tests onto it",
+          "file": "ios/NotesTakingAppiOS/Support/UITestLaunchConfiguration.swift, ios/NotesTakingAppiOSUITests/UITestHTTPTestCase.swift",
+          "done": true
+        }
+      ]
+    },
+    {
+      "id": "US-2",
+      "priority": 2,
+      "area": "home",
+      "title": "Load note titles and recover a rejected request",
+      "description": "Wire the protected Notes service and same-generation renewal to the existing Home route, then run both slices and conformance review.",
+      "ui_design": "UI_contract.md#screen-states",
+      "user_visible_behavior": "A signed-in user can load and retry their actual Home note titles, switch tabs, and recover an expired access token when refresh succeeds.",
+      "affects_ui": true,
+      "requires_visual_verification": true,
+      "production_journey": {
+        "required": true,
+        "reason": "Returning to Home after tab navigation must retain the active account titles.",
+        "acceptance_test_id": "TC-US-2-15",
+        "user_actions": "Load notes in Home, tap Folders, and tap Home.",
+        "return_boundary": "The real app switches from Folders to Home in the same session.",
+        "post_return_assertion": "Previously loaded titles remain visible and Home is selected.",
+        "platform_targets": {
+          "android": {
+            "production_entry_point": "MainActivity",
+            "test_file": "app/src/androidTest/java/com/example/notesapp/AuthenticatedHomeJourneyTest.kt",
+            "test_method": "testNoteManagementReturnToHomeWithinTheSameSession"
+          },
+          "ios": {
+            "production_entry_point": "NotesTakingAppiOSApp / ContentView",
+            "test_file": "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift",
+            "test_method": "testNoteManagementReturnToHomeWithinTheSameSession"
+          }
+        }
+      },
+      "status": "passing",
+      "acceptance_test_ids": [
+        "TC-US-2-01",
+        "TC-US-2-02",
+        "TC-US-2-03",
+        "TC-US-2-04",
+        "TC-US-2-05",
+        "TC-US-2-06",
+        "TC-US-2-07",
+        "TC-US-2-08",
+        "TC-US-2-09",
+        "TC-US-2-10",
+        "TC-US-2-11",
+        "TC-US-2-12",
+        "TC-US-2-13",
+        "TC-US-2-14",
+        "TC-US-2-15"
+      ],
+      "verification": [
+        "ANDROID_SERIAL=\"$ANDROID_SERIAL\" bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.AuthenticatedHomeJourneyTest#testNoteManagementReturnToHomeWithinTheSameSession",
+        "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16e' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementReturnToHomeWithinTheSameSession",
+        "See test-plan.md for all acceptance commands and evidence requirements."
+      ],
+      "evidence": [
+        {
+          "test_id": "TC-US-2-01",
+          "platform": "android",
+          "exit_status": 0,
+          "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.AuthenticatedHomeJourneyTest#testAuthenticationRecoverAnUnauthorizedRequest",
+          "artifact": "android/.qa-artifacts/android-instrumented/20261202T072617Z-99102"
+        },
+        {
+          "test_id": "TC-US-2-15",
+          "platform": "android",
+          "exit_status": 0,
+          "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.AuthenticatedHomeJourneyTest#testNoteManagementReturnToHomeWithinTheSameSession",
+          "artifact": "android/.qa-artifacts/android-instrumented/20261202T072657Z-993"
+        },
+        {
+          "test_id": "TC-US-2-01",
+          "platform": "ios",
+          "exit_status": 0,
+          "executed_command": "cd ios && xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination platform=iOS Simulator,id=D3D6FFF4-004C-4541-BB09-1391776102CB -derivedDataPath Build test -only-testing:NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testAuthenticationRecoverAnUnauthorizedRequest",
+          "log": ".scratch/2026-11-30-onboarding-authentication/evidence/US-2/ios-test-tc01-direct.log"
+        },
+        {
+          "test_id": "TC-US-2-15",
+          "platform": "ios",
+          "exit_status": 0,
+          "executed_command": "cd ios && xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination platform=iOS Simulator,id=D3D6FFF4-004C-4541-BB09-1391776102CB -derivedDataPath Build test -only-testing:NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests/testNoteManagementReturnToHomeWithinTheSameSession",
+          "log": ".scratch/2026-11-30-onboarding-authentication/evidence/US-2/ios-test-tc15-direct.log"
+        }
+      ],
+      "notes": "Use the matching operating-system target and retain separate execution evidence for both platforms.",
+      "tasks": [
+        {
+          "id": "T015",
+          "title": "Add Android Notes transport, title DTO mapping and scoped single-flight renewal",
+          "file": "android/app/src/main/java/com/example/notesapp/domain/notes/model/NoteTitle.kt, android/app/src/main/java/com/example/notesapp/domain/notes/repository/NoteTitleRepository.kt, android/app/src/main/java/com/example/notesapp/data/notes/remote/NotesService.kt, android/app/src/main/java/com/example/notesapp/data/notes/repository/DefaultNoteTitleRepository.kt, android/app/src/main/java/com/example/notesapp/data/auth/repository/DefaultSessionRepository.kt, android/app/src/main/java/com/example/notesapp/di/AuthModule.kt",
+          "done": true
+        },
+        {
+          "id": "T016",
+          "title": "Add iOS Notes transport, title DTO mapping and scoped single-flight renewal",
+          "file": "ios/NotesTakingAppiOS/Domain/Notes/NoteTitle.swift, ios/NotesTakingAppiOS/Domain/Notes/NoteTitleRepository.swift, ios/NotesTakingAppiOS/Data/Notes/NotesService.swift, ios/NotesTakingAppiOS/Data/Notes/DefaultNoteTitleRepository.swift, ios/NotesTakingAppiOS/Data/Auth/DefaultSessionRepository.swift, ios/NotesTakingAppiOS/AppServices.swift",
+          "done": true
+        },
+        {
+          "id": "T017",
+          "title": "Implement title state, same-session retention and approved original Home sections in Compose",
+          "file": "android/app/src/main/java/com/example/notesapp/ui/notes/viewmodel/HomeViewModel.kt, android/app/src/main/java/com/example/notesapp/ui/sample/screen/SampleHomeScreen.kt, android/app/src/main/java/com/example/notesapp/ui/sample/screen/SampleTabsScreen.kt, android/app/src/main/res/values/strings.xml",
+          "done": true
+        },
+        {
+          "id": "T018",
+          "title": "Implement title state, same-session retention and approved original Home sections in SwiftUI",
+          "file": "ios/NotesTakingAppiOS/ViewModels/HomeViewModel.swift, ios/NotesTakingAppiOS/Views/Sample/HomeScreen.swift, ios/NotesTakingAppiOS/Views/Sample/SampleTabsScreen.swift, ios/NotesTakingAppiOS/Localizable.xcstrings",
+          "done": true
+        },
+        {
+          "id": "T019",
+          "title": "Add Notes endpoint shared title/empty/error/401/refresh fixtures",
+          "file": "sharedContracts/test-scenarios/notes-authenticated-titles.json",
+          "done": true
+        },
+        {
+          "id": "T020",
+          "title": "Verify Android HTTP receipts, renewal races and tab persistence through the shipping entry",
+          "file": "android/app/src/test/java/com/example/notesapp/NotesSessionIntegrationTest.kt, android/app/src/test/java/com/example/notesapp/HomeViewModelTest.kt, android/app/src/androidTest/java/com/example/notesapp/AuthenticatedHomeJourneyTest.kt",
+          "done": true
+        },
+        {
+          "id": "T021",
+          "title": "Verify iOS HTTP receipts, renewal races and tab persistence through the shipping entry",
+          "file": "ios/NotesTakingAppiOSTests/NotesSessionIntegrationTests.swift, ios/NotesTakingAppiOSTests/HomeViewModelTests.swift, ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift",
+          "done": true
+        },
+        {
+          "id": "T022",
+          "title": "Register the Home note-retention journey for each affected platform",
+          "file": "docs/product/journey-registry.yaml",
+          "done": true
+        },
+        {
+          "id": "T023",
+          "title": "Run all 16 Android production screen captures and native structural checks",
+          "file": "android/app/src/test/java/com/example/notesapp/roborazzi/OnboardingReviewCaptureTest.kt, android/app/src/test/java/com/example/notesapp/OnboardingStructureTest.kt",
+          "done": true
+        },
+        {
+          "id": "T024",
+          "title": "Run all 16 iOS Swiftshot previews and XCUITest structural checks",
+          "file": "ios/NotesTakingAppiOS/ReviewPreviews/OnboardingReviewPreviews.swift, ios/NotesTakingAppiOSUITests/OnboardingStructureTests.swift",
+          "done": true
+        },
+        {
+          "id": "T025",
+          "title": "Run both app full-source and quality checks, required device suites, coverage and conformance checks before claiming pass",
+          "file": ".scratch/2026-11-30-onboarding-authentication/summary.md",
+          "done": true
+        },
+        {
+          "id": "T026",
+          "title": "After required review, archive verified deltas, reconcile capability documentation, and install the approved debug builds",
+          "file": "docs/product/product.md, .scratch/2026-11-30-onboarding-authentication/summary.md",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "lane": "sliced"
+}

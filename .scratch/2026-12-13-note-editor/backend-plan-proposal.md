@@ -1,0 +1,15 @@
+# Note editor backend plan proposal
+
+**Status**: Superseded 2026-12-16 by `NotesAppBackend/docs/product/2026-12-16-note-editor-sync/spec_v1.md`. Historical: scope authorized for planning. Backend specification and implementation approval pending.
+
+The editor needs three server guarantees before Android and iOS enable remote autosave. The sibling backend checkout at `be7f1f1` supplies the starting point described in [plan feasibility](evidence/plan-feasibility.md).
+
+| Deliverable | Proposed contract | Acceptance evidence |
+|---|---|---|
+| Reject stale writes | Provide a version-checked editor save that updates title and body together. Enforce the expected revision and edit access at the database write boundary. Return the committed revision on success and a conflict when a newer revision wins. Retain existing routes for older clients, with an audit of any legacy writer that could bypass the version check. | PostgreSQL integration test with two writes from the same revision. Exactly one succeeds and the persisted title and body match its request. A stale or read-only client changes neither field. |
+| Retry note creation | Use one stable client-generated note ID per draft. An identical request repeated under the same account returns the existing result. A conflicting reuse rejects without changing the existing note. Resolve a lost response using replay and an authorized read by ID. Confirm an update with an unknown outcome against the returned revision and exact fields before clearing the draft. | Send concurrent duplicate requests and simulate a lost response after commit. Verify a single note and the same ID on retry. Check changed payload and different account cases. |
+| Identify editable content | Expose an explicit format for supported plain text. Treat unclassified or unsupported content as read-only. Preserve existing bytes. Identify legacy plain text only where a trusted format or provenance proves it; do not classify from preview text. Keep the format accurate across both new and legacy write routes. | Round-trip plain text including newlines, Unicode and JSON-looking text. Verify structured, malformed and unclassified fixtures remain unchanged. Verify older clients still read the compatible response. |
+
+The backend delivery order is format and compatibility, retryable creation, then version-checked save, subject to decomposition in the backend specification. Keep the shared OpenAPI and shared mobile fixtures aligned with the approved backend contract. Prove the service behavior with real PostgreSQL before enabling mobile autosave. Ship Android and iOS against that verified contract and exercise creation, stale saves and draft recovery on both platforms.
+
+The backend workflow starts with an accepted specification before a versioned implementation and test plan. This proposal gives that specification its boundaries. The API shape, legacy compatibility rules and backend delivery slices are pending that review. Account-scoped device draft storage, restart recovery, and retention across sign-out remain mobile planning items.

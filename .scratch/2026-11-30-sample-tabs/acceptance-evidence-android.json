@@ -1,0 +1,37 @@
+[
+  {
+    "test_id": "TC-01",
+    "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.SampleTabsJourneyTest",
+    "exit_status": 0,
+    "test_count": 5,
+    "junit_xml": ".qa-artifacts/android-instrumented/20261130T073237Z-23408/TEST-com.example.notesapp.SampleTabsJourneyTest.xml"
+  },
+  {
+    "test_id": "TC-02",
+    "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.SampleTabsJourneyTest",
+    "exit_status": 0,
+    "test_count": 5,
+    "junit_xml": ".qa-artifacts/android-instrumented/20261130T073237Z-23408/TEST-com.example.notesapp.SampleTabsJourneyTest.xml"
+  },
+  {
+    "test_id": "TC-03",
+    "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.SampleTabsJourneyTest",
+    "exit_status": 0,
+    "test_count": 5,
+    "junit_xml": ".qa-artifacts/android-instrumented/20261130T073237Z-23408/TEST-com.example.notesapp.SampleTabsJourneyTest.xml"
+  },
+  {
+    "test_id": "TC-04",
+    "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.SampleTabsJourneyTest",
+    "exit_status": 0,
+    "test_count": 5,
+    "junit_xml": ".qa-artifacts/android-instrumented/20261130T073237Z-23408/TEST-com.example.notesapp.SampleTabsJourneyTest.xml"
+  },
+  {
+    "test_id": "TC-05",
+    "executed_command": "ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.SampleTabsJourneyTest",
+    "exit_status": 0,
+    "test_count": 5,
+    "junit_xml": ".qa-artifacts/android-instrumented/20261130T073237Z-23408/TEST-com.example.notesapp.SampleTabsJourneyTest.xml"
+  }
+]

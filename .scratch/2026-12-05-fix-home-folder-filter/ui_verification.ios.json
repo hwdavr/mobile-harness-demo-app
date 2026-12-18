@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-12-05-fix-home-folder-filter/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review at the approved 390 × 844 viewport using per-state review captures, structural checks, and user approval. No screenshot golden is used.",
+  "approval_scope_note": "User approved the three folder-filter review captures on 2026-12-05 after comparing the XCUITest screenshots with design/mockup_folder-filter-*.png, then chose \"Use swiftshot\" for the same three states. The recorded captures are the swiftshot renders, compared with the same design frames.",
+  "capture": {
+    "renderer": "swiftshot",
+    "device": "iPhone 16e",
+    "density": "3x",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1
+  },
+  "build_and_static_checks": {
+    "swiftshot_render_folder_filter": "PASS",
+    "xcodebuild_structural_tests_folder_filter": "PASS"
+  },
+  "notes": "Review captures are swiftshot 1.0.0 renders (swiftshot run --devices \"iPhone 16e\" --previews \"folder-filter-*\", no simulator) of the three #Preview entries in NotesTakingAppiOS/ReviewPreviews/HomeFolderFilterReviewPreviews.swift, copied to evidence/ios/ui/. Their status bar is swiftshot's 9:41, as in the design. The earlier XCUITest captures are kept in evidence/ios/ui-xcuitest-superseded/ and are no longer referenced; the capture test file is archived in the workspace (archive/HomeFolderFilterReviewCaptureTests.swift). Structural results: the three AuthenticatedHomeJourneyTests structural tests passed on the Sample Tabs Review 16e simulator (390 × 844) on 2026-12-05 after the capture file was unregistered (3 executed, 0 failures). SwiftLint passes on the new preview file. The Code Quality Fix gate for this change (SwiftLint on the whole project, ktlint, detekt, lint) has not been run; no pass is claimed for it.",
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-populated",
+      "design_image": "design/mockup_folder-filter-populated.png",
+      "review_capture": "evidence/ios/ui/folder-filter-populated.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/HomeFolderFilterReviewPreviews.swift#folder-filter-populated",
+      "structural_check": "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift#testHomeFolderFilterAllNotesCardLeadsRecentFolders",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. All Notes is first and selected (mint) with Direct and Nested listed.",
+      "result": "PASS",
+      "comparison_image": "evidence/ios/ui/compare/folder-filter-populated.png"
+    },
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-plans-selected",
+      "design_image": "design/mockup_folder-filter-plans-selected.png",
+      "review_capture": "evidence/ios/ui/folder-filter-plans-selected.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/HomeFolderFilterReviewPreviews.swift#folder-filter-plans-selected",
+      "structural_check": "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift#testHomeFolderFilterSelectingAFolderFiltersTheNotesBelow",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. Plans is selected (mint) and only Nested is listed.",
+      "result": "PASS",
+      "comparison_image": "evidence/ios/ui/compare/folder-filter-plans-selected.png"
+    },
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-empty-selected",
+      "design_image": "design/mockup_folder-filter-empty-selected.png",
+      "review_capture": "evidence/ios/ui/folder-filter-empty-selected.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/HomeFolderFilterReviewPreviews.swift#folder-filter-empty-selected",
+      "structural_check": "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests.swift#testHomeFolderFilterEmptyFolderShowsNoNotes",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. Empty is selected (mint) and the notes area shows the empty message.",
+      "result": "PASS",
+      "comparison_image": "evidence/ios/ui/compare/folder-filter-empty-selected.png"
+    }
+  ]
+}

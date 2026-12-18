@@ -1,0 +1,9 @@
+[
+  {
+    "test_id": "TC-01",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=D3D6FFF4-004C-4541-BB09-1391776102CB' -derivedDataPath Build -resultBundlePath Build/Logs/Test/HomePreviewTC01.xcresult -only-testing:NotesTakingAppiOSTests/NotesSessionIntegrationTests",
+    "exit_status": 0,
+    "test_count": 6,
+    "xcresult": "Build/Logs/Test/HomePreviewTC01.xcresult"
+  }
+]

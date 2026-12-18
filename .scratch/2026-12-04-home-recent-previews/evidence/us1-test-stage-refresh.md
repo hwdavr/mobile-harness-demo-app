@@ -1,0 +1,24 @@
+# US-1 Test-stage refresh — 2026-12-04
+
+## Approved acceptance methods
+
+- Android: `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.HomeViewModelTest.sharedLoading' --tests 'com.example.notesapp.HomeViewModelTest.foldersNewestFirst' --tests 'com.example.notesapp.HomeViewModelTest.noFolders' --tests 'com.example.notesapp.HomeViewModelTest.sharedFailure' --tests 'com.example.notesapp.HomeViewModelTest.recursiveCounts' --tests 'com.example.notesapp.HomeViewModelTest.zeroCount'` — exit 0; XML reports 6 tests, 0 failures, 0 errors, 0 skipped. All six selected methods are present in `android/app/build/test-results/testDebugUnitTest/TEST-com.example.notesapp.HomeViewModelTest.xml`.
+- iOS: the initial selected six-method `xcodebuild test` retry is recorded in `ios-us1-scoped-test-refresh.log`; it exited 74 before tests because CoreSimulatorService and cache writes were unavailable in the tester sandbox. A later parent run of the full `NotesTakingAppiOSTests` target passed **41 tests in 5 suites** at `ios/Build/Logs/Test/Test-NotesTakingAppiOS-2026.12.04_22-35-14-+0800.xcresult`; current non-UI coverage is **80.82% (628/777), PASS**, in `ios-unit-coverage-gate.log`.
+- Acceptance traceability: Android and iOS `bash harness/scripts/check-acceptance-test-traceability.sh --platform <platform> .scratch/2026-12-04-home-recent-previews --test US-1` each exit 0 for all six rows.
+- Assertion quality: Android and iOS `bash harness/scripts/check-test-assertions-quality.sh` each exit 0.
+
+## Registered journey gate
+
+- `docs/product/journey-registry.yaml` now points the sample-tabs journeys at the actual `AppTabsJourneyTest.kt` and `AppTabsJourneyTests.swift` files, class names, and selector. Android and iOS `--validate` exit 0 for three registry entries per platform.
+- An initial local Android `--run-all` attempt was blocked by ADB socket permissions, recorded in `android-us1-journey-registry-refresh.log`. The orchestrator reran the exact command `ANDROID_SERIAL=emulator-5554 bash harness/scripts/check-journey-registry.sh --platform android --run-all` with approved ADB access: **exit 0, 3 journeys passed**. Instrumented log: `android/.qa-artifacts/android-instrumented/20261204T145604Z-58106/com.example.notesapp.AppTabsJourneyTest_switchTabsAndReturn_com.example.notesapp.AccountJourneyTest_-sha256-d47fb388332c9177.log`; JUnit XML sibling: `android/.qa-artifacts/android-instrumented/20261204T145604Z-58106/TEST-com.example.notesapp.AppTabsJourneyTest_switchTabsAndReturn_com.example.notesapp.AccountJourneyTest_-sha256-d47fb388332c9177.xml`.
+- The initial local iOS `--run-all` attempt validated all three entries but exited 1 before tests because CoreSimulatorService was unavailable and SwiftPM/clang cache writes were denied. The orchestrator reran `bash harness/scripts/check-journey-registry.sh --platform ios --run-all` with approved simulator/cache access: **exit 0, 3 journeys executed, 0 failures**. Result bundle: `/Users/hwdavr/Library/Developer/Xcode/DerivedData/NotesTakingAppiOS-admogbusjwnypzfmqvgkodnacwui/Logs/Test/Test-NotesTakingAppiOS-2026.12.04_22-55-33-+0800.xcresult`.
+
+## Replacement-install prerequisite
+
+- No `ios/**/*.ipa`, earlier/newer device-signed `.app`, or provisioning profile was found by `find ios -maxdepth 5 \( -name '*.app' -o -name '*.ipa' -o -name '*.mobileprovision' -o -name '*.provisionprofile' \) -print`; the only app bundle is the simulator build product.
+- `security find-identity -v -p codesigning` reports `0 valid identities found`. The iOS project uses bundle ID `com.example.notesapp`; current project settings provide no signing team or identity. Existing source/evidence at `ios-us1-upgrade-investigation.md` confirms there is no earlier/newer same-identity artifact pair or maintained update driver for TC-US-1-15.
+- The full iOS app test command from the approved Verification Commands remains unrun after the complete unit-target run because TC-US-1-15 requires the missing genuine signing artifacts and identity. It remains blocked and was not skipped or represented as passed. Coverage itself is current and passes at 80.82% non-UI.
+
+## Result
+
+Test remains **Blocked**. The selected Android unit tests, traceability, assertion-quality, both registry validations, both platform journey runs, iOS unit target (41 tests), and current non-UI coverage (80.82%) pass. The approved full iOS app test-suite command remains incomplete because TC-US-1-15 requires missing genuine earlier/newer same-identity signed builds, a valid signing identity, and a maintained install-update-session-restoration driver. This case is outside the six selected US-1 acceptance rows, but it is part of the approved full-suite verification command; it was not skipped or marked passing. The latest blocked receipt records this remaining prerequisite.

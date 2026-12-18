@@ -1,0 +1,9 @@
+[
+  {
+    "test_id": "TC-01",
+    "executed_command": "./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.NotesSessionIntegrationTest.homePreviewExtractsReadableBody'",
+    "exit_status": 0,
+    "test_count": 1,
+    "junit_xml": ".qa-artifacts/home-preview/TC-01.xml"
+  }
+]

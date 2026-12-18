@@ -1,0 +1,1773 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "27273b71372ab0aec9e85a9d67e2a60fe612c9081ec2d604180f3ea181bc2e67",
+  "frame": {
+    "id": "0:5608",
+    "name": "Home folder filter \u2014 folder-filter-empty-selected",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:5608",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected",
+      "name": "Home folder filter \u2014 folder-filter-empty-selected",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#F3F7FF",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#EDF3FF",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6526",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar",
+      "name": "Status Bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 62
+    },
+    {
+      "id": "0:6527",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 16,
+      "y": 21.5,
+      "width": 32,
+      "height": 19,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6528",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 308,
+      "y": 22,
+      "width": 66,
+      "height": 18,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6529",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:6530",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6531",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:6532",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6533",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:6534",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6535",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5609",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 62,
+      "width": 390,
+      "height": 688,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 16,
+        "padding": [
+          10,
+          16,
+          18,
+          16
+        ]
+      }
+    },
+    {
+      "id": "0:5610",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow",
+      "name": "searchRow",
+      "type": "FRAME",
+      "x": 16,
+      "y": 72,
+      "width": 358,
+      "height": 46,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          2,
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:5611",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/search",
+      "name": "search",
+      "type": "FRAME",
+      "x": 16,
+      "y": 74,
+      "width": 314,
+      "height": 40,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          12,
+          0,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8
+      }
+    },
+    {
+      "id": "0:5612",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/search/search",
+      "name": "search",
+      "type": "FRAME",
+      "x": 28,
+      "y": 86,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:5613",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 28,
+      "y": 86,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5614",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 28,
+      "y": 86,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5615",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/search/text",
+      "name": "text",
+      "type": "TEXT",
+      "x": 52,
+      "y": 85.5,
+      "width": 133,
+      "height": 17,
+      "text": {
+        "characters": "Search your notes...",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5616",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/avatar",
+      "name": "avatar",
+      "type": "FRAME",
+      "x": 338,
+      "y": 76,
+      "width": 36,
+      "height": 36,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8C39D",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 10
+      }
+    },
+    {
+      "id": "0:5617",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/avatar/user",
+      "name": "user",
+      "type": "FRAME",
+      "x": 348,
+      "y": 86,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:5618",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/avatar/user/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 348,
+      "y": 86,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5619",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/searchRow/avatar/user/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 348,
+      "y": 86,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5620",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/foldersLabel",
+      "name": "foldersLabel",
+      "type": "TEXT",
+      "x": 16,
+      "y": 134,
+      "width": 152,
+      "height": 26,
+      "text": {
+        "characters": "Recent Folders",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6536",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid",
+      "name": "folderGrid",
+      "type": "INSTANCE",
+      "x": 16,
+      "y": 176,
+      "width": 358,
+      "height": 103,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6537",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems",
+      "name": "folderItems",
+      "type": "SLOT",
+      "x": 16,
+      "y": 176,
+      "width": 374,
+      "height": 103,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6538",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false",
+      "name": "Selected=false",
+      "type": "FRAME",
+      "x": 16,
+      "y": 176,
+      "width": 96,
+      "height": 103,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:6539",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip",
+      "name": "iconChip",
+      "type": "FRAME",
+      "x": 46,
+      "y": 188,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "0:6540",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/notebook",
+      "name": "notebook",
+      "type": "FRAME",
+      "x": 55,
+      "y": 197,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:6541",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 56.5,
+      "y": 201.5,
+      "width": 3,
+      "height": 9,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6542",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 58,
+      "y": 198.5,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6543",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 67,
+      "y": 198.5,
+      "width": 1,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6544",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels",
+      "name": "labels",
+      "type": "FRAME",
+      "x": 32,
+      "y": 232,
+      "width": 64,
+      "height": 35,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6545",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/title",
+      "name": "title",
+      "type": "TEXT",
+      "x": 32,
+      "y": 232,
+      "width": 64,
+      "height": 18,
+      "text": {
+        "characters": "All Notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 15,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6546",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/count",
+      "name": "count",
+      "type": "TEXT",
+      "x": 32,
+      "y": 252,
+      "width": 43,
+      "height": 15,
+      "text": {
+        "characters": "2 notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6547",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true",
+      "name": "Selected=true",
+      "type": "FRAME",
+      "x": 120,
+      "y": 176,
+      "width": 96,
+      "height": 103,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#DDF5EC",
+            "opacity": 1
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#14906A",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:6548",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/iconChip",
+      "name": "iconChip",
+      "type": "FRAME",
+      "x": 150,
+      "y": 188,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "0:6549",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/iconChip/lightbulb",
+      "name": "lightbulb",
+      "type": "FRAME",
+      "x": 159,
+      "y": 197,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:6550",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/iconChip/lightbulb/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 163.5,
+      "y": 198.5,
+      "width": 9,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#14906A",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6551",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/labels",
+      "name": "labels",
+      "type": "FRAME",
+      "x": 136,
+      "y": 232,
+      "width": 64,
+      "height": 35,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6552",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/labels/title",
+      "name": "title",
+      "type": "TEXT",
+      "x": 136,
+      "y": 232,
+      "width": 45,
+      "height": 18,
+      "text": {
+        "characters": "Empty",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 15,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6553",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=true/labels/count",
+      "name": "count",
+      "type": "TEXT",
+      "x": 136,
+      "y": 252,
+      "width": 43,
+      "height": 15,
+      "text": {
+        "characters": "0 notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6554",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false",
+      "name": "Selected=false",
+      "type": "FRAME",
+      "x": 224,
+      "y": 176,
+      "width": 96,
+      "height": 103,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:6555",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip",
+      "name": "iconChip",
+      "type": "FRAME",
+      "x": 254,
+      "y": 188,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "0:6556",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/star",
+      "name": "star",
+      "type": "FRAME",
+      "x": 263,
+      "y": 197,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:6557",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/star/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 264.4987168312073,
+      "y": 198.5,
+      "width": 15,
+      "height": 14,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#D99A00",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6558",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels",
+      "name": "labels",
+      "type": "FRAME",
+      "x": 240,
+      "y": 232,
+      "width": 64,
+      "height": 35,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6559",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/title",
+      "name": "title",
+      "type": "TEXT",
+      "x": 240,
+      "y": 232,
+      "width": 58,
+      "height": 18,
+      "text": {
+        "characters": "Projects",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 15,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6560",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/count",
+      "name": "count",
+      "type": "TEXT",
+      "x": 240,
+      "y": 252,
+      "width": 43,
+      "height": 15,
+      "text": {
+        "characters": "2 notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6561",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false",
+      "name": "Selected=false",
+      "type": "FRAME",
+      "x": 328,
+      "y": 176,
+      "width": 96,
+      "height": 103,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:6562",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip",
+      "name": "iconChip",
+      "type": "FRAME",
+      "x": 358,
+      "y": 188,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "0:6563",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/heart",
+      "name": "heart",
+      "type": "FRAME",
+      "x": 367,
+      "y": 197,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:6564",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/iconChip/heart/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 368.5,
+      "y": 199.98882913589478,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:6565",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels",
+      "name": "labels",
+      "type": "FRAME",
+      "x": 344,
+      "y": 232,
+      "width": 64,
+      "height": 35,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 2,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:6566",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/title",
+      "name": "title",
+      "type": "TEXT",
+      "x": 344,
+      "y": 232,
+      "width": 39,
+      "height": 18,
+      "text": {
+        "characters": "Plans",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 15,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:6567",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/folderGrid/folderItems/Selected=false/labels/count",
+      "name": "count",
+      "type": "TEXT",
+      "x": 344,
+      "y": 252,
+      "width": 34,
+      "height": 15,
+      "text": {
+        "characters": "1 note",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5621",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/sectionHeader",
+      "name": "sectionHeader",
+      "type": "FRAME",
+      "x": 16,
+      "y": 291,
+      "width": 358,
+      "height": 22,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:5622",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/sectionHeader/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 16,
+      "y": 291,
+      "width": 130,
+      "height": 22,
+      "text": {
+        "characters": "Notes in Empty",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5623",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/notes-status",
+      "name": "notes-status",
+      "type": "FRAME",
+      "x": 16,
+      "y": 329,
+      "width": 358,
+      "height": 328,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "id": "0:5624",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/notes-status/status-label",
+      "name": "status-label",
+      "type": "TEXT",
+      "x": 28,
+      "y": 341,
+      "width": 88,
+      "height": 17,
+      "text": {
+        "characters": "No notes yet.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5625",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/fabRow",
+      "name": "fabRow",
+      "type": "FRAME",
+      "x": 16,
+      "y": 673,
+      "width": 358,
+      "height": 60,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          2,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:5626",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/fabRow/fab",
+      "name": "fab",
+      "type": "FRAME",
+      "x": 318,
+      "y": 675,
+      "width": 56,
+      "height": 56
+    },
+    {
+      "id": "0:5627",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/fabRow/fab/Trigger",
+      "name": "Trigger",
+      "type": "SLOT",
+      "x": 318,
+      "y": 675,
+      "width": 56,
+      "height": 56,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 20,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#6E7BFF",
+            "opacity": 0.3,
+            "x": 0,
+            "y": 5,
+            "blur": 14,
+            "spread": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5628",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/fabRow/fab/Trigger/plus",
+      "name": "plus",
+      "type": "FRAME",
+      "x": 333,
+      "y": 690,
+      "width": 26,
+      "height": 26
+    },
+    {
+      "id": "0:5629",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/content/fabRow/fab/Trigger/plus/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 338.42000007629395,
+      "y": 695.420000076294,
+      "width": 15.15999984741211,
+      "height": 15.15999984741211,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.17,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5630",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar",
+      "name": "Bottom Bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 750,
+      "width": 390,
+      "height": 94,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          12,
+          16,
+          18,
+          16
+        ]
+      }
+    },
+    {
+      "id": "0:5631",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill",
+      "name": "pill",
+      "type": "FRAME",
+      "x": 16,
+      "y": 762,
+      "width": 358,
+      "height": 64,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 0.64
+          }
+        ],
+        "cornerRadius": 34,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#6E7BFF",
+            "opacity": 0.12,
+            "x": 0,
+            "y": 6,
+            "blur": 18,
+            "spread": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5632",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Home",
+      "name": "tab2Home",
+      "type": "FRAME",
+      "x": 21,
+      "y": 767,
+      "width": 110.66666412353516,
+      "height": 54,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 3,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 28,
+        "effects": [
+          {
+            "type": "DROP_SHADOW",
+            "color": "#6E7BFF",
+            "opacity": 0.33,
+            "x": 0,
+            "y": 3,
+            "blur": 10,
+            "spread": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5633",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Home/house",
+      "name": "house",
+      "type": "FRAME",
+      "x": 67.33333206176758,
+      "y": 775,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:5634",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Home/house/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 67.33333206176758,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5635",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Home/house/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 67.33333206176758,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5636",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Home/t2hL",
+      "name": "t2hL",
+      "type": "TEXT",
+      "x": 55.83333206176758,
+      "y": 796,
+      "width": 41,
+      "height": 17,
+      "text": {
+        "characters": "Home",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "letterSpacing": 0.2,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5637",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Folders",
+      "name": "tab2Folders",
+      "type": "FRAME",
+      "x": 139.66666412353516,
+      "y": 767,
+      "width": 110.66666412353516,
+      "height": 54,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 3,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 28
+      }
+    },
+    {
+      "id": "0:5638",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Folders/folder-tree",
+      "name": "folder-tree",
+      "type": "FRAME",
+      "x": 185.99999618530273,
+      "y": 775,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:5639",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Folders/folder-tree/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 185.99999618530273,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5640",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Folders/folder-tree/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 185.99999618530273,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5641",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Folders/t2fL",
+      "name": "t2fL",
+      "type": "TEXT",
+      "x": 169.49999618530273,
+      "y": 796,
+      "width": 51,
+      "height": 17,
+      "text": {
+        "characters": "Folders",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "letterSpacing": 0.2,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:5642",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Set",
+      "name": "tab2Set",
+      "type": "FRAME",
+      "x": 258.33331298828125,
+      "y": 767,
+      "width": 110.66666412353516,
+      "height": 54,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 3,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 28
+      }
+    },
+    {
+      "id": "0:5643",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Set/settings",
+      "name": "settings",
+      "type": "FRAME",
+      "x": 304.6666450500488,
+      "y": 775,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:5644",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Set/settings/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 304.6666450500488,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5645",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Set/settings/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 304.6666450500488,
+      "y": 775,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:5646",
+      "path": "Home folder filter \u2014 folder-filter-empty-selected/Bottom Bar/pill/tab2Set/t2sL",
+      "name": "t2sL",
+      "type": "TEXT",
+      "x": 285.6666450500488,
+      "y": 796,
+      "width": 56,
+      "height": 17,
+      "text": {
+        "characters": "Settings",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "letterSpacing": 0.2,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

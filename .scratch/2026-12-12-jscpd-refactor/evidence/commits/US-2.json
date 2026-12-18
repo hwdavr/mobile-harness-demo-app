@@ -1,0 +1,71 @@
+{
+  "android": {
+    "base": "f2dd6397fde1cebe0714b7efa890c301e77668f8",
+    "commit": "47b0f13e1ead06942da24044c67e8afbf982d1e5",
+    "paths": [
+      "app/build.gradle.kts",
+      "app/src/androidTest/java/com/example/notesapp/FoldersTreeJourneyTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/SheetActionsJourneyTest.kt",
+      "app/src/main/java/com/example/notesapp/ui/components/SheetHeading.kt",
+      "app/src/main/java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+      "app/src/main/java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/AppComponents.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+      "app/src/test/java/com/example/notesapp/AppTabsStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/CloneDispositionAuditTest.kt",
+      "app/src/test/java/com/example/notesapp/FoldersTreeStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/OnboardingStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/SearchStateStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/SheetActionsStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/roborazzi/FoldersTreeReviewCaptureTest.kt",
+      "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt",
+      "app/src/test/java/com/example/notesapp/roborazzi/OnboardingReviewCaptureTest.kt",
+      "app/src/test/java/com/example/notesapp/roborazzi/SheetActionsReviewCaptureTest.kt",
+      "harness/scripts/tests/coverage-contract-test.sh"
+    ]
+  },
+  "ios": {
+    "base": "80f498241559a7d739fe6daa12f5a1ff0d893fe6",
+    "commit": "391ec68a9ffe2226700389f5274a64fa885abd3a",
+    "paths": [
+      "NotesTakingAppiOS/ReviewPreviews/FolderCollectionsReviewPreviews.swift",
+      "NotesTakingAppiOS/ReviewPreviews/FoldersTreeReviewPreviews.swift",
+      "NotesTakingAppiOS/ReviewPreviews/HomeFolderFilterReviewPreviews.swift",
+      "NotesTakingAppiOS/ReviewPreviews/OnboardingReviewPreviews.swift",
+      "NotesTakingAppiOS/ReviewPreviews/SearchReviewPreviews.swift",
+      "NotesTakingAppiOS/ReviewPreviews/SheetActionsReviewPreviews.swift",
+      "NotesTakingAppiOS/Views/Tabs/FoldersSheets.swift",
+      "NotesTakingAppiOS/Views/Tabs/ItemActionSheets.swift",
+      "NotesTakingAppiOSTests/NotesSessionIntegrationTests.swift",
+      "NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+FolderFilter.swift",
+      "NotesTakingAppiOSUITests/FoldersSearchStructureTests.swift",
+      "NotesTakingAppiOSUITests/FoldersTreeJourneyTests.swift",
+      "NotesTakingAppiOSUITests/OnboardingStructureTests.swift",
+      "NotesTakingAppiOSUITests/SheetActionsJourneyStructureTests.swift",
+      "NotesTakingAppiOSUITests/SheetActionsJourneyTests.swift",
+      "docs/changes/harness-retro-2026-12-12-preview-trace-default-closure/retrospective.md",
+      "harness/platform_adapter.py"
+    ]
+  },
+  "common": {
+    "base": "357ebca27205ee24f22aed0e3789e345fce0b095",
+    "commit": "2b6e20d715abbb67aa1fd6b855bb852c763550f4",
+    "paths": [
+      "docs/changes/harness-retro-2026-12-12-jscpd-approved-exceptions/retrospective.md",
+      "docs/changes/harness-retro-2026-12-12-jscpd-receipt-order/retrospective.md",
+      "docs/changes/harness-retro-2026-12-12-stage-gate-common-root/retrospective.md",
+      "docs/changes/harness-retro-2026-12-12-ui-contract-plan-paths/retrospective.md",
+      "docs/product/design_system.md",
+      "docs/product/product.md",
+      "harness/scripts/check-ui-contract.py",
+      "harness/scripts/lib/duplication.py",
+      "harness/scripts/lib/stage_gates.py",
+      "harness/scripts/run-stage-gate.py",
+      "harness/scripts/tests/optional-tools-contract-test.py",
+      "harness/scripts/tests/platform/ios/ui-screen-frame-capture-contract-test.sh",
+      "harness/scripts/tests/stage-gate-hook-contract-test.py",
+      "harness/scripts/tests/ui-cross-platform-contract-test.py",
+      "harness/tools/harness-tools.md"
+    ]
+  }
+}

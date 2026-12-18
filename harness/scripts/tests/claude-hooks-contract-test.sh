@@ -218,7 +218,7 @@ set -e
 [ "$code" -eq 1 ] && grep -q "not allowed" "$TEST_ROOT/err" || fail "launcher must refuse bypassPermissions (got $code)"
 
 # --- settings.json wiring ----------------------------------------------------
-python3 - "$PROJECT_ROOT/.claude/settings.json" <<'PY' || fail ".claude/settings.json must wire every hook event"
+python3 - "$PROJECT_ROOT/.claude/settings.json" <<'PY' || fail ".claude/settings.json must wire every hook event and never pre-approve git push"
 import json, sys
 s = json.load(open(sys.argv[1]))
 want = {"SessionStart": "session-start", "PreToolUse": "pre-edit", "PostToolUse": "post-edit",
@@ -226,7 +226,17 @@ want = {"SessionStart": "session-start", "PreToolUse": "pre-edit", "PostToolUse"
 for event, arg in want.items():
     cmds = [h["command"] for m in s["hooks"][event] for h in m["hooks"]]
     assert any("claude_hooks.py" in c and c.endswith(arg) for c in cmds), event
-assert any(r.startswith("Bash(git push") for r in s["permissions"]["deny"]), "git push must be denied"
+# git push is never pre-approved: an interactive session asks the user, and the headless launcher
+# (--permission-prompts none) refuses anything that would ask. A deny rule is the user's choice.
+def pre_approves_push(rule):
+    if rule in ("Bash", "Bash(*)"):
+        return True
+    if not (rule.startswith("Bash(") and rule.endswith(")")):
+        return False
+    pattern = rule[5:-1].replace(":*", "*")
+    return pattern.startswith("git push") or (pattern.endswith("*") and "git push".startswith(pattern[:-1].rstrip()))
+allowed = [r for r in s["permissions"].get("allow", []) if pre_approves_push(r)]
+assert not allowed, f"git push must never be pre-approved: {allowed}"
 PY
 
 echo "PASS: Claude hooks enforce instruction approval, source-edit authorization, edit feedback, bounded completion gates, and launcher limits."

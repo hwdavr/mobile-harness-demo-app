@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-12-05-fix-home-folder-filter/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review at the approved 390 × 844 viewport using per-state review captures, structural checks, and user approval. No screenshot golden is used.",
+  "approval_scope_note": "User approved the three folder-filter captures on 2026-12-05 after comparing them with design/mockup_folder-filter-*.png.",
+  "capture": {
+    "renderer": "robolectric",
+    "density": "mdpi",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1
+  },
+  "build_and_static_checks": {
+    "assembleDebug": "PASS"
+  },
+  "notes": "Lint checks (ktlint, detekt, Android Lint) were omitted under the user's earlier instruction to ignore lint; no pass is claimed for them. Structural results come from the on-device run of HomeFolderFilterJourneyTest on emulator-5554 (5 tests, 0 failures).",
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-populated",
+      "design_image": "design/mockup_folder-filter-populated.png",
+      "review_capture": "evidence/android/ui/folder-filter-populated.png",
+      "review_capture_test": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#folderFilterPopulated",
+      "structural_check": "app/src/androidTest/java/com/example/notesapp/HomeFolderFilterJourneyTest.kt#allNotesCardLeadsTheRecentFolders",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. All Notes is first and selected (mint) with Direct and Nested listed.",
+      "result": "PASS",
+      "comparison_image": "evidence/android/ui/compare/folder-filter-populated.png"
+    },
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-plans-selected",
+      "design_image": "design/mockup_folder-filter-plans-selected.png",
+      "review_capture": "evidence/android/ui/folder-filter-plans-selected.png",
+      "review_capture_test": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#folderFilterPlansSelected",
+      "structural_check": "app/src/androidTest/java/com/example/notesapp/HomeFolderFilterJourneyTest.kt#selectingAFolderFiltersTheNotesBelow",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. Plans is selected (mint) and only Nested is listed.",
+      "result": "PASS",
+      "comparison_image": "evidence/android/ui/compare/folder-filter-plans-selected.png"
+    },
+    {
+      "screen": "Home",
+      "state_id": "folder-filter-empty-selected",
+      "design_image": "design/mockup_folder-filter-empty-selected.png",
+      "review_capture": "evidence/android/ui/folder-filter-empty-selected.png",
+      "review_capture_test": "app/src/test/java/com/example/notesapp/roborazzi/HomeFolderFilterReviewCaptureTest.kt#folderFilterEmptySelected",
+      "structural_check": "app/src/androidTest/java/com/example/notesapp/HomeFolderFilterJourneyTest.kt#emptyFolderShowsNoNotes",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-05",
+      "review_notes": "Approved. Empty is selected (mint) and the notes area shows the empty message.",
+      "result": "PASS",
+      "comparison_image": "evidence/android/ui/compare/folder-filter-empty-selected.png"
+    }
+  ]
+}

@@ -2,7 +2,25 @@
 __pycache__/
 *.pyc
 .DS_Store
-.scratch/
+
+# Change workspaces: track only each dated workspace's review record (contracts, plans, summary,
+# reviews, approvals, stage receipts, slice commits, design layouts). Raw run output, captures and
+# tool caches stay local (see .agents/rules/product-documentation.md and artifact-retention.md).
+.scratch/**
+!.scratch/**/
+!.scratch/.gitkeep
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/*.md
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/ui_verification*.json
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/feature_list.json
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/acceptance-evidence-*.json
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/*.yaml
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/specs/*.md
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/design/*.md
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/design/*.layout.json
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/*.md
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/jscpd-exceptions*.json
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/stage-receipts.jsonl
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/commits/*.json
 
 # Raw QA run output; cite results in workspace summaries instead (see .agents/rules/artifact-retention.md)
 .qa-artifacts/

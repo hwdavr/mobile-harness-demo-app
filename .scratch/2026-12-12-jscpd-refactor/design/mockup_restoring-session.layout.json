@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "410c76a1159a8795ff12ba09049c387add31d5abd074fb2885f75f57ac3c5a49",
+  "frame": {
+    "id": "0:4351",
+    "name": "Authentication / Launch \u2014 Restoring session",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:4351",
+      "path": "Authentication / Launch \u2014 Restoring session",
+      "name": "Authentication / Launch \u2014 Restoring session",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:4352",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar",
+      "name": "Status Bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 62
+    },
+    {
+      "id": "0:4353",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 16,
+      "y": 21.5,
+      "width": 32,
+      "height": 19,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:4354",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 308,
+      "y": 22,
+      "width": 66,
+      "height": 18,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:4355",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:4356",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 309.33000004291534,
+      "y": 25.670000076293945,
+      "width": 13.34000015258789,
+      "height": 10.65999984741211,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:4357",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:4358",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 333.33000004291534,
+      "y": 26.329999923706055,
+      "width": 13.34000015258789,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:4359",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:4360",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 360.5,
+      "y": 29.5,
+      "width": 12,
+      "height": 3,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:4361",
+      "path": "Authentication / Launch \u2014 Restoring session/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 357.5,
+      "y": 26.5,
+      "width": 12,
+      "height": 9,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:4362",
+      "path": "Authentication / Launch \u2014 Restoring session/Restore session progress",
+      "name": "Restore session progress",
+      "type": "FRAME",
+      "x": 16,
+      "y": 424,
+      "width": 358,
+      "height": 58
+    },
+    {
+      "id": "0:4363",
+      "path": "Authentication / Launch \u2014 Restoring session/Restore session progress/Progress indicator",
+      "name": "Progress indicator",
+      "type": "ELLIPSE",
+      "x": 183,
+      "y": 424,
+      "width": 24,
+      "height": 24,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 3,
+        "strokeAlign": "INSIDE"
+      }
+    },
+    {
+      "id": "0:4364",
+      "path": "Authentication / Launch \u2014 Restoring session/Restore session progress/Status message",
+      "name": "Status message",
+      "type": "TEXT",
+      "x": 16,
+      "y": 460,
+      "width": 358,
+      "height": 17,
+      "text": {
+        "characters": "Loading session\u2026",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto",
+        "align": "CENTER",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "4f1384e653687e5b576ec0504b2fb43cdfc049e244b2d630ddd6cf1585d92531",
+  "frame": {
+    "id": "0:10315",
+    "name": "Move to \u2014 empty",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:10315",
+      "path": "Move to \u2014 empty",
+      "name": "Move to \u2014 empty",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#F3F7FF",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#EDF3FF",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:11894",
+      "path": "Move to \u2014 empty/system status bar",
+      "name": "system status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 57.25164031982422
+    },
+    {
+      "id": "0:11895",
+      "path": "Move to \u2014 empty/system status bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 14.774617195129395,
+      "y": 19.853391855955124,
+      "width": 29,
+      "height": 18,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14.774617195129395,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:11896",
+      "path": "Move to \u2014 empty/system status bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 20.315098643302917,
+      "width": 60.94529724121094,
+      "height": 16.621444702148438,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:11897",
+      "path": "Move to \u2014 empty/system status bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:11898",
+      "path": "Move to \u2014 empty/system status bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:11899",
+      "path": "Move to \u2014 empty/system status bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:11900",
+      "path": "Move to \u2014 empty/system status bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:11901",
+      "path": "Move to \u2014 empty/system status bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:11902",
+      "path": "Move to \u2014 empty/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:11903",
+      "path": "Move to \u2014 empty/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10316",
+      "path": "Move to \u2014 empty/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 57.25164031982422,
+      "width": 390,
+      "height": 696.2538452148438
+    },
+    {
+      "id": "0:10317",
+      "path": "Move to \u2014 empty/content/move_back_button",
+      "name": "move_back_button",
+      "type": "FRAME",
+      "x": 36,
+      "y": 91.25164031982422,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:10318",
+      "path": "Move to \u2014 empty/content/move_back_button/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 42,
+      "y": 95.25164031982422,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10319",
+      "path": "Move to \u2014 empty/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 73.25164031982422,
+      "width": 76,
+      "height": 26,
+      "text": {
+        "characters": "Move to",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10320",
+      "path": "Move to \u2014 empty/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 97.25164031982422,
+      "width": 124,
+      "height": 16,
+      "text": {
+        "characters": "Hong Kong Itinerary",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10321",
+      "path": "Move to \u2014 empty/content/move_row My Notes",
+      "name": "move_row My Notes",
+      "type": "FRAME",
+      "x": 16,
+      "y": 153.25164031982422,
+      "width": 358,
+      "height": 44,
+      "style": {
+        "opacity": 0.45
+      }
+    },
+    {
+      "id": "0:10322",
+      "path": "Move to \u2014 empty/content/move_row My Notes/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 20,
+      "y": 162.25164031982422,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:10323",
+      "path": "Move to \u2014 empty/content/move_row My Notes/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 22,
+      "y": 165.25164031982422,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10324",
+      "path": "Move to \u2014 empty/content/move_row My Notes/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 48,
+      "y": 163.25164031982422,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "My Notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10325",
+      "path": "Move to \u2014 empty/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 300,
+      "y": 166.25164031982422,
+      "width": 43,
+      "height": 15,
+      "text": {
+        "characters": "Current",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10326",
+      "path": "Move to \u2014 empty/move_confirm_button",
+      "name": "move_confirm_button",
+      "type": "FRAME",
+      "x": 16,
+      "y": 770,
+      "width": 358,
+      "height": 50,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 14,
+        "opacity": 0.45
+      }
+    },
+    {
+      "id": "0:10327",
+      "path": "Move to \u2014 empty/move_confirm_button/Folder name",
+      "name": "Folder name",
+      "type": "TEXT",
+      "x": 175.5,
+      "y": 784,
+      "width": 39,
+      "height": 23,
+      "text": {
+        "characters": "Move",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

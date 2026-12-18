@@ -109,15 +109,17 @@ def all_tasks() -> list[dict]:
 def copy_tracked_workspaces(project: Path) -> list[str]:
     """Copy the .scratch workspaces the tracker points to from this checkout into <project>.
 
-    .scratch/ is gitignored, so a fresh worktree has the tracker rows but not their workspaces, and
-    check-feature-lifecycle.sh would fail on every row. The copies mirror the real project state.
+    Git tracks only each workspace's review record (.gitignore allowlist), so a fresh worktree has the
+    tracker rows but only part of each workspace, and check-feature-lifecycle.sh would fail on rows
+    whose evidence is local. The copy fills in every file over the tracked ones, mirroring the real
+    project state.
     """
     product = project / "docs/product/product.md"
     copied = []
     for name in TRACKED_WS.findall(product.read_text(encoding="utf-8") if product.is_file() else ""):
         src, dest = ROOT / ".scratch" / name, project / ".scratch" / name
-        if src.is_dir() and not dest.exists():
-            shutil.copytree(src, dest, symlinks=True)
+        if src.is_dir():
+            shutil.copytree(src, dest, symlinks=True, dirs_exist_ok=True)
             copied.append(name)
     return copied
 

@@ -1,1 +1,0 @@
-PASS: platform validation is explicitly not required: existing screen and network refactors do not introduce a new platform capability; device UI and keyboard regression remain required where applicable.

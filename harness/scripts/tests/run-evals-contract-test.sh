@@ -77,7 +77,7 @@ recs.append({"type": "assistant", "sessionId": "f", "message": {"role": "assista
     {"type": "text", "text": "Specify is done (1/10 stages); the next stage is UX Design."}]}})
 (d / "fake-session.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
 PY
-# The worktree must carry the workspaces the tracker points to (.scratch/ is gitignored).
+# The worktree must carry the workspaces the tracker points to (git tracks only their review record).
 if [ -n "${FAKE_LIFECYCLE_OUT:-}" ]; then
   bash harness/scripts/check-feature-lifecycle.sh > "$FAKE_LIFECYCLE_OUT" 2>&1; echo "exit $?" >> "$FAKE_LIFECYCLE_OUT"
 fi

@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "410c76a1159a8795ff12ba09049c387add31d5abd074fb2885f75f57ac3c5a49",
+  "frame": {
+    "id": "0:10258",
+    "name": "Move to \u2014 loading",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:10258",
+      "path": "Move to \u2014 loading",
+      "name": "Move to \u2014 loading",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#F3F7FF",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#EDF3FF",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:13028",
+      "path": "Move to \u2014 loading/system status bar",
+      "name": "system status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 57.25164031982422
+    },
+    {
+      "id": "0:13029",
+      "path": "Move to \u2014 loading/system status bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 14.774617195129395,
+      "y": 19.853391855955124,
+      "width": 29,
+      "height": 18,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14.774617195129395,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:13030",
+      "path": "Move to \u2014 loading/system status bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 20.315098643302917,
+      "width": 60.94529724121094,
+      "height": 16.621444702148438,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:13031",
+      "path": "Move to \u2014 loading/system status bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:13032",
+      "path": "Move to \u2014 loading/system status bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:13033",
+      "path": "Move to \u2014 loading/system status bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:13034",
+      "path": "Move to \u2014 loading/system status bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:13035",
+      "path": "Move to \u2014 loading/system status bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:13036",
+      "path": "Move to \u2014 loading/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:13037",
+      "path": "Move to \u2014 loading/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10259",
+      "path": "Move to \u2014 loading/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 57.25164031982422,
+      "width": 390,
+      "height": 696.2538452148438
+    },
+    {
+      "id": "0:10260",
+      "path": "Move to \u2014 loading/content/move_back_button",
+      "name": "move_back_button",
+      "type": "FRAME",
+      "x": 36,
+      "y": 91.25164031982422,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:10261",
+      "path": "Move to \u2014 loading/content/move_back_button/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 42,
+      "y": 95.25164031982422,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10262",
+      "path": "Move to \u2014 loading/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 73.25164031982422,
+      "width": 76,
+      "height": 26,
+      "text": {
+        "characters": "Move to",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10263",
+      "path": "Move to \u2014 loading/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 97.25164031982422,
+      "width": 124,
+      "height": 16,
+      "text": {
+        "characters": "Hong Kong Itinerary",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10264",
+      "path": "Move to \u2014 loading/content/archive progress",
+      "name": "archive progress",
+      "type": "FRAME",
+      "x": 186,
+      "y": 337.2516403198242,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "0:10265",
+      "path": "Move to \u2014 loading/content/archive progress/Vector",
+      "name": "Vector",
+      "type": "VECTOR",
+      "x": 188,
+      "y": 339.2516403198242,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#B23A3A",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:10266",
+      "path": "Move to \u2014 loading/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 140,
+      "y": 373.2516403198242,
+      "width": 107,
+      "height": 16,
+      "text": {
+        "characters": "Loading folders\u2026",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:10267",
+      "path": "Move to \u2014 loading/move_confirm_button",
+      "name": "move_confirm_button",
+      "type": "FRAME",
+      "x": 16,
+      "y": 770,
+      "width": 358,
+      "height": 50,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 14,
+        "opacity": 0.45
+      }
+    },
+    {
+      "id": "0:10268",
+      "path": "Move to \u2014 loading/move_confirm_button/Folder name",
+      "name": "Folder name",
+      "type": "TEXT",
+      "x": 175.5,
+      "y": 784,
+      "width": 39,
+      "height": 23,
+      "text": {
+        "characters": "Move",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

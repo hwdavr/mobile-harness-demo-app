@@ -1,0 +1,37 @@
+[
+  {
+    "test_id": "TC-01",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath /private/tmp/sample-tabs-test-derived -only-testing:NotesTakingAppiOSTests/SampleTabsViewModelTests -only-testing:NotesTakingAppiOSUITests/SampleTabsJourneyTests CODE_SIGNING_ALLOWED=NO",
+    "exit_status": 0,
+    "test_count": 5,
+    "xcresult": ".qa-artifacts/sample-tabs/tests.xcresult"
+  },
+  {
+    "test_id": "TC-02",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath /private/tmp/sample-tabs-test-derived -only-testing:NotesTakingAppiOSTests/SampleTabsViewModelTests -only-testing:NotesTakingAppiOSUITests/SampleTabsJourneyTests CODE_SIGNING_ALLOWED=NO",
+    "exit_status": 0,
+    "test_count": 5,
+    "xcresult": ".qa-artifacts/sample-tabs/tests.xcresult"
+  },
+  {
+    "test_id": "TC-03",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath /private/tmp/sample-tabs-test-derived -only-testing:NotesTakingAppiOSTests/SampleTabsViewModelTests -only-testing:NotesTakingAppiOSUITests/SampleTabsJourneyTests CODE_SIGNING_ALLOWED=NO",
+    "exit_status": 0,
+    "test_count": 5,
+    "xcresult": ".qa-artifacts/sample-tabs/tests.xcresult"
+  },
+  {
+    "test_id": "TC-04",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath /private/tmp/sample-tabs-test-derived -only-testing:NotesTakingAppiOSTests/SampleTabsViewModelTests -only-testing:NotesTakingAppiOSUITests/SampleTabsJourneyTests CODE_SIGNING_ALLOWED=NO",
+    "exit_status": 0,
+    "test_count": 5,
+    "xcresult": ".qa-artifacts/sample-tabs/tests.xcresult"
+  },
+  {
+    "test_id": "TC-05",
+    "executed_command": "xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath /private/tmp/sample-tabs-test-derived -only-testing:NotesTakingAppiOSTests/SampleTabsViewModelTests -only-testing:NotesTakingAppiOSUITests/SampleTabsJourneyTests CODE_SIGNING_ALLOWED=NO",
+    "exit_status": 0,
+    "test_count": 5,
+    "xcresult": ".qa-artifacts/sample-tabs/tests.xcresult"
+  }
+]

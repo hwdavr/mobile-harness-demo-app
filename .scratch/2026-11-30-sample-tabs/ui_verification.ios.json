@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-11-30-sample-tabs/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review: each UI_contract.md state is rendered at its Viewport by its review-capture preview, shown beside the approved design, checked structurally, and approved by the user. No screenshot golden is recorded or compared.",
+  "capture": {
+    "renderer": "swiftshot",
+    "density": "iPhone 16e @3x, 390x844 pt viewport",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1.0
+  },
+  "build_and_static_checks": {
+    "xcodebuild_build": "PASS",
+    "swiftlint": "PASS",
+    "swiftui_rules": "PASS"
+  },
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "sample-home-selected",
+      "design_image": "design/home-options-closed.png",
+      "review_capture": "evidence/ios/ui/sample-home-selected.png",
+      "comparison_image": "evidence/ios/ui/compare/sample-home-selected.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/SampleTabsReviewPreviews.swift#sample-home-selected",
+      "structural_check": "NotesTakingAppiOSUITests/SampleTabsStructureTests.swift#testHome",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-11-30",
+      "review_notes": "Approved by the user on 2026-11-30 after the See-all link was removed at the user's request and the Home was re-captured. Accepted differences: no selected-folder outline on the Ideas card; swatch circles omitted from the Material Palette card; body text wraps differently. See evidence/ios/ui/compare/findings.md.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Folders",
+      "state_id": "sample-folders-selected",
+      "design_image": "design/folders-comparison.png",
+      "review_capture": "evidence/ios/ui/sample-folders-selected.png",
+      "comparison_image": "evidence/ios/ui/compare/sample-folders-selected.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/SampleTabsReviewPreviews.swift#sample-folders-selected",
+      "structural_check": "NotesTakingAppiOSUITests/SampleTabsStructureTests.swift#testFolders",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-11-30",
+      "review_notes": "None recorded beyond the design-system exception.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Settings",
+      "state_id": "sample-settings-selected",
+      "design_image": "design/existing-settings.png",
+      "review_capture": "evidence/ios/ui/sample-settings-selected.png",
+      "comparison_image": "evidence/ios/ui/compare/sample-settings-selected.png",
+      "review_capture_test": "NotesTakingAppiOS/ReviewPreviews/SampleTabsReviewPreviews.swift#sample-settings-selected",
+      "structural_check": "NotesTakingAppiOSUITests/SampleTabsStructureTests.swift#testSettings",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-11-30",
+      "review_notes": "Row separators use the system Divider; the Upgrade pill matches the design.",
+      "result": "PASS"
+    }
+  ]
+}

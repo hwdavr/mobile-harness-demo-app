@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "workspace": ".scratch/2026-12-07-archive-home-note-option/",
+  "design_system": "docs/product/design_system.md",
+  "method": "Conformance review: each UI_contract.md state is captured by its XCUITest on the iPhone 16e simulator as a kept XCTAttachment, shown beside the approved design, checked structurally by the same test's accessibility-identifier assertions, and approved by the user. No screenshot golden is recorded or compared.",
+  "capture": {
+    "renderer": "XCUITest screenshot on iPhone 16e simulator (iOS 26.5)",
+    "density": "@3x (1170 px wide capture)",
+    "theme": "light",
+    "locale": "en-US",
+    "font_scale": 1.0
+  },
+  "build_and_static_checks": {
+    "xcodebuild_archive_ui_tests": "PASS",
+    "swiftlint": "PASS",
+    "source_rules": "PASS"
+  },
+  "state_results": [
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-enabled",
+      "design_image": "design/mockup_home-note-options-archive-enabled.png",
+      "review_capture": "evidence/ui/ios/home-note-options-archive-enabled.png",
+      "review_capture_test": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveOptionsSheetOffersArchive",
+      "structural_check": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveOptionsSheetOffersArchive",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "Sheet detent 350 pt with 12 pt bottom padding: the visible sheet height matches the frame (about 368 pt). Blank space below Archive is about 94 pt against the frame's 88 pt; list rows are within about 12 pt of the frame.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-failed",
+      "design_image": "design/mockup_home-note-options-archive-failed.png",
+      "review_capture": "evidence/ui/ios/home-note-options-archive-failed.png",
+      "review_capture_test": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveFailureShowsAlertAndKeepsTheNote",
+      "structural_check": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveFailureShowsAlertAndKeepsTheNote",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "Custom HomeArchiveFailedDialog overlay (not the system alert) matches the frame's title, message and OK button.",
+      "result": "PASS"
+    },
+    {
+      "screen": "Home",
+      "state_id": "home-note-options-archive-pending",
+      "design_image": "design/mockup_home-note-options-archive-pending.png",
+      "review_capture": "evidence/ui/ios/home-note-options-archive-pending.png",
+      "review_capture_test": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveInFlightShowsProgressAndLocksTheRow",
+      "structural_check": "ios/NotesTakingAppiOSUITests/AuthenticatedHomeJourneyTests+NoteArchive.swift#testHomeNoteArchiveInFlightShowsProgressAndLocksTheRow",
+      "structural_result": "PASS",
+      "reused_components": [],
+      "review_decision": "approved",
+      "approved_by": "user",
+      "approved_on": "2026-12-08",
+      "review_notes": "The loopback fixture holds the DELETE answer (FixtureRoute.hold). The label stays Archive and the row stays solid red, like the Android row; the row is locked without dimming.",
+      "result": "PASS"
+    }
+  ]
+}

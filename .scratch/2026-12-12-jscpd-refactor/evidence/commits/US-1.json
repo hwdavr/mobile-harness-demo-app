@@ -1,0 +1,34 @@
+{
+  "android": {
+    "base": "b5dd155f4b0ea50d1b5044c1b3acedc98d4f1f6d",
+    "commit": "f2dd6397fde1cebe0714b7efa890c301e77668f8",
+    "paths": [
+      "app/src/test/java/com/example/notesapp/NotesSessionIntegrationTest.kt"
+    ]
+  },
+  "ios": {
+    "base": "a644514e46cecdc552651ecdd6bd66c1bddfde04",
+    "commit": "80f498241559a7d739fe6daa12f5a1ff0d893fe6",
+    "paths": [
+      "NotesTakingAppiOS/Data/Notes/DefaultCollectionsRepository.swift",
+      "NotesTakingAppiOS/Data/Notes/DefaultItemActions.swift",
+      "NotesTakingAppiOS/Data/Notes/DefaultNoteTitleRepository.swift",
+      "NotesTakingAppiOS/Data/Notes/NotesService.swift",
+      "NotesTakingAppiOS/DesignSystem/StatusProgressView.swift",
+      "NotesTakingAppiOS/NotesTakingAppiOSApp.swift",
+      "NotesTakingAppiOS/Support/UITestLaunchConfiguration.swift",
+      "NotesTakingAppiOS/ViewModels/HomeViewModel.swift",
+      "NotesTakingAppiOSTests/FoldersSearchViewModelTests.swift",
+      "NotesTakingAppiOSTests/NotesSessionIntegrationTests.swift"
+    ]
+  },
+  "common": {
+    "base": "48483ead26149c519388149865c1f04d31d5fab4",
+    "commit": "b76c7ef56a6c7cc82f4d53c47ddf57c5e9a0fda2",
+    "paths": [
+      ".scratch/2026-12-12-jscpd-refactor/UI_contract.md",
+      ".scratch/2026-12-12-jscpd-refactor/implementation-plan.md",
+      ".scratch/2026-12-12-jscpd-refactor/intent.md"
+    ]
+  }
+}

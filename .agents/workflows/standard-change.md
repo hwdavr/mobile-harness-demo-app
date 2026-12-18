@@ -14,7 +14,7 @@ subagent mechanism is unavailable.
 impact-analysis → intent.md (+ specs/, + UI_contract.md) ⛔ one approval → [tasks.md] implement and verify in any order → completion checklist → close
 ```
 
-**Workspace**: `CHANGE_DIR=.scratch/<YYYY-MM-DD>-<change-id>/` (not versioned). **Platforms**: one or
+**Workspace**: `CHANGE_DIR=.scratch/<YYYY-MM-DD>-<change-id>/` (its review record is committed; rule `PRODUCT-DOCS`). **Platforms**: one or
 both apps; the record lists them and every platform item below applies to each.
 
 Load once: root `AGENTS.md`, each affected platform `AGENTS.md`, rules `ARCH` and `TEST`, and the

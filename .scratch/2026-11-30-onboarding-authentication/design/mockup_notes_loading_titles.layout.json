@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.onboarding-authentication.candidate.fig",
+  "source_sha256": "e05c37523a48e1d6988b257838792fb90f683fae06347235eaa0d4c6160e0cf8",
+  "frame": {
+    "id": "0:4261",
+    "name": "Authentication / Notes \u2014 Loading titles",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:4261",
+      "path": "Authentication / Notes \u2014 Loading titles",
+      "name": "Authentication / Notes \u2014 Loading titles",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "0:4262",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar",
+      "name": "Status Bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 62
+    },
+    {
+      "id": "0:4263",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 16,
+      "y": 21.5,
+      "width": 31,
+      "height": 19,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": "auto"
+      }
+    },
+    {
+      "id": "0:4264",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 308,
+      "y": 22,
+      "width": 66,
+      "height": 18,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:4265",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:4266",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 309.33000004291534,
+      "y": 25.670000076293945,
+      "width": 13.34000015258789,
+      "height": 10.65999984741211
+    },
+    {
+      "id": "0:4267",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:4268",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 333.33000004291534,
+      "y": 26.329999923706055,
+      "width": 13.34000015258789,
+      "height": 10
+    },
+    {
+      "id": "0:4269",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:4270",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 360.5,
+      "y": 29.5,
+      "width": 12,
+      "height": 3
+    },
+    {
+      "id": "0:4271",
+      "path": "Authentication / Notes \u2014 Loading titles/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 357.5,
+      "y": 26.5,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "0:4272",
+      "path": "Authentication / Notes \u2014 Loading titles/Notes header",
+      "name": "Notes header",
+      "type": "FRAME",
+      "x": 0,
+      "y": 62,
+      "width": 390,
+      "height": 64
+    },
+    {
+      "id": "0:4273",
+      "path": "Authentication / Notes \u2014 Loading titles/Notes header/Notes title",
+      "name": "Notes title",
+      "type": "TEXT",
+      "x": 16,
+      "y": 79,
+      "width": 214,
+      "height": 29,
+      "text": {
+        "characters": "Notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Bold",
+        "fontSize": 24,
+        "lineHeight": "auto"
+      }
+    },
+    {
+      "id": "0:4274",
+      "path": "Authentication / Notes \u2014 Loading titles/Notes header/Open Settings",
+      "name": "Open Settings",
+      "type": "FRAME",
+      "x": 294,
+      "y": 70,
+      "width": 80,
+      "height": 48
+    },
+    {
+      "id": "0:4275",
+      "path": "Authentication / Notes \u2014 Loading titles/Notes header/Open Settings/Open Settings label",
+      "name": "Open Settings label",
+      "type": "TEXT",
+      "x": 294,
+      "y": 85,
+      "width": 80,
+      "height": 20,
+      "text": {
+        "characters": "Settings",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 14,
+        "lineHeight": "auto"
+      }
+    },
+    {
+      "id": "0:4276",
+      "path": "Authentication / Notes \u2014 Loading titles/Load notes progress",
+      "name": "Load notes progress",
+      "type": "FRAME",
+      "x": 16,
+      "y": 446,
+      "width": 358,
+      "height": 58
+    },
+    {
+      "id": "0:4277",
+      "path": "Authentication / Notes \u2014 Loading titles/Load notes progress/Progress indicator",
+      "name": "Progress indicator",
+      "type": "ELLIPSE",
+      "x": 183,
+      "y": 446,
+      "width": 24,
+      "height": 24
+    },
+    {
+      "id": "0:4278",
+      "path": "Authentication / Notes \u2014 Loading titles/Load notes progress/Status message",
+      "name": "Status message",
+      "type": "TEXT",
+      "x": 16,
+      "y": 482,
+      "width": 358,
+      "height": 17,
+      "text": {
+        "characters": "Loading notes\u2026",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": "auto"
+      }
+    }
+  ]
+}

@@ -24,6 +24,52 @@ class ProductDocsContractTest(unittest.TestCase):
         self.index = self.root / "docs/product/product.md"
         self.index.write_text("# Product\n[Stickers](requirements/stickers.md)\n")
 
+    def initialize_product(self):
+        self.capability.unlink()
+        template = Path(__file__).resolve().parents[2] / "templates/product-spec-template.md"
+        text = template.read_text()
+        for placeholder, value in {
+            "<name>": "Photo Album",
+            "<approver>, <YYYY-MM-DD>": "Fixture user, 2026-12-18",
+            "<User problem and intended product outcome>": "Help travelers organize photos.",
+            "<First release outcomes and required capabilities>": "Users can organize photos in albums.",
+            "|---|---|---|---|---|---|---|": (
+                "|---|---|---|---|---|---|---|\n"
+                "| albums | Create albums | High | Android | None | MVP | Travelers group photos by trip. |"
+            ),
+        }.items():
+            text = text.replace(placeholder, value)
+        self.index.write_text(text)
+        return text
+
+    def test_accepts_approved_product_before_first_delivery(self):
+        self.initialize_product()
+        self.assertEqual(module.check(self.root, require_no_delivered_capabilities=True), 0)
+        workspace = self.root / ".scratch/2026-12-18-albums"
+        (workspace / "specs").mkdir(parents=True)
+        (workspace / "specs/albums.md").write_text("# Albums\n")
+        (workspace / "implementation-plan.md").write_text("## Product Requirements\n`docs/product/requirements/albums.md`\n")
+        self.assertEqual(module.check(self.root, workspace), 0)
+
+    def test_no_capabilities_requires_approval_and_roadmap(self):
+        text = self.initialize_product()
+        self.index.write_text(text.replace("Approved — Fixture user", "Proposed — Fixture user"))
+        with self.assertRaisesRegex(ValueError, "recorded approval"):
+            module.check(self.root)
+        self.index.write_text(text.replace("| albums |", "| |"))
+        with self.assertRaisesRegex(ValueError, "fill every column"):
+            module.check(self.root)
+
+    def test_approved_product_still_checks_delivered_capabilities(self):
+        text = self.initialize_product()
+        self.capability.write_text("# Stickers\n\n**Capability ID**: `stickers`\n\n## User goal\nDecorate photos.\n\n## Requirements\nPlace overlays.\n")
+        with self.assertRaisesRegex(ValueError, "missing from the product index"):
+            module.check(self.root)
+        self.index.write_text(text.replace("No delivered capabilities yet.", "[Stickers](requirements/stickers.md)"))
+        self.assertEqual(module.check(self.root), 1)
+        with self.assertRaisesRegex(ValueError, "no delivered capabilities"):
+            module.check(self.root, require_no_delivered_capabilities=True)
+
     def test_accepts_capability_and_scratch_links(self):
         workspace = self.root / ".scratch/2026-10-24-sticker-change"
         workspace.mkdir(parents=True)

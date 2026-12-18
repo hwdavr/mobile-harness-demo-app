@@ -40,6 +40,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 
 | Task type | Read this file first |
 |-----------|----------------------|
+| Product idea, fresh app, product roadmap or product-wide decision | `.agents/skills/product-explore/SKILL.md` (pre-delivery) |
 | Feature, enhancement, or UI change | `.agents/skills/harness-router/SKILL.md` → `quick-change` / `standard-change` / `harness-planning` |
 | Bug, crash, regression, unexpected behavior | `harness-router` (`bug-fixing`: Rigorous/unknown cause) |
 | Next slice of an approved sliced-lane feature | `.agents/workflows/sliced-lane-generator.md` |
@@ -54,7 +55,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 | Port Android behavior or UI to iOS | `.agents/workflows/android-to-ios-migration.md` |
 
 ## Skills Index (`.agents/skills/`; platform skills: platform indexes)
-- **Planning & Requirements**: `impact-analysis`, `spec-driven-development`, `feature-specification`, `implementation-plan`
+- **Planning & Requirements**: `product-explore`, `impact-analysis`, `spec-driven-development`, `feature-specification`, `implementation-plan`
 - **UX & Design**: `ux-design`, `ui-design-tool`, `design-to-ui`
 - **Implementation**: platform `*-implementation`, `*-ui-layer`
 - **Bug Fixing**: `bug-fixing`

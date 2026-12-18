@@ -19,6 +19,7 @@ RECONCILIATION_COLUMNS = [
     "Evidence / qualification",
 ]
 RECONCILIATION_DISPOSITIONS = {"Replace", "Retire", "Retain", "Confirm unchanged"}
+ROADMAP_COLUMNS = ["ID", "Description", "Priority", "Platforms", "Dependencies", "Milestone", "Expected Outcome"]
 
 
 def fail(message):
@@ -31,6 +32,38 @@ def table_cells(line):
 
 def normalize_claim(value):
     return re.sub(r"\s+", " ", value).strip().casefold()
+
+
+def check_product_spec(text):
+    approvals = re.findall(r"^\*\*Product approval\*\*:[ \t]*(.*)$", text, re.M)
+    if len(approvals) != 1 or not re.fullmatch(r"Approved — [^<>,\n]+, \d{4}-\d{2}-\d{2}", approvals[0]):
+        fail("product specification requires a recorded approval with approver and date")
+
+    sections = {
+        heading: re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()
+        for heading, body in re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    }
+    for heading in ("Product Vision", "MVP Scope", "Capability Index"):
+        if not sections.get(heading) or sections[heading].startswith("<"):
+            fail(f"product specification requires a nonempty {heading} section")
+
+    table = [line for line in sections.get("Product Roadmap", "").splitlines() if line.startswith("|")]
+    if (
+        len(table) < 3
+        or table_cells(table[0]) != ROADMAP_COLUMNS
+        or len(table_cells(table[1])) != len(ROADMAP_COLUMNS)
+        or any(not re.fullmatch(r":?-{3,}:?", cell) for cell in table_cells(table[1]))
+    ):
+        fail("Product Roadmap requires the template columns and at least one item")
+    seen = set()
+    for line in table[2:]:
+        cells = table_cells(line)
+        if len(cells) != len(ROADMAP_COLUMNS) or any(not cell or cell.startswith("<") for cell in cells):
+            fail("Product Roadmap items must fill every column")
+        feature_id = cells[0]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", feature_id) or feature_id in seen:
+            fail(f"Product Roadmap ID must be unique lowercase kebab case: {feature_id}")
+        seen.add(feature_id)
 
 
 def check_requirement_reconciliation(root, summary):
@@ -127,7 +160,7 @@ def check_structured_requirements(path, text):
             fail(f"{path.name}: {m.group(1)} must state its behavior with SHALL")
 
 
-def check(root, change_dir=None, summary=None):
+def check(root, change_dir=None, summary=None, *, require_no_delivered_capabilities=False):
     product = root / "docs/product"
     requirements = product / "requirements"
     index = product / "product.md"
@@ -137,9 +170,11 @@ def check(root, change_dir=None, summary=None):
     if dated:
         fail("dated change workspaces belong under .scratch/: " + ", ".join(dated))
     capabilities = sorted(p for p in requirements.glob("*.md") if p.name != "README.md")
-    if not capabilities:
-        fail("at least one capability requirement is required")
     index_text = index.read_text()
+    if require_no_delivered_capabilities and capabilities:
+        fail("an empty Harness Feature Tracker requires a product with no delivered capabilities")
+    if not capabilities or re.search(r"^\*\*Product approval\*\*:", index_text, re.M):
+        check_product_spec(index_text)
     for path in capabilities:
         text = path.read_text()
         identity = re.search(r"^\*\*Capability ID\*\*: `([a-z0-9]+(?:-[a-z0-9]+)*)`", text, re.M)
@@ -194,9 +229,11 @@ def main():
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--change-dir", type=Path)
     parser.add_argument("--summary", type=Path, help="Validate the affected-claim reconciliation table in a change summary")
+    parser.add_argument("--require-no-delivered-capabilities", action="store_true", help="Validate the product document for an empty lifecycle tracker")
     args = parser.parse_args()
     try:
-        count = check(args.root.resolve(), args.change_dir, args.summary)
+        count = check(args.root.resolve(), args.change_dir, args.summary,
+                      require_no_delivered_capabilities=args.require_no_delivered_capabilities)
     except (ValueError, OSError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1

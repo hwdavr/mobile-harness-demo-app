@@ -156,6 +156,21 @@ done < <(awk -v start="$START_MARKER" -v end="$END_MARKER" '
   in_tracker && /^\|/ && $0 !~ /^\| ID \|/ && $0 !~ /^\|---/ { print }
 ' "$PRODUCT_FILE")
 
-[ "$row_count" -gt 0 ] || fail "Harness Feature Tracker has no feature rows."
+if [ "$row_count" -eq 0 ]; then
+  [ "$PRODUCT_FILE" -ef docs/product/product.md ] ||
+    fail "An empty Harness Feature Tracker must belong to docs/product/product.md."
+  # Check the whole block so only a real header and separator count as an empty table.
+  awk -v start="$START_MARKER" -v end="$END_MARKER" -v header="$header" '
+    $0 == start { in_tracker = 1; next }
+    $0 == end { exit }
+    in_tracker && !/^[[:space:]]*$/ {
+      count++
+      if (count == 1 && $0 != header) exit 1
+      if (count == 2 && $0 !~ /^\|---\|---\|---\|---\|---\|---\|$/) exit 1
+    }
+    END { if (count != 2) exit 1 }
+  ' "$PRODUCT_FILE" || fail "An empty Harness Feature Tracker must contain only its six-column table header and separator."
+  python3 "$(dirname "$SLICE_PLAN")/../check-product-docs.py" --require-no-delivered-capabilities
+fi
 
 echo "Feature lifecycle tracker valid: $row_count feature(s), $in_progress_count in progress."

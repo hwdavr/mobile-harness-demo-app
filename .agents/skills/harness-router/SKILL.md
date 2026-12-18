@@ -1,6 +1,6 @@
 ---
 name: harness-router
-description: Route work in this Android and iOS notes project (fixes, enhancements, UI changes, reviews, QA, harness upkeep, resuming, next step) to its harness workflow or direct skill. Skip general questions.
+description: Route Android and iOS product discovery, delivery, fixes, reviews, QA, harness upkeep and resumptions to the appropriate workflow or skill. Skip general questions.
 ---
 
 # Harness Router
@@ -8,6 +8,10 @@ description: Route work in this Android and iOS notes project (fixes, enhancemen
 Identify the user's outcome, select the existing project entry point, and continue at
 the first incomplete stage supported by evidence. Keep routing thin: workflows own
 stage order, role assignments, gates, approval stops, and completion criteria.
+
+Route product-wide discovery and roadmap decisions to [product-explore](../product-explore/SKILL.md)
+before continuation checks or delivery mode selection. Keep a request to deliver a specific
+roadmap item in the delivery flow below. A request to explore an installed app uses QA routing.
 
 ## Resolve project context
 
@@ -20,6 +24,10 @@ stage order, role assignments, gates, approval stops, and completion criteria.
 - Use the conversation and affected living capability requirements under
   `docs/product/requirements/` to understand intent. Follow
   rule `PRODUCT-DOCS` for requirement changes.
+- Load the relevant approved product context as defined by rule `PRODUCT-DOCS` before deciding
+  the route. For a selected roadmap item, carry its ID, outcome, platforms, dependencies and
+  relevant decisions into the owning workflow. Cite the roadmap ID in the feature intent and
+  reuse it for a new workspace when applicable. Clarify only open decisions for that change.
 - For new features, enhancements, UI changes, bugs, or changed scope, clarify
   below, then choose the mode in [Choose the mode](#choose-the-mode). This router is the only place a
   mode is chosen; workflows assume it. A clearly worded outcome alone is insufficient. A routing
@@ -48,8 +56,9 @@ Load only the candidate work needed to identify the target.
 ## Clarify
 
 One protocol for requirement questions in every mode, used here before a mode is final and again by
-`standard-change` and `feature-specification` for their open questions. For unchanged approved
-work, reuse the recorded scope instead of repeating discovery.
+`standard-change` and `feature-specification` for their open questions. `product-explore` reuses
+Facts first and Ask in rounds at product scope, with its own stopping condition. Reuse recorded
+scope for unchanged approved work.
 
 | Scope fact | Establish from the request, conversation, and focused repository inspection |
 |---|---|
@@ -182,7 +191,8 @@ requires a handoff. Apply the root `AGENTS.md` if this map becomes stale.
 | Harness instructions, gates, templates, fixtures, or evidence repair | `.agents/skills/harness-retrospective/SKILL.md` |
 | Product documentation or requirements edits without implementation | `.agents/skills/documentation-and-adrs/SKILL.md` and rule `PRODUCT-DOCS`; return to the owning planning stage if an approved change contract is affected |
 | Run existing checks without changing source | Use the named checks from `AGENTS.md` or the active contract; for static-analysis checks consult the app's `android-code-quality-checks` / `ios-code-quality-checks` skill |
-| Explore an idea or compare options before committing to delivery | Clarify the outcome and discuss options; start a mode only when the user wants to proceed |
+| Explore a product idea, start a fresh app, define or reconsider the roadmap or overall scope, or explore a significant product or architecture decision before delivery | `.agents/skills/product-explore/SKILL.md` (pre-delivery) |
+| Explore options for one feature before committing to delivery | Discuss the feature outcome and trade-offs; choose a mode when the user wants to proceed |
 
 Treat "small" as a scope estimate, not permission to bypass an approval or gate.
 Use [Clarify](#clarify) and [Choose the mode](#choose-the-mode) for the route. Fast mode is chosen

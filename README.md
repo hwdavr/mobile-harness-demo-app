@@ -246,6 +246,11 @@ freezes what was built. The reference is always the approved design.
 
 ## Three modes, chosen by risk
 
+Use [Product Explore](.agents/skills/product-explore/SKILL.md) to shape a new product or revisit
+product-wide scope, priorities, or architecture. Approve the proposed specification and roadmap
+before they are recorded in `docs/product/product.md`. When you select a roadmap item for delivery,
+the router uses that context and starts the existing feature workflow.
+
 The [`harness-router`](.agents/skills/harness-router/SKILL.md) picks the mode from risk and
 uncertainty — never from file count or the word "small". When unsure, it picks the higher one, and
 a mode only rises after approval.

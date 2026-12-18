@@ -7,8 +7,9 @@ hook in `claude_hooks.py` right after the stage before them is recorded:
   - Code Quality Fix runs when the stage before it in the workspace's lane (Test, Testing or
     UI Verification) is recorded complete for a platform. It runs lint, the source-rule bundle, and
     the app's coverage gate (`check-coverage.sh`, 80% overall), as the `code-quality-fix` skill does.
-  - Implement (sliced lane) builds, lints, runs the source rules, and runs the jscpd new-clone check,
-    so these findings are fixed before any device test instead of invalidating it afterwards. The
+  - Implement (sliced lane) builds, lints, runs the source rules, and runs the jscpd new-clone check.
+    It is the first exit gate on the finished slice; with --no-record it checks code before device
+    tests during the build, so findings are fixed before a device run instead of invalidating it. The
     agent records the stage by running this gate; the hook runs it when the stage was recorded
     complete some other way. Without jscpd the receipt says `jscpd gate: missing (not run)`.
   - Verify Baseline runs when Setup is recorded complete for a slice. It is reused instead of rerun

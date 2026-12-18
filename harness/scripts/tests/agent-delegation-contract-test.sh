@@ -26,8 +26,8 @@ grep -q "at most $max lines" "$CONTRACT" || fail "delegation.md and session_log.
 # Workflows linking the contract (and not restating it) is checked by agent-routing-contract-test.sh.
 # --- Stage roles: profiles own them, generator workflows link them -------------------------
 roles() { python3 -c "import sys; sys.path.insert(0,'$PROJECT_ROOT/harness/scripts/lib'); import stage_progress as sp, json; print(json.dumps(sp.profile_roles(sys.argv[1]), sort_keys=True))" "$1"; }
-[ "$(python3 -c "import json,sys; d=json.loads(sys.argv[1]); print(d['Implement'], d['Test'], d['Code Quality Fix'], d['Orient'])" "$(roles sliced-lane-generator)")" = "implementer tester implementer orchestrator" ] ||
-  fail "sliced-lane profile must give Implement to implementer, Test to tester: $(roles sliced-lane-generator)"
+[ "$(python3 -c "import json,sys; d=json.loads(sys.argv[1]); print(d['Implement'], d['Test'], d['Code Quality Fix'], d['Orient'])" "$(roles sliced-lane-generator)")" = "orchestrator orchestrator orchestrator orchestrator" ] ||
+  fail "sliced-lane profile must give its exit gates (Implement, Test, Code Quality Fix) to the orchestrator: $(roles sliced-lane-generator)"
 for lane in sliced-lane-generator; do
   python3 -c "import sys; sys.path.insert(0,'$PROJECT_ROOT/harness/scripts/lib'); import stage_progress as sp; r=sp.profile_roles('$lane'); assert set(r)==set(sp.profile_stages('$lane')), r" ||
     fail "$lane profile must give every stage a Role"
@@ -45,6 +45,9 @@ grep -q '`AGENTS.md`, "Wait once"' "$CONTRACT" || fail "delegation.md must point
 grep -q '^\*\*One slice per session\.\*\*' "$GENERATOR" || fail "the generator must run one slice per session"
 grep -q 'run-stage-gate.py "$FEATURE_DIR" --stage Implement ' "$GENERATOR" || fail "the generator must record Implement with the harness gate"
 grep -q 'with `--no-record`' "$GENERATOR" || fail "new test code must be checked before device runs"
+grep -q 'no feature-level RED/TDD' "$GENERATOR" && fail "the generator must not forbid test-first work inside a slice"
+grep -q '^### Stage 4 — Build the slice$' "$GENERATOR" || fail "the generator must let the slice be built in any order"
+grep -q 'check-slice-passing.py' "$GENERATOR" || fail "the generator must end on the Strict Verification Gate"
 
 grep -q 'Use a fresh `planner` for each of Specify and Implementation Plan, and a fresh `designer` for UX Design.' \
   "$PROJECT_ROOT/.agents/workflows/harness-planning.md" ||
@@ -76,7 +79,7 @@ def res(i): return {"type": "tool_result", "tool_use_id": i, "content": "ok"}
 def text(t): return {"type": "text", "text": t}
 def write(path, recs): path.write_text("\n".join(json.dumps(r) for r in recs) + "\n")
 write(d / "main.jsonl", [
-    a([bash("m1", 'python3 harness/scripts/record-stage.py "$F" --slice US-1 --stage Test -- true')]), u([res("m1")]),
+    a([bash("m1", 'python3 harness/scripts/record-stage.py "$F" --stage "UX Design" --evidence x.md')]), u([res("m1")]),
     a([text("orchestrating")])])
 sub = d / "main/subagents"
 # A planner that ran two stage gates (UX Design belongs to the designer) and returned a 20-line report: all flagged.
@@ -94,9 +97,9 @@ write(sub / "agent-t1.jsonl", [
 # A non-harness helper with a long answer: listed, never flagged.
 write(sub / "agent-w1.jsonl", [a([text("\n".join(f"fact {i}" for i in range(30)))], True)])
 (sub / "agent-w1.meta.json").write_text(json.dumps({"agentType": "web-fetch", "description": "Read docs"}))
-# An implementer that recorded the Test stage: the sliced profile assigns Test to the tester.
+# An implementer that recorded the UX Design stage: the planning profile assigns it to the designer.
 write(sub / "agent-x1.jsonl", [
-    a([bash("x1", 'python3 harness/scripts/record-stage.py "$F" --slice US-1 --stage Test -- true')], True), u([res("x1")], True),
+    a([bash("x1", 'python3 harness/scripts/record-stage.py "$F" --stage "UX Design" --evidence x.md')], True), u([res("x1")], True),
     a([text("Stage: Implementation — Complete")], True)])
 (sub / "agent-x1.meta.json").write_text(json.dumps({"agentType": "implementer", "description": "Implement pins"}))
 PY
@@ -110,10 +113,10 @@ CODEX_HOME="$T/empty-codex" python3 "$REPORT" "$T/claude/main.jsonl" --json > "$
 [ "$(field "$T/c.json" '(d["subagents"][1]["stages"], d["subagents"][1]["flags"])')" = '[["Testing"], []]' ] ||
   fail "a gate and its receipt name count as one stage; a short report is ok: $(field "$T/c.json" 'd["subagents"][1]')"
 [ "$(field "$T/c.json" 'd["subagents"][2]["flags"]')" = '[]' ] || fail "non-harness subagents are never flagged"
-[ "$(field "$T/c.json" 'd["subagents"][3]["flags"]')" = '["Test run by implementer; profile assigns tester"]' ] ||
-  fail "an implementer recording the Test stage is flagged: $(field "$T/c.json" 'd["subagents"][3]["flags"]')"
-[ "$(field "$T/c.json" 'd["orchestrator_flags"]')" = '["Test run by orchestrator; profile assigns tester"]' ] ||
-  fail "the main session running a tester stage is flagged (subagent gates are not attributed to it): $(field "$T/c.json" 'd["orchestrator_flags"]')"
+[ "$(field "$T/c.json" 'd["subagents"][3]["flags"]')" = '["UX Design run by implementer; profile assigns designer"]' ] ||
+  fail "an implementer recording the designer's stage is flagged: $(field "$T/c.json" 'd["subagents"][3]["flags"]')"
+[ "$(field "$T/c.json" 'd["orchestrator_flags"]')" = '["UX Design run by orchestrator; profile assigns designer"]' ] ||
+  fail "the main session running a designer stage is flagged (subagent gates are not attributed to it): $(field "$T/c.json" 'd["orchestrator_flags"]')"
 [ "$(field "$T/c.json" 'd["subagents"][1]["tokens"]')" = 45 ] || fail "subagent tokens are summed per log"
 python3 "$REPORT" "$T/claude/main.jsonl" | grep -q '| planner | Plan pins | Specify & Clarify, UX Design |' ||
   fail "the text report shows a subagent table"

@@ -32,9 +32,10 @@ owns how the work is handed over and reported back.
 
 A tester never edits production source (the hooks deny it). When a test fails because of
 production code, the tester stops with `Blocked` and reports the failing test ID, command, and
-error. The orchestrator starts a fresh `implementer` briefed with that report only. In the sliced lane
-it reruns the [Implement gate](../workflows/sliced-lane-generator.md#stage-4--implement). Once it reports,
-a fresh `tester` re-runs the stage. Allow at most 3 fix rounds per stage unless the workflow sets its
+error. The orchestrator starts a fresh `implementer` briefed with that report only. In the sliced lane,
+where a `tester` runs only when the orchestrator delegates part of the build, the fix is followed by the
+[exit gates](../workflows/sliced-lane-generator.md#stage-5--exit-gates) on the finished source. Once it
+reports, a fresh `tester` re-runs the stage. Allow at most 3 fix rounds per stage unless the workflow sets its
 own limit, then record the stage `--blocked`. A failure caused by the test itself is the tester's
 to fix.
 

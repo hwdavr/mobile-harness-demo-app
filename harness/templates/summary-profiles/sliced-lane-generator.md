@@ -9,11 +9,15 @@ complete on every platform.
 | Orient | Pending | — | | orchestrator |
 | Setup | Pending / N/A | — | Runtime readiness when required. | orchestrator |
 | Verify Baseline | Pending | — | | orchestrator |
-| Implement | Pending | — | Build, lint, source rules, and new-clone check pass before Test. | implementer |
-| Test | Pending | — | Writes the slice's `### Tests` in `summary.md`; post-implementation GREEN verification. | tester |
-| Code Quality Fix | Pending | — | | implementer |
+| Implement | Pending | — | Exit gate: build, lint, source rules, and new-clone check on the finished slice. | orchestrator |
+| Test | Pending | — | Exit gate: the slice's `### Tests` traced and green on the finished slice. | orchestrator |
+| Code Quality Fix | Pending | — | Exit gate: lint, full source rules, coverage (hook after Test). | orchestrator |
 | Update State | Pending | — | | orchestrator |
 | Clean Exit | Pending | — | | orchestrator |
+
+The slice is built in any order before Implement; Implement, Test and Code Quality Fix are exit gates
+recorded on the finished source, and `check-slice-passing.py` requires all three on the current
+`source_sha256`.
 
 `Role` names who runs the stage ([delegation](../../../.agents/agents/delegation.md)): a role is a fresh
 subagent for that stage; `orchestrator` is the main session, with no subagent.

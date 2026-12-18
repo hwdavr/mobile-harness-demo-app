@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """check-api-contract.py fails when an app's real client code stops matching sharedContracts/openapi.yaml.
 
-Each case copies the app's shipped source, breaks one thing, and expects the matching finding. Invariant: a
-contradiction is a MISMATCH, code the readers cannot follow is UNRESOLVED, and both fail the check.
+Each broken-client case copies a frozen fixture client (tests/fixtures/api-contract/<platform>), breaks one
+thing, and expects the matching finding; the fixture's call count pins the readers' completeness. The
+shipped clients are only checked to match the contract, so adding an app call never breaks this test.
+Invariant: a contradiction is a MISMATCH, code the readers cannot follow is UNRESOLVED, and both fail the
+check; a reader that finds fewer calls in the frozen client fails here.
 """
 
 import shutil
@@ -15,6 +18,8 @@ from pathlib import Path
 COMMON = Path(__file__).resolve().parents[3]
 SCRIPT = COMMON / "harness/scripts/check-api-contract.py"
 CONTRACT = COMMON / "sharedContracts/openapi.yaml"
+FIXTURES = Path(__file__).resolve().parent / "fixtures/api-contract"
+FIXTURE_CALLS = "9 call(s)"  # every HTTP call in each frozen fixture client
 SOURCE = {"android": "app/src/main/java", "ios": "NotesTakingAppiOS"}
 CLIENT = {"android": "app/src/main/java/com/example/notesapp/data/notes/remote/NotesService.kt",
           "ios": "NotesTakingAppiOS/Data/Notes/NotesService.swift"}
@@ -55,10 +60,12 @@ BROKEN_CLIENTS = [
 
 
 class ApiContract(unittest.TestCase):
-    def run_check(self, platform, edits=(), contract=CONTRACT):
+    def run_check(self, platform, edits=(), contract=CONTRACT, shipped=False):
+        """Run the check on a copy of the frozen fixture client, or of the shipped app source."""
         with tempfile.TemporaryDirectory(prefix="api-contract.") as folder:
             root = Path(folder)
-            shutil.copytree(COMMON / platform / SOURCE[platform], root / SOURCE[platform])
+            source = (COMMON / platform if shipped else FIXTURES / platform) / SOURCE[platform]
+            shutil.copytree(source, root / SOURCE[platform])
             client = root / CLIENT[platform]
             for old, new in edits:
                 text = client.read_text()
@@ -70,9 +77,16 @@ class ApiContract(unittest.TestCase):
     def test_the_shipped_clients_match_the_contract(self):
         for platform in ("android", "ios"):
             with self.subTest(platform=platform):
+                result = self.run_check(platform, shipped=True)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("0 mismatch(es), 0 unresolved", result.stdout)
+
+    def test_the_readers_find_every_call_in_the_frozen_clients(self):
+        for platform in ("android", "ios"):
+            with self.subTest(platform=platform):
                 result = self.run_check(platform)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertIn("9 call(s)", result.stdout)
+                self.assertIn(FIXTURE_CALLS, result.stdout)
 
     def test_each_broken_client_fails_for_its_own_reason(self):
         for platform, name, old, new, expected in BROKEN_CLIENTS:

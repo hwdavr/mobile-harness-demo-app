@@ -338,12 +338,19 @@ journeys:
     post_return_assertion: "Saved note visible in Home list"
 EOF
 
-cat << 'EOF' > "$FIXTURE_ROOT/gradlew"
+# The fake build writes what a real debug + androidTest build leaves behind: both APKs, their
+# output-metadata.json, and the packaged test manifest. The runner derives the app, test app and
+# instrumentation runner from these, never from config.
+MANIFEST_DIR=app/build/intermediates/packaged_manifests/debugAndroidTest/processDebugAndroidTestManifest
+cat << EOF > "$FIXTURE_ROOT/gradlew"
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p app/build/outputs/apk/debug app/build/outputs/apk/androidTest/debug
+mkdir -p app/build/outputs/apk/debug app/build/outputs/apk/androidTest/debug $MANIFEST_DIR
 touch app/build/outputs/apk/debug/app-debug.apk
 touch app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+printf '%s\\n' '{"applicationId":"${APP_PACKAGE}"}' > app/build/outputs/apk/debug/output-metadata.json
+printf '%s\\n' '{"applicationId":"${APP_PACKAGE}.test"}' > app/build/outputs/apk/androidTest/debug/output-metadata.json
+printf '%s\\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><instrumentation android:name="${APP_PACKAGE}.HiltTestRunner" android:targetPackage="${APP_PACKAGE}" /></manifest>' > $MANIFEST_DIR/AndroidManifest.xml
 EOF
 chmod +x "$FIXTURE_ROOT/gradlew"
 

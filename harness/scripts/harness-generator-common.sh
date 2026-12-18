@@ -169,7 +169,7 @@ if [ "$FEATURE_STATUS" = "To be reviewed" ]; then
   EVAL_MODE=1
   info "OK  Feature '$FEATURE_ID' is 'To be reviewed' — switching to evaluation mode."
 elif [ "$FEATURE_STATUS" = "To be fixed" ]; then
-  # Evaluation scored below 5.0/5; the Generator must resolve code_review /
+  # Evaluation verdict was Revise or Block; the Generator must resolve blocking code_review /
   # test_review findings before the feature returns to human review.
   FIX_MODE=1
   info "OK  Feature '$FEATURE_ID' is 'To be fixed' — switching to fix mode."
@@ -283,7 +283,7 @@ if [ "$EVAL_MODE" -eq 1 ]; then
   PROMPT="${PROMPT//__FEATURE_DIR__/$FEATURE_DIR}"
 elif [ "$FIX_MODE" -eq 1 ]; then
   # --- 6c. build fix-mode prompt ---------------------------------------------
-  # The feature was evaluated but did NOT score 5.0/5, so its tracker status is
+  # The evaluation verdict was Revise or Block, so its tracker status is
   # "To be fixed". The Generator must resolve every code_review / test_review
   # finding, re-verify against the test-plan acceptance gates, and transition to
   # "To be human reviewed".

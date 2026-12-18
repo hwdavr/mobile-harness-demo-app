@@ -17,7 +17,7 @@ Read and follow Product documentation flow (rule `PRODUCT-DOCS`). Load affected 
 
 ---
 ## 1. Core Operating Principles
-Review independently and adversarially. Execute required static and runtime checks, score only from
+Review independently and adversarially. Execute required static and runtime checks, judge only from
 observable evidence, and keep any missing boundary or acceptance proof non-passing. The canonical
 review criteria live in the invoked review skills, the plans, and the review template (`review-template.md`).
 
@@ -76,40 +76,40 @@ non-zero result as a review failure, including pre-existing findings.
 ---
 
 ### Stage 4: Execute Runtime Verification
-- Execute local unit and integration tests on each affected platform (commands in each platform `AGENTS.md`: Android `./gradlew testDebugUnitTest`; iOS `xcodebuild … test`).
-- Run on-device UI tests to check interactivity and transitions with the platform runner (Android `harness/scripts/run-android-instrumented-tests.sh`; iOS XCUITest via `xcodebuild … test`) as documented by the `android-testing` / `ios-testing` skill. This runtime command does not satisfy the visual-comparison gate.
-- **If the feature touches the UI**, **INVOKE** the `ui-verification` skill via the Skill tool (name: `ui-verification`) to review the implemented UI against the approved design as a conformance review (side-by-side captures, structural checks, registered-component reuse). Reading the SKILL.md manually is not a substitute when the Skill tool is available.
-- Execute the real platform boundary tests that the plan's platform contract declares (`Real boundary tests`). The test must exercise the shipped OS API/resource boundary on each affected platform and produce successful direct-runner evidence from the platform runner. Fake recognizers, fake callbacks, off-device-only intent tests, and tests that merely instantiate a seam are supplemental and cannot close the finding.
+- **Always run yourself**: local unit and integration tests on each affected platform (commands in each platform `AGENTS.md`: Android `./gradlew testDebugUnitTest`; iOS `xcodebuild … test`). Record them as `Independently executed`.
+- **Reuse fresh device and visual evidence; rerun only stale or missing evidence.** For the on-device UI tests (Android `harness/scripts/run-android-instrumented-tests.sh`; iOS XCUITest), the real platform boundary tests the plan's platform contract declares (`Real boundary tests`), and the `ui-verification` conformance captures, first validate the generator's receipt: `bash harness/scripts/check-evidence-receipt.sh <receipt.json> --source <hash> --build-config <hash> --command <hash> --runtime <hash>`. When it passes for the current commit, record the check as `Up-to-date` in the review's Build & Test Results with the receipt path. When it fails, is missing, or the evidence is not receipt-backed, rerun the command yourself with the platform runner (`android-testing` / `ios-testing` skill) and record it as `Independently executed`. Never label reused evidence a fresh pass.
+- **If the feature touches the UI**, rerun the conformance review only for states whose appearance changed after the user's recorded approval in `ui_verification.json`, or whose capture is stale: **INVOKE** the `ui-verification` skill via the Skill tool (name: `ui-verification`) for those states. Reading the SKILL.md manually is not a substitute when the Skill tool is available. On-device test commands do not satisfy the visual-comparison gate.
+- Real boundary evidence must exercise the shipped OS API/resource boundary on each affected platform with successful direct-runner output. Fake recognizers, fake callbacks, off-device-only intent tests, and tests that merely instantiate a seam are supplemental and cannot close the finding.
 - If the required runtime, device, model, locale, permission, or service is missing, record the command as failed/blocked and keep the verdict `Revise` or `Block`. Never record a skip, warning, or absent result as evidence of support.
 
 ---
 
 ### Stage 5: Quality Assessment ⛔ STOP
 
-After recording the score-based tracker transition, run the evaluation/fix lifecycle
+After recording the verdict-based tracker transition, run the evaluation/fix lifecycle
 contract as a hard gate:
 
     bash harness/scripts/check-evaluation-fix-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluation
 
-Do not claim an evaluation pass if this command rejects the arithmetic score,
-contradictory evidence, acceptance traceability, hard-gate routing, or required
-review artifacts.
+Do not claim an evaluation pass if this command rejects the verdict, its routing,
+contradictory evidence, acceptance traceability, or required review artifacts.
 
 The Evaluator's primary deliverable is the final quality assessment report.
 
 *   **The `# Evaluation` part of `review.md`**: Generated strictly by following the structure defined in **[`review-template.md`](../../harness/templates/review-template.md)**.
 
-Fill every category, hard-gate answer, verdict, and follow-up field defined by
-the template. Its arithmetic and hard-gate routing are binding and are enforced by
-`check-evaluation-fix-contract.sh`; do not maintain a second scoring policy in this workflow.
+Fill every hard-gate answer, the verdict, and the follow-up fields defined by the template.
+Put each blocking item under the Code Review's `## Required Findings` (or as a `REVISION REQUIRED`
+row) and each non-blocking item under `## Optional Findings`. The template's verdict rule is
+binding and enforced by `check-evaluation-fix-contract.sh`; do not keep a second policy here.
 
 **⛔ STOP — present `review.md` (all three parts) to the user.**
-The findings are presented for transparency, but the status transition is **driven automatically by the overall score** (see the rule below), not by a manual accept/fix decision.
+The findings are presented for transparency, but the status transition is **driven automatically by the verdict** (see the rule below), not by a manual accept/fix decision.
 
-After presenting the evaluation results, update the Harness Feature Tracker in `docs/product/product.md` with a **score-based transition**:
-*   **If the overall score is `5.0 / 5` (perfect)** → transition the feature status from `To be reviewed` → `To be human reviewed`.
-*   **If the overall score is less than `5.0 / 5` (not perfect)** → transition the feature status from `To be reviewed` → `To be fixed`. This routes the feature to the **harness-fix workflow** (`.agents/workflows/harness-fix.md`): the Generator resolves every finding in the Code Review and Test Review parts of `$FEATURE_DIR/review.md`, updates the per-finding status inside them, and then transitions to `To be human reviewed`.
-*   Update the date to today and add the evaluation verdict (`Accept` / `Revise` / `Block`) and overall score to the notes column.
+After presenting the evaluation results, update the Harness Feature Tracker in `docs/product/product.md` with a **verdict-based transition**:
+*   **Accept** (no blocking finding, every hard-gate item `Yes` or `N/A`) → transition the feature status from `To be reviewed` → `To be human reviewed`. Optional Findings go to the user at human review.
+*   **Revise** or **Block** → transition the feature status from `To be reviewed` → `To be fixed`. This routes the feature to the **harness-fix workflow** (`.agents/workflows/harness-fix.md`): the Generator resolves every blocking finding in the Code Review and Test Review parts of `$FEATURE_DIR/review.md`, updates the per-finding status inside them, and then transitions to `To be human reviewed`.
+*   Update the date to today and add the evaluation verdict (`Accept` / `Revise` / `Block`) and the count of blocking and optional findings to the notes column.
 *   Run `bash harness/scripts/check-feature-lifecycle.sh` after the tracker update. Do not claim completion if it fails.
 *   Then apply rule `RETENTION`: run `python3 harness/scripts/prune-harness-artifacts.py --apply`. It prunes only raw output of `Complete` workspaces and stale QA runs no open workspace cites, never the workspace under review. Report what it deleted; a prune failure is reported, not blocking.
 
@@ -117,5 +117,5 @@ After presenting the evaluation results, update the Harness Feature Tracker in `
 
 ## Human-in-the-Loop Confirmation Points
 
-1. **After Stage 5 (Quality Assessment)** — user sees `review.md`: code findings, test findings, and the evaluation *(mandatory)*. The evaluator then applies the score-based transition automatically: `5.0 / 5` → `To be human reviewed`; `< 5.0 / 5` → `To be fixed` (the Generator then runs the **harness-fix workflow** — `.agents/workflows/harness-fix.md` — and transitions to `To be human reviewed`).
-2. **Nit/Optional findings** — user decides which to accept *(optional but recommended)*
+1. **After Stage 5 (Quality Assessment)** — user sees `review.md`: code findings, test findings, and the evaluation *(mandatory)*. The evaluator then applies the verdict-based transition automatically: Accept → `To be human reviewed`; Revise or Block → `To be fixed` (the Generator then runs the **harness-fix workflow** — `.agents/workflows/harness-fix.md` — and transitions to `To be human reviewed`).
+2. **Optional Findings** — user decides at human review which to act on; they never trigger a fix pass *(optional but recommended)*

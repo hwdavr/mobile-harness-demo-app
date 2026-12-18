@@ -42,17 +42,17 @@ rg -Fq 'Every required stage gate is a hard stop.' "$WORKFLOW_DIR/sliced-lane-ge
   || fail_test "generator workflow does not define hard-stop gate semantics"
 rg -q -e 'workflow must stop (before the next stage|the pipeline)' "$WORKFLOW_DIR/sliced-lane-generator.md" \
   || fail_test "generator workflow does not stop after failed verification"
-rg -Fq 'Every required fix-mode gate is a hard stop.' "$WORKFLOW_DIR/harness-fix.md" \
-  || fail_test "fix workflow does not define hard-stop gate semantics"
-rg -Fq 'keep the feature non-passing and stop the pipeline' "$WORKFLOW_DIR/harness-fix.md" \
-  || fail_test "fix workflow does not stop after failed verification"
+rg -Fq 'A failing required gate keeps the fix pass incomplete.' "$WORKFLOW_DIR/harness-fix.md" \
+  || fail_test "fix workflow does not keep a failed gate from completing the fix pass"
+rg -Fq 'Mark the finding `Unresolved ⚠️`' "$WORKFLOW_DIR/harness-fix.md" \
+  || fail_test "fix workflow does not stop and surface an unresolvable finding"
 
 require_before sliced-lane-generator.md "### Stage 3 — Verify Baseline" "### Stage 4 — Implement"
 require_before sliced-lane-generator.md "### Stage 4 — Implement" "### Stage 5 — Test"
 require_before sliced-lane-generator.md "check-acceptance-test-traceability.sh" "### Stage 7 — Update State"
 rg -Fq 'bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> sliced-lane-generator orient "$FEATURE_DIR" "$FEATURE_ID"' "$WORKFLOW_DIR/sliced-lane-generator.md" \
   || fail_test "generator Stage 1 does not validate the selected slice summary"
-require_before harness-fix.md "check-acceptance-test-traceability.sh" "### Fix-Stage 5 — Finalize"
+require_before harness-fix.md "check-acceptance-test-traceability.sh" "Close: commit the fix"
 require_before ../skills/bug-fixing/SKILL.md "### Stage 1 — Root Cause & Reproduction" "### Stage 3 — Implementation"
 
 TESTING_SKILL="$APP_ROOT/.agents/skills/${HARNESS_PLATFORM}-testing/SKILL.md"

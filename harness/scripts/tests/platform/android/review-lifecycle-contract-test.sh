@@ -90,26 +90,70 @@ EOF
 }
 
 write_valid_evaluator_rubric() {
-  cat > "$FEATURE_DIR/evaluator-rubric.md" <<'EOF'
+  local verdict="${1:-Accept}"
+  cat > "$FEATURE_DIR/evaluator-rubric.md" <<EOF
 # Evaluator Rubric
 
-| Category | Question | Score (0-5) | Notes |
-| --- | --- | ---: | --- |
-| Correctness | | 5 | |
-| Verification | | 5 | |
-| Scope discipline | | 5 | |
-| Reliability | | 5 | |
-| Maintainability | | 5 | |
-| Handoff readiness | | 5 | |
-| Code & Test Review | | 5 | |
-| Rule Applicability | | 5 | |
+## Platform Hard Gate
 
-### Overall: 5.0 / 5
+- Platform Capability Matrix present in the plan's platform contract: N/A
+- Real instrumented platform-boundary test passed: N/A
+
+## Rule Applicability Hard Gate
+
+- Complete approved matrix exists in the feature specification: Yes
+- The Code Review part includes all ten reconciliation rows: Yes
 
 ## Verdict
 
-**Accept**
+**$verdict**
 EOF
+}
+
+# Evaluation-mode reports: no blocking finding, one optional finding that must not block.
+write_clean_review_reports() {
+  cat > "$FEATURE_DIR/code_review_fixture.md" <<'EOF'
+# Code Review
+
+| Check | Exit code | Result |
+|---|---:|---|
+| Unit + integration tests | 0 | PASS |
+
+## Required Findings
+
+None
+
+## Optional Findings
+
+- Fixture.kt:1 — a clearer name would help.
+
+## Verdict
+
+**APPROVED**
+EOF
+  cat > "$FEATURE_DIR/test_review_fixture.md" <<'EOF'
+# Test Review
+
+| Source ID | Acceptance Test ID | Result |
+|---|---|---|
+| AC-US-1-01 | TC-US-1-01 | PASS |
+
+## Optional Findings
+
+None
+
+## Verdict
+
+**APPROVED**
+EOF
+}
+
+add_required_finding() {
+  python3 - "$FEATURE_DIR/code_review_fixture.md" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+open(p, "w").write(s.replace("## Required Findings\n\nNone", "## Required Findings\n\n1. Fixture.kt:1 — state never completes in production."))
+PY
 }
 
 write_valid_fix_reports() {
@@ -144,18 +188,14 @@ EOF
 
 **APPROVED**
 EOF
-  printf '# Fix Pass Summary\n\n**Status**: x\n\n## Fix Pass\n' > "$FEATURE_DIR/summary.md"
-  rm -f "$FEATURE_DIR/evidence/stage-receipts.jsonl"
-  local stage
-  for stage in "Fix Orient" "Fix Setup & Verify Baseline" "Fix Findings" "Fix Re-verify"; do
-    python3 "$REPO_ROOT/harness/scripts/record-stage.py" "$FEATURE_DIR" --fix --stage "$stage" --evidence summary.md >/dev/null
-  done
+  printf '# Summary\n\n## Fix Pass\n\n- Finding 1: Fixed ✅ (commit abc123; fixture, exit 0)\n' > "$FEATURE_DIR/summary.md"
 }
 
+# Accept with only optional findings and passing hard gates routes to human review.
 write_tracker "To be human reviewed"
 write_feature
 write_valid_evaluator_rubric
-write_valid_fix_reports
+write_clean_review_reports
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
 # Narrative prefixes and Markdown formatting must resolve the actual bundle path.
@@ -169,25 +209,69 @@ expect_failure "evidence references missing result bundle $FIXTURE_ROOT/missing.
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 write_feature
 write_valid_evaluator_rubric
+write_clean_review_reports
 
-sed 's/### Overall: 5.0/### Overall: 4.9/' \
+# Accept cannot stand with a numbered Required Finding.
+add_required_finding
+expect_failure "an Accept verdict cannot stand with blocking findings" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# Accept cannot stand with a REVISION REQUIRED test-review row.
+write_clean_review_reports
+sed 's/| TC-US-1-01 | PASS |/| TC-US-1-01 | REVISION REQUIRED |/' \
+  "$FEATURE_DIR/test_review_fixture.md" > "$FEATURE_DIR/test_review_fixture.tmp"
+mv "$FEATURE_DIR/test_review_fixture.tmp" "$FEATURE_DIR/test_review_fixture.md"
+expect_failure "has a REVISION REQUIRED row" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# Accept cannot stand with a FAIL check row.
+write_clean_review_reports
+sed 's/| 0 | PASS |/| 1 | FAIL |/' \
+  "$FEATURE_DIR/code_review_fixture.md" > "$FEATURE_DIR/code_review_fixture.tmp"
+mv "$FEATURE_DIR/code_review_fixture.tmp" "$FEATURE_DIR/code_review_fixture.md"
+expect_failure "has a FAIL row" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# Accept cannot stand with a failed hard-gate item.
+write_clean_review_reports
+sed 's/includes all ten reconciliation rows: Yes/includes all ten reconciliation rows: No/' \
   "$FEATURE_DIR/evaluator-rubric.md" > "$FEATURE_DIR/evaluator-rubric.tmp"
 mv "$FEATURE_DIR/evaluator-rubric.tmp" "$FEATURE_DIR/evaluator-rubric.md"
-expect_failure "does not match arithmetic mean 5.0" \
+expect_failure "Rule Applicability Hard Gate item failed" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# Revise must cite a blocking finding; optional findings alone do not justify a fix pass.
+write_valid_evaluator_rubric Revise
+write_clean_review_reports
+write_tracker "To be fixed"
+expect_failure "a revise verdict must cite a Required Finding" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# Revise with a blocking finding routes to To be fixed, and only there.
+add_required_finding
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+write_tracker "To be human reviewed"
+expect_failure "a revise verdict must route the tracker to 'To be fixed'" \
+  bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
+
+# A score line alone is not a verdict.
+printf '# Evaluator Rubric\n\n### Overall: 5.0 / 5\n' > "$FEATURE_DIR/evaluator-rubric.md"
+expect_failure "must contain exactly one verdict line" \
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
 write_valid_evaluator_rubric
+write_clean_review_reports
 write_feature "coverage attempt stalled and terminated" "passing"
 expect_failure "contradicts success" \
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
+# A fix pass needs its executed evidence under summary.md '## Fix Pass'.
 write_feature
 write_valid_evaluator_rubric
 write_valid_fix_reports
 write_tracker "To be human reviewed"
-python3 "$REPO_ROOT/harness/scripts/record-stage.py" "$FEATURE_DIR" --fix --stage "Fix Setup & Verify Baseline" \
-  --blocked "baseline red" >/dev/null
-expect_failure "contains a blocked or incomplete fix stage" \
+printf '# Summary\n\n## Fix Pass\n\n' > "$FEATURE_DIR/summary.md"
+expect_failure "has no '## Fix Pass' evidence" \
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
 
 write_feature
@@ -213,14 +297,16 @@ python3 - "$TEMPLATE" <<'PY' || fail_test "review-template.md parts lack a headi
 import re, sys
 t = open(sys.argv[1]).read()
 parts = dict(re.findall(r"(?ms)^# (Evaluation|Code Review|Test Review)\n(.*?)(?=^# |^````|\Z)", t))
-need = {"Evaluation": ["### Overall:", "## Verdict"],
-        "Code Review": ["## Rule Applicability Reconciliation", "## Required Findings", "## Verdict",
-                        "   > **Fix Status:**", "**Fix Pass:**"],
-        "Test Review": ["## Rule Applicability Test Reconciliation", "## Fix Status Overlay",
-                        "## Fix Pass Summary", "## Verdict"]}
+need = {"Evaluation": ["Hard Gate", "## Verdict", "**Accept**"],
+        "Code Review": ["## Rule Applicability Reconciliation", "## Required Findings",
+                        "## Optional Findings", "## Verdict", "   > **Fix Status:**", "**Fix Pass:**"],
+        "Test Review": ["## Rule Applicability Test Reconciliation", "## Optional Findings",
+                        "## Fix Status Overlay", "## Fix Pass Summary", "## Verdict"]}
 missing = [f"{p}: {h}" for p, hs in need.items() for h in hs if h not in parts.get(p, "")]
 if missing:
     sys.exit("missing " + "; ".join(missing))
+if re.search(r"(?m)^### Overall:", parts.get("Evaluation", "")):
+    sys.exit("the Evaluation part must not carry a score line")
 PY
 write_review_md() {
   { sed '1s/.*/# Evaluation/' "$FEATURE_DIR/evaluator-rubric.md"; echo
@@ -230,21 +316,25 @@ write_review_md() {
 }
 write_feature
 write_valid_evaluator_rubric
-write_valid_fix_reports
+write_clean_review_reports
 write_tracker "To be human reviewed"
 write_review_md
 HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
-HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
 
-sed 's/### Overall: 5.0/### Overall: 4.9/' "$FEATURE_DIR/review.md" > "$FEATURE_DIR/review.tmp"
-mv "$FEATURE_DIR/review.tmp" "$FEATURE_DIR/review.md"
-expect_failure "does not match arithmetic mean 5.0" \
+write_feature
+write_valid_evaluator_rubric
+write_clean_review_reports
+add_required_finding
+write_review_md
+expect_failure "an Accept verdict cannot stand with blocking findings" \
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
 write_feature
 write_valid_evaluator_rubric
 write_valid_fix_reports
 write_review_md
+HARNESS_PROJECT_ROOT="$FIXTURE_ROOT" bash "$VALIDATOR" .scratch/2026-08-29-fixture --fix
+
 sed 's/\*\*APPROVED\*\*/**REVISION REQUIRED**/' "$FEATURE_DIR/review.md" > "$FEATURE_DIR/review.tmp"
 mv "$FEATURE_DIR/review.tmp" "$FEATURE_DIR/review.md"
 expect_failure "review.md # Code Review Verdict still reports a non-passing outcome" \
@@ -252,7 +342,7 @@ expect_failure "review.md # Code Review Verdict still reports a non-passing outc
 
 write_feature
 write_valid_evaluator_rubric
-write_valid_fix_reports
+write_clean_review_reports
 write_review_md
 python3 - "$FEATURE_DIR/review.md" <<'PY'
 import re, sys
@@ -262,4 +352,4 @@ PY
 expect_failure "review.md has no '# Test Review' part" \
   bash "$VALIDATOR" .scratch/2026-08-29-fixture --evaluation
 
-echo "PASS: review lifecycle rejects inconsistent scores, contradictory evidence, and blocked fix-stage advancement, in separate files or one review.md."
+echo "PASS: review lifecycle routes by blocking findings and hard gates, rejects contradictory evidence and a fix pass without Fix Pass evidence, in separate files or one review.md."

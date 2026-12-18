@@ -20,7 +20,7 @@ Approved scope: [implementation-plan.md](implementation-plan.md) `## Slices` · 
 - [x] T006 [US-2] [API] [OBS] [SEC] Synchronize local drafts and reconcile save failure, unknown outcomes, conflicts, account changes and exact-generation cleanup without stale overwrites or duplicate notes (note-editor AC-017, AC-018, AC-019, AC-020, AC-021, AC-024, AC-025, AC-026, AC-027, AC-042). (android 8af3b2a, ios 29e1270)
 - [x] T007 [US-2] [SUI] [L10N] [NAV] [API] [SEC] Enable eligible More actions with save coordination, permission gates, preserved drafts and failure recovery (note-editor AC-032, AC-034, AC-035; folders-tab AC-059). (android 8af3b2a, ios 29e1270)
 - [x] T008 [US-2] [NAV] [L10N] [API] [SEC] Create notes from Folders and retain creation results and search context behavior (folders-tab AC-026, AC-027, AC-028, AC-029, AC-030, AC-060). (android 8af3b2a, ios 29e1270)
-- [ ] T009 [US-2] [NAV] Complete final quality gates, independent review and Product Document Update.
+- [x] T009 [US-2] [NAV] Complete final quality gates, independent review and Product Document Update. (fix pass 2026-12-18: final gates re-run in Fix-Stage 4, evaluator review findings fixed or waived by user, residual gaps in review.md; android 45cbc31, ios 271515d)
 
 ## Slices
 

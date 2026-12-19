@@ -136,12 +136,23 @@ if [ -z "$eligible_rows" ]; then
   exit 2
 fi
 
-# "In Progress" takes priority; otherwise the first eligible row.
-in_progress_row=$(printf '%s\n' "$eligible_rows" | awk -F'\t' '$3 == "In Progress" { print; exit }')
-if [ -n "$in_progress_row" ]; then
-  selected_row="$in_progress_row"
+# HARNESS_FEATURE_ID pins the row, so parallel sessions (one feature per worktree) never take
+# each other's work. Unpinned: a single "In Progress" row takes priority, otherwise the first
+# eligible row; several "In Progress" rows belong to different sessions and need a pin.
+if [ -n "${HARNESS_FEATURE_ID:-}" ]; then
+  selected_row=$(printf '%s\n' "$eligible_rows" | awk -F'\t' -v id="$HARNESS_FEATURE_ID" '$1 == id { print; exit }')
+  [ -n "$selected_row" ] ||
+    fail "HARNESS_FEATURE_ID='$HARNESS_FEATURE_ID' is not an eligible sliced-lane row. Eligible: $(printf '%s\n' "$eligible_rows" | cut -f1 | tr '\n' ' ')"
 else
-  selected_row=$(printf '%s\n' "$eligible_rows" | head -n 1)
+  in_progress_rows=$(printf '%s\n' "$eligible_rows" | awk -F'\t' '$3 == "In Progress"')
+  in_progress_count=$(printf '%s' "$in_progress_rows" | grep -c . || true)
+  if [ "$in_progress_count" -gt 1 ]; then
+    fail "$in_progress_count sliced-lane rows are 'In Progress' ($(printf '%s\n' "$in_progress_rows" | cut -f1 | tr '\n' ' ')); set HARNESS_FEATURE_ID to the row this session owns."
+  elif [ "$in_progress_count" -eq 1 ]; then
+    selected_row="$in_progress_rows"
+  else
+    selected_row=$(printf '%s\n' "$eligible_rows" | head -n 1)
+  fi
 fi
 
 FEATURE_ID=$(printf '%s' "$selected_row" | cut -f1)

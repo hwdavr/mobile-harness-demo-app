@@ -199,6 +199,8 @@ rm -f "${TMPDIR:-/tmp}"/claude-harness-stop-"$SESSION"-*.count
 hook "$PROJECT_ROOT" session-start '{"source":"startup"}'
 printf '%s' "$OUT" | grep -q "<harness_status>" && printf '%s' "$OUT" | grep -q "Lifecycle tracker:" ||
   fail "session-start must print the harness status bar"
+printf '%s' "$OUT" | grep -q "^App checkouts: android .* · ios " ||
+  fail "session-start must report the app submodule checkouts (worktree-setup-contract-test.sh covers empty ones)"
 hook "$C" session-start '{"source":"compact"}'
 printf '%s' "$OUT" | grep -q "Lifecycle tracker: INVALID" || fail "status bar must surface an invalid tracker"
 

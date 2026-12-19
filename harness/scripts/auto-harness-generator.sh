@@ -20,6 +20,8 @@
 #   bash harness/scripts/auto-harness-generator.sh            # auto-pick + launch (interactive TUI in a TTY or Terminal.app)
 #   bash harness/scripts/auto-harness-generator.sh --check    # dry-run: print selected task + prompt
 #   bash harness/scripts/auto-harness-generator.sh --headless # non-interactive drain mode
+#   HARNESS_FEATURE_ID=<id> bash harness/scripts/auto-harness-generator.sh  # pin the tracker row
+#     (required when several sliced-lane rows are In Progress, e.g. one feature per worktree)
 #
 # Exit codes:
 #   0 — task/session completed, or --check printed the task

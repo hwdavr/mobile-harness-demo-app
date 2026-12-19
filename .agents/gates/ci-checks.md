@@ -106,6 +106,7 @@ bash harness/scripts/tests/context-index-contract-test.sh
 ```bash
 bash harness/scripts/tests/auto-harness-generator-contract-test.sh
 bash harness/scripts/tests/generator-lane-selection-contract-test.sh
+bash harness/scripts/tests/worktree-setup-contract-test.sh
 bash harness/scripts/tests/prune-harness-artifacts-contract-test.sh
 bash harness/scripts/tests/visual-target-prompt-contract-test.sh
 bash harness/scripts/tests/test_wiremock_jar_resolution.sh

@@ -4,7 +4,7 @@ Capability index and lifecycle tracker for the notes app. The Android app lives 
 `android/` and the iOS app in `ios/`; both share this tracker,
 `docs/product/requirements/`, and `sharedContracts/`.
 
-*Document last updated: 2026-12-19*
+*Document last updated: 2026-12-20*
 
 | Section | Purpose |
 |---------|---------|
@@ -44,6 +44,7 @@ Lifecycle rules:
 | home-folders-search | Search bar on the Home and Folders tabs | [.scratch/2026-12-10-home-folders-search/](../../.scratch/2026-12-10-home-folders-search/) | To be reviewed | 2026-12-10 | Android + iOS. Rigorous mode (user requested harness-planning). Specification and design approved 2026-12-10; implementation plan approved 2026-12-10. Home FR-003 modified (full note body) and FR-015 added; Folders FR-016 added. |
 | jscpd-refactor | Reduce reported duplication | [.scratch/2026-12-12-jscpd-refactor/](../../.scratch/2026-12-12-jscpd-refactor/) | To be human reviewed | 2026-12-13 | Android + iOS. Independent evaluation: Accept, 5.0 / 5; all 5 in-scope findings resolved and reverified. Note Sharing AC-014/015 and AC-016 remain separate unverified follow-up gaps under the approved scope amendment. Four iOS preview windows retain report-bound user-approved exceptions. |
 | note-editor | Note editor and bottom toolbar | [.scratch/2026-12-13-note-editor/](../../.scratch/2026-12-13-note-editor/) | Complete | 2026-12-19 | Android + iOS. Rigorous mode; plan approved; US-1 and US-2 pass. US-2 evaluation: Revise, 3.4/5; fix pass applied, 5/7 findings fixed (2 waived by user: Won't fix — see note). Human review completed by the user 2026-12-19 with no issues; spec deltas archived into the living requirements 2026-12-19. |
+| note-editor-formatting | Note editor formatting toolbar | [.scratch/2026-12-19-note-editor-formatting/](../../.scratch/2026-12-19-note-editor-formatting/) | In Progress | 2026-12-20 | Android + iOS. Rigorous mode (user confirmed). Three stories: US-1 Editor status and loading, US-2 Format text, US-3 Undo and redo. Specification amended (skeleton title bar; read-only and unsupported in the top-bar status) and re-approved by the user 2026-12-19; UX Design revision next. Formulas and links (FR-005–FR-008) are a separate later change. Implementation plan approved by the user 2026-12-19 (decisions 1–4); US-1 and US-2 verified. US-3 Undo and redo is next. |
 <!-- HARNESS_TRACKER_END -->
 
 ## Capability Index

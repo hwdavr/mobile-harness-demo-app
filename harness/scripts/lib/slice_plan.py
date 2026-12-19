@@ -282,13 +282,25 @@ def _tag_scan(plat: str):
 
 
 def _resolve_rows(rows: list[list[str]], plat: str, *, refactor: bool) -> list[list[str]]:
-    """A tagged row names no test: render one 8-column row per test tagged with its ACs. A row with no
-    tagged test keeps an empty target, which the traceability gate rejects."""
+    """Resolve acceptance owners by criterion, layer and declared fixture."""
     adapter, tests = _tag_scan(plat)
+    root = os.environ.get("HARNESS_PROJECT_ROOT") or os.environ.get("HARNESS_APP_ROOT")
+    if adapter and not root:
+        root = adapter.APP_ROOT
     out = []
     for row in rows:
         row = row + [""] * (6 - len(row))
         found = test_tags.for_row(adapter, tests, row[1], row[2], refactor=refactor)[0] if adapter else []
+        scenarios = re.findall(r"sharedContracts/test-scenarios/([A-Za-z0-9_.-]+\.json)", row[3])
+        if found and scenarios:
+            scenario_tests = []
+            for test in found:
+                source = adapter.test_method_source(root, test.path, test.method)
+                if all(name in source for name in scenarios):
+                    scenario_tests.append(test)
+            matching, error = test_tags.for_row(adapter, scenario_tests, row[1], row[2], refactor=refactor)
+            if not error:
+                found = matching
         for test in found or [None]:
             target = f"`{test.target}`" if test else ""
             command = f"`{adapter.TEST_TAGS.command(test)}`" if test else ""

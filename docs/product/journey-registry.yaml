@@ -285,3 +285,55 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorStatusJourneyTests/testBackDuringLoadingReturnsToTheOriginatingHome"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the note detail response is held by the loopback fixture so the skeleton stays on screen; latest installed iOS simulator runtime only"
     post_return_assertion: "Home is shown again, the skeleton is gone and no save request was received"
+
+  - id: J-NOTE-EDITOR-FORMAT-SAVE-REOPEN-ANDROID
+    platform: android
+    description: "Format a note body with marks, save it and reopen it to see the same text and marks"
+    introduced_by: note-editor-formatting/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorFormattingPlatformTest.kt
+    test_method: aFormattedNoteIsSavedWithItsMarksAndReopensWithTheSameTextAndMarks
+    gradle_selector: "com.example.notesapp.NoteEditorFormattingPlatformTest#aFormattedNoteIsSavedWithItsMarksAndReopensWithTheSameTextAndMarks"
+    boundary: "MainActivity launch root with a seeded signed-in session and the loopback note fixture; real soft keyboard and formatting controls; API 34 emulator only"
+    post_return_assertion: "The reopened editor shows the same text with the same marks drawn and the saved note content carries the marks"
+
+  - id: J-NOTE-EDITOR-FORMAT-DRAFT-ANDROID
+    platform: android
+    description: "Format unsaved text, leave the editor and reopen it to recover the formatted local draft"
+    introduced_by: note-editor-formatting/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorFormattingPlatformTest.kt
+    test_method: aFormattedUnsavedDraftSurvivesLeavingAndReopeningThroughTheRealKeystore
+    gradle_selector: "com.example.notesapp.NoteEditorFormattingPlatformTest#aFormattedUnsavedDraftSurvivesLeavingAndReopeningThroughTheRealKeystore"
+    boundary: "MainActivity launch root with a seeded signed-in session and the shipping encrypted local draft store (real Android Keystore); cold restart is covered by the separate two-step FormattedColdRestartDraftJourneyTest invocations; API 34 emulator only"
+    post_return_assertion: "The reopened editor restores the same text and marks from the local draft"
+
+  - id: J-NOTE-EDITOR-FORMAT-SAVE-REOPEN-IOS
+    platform: ios
+    description: "Save formatted note content and reopen it with the same text and marks"
+    introduced_by: note-editor-formatting/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorFormatJourneyTests.swift
+    test_method: testMarkControlsReportStateKeepSelectionAndSaveMarks
+    xcode_selector: "NotesTakingAppiOSUITests/EditorFormatJourneyTests/testMarkControlsReportStateKeepSelectionAndSaveMarks"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, real keyboard and selection, and a loopback PATCH and refetch"
+    post_return_assertion: "The reopened editor shows the same text with Bold and Italic active on the formatted word"
+
+  - id: J-NOTE-EDITOR-FORMAT-DRAFT-IOS
+    platform: ios
+    description: "Recover the text and marks of an unsaved draft after leaving the editor and restarting the app"
+    introduced_by: note-editor-formatting/US-2
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorFormatBoundaryTests.swift
+    test_method: testFormattedDraftSurvivesLeavingAndRestart
+    xcode_selector: "NotesTakingAppiOSUITests/EditorFormatBoundaryTests/testFormattedDraftSurvivesLeavingAndRestart"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, the real Keychain-backed draft store and app termination and relaunch"
+    post_return_assertion: "The reopened draft shows the same text and the bold mark on the first word"

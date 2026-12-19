@@ -1,6 +1,6 @@
 {
   "id": "note-editor-content-classification",
-  "description": "Which stored content the plain-text editor may edit (note-editor AC-040, AC-041). Editable cases list the lines shown.",
+  "description": "Which stored content the editor may edit and what it shows (note-editor AC-040, AC-041, AC-069, AC-070). Editable cases list the lines shown and, where marks matter, the runs per paragraph (text and marks, canonical order, adjacent equal runs merged, runs without text dropped); absent runs mean each line is one unmarked run. Offsets are never stored here: runs are compared as text. Read-only cases must stay byte-identical after opening. writeCases list runs as the editor holds them and the runs a saved-then-read document must show.",
   "cases": [
     {
       "name": "empty",
@@ -56,9 +56,212 @@
       ]
     },
     {
-      "name": "rich marks",
+      "name": "bold span",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Bold\",\"marks\":[\"bold\"]}],\"checked\":false}]}",
-      "editable": false
+      "editable": true,
+      "lines": [
+        "Bold"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Bold",
+            "marks": [
+              "bold"
+            ]
+          }
+        ]
+      ],
+      "note": "Was read-only before this change (name 'rich marks')."
+    },
+    {
+      "name": "mixed runs in one paragraph",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Hello \",\"marks\":[]},{\"text\":\"world\",\"marks\":[\"bold\",\"italic\"]},{\"text\":\"!\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Hello world!"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Hello ",
+            "marks": []
+          },
+          {
+            "text": "world",
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          },
+          {
+            "text": "!",
+            "marks": []
+          }
+        ]
+      ]
+    },
+    {
+      "name": "all five marks on one run",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"All\",\"marks\":[\"bold\",\"italic\",\"underline\",\"strikethrough\",\"code\"]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "All"
+      ],
+      "runs": [
+        [
+          {
+            "text": "All",
+            "marks": [
+              "bold",
+              "italic",
+              "underline",
+              "strikethrough",
+              "code"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "marks in another order are normalised",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Order\",\"marks\":[\"code\",\"strikethrough\",\"bold\"]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Order"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Order",
+            "marks": [
+              "bold",
+              "strikethrough",
+              "code"
+            ]
+          }
+        ]
+      ],
+      "note": "Accepted on read; the canonical order applies when the note is edited and saved. Opening never rewrites."
+    },
+    {
+      "name": "adjacent runs with equal marks merge",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"a\",\"marks\":[\"bold\"]},{\"text\":\"b\",\"marks\":[\"bold\"]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "ab"
+      ],
+      "runs": [
+        [
+          {
+            "text": "ab",
+            "marks": [
+              "bold"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "child without a marks key",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plain\"}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Plain"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Plain",
+            "marks": []
+          }
+        ]
+      ]
+    },
+    {
+      "name": "block without a checked key",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plain\",\"marks\":[]}]}]}",
+      "editable": true,
+      "lines": [
+        "Plain"
+      ],
+      "runs": [
+        [
+          {
+            "text": "Plain",
+            "marks": []
+          }
+        ]
+      ]
+    },
+    {
+      "name": "empty marked child is dropped",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"a\",\"marks\":[]},{\"text\":\"\",\"marks\":[\"bold\"]},{\"text\":\"b\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "ab"
+      ],
+      "runs": [
+        [
+          {
+            "text": "ab",
+            "marks": []
+          }
+        ]
+      ]
+    },
+    {
+      "name": "marks across paragraphs",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"One\",\"marks\":[\"bold\"]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"paragraph\",\"children\":[{\"text\":\"\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-3\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Three\",\"marks\":[\"italic\",\"underline\"]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "One",
+        "",
+        "Three"
+      ],
+      "runs": [
+        [
+          {
+            "text": "One",
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        [],
+        [
+          {
+            "text": "Three",
+            "marks": [
+              "italic",
+              "underline"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "surrogate pair under a mark",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"😀\",\"marks\":[\"bold\"]},{\"text\":\" ok\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "😀 ok"
+      ],
+      "runs": [
+        [
+          {
+            "text": "😀",
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "text": " ok",
+            "marks": []
+          }
+        ]
+      ],
+      "note": "Offsets are UTF-16 code units on both platforms; the emoji spans two units."
     },
     {
       "name": "checked block",
@@ -104,6 +307,212 @@
       "name": "bracketed text that is not JSON",
       "content": "[ ] todo",
       "editable": false
+    },
+    {
+      "name": "link mark entry",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Site\",\"marks\":[{\"type\":\"link\",\"href\":\"https://example.com\"}]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "child with an href key",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Site\",\"marks\":[],\"href\":\"https://example.com\"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "formula child",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"type\":\"formula\",\"source\":\"x^2\"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "inline mention child",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"type\":\"mention\",\"id\":\"user-1\",\"text\":\"@Ann\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "unknown mark name",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":[\"highlight\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mark names are case sensitive",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":[\"Bold\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "repeated mark",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":[\"bold\",\"bold\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "marks is a string",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":\"bold\"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mark entry is a number",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":[1]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "null marks",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"x\",\"marks\":null}],\"checked\":false}]}",
+      "editable": false,
+      "note": "Fails closed on both platforms. Android read this as plain before this change; iOS already stayed read-only."
+    },
+    {
+      "name": "line break inside a marked span",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"a\\nb\",\"marks\":[\"bold\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "duplicate block ids",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"a\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"b\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    }
+  ],
+  "writeCases": [
+    {
+      "name": "adjacent runs with equal marks save as one",
+      "paragraphs": [
+        [
+          {
+            "text": "a",
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "text": "b",
+            "marks": [
+              "bold"
+            ]
+          }
+        ]
+      ],
+      "expectedRuns": [
+        [
+          {
+            "text": "ab",
+            "marks": [
+              "bold"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "marks save in the canonical order",
+      "paragraphs": [
+        [
+          {
+            "text": "x",
+            "marks": [
+              "code",
+              "italic",
+              "bold"
+            ]
+          }
+        ]
+      ],
+      "expectedRuns": [
+        [
+          {
+            "text": "x",
+            "marks": [
+              "bold",
+              "italic",
+              "code"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "runs without text are not saved",
+      "paragraphs": [
+        [
+          {
+            "text": "a",
+            "marks": []
+          },
+          {
+            "text": "",
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "text": "b",
+            "marks": [
+              "italic"
+            ]
+          }
+        ]
+      ],
+      "expectedRuns": [
+        [
+          {
+            "text": "a",
+            "marks": []
+          },
+          {
+            "text": "b",
+            "marks": [
+              "italic"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "an unmarked paragraph saves exactly as before this change",
+      "paragraphs": [
+        [
+          {
+            "text": "Plain",
+            "marks": []
+          }
+        ]
+      ],
+      "expectedRuns": [
+        [
+          {
+            "text": "Plain",
+            "marks": []
+          }
+        ]
+      ],
+      "legacyEncoding": true
+    },
+    {
+      "name": "an empty paragraph keeps one empty unmarked child",
+      "paragraphs": [
+        []
+      ],
+      "expectedRuns": [
+        []
+      ],
+      "legacyEncoding": true
+    },
+    {
+      "name": "removing the last mark saves an unformatted document",
+      "paragraphs": [
+        [
+          {
+            "text": "plain",
+            "marks": []
+          }
+        ]
+      ],
+      "expectedRuns": [
+        [
+          {
+            "text": "plain",
+            "marks": []
+          }
+        ]
+      ],
+      "legacyEncoding": true
     }
   ]
 }

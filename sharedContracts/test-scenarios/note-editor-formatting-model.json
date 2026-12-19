@@ -1,0 +1,3338 @@
+{
+  "id": "note-editor-formatting-model",
+  "description": "Pure styled-text rules shared by Android and iOS (note-editor AC-001, AC-003, AC-004, AC-043 to AC-051, AC-063, AC-064). Offsets are UTF-16 code units; selection and spans are half-open [start, end); marks are exactly bold, italic, underline, strikethrough, code in canonical order; a line break never carries a mark. Ops: toggle (args.mark), clear, activeMarks (expected.marks), applyEdit (args.newText, args.newSelection; the platform value after a committed change). typingOverride null means none; [] means an explicit no-marks override. Expected text, spans, selection and typingOverride are the full result; spans are normalised (sorted, merged, canonical marks). Rows may give unmerged spans or non-canonical mark order as input to cover normalisation. Selections ignore line-break characters when deciding whether every character has a mark. After applyEdit, typingOverride is the marks active before an inserted line break, else null.",
+  "cases": [
+    {
+      "name": "toggle bold adds mark to plain selection",
+      "text": "hello world",
+      "spans": [],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello world",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "toggle bold removes mark when whole selection has it",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "toggle bold on inner part splits the span",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "mixed selection keeps other marks and orders canonically",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "marks": [
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 2,
+            "end": 4,
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "toggle italic over bold keeps bold",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "italic"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 1,
+            "end": 4,
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "removing one of two marks keeps the other",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "adding the mark merges with the adjacent equal span",
+      "text": "abcd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "abcd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "unmerged input with non-canonical order is normalised",
+      "text": "abcd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "italic",
+            "bold"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "underline"
+      },
+      "expected": {
+        "text": "abcd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "marks": [
+              "bold",
+              "italic",
+              "underline"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "code added to four marks gives all five in order",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold",
+            "italic",
+            "underline",
+            "strikethrough"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "code"
+      },
+      "expected": {
+        "text": "ab",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold",
+              "italic",
+              "underline",
+              "strikethrough",
+              "code"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "removal across two unmerged spans",
+      "text": "abcdef",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 6,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "abcdef",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 6,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "strikethrough on part of a line",
+      "text": "abc",
+      "spans": [],
+      "selection": {
+        "start": 0,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "strikethrough"
+      },
+      "expected": {
+        "text": "abc",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "strikethrough"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "selection across lines never marks the line break",
+      "text": "ab\ncd",
+      "spans": [],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "ab\ncd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "selection across lines removes mark from every line",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "ab\ncd",
+        "spans": [],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "across lines with one marked character adds to all",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "ab\ncd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "across lines starting mid line",
+      "text": "abc\ndef",
+      "spans": [],
+      "selection": {
+        "start": 2,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "abc\ndef",
+        "spans": [
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "selecting only a line break changes nothing",
+      "text": "a\nb",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "a\nb",
+        "spans": [],
+        "selection": {
+          "start": 1,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "emoji counts as two units",
+      "text": "a😀b",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "a😀b",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "CJK character counts as one unit",
+      "text": "你好吗",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "italic"
+      },
+      "expected": {
+        "text": "你好吗",
+        "spans": [
+          {
+            "start": 1,
+            "end": 2,
+            "marks": [
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "cursor toggle in plain text sets the override",
+      "text": "hello",
+      "spans": [],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "cursor toggle twice returns to no override",
+      "text": "hello",
+      "spans": [],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [
+        "bold"
+      ],
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "cursor toggle inside bold turns it off for new typing",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "cursor toggle back to inherited marks drops the override",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [],
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "cursor toggle removes one mark from the override",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 5,
+        "end": 5
+      },
+      "typingOverride": [
+        "bold",
+        "italic"
+      ],
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        },
+        "typingOverride": [
+          "italic"
+        ]
+      }
+    },
+    {
+      "name": "cursor toggle at line start follows the char after",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "ab\ncd",
+        "spans": [
+          {
+            "start": 3,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "cursor toggle on an empty line starts from no marks",
+      "text": "a\n\nb",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "toggle",
+      "args": {
+        "mark": "bold"
+      },
+      "expected": {
+        "text": "a\n\nb",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "clear removes every mark from the selection",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "clear inner selection splits multi-mark span",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "clear on unmarked selection changes nothing",
+      "text": "hello",
+      "spans": [],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 0,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "clear over an emoji",
+      "text": "a😀b",
+      "spans": [
+        {
+          "start": 1,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "a😀b",
+        "spans": [],
+        "selection": {
+          "start": 1,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "clear at cursor empties the override and keeps spans",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "hello",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "clear at cursor replaces a pending override",
+      "text": "hello",
+      "spans": [],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [
+        "italic"
+      ],
+      "op": "clear",
+      "args": {},
+      "expected": {
+        "text": "hello",
+        "spans": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "cursor uses the character before",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "cursor after plain before bold is plain",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "cursor at end after bold",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "cursor at line start uses the character after",
+      "text": "a\nb",
+      "spans": [
+        {
+          "start": 2,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "cursor at line start before plain is plain",
+      "text": "a\nb",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "cursor at end of a marked line",
+      "text": "a\nb",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "empty line has no marks",
+      "text": "a\n\nb",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "override wins over the character before",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [
+        "italic"
+      ],
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "italic"
+        ]
+      }
+    },
+    {
+      "name": "empty override wins",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [],
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "several marks at cursor",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "marks": [
+            "bold",
+            "italic",
+            "underline"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold",
+          "italic",
+          "underline"
+        ]
+      }
+    },
+    {
+      "name": "selection fully bold",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "selection partly bold is inactive",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "selection keeps only the common mark",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "selection with several common marks",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold",
+          "italic"
+        ]
+      }
+    },
+    {
+      "name": "selection across lines ignores the line break",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 5
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "selection extending past the span boundary",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": []
+      }
+    },
+    {
+      "name": "selection over spans sharing one mark",
+      "text": "abcd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold",
+            "italic"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "marks": [
+            "bold",
+            "underline"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "activeMarks",
+      "args": {},
+      "expected": {
+        "marks": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "insert inside bold text is bold",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "hexllo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "hexllo",
+        "spans": [
+          {
+            "start": 0,
+            "end": 6,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert after bold text at the end is bold",
+      "text": "bold",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "boldx",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "boldx",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert at text start before bold takes the char after",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "xab",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "xab",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert at line start before bold is bold",
+      "text": "a\nb",
+      "spans": [
+        {
+          "start": 2,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "a\nxb",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "a\nxb",
+        "spans": [
+          {
+            "start": 2,
+            "end": 4,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert uses the override instead of the neighbours",
+      "text": "ab",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": [
+        "bold"
+      ],
+      "op": "applyEdit",
+      "args": {
+        "newText": "axb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "axb",
+        "spans": [
+          {
+            "start": 1,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "empty override gives plain text inside bold",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": [],
+      "op": "applyEdit",
+      "args": {
+        "newText": "axb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "axb",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "override replaces the inherited marks",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": [
+        "italic"
+      ],
+      "op": "applyEdit",
+      "args": {
+        "newText": "axb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "axb",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "marks": [
+              "italic"
+            ]
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert at end of the first line stays on that line",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "abx\ncd",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "abx\ncd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 6,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert merges unmerged equal spans",
+      "text": "abcd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "abcdx",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "abcdx",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "paste inside bold takes the cursor marks",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "axyzb",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        }
+      },
+      "expected": {
+        "text": "axyzb",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "paste takes the override",
+      "text": "ab",
+      "spans": [],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": [
+        "bold",
+        "italic"
+      ],
+      "op": "applyEdit",
+      "args": {
+        "newText": "abxy",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        }
+      },
+      "expected": {
+        "text": "abxy",
+        "spans": [
+          {
+            "start": 2,
+            "end": 4,
+            "marks": [
+              "bold",
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aa to aaa at start of bold-first text",
+      "text": "aa",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aaa",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "aaa",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aa to aaa in the middle after bold",
+      "text": "aa",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aaa",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "aaa",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aa to aaa at the end after plain",
+      "text": "aa",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aaa",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "aaa",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aa to aaa at cursor 0 before plain, bold last",
+      "text": "aa",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aaa",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "aaa",
+        "spans": [
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aa to aaa at cursor 2 after bold",
+      "text": "aa",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aaa",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "aaa",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aaa to aa backspace removes the character before the cursor",
+      "text": "aaa",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aa",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "aa",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "aaa to aa forward delete removes the character after the cursor",
+      "text": "aaa",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aa",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "aa",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "replace selection inside bold takes the first removed char marks",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "hXYlo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "hXYlo",
+        "spans": [
+          {
+            "start": 0,
+            "end": 5,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "replace selection starting in plain text is plain",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 1,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "Zlo",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "Zlo",
+        "spans": [],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "replace selection starting in bold is bold",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "hZo",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "hZo",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "replace across a line break",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 4
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "aXd",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "aXd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "replace emoji selection by one char",
+      "text": "a😀b",
+      "spans": [
+        {
+          "start": 1,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "axb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "axb",
+        "spans": [
+          {
+            "start": 1,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "autocorrect rewrite takes the first removed char marks",
+      "text": "teh",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "marks": [
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "the",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "the",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "backspace at the end of bold",
+      "text": "abc",
+      "spans": [
+        {
+          "start": 0,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ab",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "ab",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "deleting the only marked char removes the span",
+      "text": "abc",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ac",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "ac",
+        "spans": [],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "deleting plain text between bold spans merges them",
+      "text": "aXb",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 2,
+          "end": 3,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ab",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "ab",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "backspace over a line break joins the lines",
+      "text": "ab\ncd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "abcd",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "abcd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "backspace over an emoji removes both units",
+      "text": "a😀b",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ab",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "ab",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "delete selection merges the outer spans",
+      "text": "abcd",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 3
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ad",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "ad",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "newline inside bold keeps both lines bold and the override",
+      "text": "hello",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "he\nllo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "he\nllo",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 6,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "newline at the end of bold continues bold",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "ab\n",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "ab\n",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "newline in plain text continues plain",
+      "text": "ab",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "a\nb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "a\nb",
+        "spans": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "newline after plain char before bold continues plain",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 1,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "a\nb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "a\nb",
+        "spans": [
+          {
+            "start": 2,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "newline at text start before bold continues bold",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "\nab",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "\nab",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "typingOverride": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "name": "newline continues a pending override",
+      "text": "ab",
+      "spans": [],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": [
+        "italic"
+      ],
+      "op": "applyEdit",
+      "args": {
+        "newText": "a\nb",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "a\nb",
+        "spans": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": [
+          "italic"
+        ]
+      }
+    },
+    {
+      "name": "newline on an empty trailing line is plain",
+      "text": "a\n",
+      "spans": [
+        {
+          "start": 0,
+          "end": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "a\n\n",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "a\n\n",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": []
+      }
+    },
+    {
+      "name": "insert an emoji inside bold",
+      "text": "ab",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "a😀b",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "a😀b",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "marks": [
+              "bold"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "typingOverride": null
+      }
+    },
+    {
+      "name": "insert CJK inside italic",
+      "text": "你好",
+      "spans": [
+        {
+          "start": 0,
+          "end": 2,
+          "marks": [
+            "italic"
+          ]
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "typingOverride": null,
+      "op": "applyEdit",
+      "args": {
+        "newText": "你们好",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "你们好",
+        "spans": [
+          {
+            "start": 0,
+            "end": 3,
+            "marks": [
+              "italic"
+            ]
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "typingOverride": null
+      }
+    }
+  ]
+}

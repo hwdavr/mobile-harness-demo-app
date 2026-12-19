@@ -354,6 +354,25 @@ def test_slice_rows(base: Path, roots: dict) -> None:
            f"a tagged slice row was not resolved: {rows[0]}")
     expect(rows[1][3] == "" and rows[1][7] == "", f"an untagged slice row must stay empty: {rows[1]}")
     expect_failure(lambda: slice_plan._tests(body, base / ".scratch" / "2026-12-09-pins"), "acceptance table")
+    root = roots["android"]
+    write(root / "app/src/test/java/a/FixturePinTest.kt", """package a
+
+class FixturePinTest {
+    // notes#AC-010
+    @Test
+    fun fixturePin() = load("pins.json")
+}
+""")
+    slice_plan._SCANS.pop("android", None)
+    fixture_body = body.replace("N/A — no API", "sharedContracts/test-scenarios/pins.json", 1)
+    rows = slice_plan._tests(fixture_body, base / ".scratch" / "2026-12-10-pins")[""]
+    expect(len(rows) == 2 and rows[0][3].endswith("FixturePinTest.kt#fixturePin`"),
+           f"the declared fixture should select the fixture test from the tagged tests: {rows}")
+    missing_body = fixture_body.replace("pins.json", "missing.json")
+    rows = slice_plan._tests(missing_body, base / ".scratch" / "2026-12-10-pins")[""]
+    expect(len(rows) == 3, "a missing fixture owner must retain targets for the gate's missing scenario error")
+    (root / "app/src/test/java/a/FixturePinTest.kt").unlink()
+    slice_plan._SCANS.pop("android", None)
 
 
 JOURNEY = """package a

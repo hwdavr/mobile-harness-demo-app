@@ -259,3 +259,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorFoldersCreateJourneyTests/testProductionJourneyCreatedNoteReturnsToFoldersUnderItsExpandedFolder"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the create POST is answered by the loopback fixture from note-editor-create-replay.json (created); the backend is not deployed and no live host is verified; iOS 18 is an approved exception that was not run"
     post_return_assertion: "The Folders tree lists the created note one level under its still-expanded folder"
+
+  - id: J-NOTE-EDITOR-LOADING-BACK-ANDROID
+    platform: android
+    description: "Open a Home note while its detail read is held, see the loading skeleton, press Back and return to Home"
+    introduced_by: note-editor-formatting/US-1
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt
+    test_method: backDuringHeldLoadReturnsToHomeWithoutReopeningOrSaving
+    gradle_selector: "com.example.notesapp.NoteEditorJourneyTest#backDuringHeldLoadReturnsToHomeWithoutReopeningOrSaving"
+    boundary: "MainActivity launch root with a seeded signed-in session; the note detail read is held by the loopback fixture (note-editor-home, holdNoteLoad) so the skeleton stays on screen; API 34 emulator only"
+    post_return_assertion: "Home is shown again, the editor is not reopened and no save request was sent"
+
+  - id: J-NOTE-EDITOR-LOADING-BACK-IOS
+    platform: ios
+    description: "Open a Home note while its detail response is held, see the loading skeleton, tap Back and return to Home"
+    introduced_by: note-editor-formatting/US-1
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorStatusJourneyTests.swift
+    test_method: testBackDuringLoadingReturnsToTheOriginatingHome
+    xcode_selector: "NotesTakingAppiOSUITests/EditorStatusJourneyTests/testBackDuringLoadingReturnsToTheOriginatingHome"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; the note detail response is held by the loopback fixture so the skeleton stays on screen; latest installed iOS simulator runtime only"
+    post_return_assertion: "Home is shown again, the skeleton is gone and no save request was received"

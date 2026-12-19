@@ -124,6 +124,8 @@ validate final geometry on the target emulator or simulator.
 - Spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen horizontal inset: 16 on phones, 24 on tablets unless a surface defines otherwise.
 - Minimum interactive target: 48 × 48, including icon-only actions.
+  - Approved exception (user, 2026-12-19, `note-editor-formatting`): the nine editor toolbar tools and the nine format-row controls use about 40 × 48 touch targets (full row height, half the gap each side). Back, More and every other control keep 48 × 48.
+- Reduced motion: a shimmer placeholder shows its plain base fill with no highlight on both platforms. Approved exception (user, 2026-12-19): Home's Android static look changes from a fixed highlight to the plain fill; its animated look is unchanged.
 - Editor tool tile: 78 × 60, 8 corner radius, 6 internal padding, 4 icon/label gap, 22 icon.
 - Corner radii: cards and tiles 18; dialogs 12; bottom-sheet top corners 16 (28 for item option sheets); search fields 12 (the shared home/folders search header 8); editor tiles 8.
 - Sheet rows: 56 minimum height, except item option sheets (see Item Option Sheets).
@@ -144,6 +146,7 @@ listed here fails the UI contract.
 |-----------|---------------|------------|------------------|----------------|
 | Sheet heading | Existing sheet headings | `ui/components/SheetHeading.kt` | Caller supplies existing heading tag | None |
 | Sheet cancel button | Existing sheet controls | `ui/components/SheetHeading.kt` | Caller supplies existing button tag | None |
+| Shared shimmer | `editor-skeleton-shimmer` frame (0:14200), Home folder-strip placeholder | `ui/components/Shimmer.kt` | Caller supplies it (`editor_loading_skeleton` for the editor) | None |
 
 ### iOS Component Registry
 
@@ -154,6 +157,7 @@ reads this table (keep the header exactly).
 |-----------|---------------|--------------|----------------------------------|---------------|
 
 | Sheet cancel button | Existing sheet controls | `Views/Tabs/ItemActionSheets.swift` | Caller supplies existing button identifier | None |
+| Shared shimmer | `editor-skeleton-shimmer` frame (0:14200), Home folder-strip placeholder | `DesignSystem/Shimmer.swift` | Caller supplies it (`editor_loading_skeleton` for the editor) | None |
 
 ### Components To Port
 

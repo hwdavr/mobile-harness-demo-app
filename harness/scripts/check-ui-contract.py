@@ -261,10 +261,10 @@ def ime_states(contract, rows):
         for label, column in (("keyboard-closed", "Keyboard closed state"),
                               ("keyboard-open", "Keyboard open state"), ("dismissed", "Dismissed state")):
             if item[column] == INSTRUMENTED_ONLY:
-                # Real-IME states without designs: verified only by the IME Production Boundary test.
-                if label == "keyboard-closed":
-                    fail("keyboard-closed state needs a design; only open and dismissed may be instrumented-only")
-                continue
+                # Every editable input needs a designed keyboard-open state; the real IME is checked by the
+                # IME Production Boundary test in addition to, never instead of, the design.
+                fail(f"{label} state needs a design; instrumented-only is not allowed for an editable input "
+                     "(a dismissed state may reuse the closed design)")
             state = by_state.get((item["Screen"], item[column]))
             if state is None:
                 fail(f"unknown {label} state: {item[column]}")
@@ -275,9 +275,7 @@ def ime_states(contract, rows):
                 fail(f"keyboard-open design {item[column]} must include system-ime")
             if label != "keyboard-open" and has_ime:
                 fail(f"IME {label} design must not include system-ime")
-        if item["Keyboard open state"] != INSTRUMENTED_ONLY and item["Keyboard open state"] in (
-            item["Keyboard closed state"], item["Dismissed state"]
-        ):
+        if item["Keyboard open state"] in (item["Keyboard closed state"], item["Dismissed state"]):
             fail("keyboard-open design must be distinct from the closed and dismissed states")
         if item["Layout policy"] not in {"resize", "pan", "overlay"}:
             fail("IME Layout policy must be resize, pan, or overlay")

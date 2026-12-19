@@ -157,13 +157,19 @@ final class SearchImeTest: XCTestCase {
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_instrumented_only_open_and_dismissed_pass(self):
+    def test_instrumented_only_open_and_dismissed_rejected(self):
         self.write_contract(open_state=False)
         text = self.contract.read_text().replace(
             "| closed | open | closed | resize |", "| closed | instrumented-only | instrumented-only | resize |")
         self.contract.write_text(text)
-        result = self.check()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.rejected(self.check(), "keyboard-open state needs a design")
+
+    def test_instrumented_only_dismissed_rejected(self):
+        self.write_contract()
+        text = self.contract.read_text().replace(
+            "| closed | open | closed | resize |", "| closed | open | instrumented-only | resize |")
+        self.contract.write_text(text)
+        self.rejected(self.check(), "dismissed state needs a design")
 
     def test_instrumented_only_closed_rejected(self):
         self.write_contract(open_state=False)

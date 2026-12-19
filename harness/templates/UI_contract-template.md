@@ -81,8 +81,12 @@ Closed, open, and dismissed states use the same full-window viewport. Add `syste
 open state's Required regions. Dismissed may reuse closed when identical. Required visible tags
 includes the focused input and all content/actions that must remain reachable above the IME.
 
-A real-IME open or dismissed state without a design uses `instrumented-only` in its column. The IME
-Production Boundary test must cover that input (approved 2026-11-13).
+Every editable input needs a designed keyboard-open state: `instrumented-only` is rejected in every
+state column. Compose the open frame at the same full-window viewport as the closed frame, scaling the
+supplied keyboard asset to the frame width (never resizing the frame to the asset). `system-ime` marks
+that keyboard as a reference image, not app UI. Expected positions of the required visible tags in the
+open state are relative to the top edge of the real IME, so the structural check does not depend on one
+device's keyboard height. The IME Production Boundary test still opens the real keyboard for the input.
 
 Keyboard behavior is exactly one of:
 - `screen-no-toolbar`: screen input with no bottom toolbar.

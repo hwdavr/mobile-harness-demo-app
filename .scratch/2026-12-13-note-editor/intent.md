@@ -3,7 +3,7 @@
 **Mode**: rigorous
 **Mode Reason**: Concurrent autosave, conflict recovery and durable local drafts require coordinated data handling; existing content can be overwritten irreversibly.
 **Author**: User
-**Status**: Approved — user, 2026-12-14; scope amendment approved — user, 2026-12-14; amendment approved — user, 2026-12-16
+**Status**: Archived — 2026-12-19
 **Input**: "Use harness-router to implement the note editor and the bottom tool bar UI"
 **UI scope**: Yes — note editor, conflict dialog and Home and Folders entry/navigation
 

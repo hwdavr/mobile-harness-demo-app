@@ -1,7 +1,7 @@
 # Folders Tab
 
 **Capability ID**: `folders-tab`
-**Updated**: 2026-12-12
+**Updated**: 2026-12-19
 
 > Reconstructed from the current Android implementation. Runtime verification has not been rerun for this specification.
 
@@ -20,7 +20,7 @@ The app SHALL display All Notes, Favorites and Archive collections with counts, 
 
 #### Scenario: AC-002 Open a folder or note
 - **WHEN** the user selects a folder in the tree
-- **THEN** the folder expands or collapses as described in FR-008, and selecting a note does nothing until the note editor is delivered.
+- **THEN** the folder expands or collapses as described in FR-008, and selecting a note opens it in the editor.
 
 #### Scenario: AC-003 Show shared notes
 - **WHEN** shared notes exist and no search is active
@@ -99,7 +99,7 @@ The Android and iOS apps SHALL show on the All Notes, Favorites and Archive tile
 - **THEN** counts and lists of the previous session are discarded.
 
 ### Requirement: FR-007 Open a collection list
-The Android and iOS apps SHALL open a read-only list of a collection's items when the user selects its tile.
+The Android and iOS apps SHALL open a list of a collection's items when the user selects its tile.
 
 #### Scenario: AC-018 List contents
 - **WHEN** the user selects All Notes, Favorites or Archive
@@ -117,9 +117,9 @@ The Android and iOS apps SHALL open a read-only list of a collection's items whe
 - **WHEN** the user selects back or uses the system back action
 - **THEN** the Folders tab is shown with its tiles.
 
-#### Scenario: AC-021 Rows are read-only
-- **WHEN** the user selects a row in a collection list
-- **THEN** nothing opens or changes.
+#### Scenario: AC-021 Open a collection note
+- **WHEN** the user selects a note in All Notes or Favorites
+- **THEN** the note opens in the editor; selecting a folder or an Archive item does not open or change it.
 
 ### Requirement: FR-008 Show the account's notes tree
 The Android and iOS apps SHALL show the signed-in account's own active folders and notes as a tree in the My Notes section, in place of sample content.
@@ -160,7 +160,8 @@ The Android and iOS apps SHALL let the user create a folder or an empty note fro
 
 #### Scenario: AC-028 Created item appears
 - **WHEN** the item is created
-- **THEN** the sheet closes, the tree and the Collections counts reload, and the target folder is expanded so the new item is visible.
+- **THEN** the sheet closes, the tree and the Collections counts reload, and the target folder is expanded so the new item is visible on return.
+- **AND** a newly created note opens in the editor; a newly created folder stays in the tree.
 
 #### Scenario: AC-029 Create failure
 - **WHEN** the item cannot be created and the session is still valid
@@ -278,7 +279,7 @@ The app SHALL replace the notes tree and the Shared section with a tree of the m
 - **WHEN** results are shown
 - **THEN** the rows and the My Notes heading offer the same add and more buttons, sheets and actions as in the notes tree (FR-009 to FR-015), with the same read-only limits for shared items (AC-011).
 - **AND** the add button of a folder in the Shared section is disabled.
-- **AND** selecting a folder row expands or collapses its matching contents, and selecting a note does nothing until the note editor is delivered (AC-002).
+- **AND** selecting a folder row expands or collapses its matching contents, and selecting a note opens it in the editor (AC-002).
 
 #### Scenario: AC-059 Results after an action
 - **WHEN** a rename, move, favorite or archive is applied from the results

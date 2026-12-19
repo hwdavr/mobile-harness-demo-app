@@ -37,6 +37,9 @@ Not done: the earlier proposal to require assumption markers on planner-chosen d
 - `python3 -m py_compile harness/scripts/check-ui-contract.py`; `git diff --check`: clean.
 - Not run: the validator against the shipped note-editor contract (its candidate design source `UX/NotesApp.note-editor-candidate.fig` no longer exists). No app source changed, so no app gates were relevant.
 
+## Follow-up (2026-12-19, user approved the edit)
+The designer produced per-platform keyboard-open frames (14 frames) because `ux-design/SKILL.md` named a native keyboard as a reason for platform-specific states, although no gate requires it. `.agents/skills/ux-design/SKILL.md` now says a native keyboard alone is not a platform difference and a keyboard-open state is one shared frame with one scaled keyboard asset, verified per platform relative to the real IME top edge. IME contract tests (android, ios) still pass; a shared frame has not yet been run end to end through UI verification.
+
 ## Routed items (outside harness scope)
 - APPLICATION_DEFECT / requirement correction: change AC-030 and the Android and iOS layouts so the toolbar stays above the keyboard. The pending `note-editor-formatting` specification already modifies AC-030 to "toolbar stays above the keyboard while the body is focused" (Q3), but the shipped behavior in main stays wrong until that change is delivered.
 

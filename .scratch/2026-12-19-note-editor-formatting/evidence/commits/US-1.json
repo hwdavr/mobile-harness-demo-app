@@ -1,0 +1,76 @@
+{
+  "android": {
+    "base": "45cbc31e91440270e3c330d2f48aa5bcc3eb8c4d",
+    "commit": "c8a90b0d507f5c3ca331118ef0f82a0863fa81a9",
+    "paths": [
+      "AGENTS.md",
+      "app/build.gradle.kts",
+      "app/src/androidTest/java/com/example/notesapp/ColdRestartDraftJourneyTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorMotionAllowedTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorReducedMotionTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorStatusLoadingTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorStatusPlatformTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorSyncJourneyTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NotesFixtureSupport.kt",
+      "app/src/main/java/com/example/notesapp/ui/components/Shimmer.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRoute.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorSkeleton.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorStatusBar.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorStatus.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModel.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt",
+      "app/src/main/res/drawable/ic_alert_circle.xml",
+      "app/src/main/res/drawable/ic_status_circle_slash.xml",
+      "app/src/main/res/drawable/ic_status_clock.xml",
+      "app/src/main/res/drawable/ic_status_lock.xml",
+      "app/src/main/res/drawable/ic_status_sync.xml",
+      "app/src/main/res/values/strings.xml",
+      "app/src/test/java/com/example/notesapp/NoteEditorReviewStates.kt",
+      "app/src/test/java/com/example/notesapp/ui/components/ShimmerSpecTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorStatusDerivationTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorStatusViewModelTest.kt"
+    ]
+  },
+  "ios": {
+    "base": "271515ddb5c09bbf5c6fbd5727fce2750ffeec23",
+    "commit": "d9b0a79205c55611f3a223c3c30ba329502050e8",
+    "paths": [
+      "NotesTakingAppiOS.xcodeproj/project.pbxproj",
+      "NotesTakingAppiOS/DesignSystem/Shimmer.swift",
+      "NotesTakingAppiOS/DesignSystem/ThemeColors.swift",
+      "NotesTakingAppiOS/Localizable.xcstrings",
+      "NotesTakingAppiOS/ReviewPreviews/EditorReviewPreviews.swift",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel+Status.swift",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorAnnouncer.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorScreen.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorSkeleton.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorStatusBar.swift",
+      "NotesTakingAppiOS/Views/Main/MainTabView.swift",
+      "NotesTakingAppiOS/Views/Tabs/HomeScreen.swift",
+      "NotesTakingAppiOSTests/EditorDraftTests.swift",
+      "NotesTakingAppiOSUITests/EditorDraftJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorJourneyTestCase+ExistingNote.swift",
+      "NotesTakingAppiOSUITests/EditorSaveAccountJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorSaveJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorSaveStateStructureTests.swift",
+      "NotesTakingAppiOSUITests/EditorStateStructureTests.swift",
+      "NotesTakingAppiOSUITests/EditorStatusJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorStatusLoadingMotionTests.swift",
+      "NotesTakingAppiOSUITests/EditorStatusLoadingStructureTests.swift",
+      "NotesTakingAppiOSUITests/EditorStatusLoadingSupport.swift",
+      "NotesTakingAppiOSUITests/EditorStatusPlatformBoundaryTests.swift"
+    ]
+  },
+  "common": {
+    "base": "046872b252af61bfe76d6dd5edd225b4ed648548",
+    "commit": "653d4e83606f34dcd832640825bbbffae205e271",
+    "paths": [
+      ".scratch/2026-12-19-note-editor-formatting/tasks.md",
+      "docs/product/design_system.md",
+      "docs/product/journey-registry.yaml"
+    ]
+  }
+}

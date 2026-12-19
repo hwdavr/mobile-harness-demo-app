@@ -80,6 +80,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 - **Invoke every stage skill through the available skill mechanism** (the Skill tool when exposed); otherwise read the full `SKILL.md`, follow it, and record the missing interface in stage evidence.
 - **Every change contract has all ten Rule Applicability rows** (`harness/templates/rule-applicability-template.md`): `Required`, `Not applicable — <reason>`, or `Exception — approved by <user/date>`. Fast and standard keep them in `intent.md`. Rigorous: The approved `implementation-plan.md` is canonical. Reviews reconcile all ten.
 - **Approval evidence lives on disk**, never memory: approved `intent.md` and any required `specs/` deltas in the dated `.scratch/` workspace.
+- **Parallel features: one feature per worktree** — run `bash harness/scripts/setup-worktree.sh --feature <id> --platform <android|ios|both>` first; see `docs/knowledge/pitfalls/parallel-worktrees.md` for merges and shared devices.
 - **Validate lifecycle state** — run `bash harness/scripts/check-feature-lifecycle.sh` before selecting tracked work and after each tracker transition.
 - **Completion requires executed evidence** — in `intent.md` `## Result` (fast, standard) or `summary.md` per stage (rigorous); do not duplicate matrices or acceptance criteria.
 - **Wait once, don't poll** — run any command over a minute in the background and wait for it to finish; without notifications, check at most every 3 minutes. Never probe with `du`, `ps`, or `tail`.

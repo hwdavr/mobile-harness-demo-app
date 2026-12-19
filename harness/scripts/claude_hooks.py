@@ -547,11 +547,34 @@ def stop(event: dict) -> int:
 
 # --- session-start ------------------------------------------------------------
 
+def app_checkouts() -> str | None:
+    """One status line for the app submodules; a new git worktree leaves them empty."""
+    gitmodules = ROOT / ".gitmodules"
+    if not gitmodules.is_file():
+        return None
+    paths = re.findall(r"^\s*path\s*=\s*(\S+)\s*$", gitmodules.read_text(), re.M)
+    parts, missing = [], []
+    for path in paths:
+        if (ROOT / path / ".git").exists():
+            parts.append(f"{path} ok")
+        else:
+            parts.append(f"{path} NOT CHECKED OUT")
+            missing.append(path)
+    line = "App checkouts: " + (" · ".join(parts) or "none")
+    if missing:
+        line += (" — app rules, builds and gates cannot run there; run `bash harness/scripts/setup-worktree.sh "
+                 f"--feature <id> --platform {missing[0] if len(missing) == 1 else 'both'}`")
+    return line
+
+
 def session_start(_event: dict) -> int:
     lines = ["<harness_status>"]
     code, branch = run(["git", "branch", "--show-current"], ROOT, timeout=10)
     dirty = dirty_paths()
     lines.append(f"Branch: {branch or '(detached)'} · uncommitted paths: {len(dirty)}")
+    checkouts = app_checkouts()
+    if checkouts:
+        lines.append(checkouts)
     code, out = run(["bash", "harness/scripts/check-feature-lifecycle.sh"], ROOT)
     lines.append("Lifecycle tracker: " + ("valid" if code == 0 else f"INVALID — {out}"))
     for row in tracker_rows():

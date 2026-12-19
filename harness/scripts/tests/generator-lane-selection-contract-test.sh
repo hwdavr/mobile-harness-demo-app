@@ -43,4 +43,40 @@ status=$?
 set -e
 [ "$status" -eq 2 ] || fail_test "expected exit 2 (no generator work) when only single-lane rows exist, got $status"
 
-echo "PASS: generator skips single-lane workspaces and picks up approved sliced-lane rows."
+# One feature per worktree: several sliced rows In Progress need a pin; the pin selects its row.
+mkdir -p "$fixture/.scratch/2026-11-09-other"
+cat > "$fixture/docs/product/product.md" <<'MD_END'
+# Product
+
+<!-- HARNESS_TRACKER_START -->
+| ID | Feature | Workspace | Status | Updated | Notes |
+|---|---|---|---|---|---|
+| sliced | Sliced | [.scratch/2026-11-09-sliced/](../../.scratch/2026-11-09-sliced/) | In Progress | 2026-11-09 | sliced lane |
+| other | Other | [.scratch/2026-11-09-other/](../../.scratch/2026-11-09-other/) | In Progress | 2026-11-09 | sliced lane |
+<!-- HARNESS_TRACKER_END -->
+MD_END
+for ws in sliced other; do
+  echo '{"features":[{"id":"US-1","title":"First","status":"in_progress","priority":1}]}' \
+    > "$fixture/.scratch/2026-11-09-$ws/feature_list.json"
+done
+
+set +e
+output="$(bash "$fixture/harness/scripts/auto-harness-generator.sh" --check 2>&1)"
+status=$?
+set -e
+[ "$status" -eq 1 ] || fail_test "two In Progress rows without a pin must fail (exit 1), got $status"
+printf '%s' "$output" | grep -Fq "set HARNESS_FEATURE_ID" || fail_test "the refusal must ask for HARNESS_FEATURE_ID"
+printf '%s' "$output" | grep -Fq "Feature:    " && fail_test "no row may be selected without a pin"
+
+# The fixture has no prompt files, so --check stops after selection, as in the first case above.
+output="$(HARNESS_FEATURE_ID=other bash "$fixture/harness/scripts/auto-harness-generator.sh" --check 2>&1 || true)"
+printf '%s' "$output" | grep -Fq "Feature:    other" || fail_test "the pin must select its own row"
+
+set +e
+output="$(HARNESS_FEATURE_ID=missing bash "$fixture/harness/scripts/auto-harness-generator.sh" --check 2>&1)"
+status=$?
+set -e
+[ "$status" -eq 1 ] && printf '%s' "$output" | grep -Fq "not an eligible sliced-lane row" ||
+  fail_test "a pin to no eligible row must fail loudly (got $status)"
+
+echo "PASS: generator skips single-lane workspaces, picks up approved sliced-lane rows, and needs HARNESS_FEATURE_ID when several rows are In Progress."

@@ -43,6 +43,12 @@ supplemental. If a required runtime, device, model, locale, permission, hardware
 service is unavailable, the command must fail or record `Blocked`/`Revise`; it cannot pass by skip
 or warning.
 
+A feature is platform-bound when it depends on an OS-owned boundary (input method, selection,
+system service, permission, hardware, storage, accessibility or motion setting); a version
+difference is not required. Run the test on the target runtime; add the minimum runtime only for a
+version-dependent code path or OS behavior difference, named in the row's `Version-specific reason`
+(enforced by `check-platform-evidence.sh`).
+
 ## IME Window Boundary
 
 Editable inputs require full-window closed/open designs and an explicit layout policy in the

@@ -53,6 +53,9 @@ debugging, refactoring within scope, or repairs of failing tests and gates. Ask 
 change of agreed behavior or scope, a breaking API or significant architecture change, a security
 exception, or a destructive operation.
 
+Before implementation, capture the common harness and each affected app's HEAD commit for journey
+selection and the new-clone gate. Record these commits in `## Result` so work can resume in a new session.
+
 ## Large changes
 
 Size alone never makes a change Rigorous. Pick the shape by how it ships:
@@ -81,7 +84,9 @@ screenshot without assertions meets nothing.
    device when needed), run as `RED:` before the fix and `GREEN:` after it. Rule `IMPL`: no stubs,
    TODOs, or no-op branches.
 2. **Gates**: from each app root, `bash harness/scripts/check-full-source-rules.sh` and the platform
-   build, unit-test (non-zero executed count), and lint commands in its `AGENTS.md`; the coverage gate
+   build, unit-test (non-zero executed count), and lint commands in its `AGENTS.md`. Add
+   `-only-testing:<unit-test-target>` to the iOS unit-test command using `UNIT_TEST_TARGET` from
+   the iOS platform adapter. Run the coverage gate
    when a ViewModel or use case is added; every gate a `Required` row triggers (L10N checker, API
    contract checks, analytics validator, `check-journey-registry.sh` for a new route); the jscpd
    new-clone gate when jscpd is installed
@@ -90,6 +95,11 @@ screenshot without assertions meets nothing.
    new or changed state with the user's approval per state; a platform-bound behavior gets its real
    on-device boundary test (rule `RUNTIME-EVIDENCE`). A missing build, device, or capture is Blocked,
    never passed.
+   If Impact identifies a registered journey or a shared dependency used by a journey, run
+   `bash harness/scripts/check-journey-registry.sh --platform <app> --run-affected --app-base <app commit> --common-base <common commit>`.
+   Record the selected journey IDs or the full-suite fallback reason and the result in `## Result`.
+   Run new journeys and every required acceptance or runtime test from the change contract, including
+   tests that the registry did not select.
 4. **Parity**: both apps meet the same `AC-###`, or the difference is a recorded decision.
 5. **Review**: one review pass over the final diff and tests with the platform `*-code-review` and
    `*-test-review` skills, recorded as `Review: self-review — …`. It has no score: it passes when no

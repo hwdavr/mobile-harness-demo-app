@@ -141,12 +141,17 @@ it passes. A code change after any gate makes it and every later gate stale, and
    `python3 harness/scripts/run-stage-gate.py "$FEATURE_DIR" --stage Implement --platform <android|ios> --slice "$FEATURE_ID"`.
    Approved clones need `--jscpd-exceptions <manifest>` ([jscpd guide](../../harness/tools/harness-tools.md#jscpd)).
    Without jscpd the receipt records the check as missing, never passed.
-2. **Test** — `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --run-all` passes,
-   and `bash harness/scripts/check-acceptance-test-traceability.sh --platform <android|ios> "$FEATURE_DIR" --test "$FEATURE_ID"`
+2. **Test** — the registered journey gate passes:
+   `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --run-affected --feature-dir "$FEATURE_DIR" --slice "$FEATURE_ID"`.
+   The gate compares the working tree to the Verify Baseline receipt, selects journeys for mapped
+   feature files, and runs all registered journeys when shared or unmapped inputs changed or the
+   baseline cannot establish scope. Execute all required acceptance and platform-boundary tests,
+   including tests outside the selected registry entries.
+   Then `bash harness/scripts/check-acceptance-test-traceability.sh --platform <android|ios> "$FEATURE_DIR" --test "$FEATURE_ID"`
    resolves every selected acceptance row to its source method. Record `--stage Test` per platform with
    the traceability check as its command (or `--blocked "<runtime>"`), and write each executed command
-   and exit status in the slice's `### Test Evidence` table, plus platform matrix results and any
-   blocked runtime.
+   and exit status in the slice's `### Test Evidence` table, plus the selected journey IDs or
+   full-suite fallback reason, platform matrix results, and any blocked runtime.
 3. **Code Quality Fix** — recording Test triggers this gate per platform (agent hook; see
    `harness/scripts/lib/stage_gates.py`): lint, the full source-rule bundle
    (`check-full-source-rules.sh`, never a changed-file invocation), and `check-coverage.sh` (80%

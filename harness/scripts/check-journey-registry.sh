@@ -17,6 +17,10 @@ REGISTRY_PATH=""
 DESTINATIONS_FILE=""
 MODE=""
 TARGET_ID=""
+APP_BASE=""
+COMMON_BASE=""
+FEATURE_DIR=""
+SLICE=""
 DRY_RUN=0
 
 usage() {
@@ -27,13 +31,18 @@ Options:
   --registry <path>           Path to journey-registry.yaml (default: docs/product/journey-registry.yaml)
   --project-root <path>       Root directory of the app (default: the --platform app checkout)
   --destinations-file <path>  File declaring the app destinations/routes (Android default: Destinations.kt)
-  --dry-run                   Print execution command without running tests (for --run-all / --run-one)
+  --dry-run                   Print execution commands without running tests
+  --app-base <commit>         App commit before the change (for --run-affected)
+  --common-base <commit>      Common harness commit before the change (for --run-affected)
+  --feature-dir <path>        Workspace with Verify Baseline receipts (with --slice)
+  --slice <id>                Slice whose platform baseline supplies both commits
 
 Modes (must specify exactly one):
   --validate                  Validate registry schema, file paths, methods, and selectors
   --check-coverage            Report destination coverage against the declared destinations
   --run-all                   Run registered journeys with the platform runner (Gradle/AndroidJUnitRunner, xcodebuild)
   --run-one <journey-id>      Run a specific journey test by ID
+  --run-affected              Run journeys affected by the diff, or all if scope is uncertain
 
 Exit codes:
   0: All validations/checks/tests passed
@@ -76,6 +85,20 @@ while [ $# -gt 0 ]; do
       MODE="run-all"
       shift
       ;;
+    --run-affected)
+      MODE="run-affected"
+      shift
+      ;;
+    --app-base|--common-base|--feature-dir|--slice)
+      [ $# -ge 2 ] || usage
+      case "$1" in
+        --app-base) APP_BASE="$2" ;;
+        --common-base) COMMON_BASE="$2" ;;
+        --feature-dir) FEATURE_DIR="$2" ;;
+        --slice) SLICE="$2" ;;
+      esac
+      shift 2
+      ;;
     --run-one)
       [ $# -ge 2 ] || usage
       MODE="run-one"
@@ -93,6 +116,13 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$MODE" ] || usage
+if [ -n "$FEATURE_DIR$SLICE" ]; then
+  [ "$MODE" = "run-affected" ] && [ -n "$FEATURE_DIR" ] && [ -n "$SLICE" ] \
+    && [ -z "$APP_BASE$COMMON_BASE" ] || usage
+fi
+if [ -n "$APP_BASE$COMMON_BASE" ]; then
+  [ "$MODE" = "run-affected" ] || usage
+fi
 
 if [ -z "$REGISTRY_PATH" ]; then
   REGISTRY_PATH="$(harness_product_root "$PROJECT_ROOT")/docs/product/journey-registry.yaml"
@@ -112,6 +142,7 @@ export REGISTRY_PATH
 export DESTINATIONS_FILE
 export MODE
 export TARGET_ID
+export APP_BASE COMMON_BASE FEATURE_DIR SLICE
 export DRY_RUN
 
 python3 - "$HARNESS_COMMON_SCRIPTS/lib" << 'PYTHON_SCRIPT'
@@ -392,15 +423,39 @@ elif mode == "run-one":
 
     sys.exit(0 if run_journey_command(cmd, expected_methods) == 0 else 1)
 
-elif mode == "run-all":
+elif mode in ("run-all", "run-affected"):
     valid, journeys = validate_registry()
     if not valid:
         sys.exit(2)
 
+    if mode == "run-affected":
+        import journey_impact
+
+        platform = os.environ["HARNESS_PLATFORM"]
+        app_base, common_base = os.environ["APP_BASE"], os.environ["COMMON_BASE"]
+        if os.environ["FEATURE_DIR"]:
+            try:
+                app_base, common_base = journey_impact.slice_baselines(
+                    os.environ["FEATURE_DIR"], os.environ["SLICE"], platform,
+                )
+            except (OSError, journey_impact.stage_progress.ProgressError) as error:
+                print(f"FAIL: cannot read Verify Baseline receipts: {error}", file=sys.stderr)
+                sys.exit(2)
+        journeys, reasons = journey_impact.select(
+            journeys, platform, project_root, Path(os.environ["HARNESS_COMMON_ROOT"]),
+            app_base, common_base, registry_path,
+        )
+        print("Journey selection from changed files:")
+        for reason in reasons:
+            print(f"  {reason}")
+
     commands = adapter.journey_commands(journeys)
 
     print("======================================================")
-    print(f"  Executing ALL Critical Journeys ({len(journeys)} registered)")
+    if mode == "run-all":
+        print(f"  Executing ALL Critical Journeys ({len(journeys)} registered)")
+    else:
+        print(f"  Executing Selected Critical Journeys ({len(journeys)} selected)")
     print("======================================================")
     for j in journeys:
         print(f"    - {j['id']}: {j[SELECTOR]}")

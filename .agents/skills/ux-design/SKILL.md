@@ -42,7 +42,7 @@ screen/state before creating or editing design frames: loading, empty, ready, er
 disabled, overlay, and keyboard variants where applicable.
 
 For equivalent Android and iOS states, use one shared state and design reference by default.
-Create platform-specific states only for visible differences, such as a native keyboard. Verify
+Create platform-specific states only for visible differences, such as a different layout or control; a native keyboard alone is not one. Verify
 the shared state on each affected platform; shared artwork does not replace runtime evidence.
 
 For every row, settle its stable state ID, viewport, primary content, state-specific and persistent
@@ -63,7 +63,7 @@ states at the same full-window viewport. Declare resize/pan/overlay and the keyb
 `screen-no-toolbar`, `screen-toolbar-dismissed`, `screen-toolbar-stays-visible`, or `sheet-stays-open`.
 Show the focused field, required controls, and real IME together; a bottom sheet remains open while
 typing and a screen's bottom toolbar is dismissed, or, only with a documented reason line
-(`- Toolbar stays visible (<input tag>): <reason>`), stays visible above the keyboard. Use authentic keyboard assets for the target device/appearance. Every editable input needs a designed keyboard-open state (no `instrumented-only`); see the IME State Coverage rules in the UI contract template.
+(`- Toolbar stays visible (<input tag>): <reason>`), stays visible above the keyboard. A keyboard-open state is one shared frame for both platforms, using one authentic keyboard asset scaled to the frame width; the real keyboard on each platform is verified relative to its top edge by the IME Production Boundary test. Every editable input needs a designed keyboard-open state (no `instrumented-only`); see the IME State Coverage rules in the UI contract template.
 
 Classify supplied images as approved references or defect evidence. Preserve approved inputs
 unchanged and keep defect evidence separate. Existing approved references can fill completed rows.

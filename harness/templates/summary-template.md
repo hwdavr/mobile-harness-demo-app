@@ -176,7 +176,7 @@ change invalidated it.
 |---|---|---|
 | API (OpenAPI DTOs, shared JSON scenarios) | PASS / FAIL / N/A | |
 | ROOM (migration, restart persistence) | | |
-| NAV (production-entry journey; `check-journey-registry.sh --run-all`) | | |
+| NAV (production-entry journey; `check-journey-registry.sh --run-affected`) | | |
 | UI (design system, semantics/test tags, conformance review) | | |
 | PLATFORM (capability matrix; real boundary tests on the declared runtime) | | |
 | OBS (rule `OBS` log policy; no PII or secrets) | | |

@@ -122,7 +122,9 @@ screenshot without assertions meets nothing.
 2. **Gates**: `check-quick-change.sh --platform <app>` from this repo root; from each app root
    `bash harness/scripts/check-full-source-rules.sh` plus Android
    `./gradlew testDebugUnitTest ktlintCheck detekt assembleDebug`, iOS `swiftlint` and the
-   `xcodebuild … test` command in its `AGENTS.md`, with a non-zero executed test count. A
+   `xcodebuild … test` command in its `AGENTS.md` with `-only-testing:<unit-test-target>`.
+   Read the target from the iOS platform adapter (`UNIT_TEST_TARGET`). Require a non-zero executed
+   test count on each affected platform. A
    `behavior` or `screen` change that adds a ViewModel or use case also runs the coverage gate (Android
    `./gradlew :app:koverXmlReportDebug` and `bash harness/scripts/check-coverage.sh app/build/reports/kover/reportDebug.xml`;
    iOS `bash harness/scripts/check-coverage.sh <xcresult>`). A `screen` runs

@@ -139,6 +139,33 @@ jq '.platform_validation.real_boundary_test_signal = "Speech(Recognizer"' \
 mv "$prose_signal/feature_list.json.tmp" "$prose_signal/feature_list.json"
 expect_failure "not a valid grep -E pattern" bash "$VALIDATOR" "$prose_signal" --evaluate
 
+# A second runtime needs a version-specific reason on the minimum-runtime row; one runtime needs none
+write_two_runtime_matrix() {
+  local feature_dir="$1" reason_header="$2" min_reason="$3"
+  {
+    printf '%s\n' '# Platform Capability Matrix' '' '## Scope' '' '- Minimum API: 24' '- Target API: 34'
+    printf '%s\n' '' '## Runtime Matrix' '' "| Runtime/API | Capability | Required behavior |$reason_header Test ID | Status |"
+    if [ -n "$reason_header" ]; then
+      printf '%s\n' '|---|---|---|---|---|---|' "| API 34 | capability | behavior | — | TC-US-REAL | Planned |" \
+        "| API 24 | capability | behavior | $min_reason | TC-US-REAL | Planned |"
+    else
+      printf '%s\n' '|---|---|---|---|---|' "| API 34 | capability | behavior | TC-US-REAL | Planned |" \
+        "| API 24 | capability | behavior | TC-US-REAL | Planned |"
+    fi
+    printf '%s\n' '' '## Unsupported Environment Policy' '' 'Policy: fail_loudly.'
+  } > "$feature_dir/platform-capability-matrix.md"
+}
+two_runtime="$fixture_root/two-runtime"
+mkdir -p "$two_runtime"
+write_contract "$two_runtime"
+write_feature_list "$two_runtime"
+write_two_runtime_matrix "$two_runtime" "" ""
+expect_failure "needs a 'Version-specific reason'" bash "$VALIDATOR" "$two_runtime" --planning
+write_two_runtime_matrix "$two_runtime" " Version-specific reason |" "—"
+expect_failure "needs a 'Version-specific reason'" bash "$VALIDATOR" "$two_runtime" --planning
+write_two_runtime_matrix "$two_runtime" " Version-specific reason |" "animator setting is read through a settings fallback below API 26"
+(cd "$two_runtime" && bash "$VALIDATOR" . --planning) | grep -Fq "PASS"
+
 # required: false — the common case — needs no matrix artifact; the JSON
 # declaration plus an explicit reason is the whole contract
 not_platform="$fixture_root/not-platform"

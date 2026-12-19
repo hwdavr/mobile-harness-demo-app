@@ -51,10 +51,10 @@ stage. Pick the
 
 | Bug type | Layer | Load |
 |---|---|---|
-| Logic / calculation error | Unit test (Android `app/src/test/`; iOS `NotesTakingAppiOSTests/`) | `testing-practices.md` |
+| Logic / calculation error | Unit test (Android `app/src/test/`; iOS app's unit-test target) | `testing-practices.md` |
 | Data flow / API mapping / error state | Integration test (same unit-test targets) | `testing-practices.md`; `shared-json-scenarios` when an API response is involved |
 | Rendered visual mismatch | Structural semantics test (bounds, order, visibility) or span-style assertion for rich text; the fix is later confirmed by `ui-verification` | `ui-verification` |
-| Unresponsive element, navigation crash, deep link, or other runtime behavior | On-device UI test (Android `app/src/androidTest/`; iOS `NotesTakingAppiOSUITests/`) | `testing-runtime-evidence.md` |
+| Unresponsive element, navigation crash, deep link, or other runtime behavior | On-device UI test (Android `app/src/androidTest/`; iOS app's UI-test target) | `testing-runtime-evidence.md` |
 
 Write the minimal test that targets the root cause statement, named
 `given <precondition>, when <action>, then <expected outcome>`. Use shared JSON scenarios for API
@@ -66,7 +66,9 @@ skip marker (Android `@Ignore("BUG: … — remove when fixed")`; iOS `XCTSkip("
 Run it from the affected app root:
 - Android: `./gradlew :app:testDebugUnitTest --tests '<FullyQualifiedTestClass>'`, or
   `ANDROID_SERIAL=<serial> bash harness/scripts/run-android-instrumented-tests.sh --class <FullyQualifiedTestClass>[#method]`.
-- iOS: `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination '<simulator>' -only-testing:<Target>/<TestClass>[/<method>]`.
+- iOS: use the app's Xcode test command and destination with
+  `-only-testing:<target>/<test-class>` or `-only-testing:<target>/<test-class>/<method>`.
+  Resolve the target from the platform adapter's `UNIT_TEST_TARGET` or `UI_TEST_TARGET`.
 The command must exit non-zero with an assertion failure that matches the root cause, not a
 compilation error or an unrelated failure. A test that passes immediately means the root cause or
 the test is wrong: fix it and rerun.

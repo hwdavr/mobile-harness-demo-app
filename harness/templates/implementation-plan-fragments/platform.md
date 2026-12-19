@@ -26,15 +26,19 @@ One block per affected platform.
 
 #### Runtime Matrix
 
-List every required runtime boundary as a row.
+List every required runtime boundary as a row. Default to the target runtime only; a platform-bound
+test needs a real OS boundary, not a version difference. Add a minimum-runtime row only for a
+version-dependent code path or documented OS behavior difference the test covers, and name it in
+`Version-specific reason` (for example an API-level branch). The gate rejects a minimum-runtime row
+beside another runtime without that reason.
 
 - `Unsupported (explicit fallback)` is valid only when the fallback is implemented and tested.
 - `Pending`, `Unavailable`, `Blocked`, and `Skipped` are never passing results.
 
-| Runtime/API | Capability under test | Required behavior | Test ID | Status |
-|---|---|---|---|---|
-| API <minSdk> | <capability> | <supported behavior or explicit fallback> | TC-US-1-PLATFORM | Planned |
-| API <targetSdk> | <capability> | <supported behavior or explicit fallback> | TC-US-1-PLATFORM | Planned |
+| Runtime/API | Capability under test | Required behavior | Version-specific reason | Test ID | Status |
+|---|---|---|---|---|---|
+| API <targetSdk> | <capability> | <supported behavior or explicit fallback> | — | TC-US-1-PLATFORM | Planned |
+| API <minSdk> | <capability> | <behavior on the older path> | <version-gated code path or OS difference> | TC-US-1-PLATFORM | Planned |
 
 #### Unsupported Environment Policy
 

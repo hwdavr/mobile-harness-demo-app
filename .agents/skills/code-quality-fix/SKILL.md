@@ -50,12 +50,17 @@ bash harness/scripts/check-coverage.sh app/build/reports/kover/reportDebug.xml
 ```
 
 **iOS**
+
+Use the app's configured Xcode project, scheme, and destination. Run
+`harness/scripts/check-test-simulator.py` with that destination, then run the app's
+`xcodebuild test` command with `-only-testing:<unit-test-target>` and code coverage enabled.
+Read `UNIT_TEST_TARGET` from the iOS platform adapter. Set `coverage_result` to the path of the
+resulting `.xcresult`.
+
 ```bash
-python3 harness/scripts/check-test-simulator.py 'platform=iOS Simulator,name=iPhone 16e'   # fails unless the simulator is 390 x 844 pt
-xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,name=iPhone 16e' -derivedDataPath Build test -only-testing:NotesTakingAppiOSTests -enableCodeCoverage YES
 swiftlint
 bash harness/scripts/check-full-source-rules.sh
-bash harness/scripts/check-coverage.sh "$(find Build/Logs/Test -maxdepth 1 -type d -name '*.xcresult' -print -quit)"
+bash harness/scripts/check-coverage.sh "$coverage_result"
 ```
 
 Generate the coverage report in this stage so the coverage checker reads evidence from the
@@ -69,10 +74,11 @@ for assertion quality, runs navigation checks, and aggregates every result. A no
 blocks the stage, including for pre-existing violations. Do not substitute a changed-file scan.
 On Windows, the Android app also provides `harness\scripts\check-full-source-rules.cmd`.
 
-Additionally check for dummy code (must return zero matches):
+Additionally check for dummy code (must return zero matches). For iOS, set `app_source_dir`
+from the platform adapter's `MAIN_SOURCE_DIR`:
 ```bash
 grep -rn "TODO()\|NotImplementedError\|// dummy\|// placeholder\|// stub" app/src/main/ ../../sharedContracts/   # Android app root
-grep -rn "fatalError.*TODO\|#warning.*stub\|// dummy\|// placeholder\|// stub" NotesTakingAppiOS/              # iOS app root
+grep -rn "fatalError.*TODO\|#warning.*stub\|// dummy\|// placeholder\|// stub" "$app_source_dir"            # iOS app root
 ```
 
 ### 2. Auto-Fix Formatting Issues

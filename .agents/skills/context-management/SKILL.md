@@ -53,8 +53,8 @@ Choose the mode section is the only place a mode (fast, standard, rigorous) is c
 |-----------|----------|
 | `android/app/src/main/java/...` | Android app code (`ui/`, `domain/`, `data/`) |
 | `android/app/src/test/`, `…/androidTest/` | Android unit/integration (JVM) and instrumented UI tests |
-| `ios/NotesTakingAppiOS/` | iOS app code (Views, ViewModels, Domain, Data) |
-| `ios/NotesTakingAppiOSTests/`, `…UITests/` | iOS unit/integration and XCUITest UI tests |
+| iOS app source root (`MAIN_SOURCE_DIR` in the platform adapter) | iOS app code (Views, ViewModels, Domain, Data) |
+| iOS app test targets (`UNIT_TEST_TARGET` and `UI_TEST_TARGET` in the platform adapter) | iOS unit/integration and XCUITest UI tests |
 | `sharedContracts/` | API specs and shared JSON test scenarios |
 | `docs/knowledge/` | Historical decisions and known pitfalls |
 

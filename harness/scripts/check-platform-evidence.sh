@@ -91,6 +91,41 @@ grep -Eiq 'API[[:space:]_-]*[0-9]+' "$MATRIX" \
 grep -Eiq 'fail_loudly|fail loudly|non-zero|nonzero|blocked|revise' "$MATRIX" \
   || fail "platform matrix must define a loud failure policy"
 
+# A second runtime is justified by a version-dependent code path, never by default: when a Runtime
+# Matrix lists more than one runtime, each minimum-runtime row names its version-specific reason.
+python3 - "$MATRIX" <<'PY' || exit 1
+import re, sys
+
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
+minimum, table, tables = None, None, []
+for line in lines:
+    found = re.search(r"Minimum[ _-]*API:\s*`?([^;`\n]+)", line, re.I)
+    if found:
+        minimum = found.group(1).strip()
+    if re.match(r"#+\s*Runtime Matrix", line):
+        table = []
+        tables.append((minimum, table))
+    elif line.startswith("#"):
+        table = None
+    elif table is not None and line.lstrip().startswith("|"):
+        table.append([c.strip() for c in line.strip().strip("|").split("|")])
+
+for minimum, rows in tables:
+    header, body = (rows[0] if rows else []), [r for r in rows[2:] if r]
+    runtimes = {r[0] for r in body}
+    if len(runtimes) < 2 or not minimum:
+        continue
+    names = [h.lower() for h in header]
+    col = names.index("version-specific reason") if "version-specific reason" in names else None
+    pattern = r"(?<![\w.])" + re.escape(minimum) + r"(?![\w.])"
+    for row in body:
+        if re.search(pattern, row[0]) and (col is None or col >= len(row) or row[col] in ("", "-", "—")):
+            print(f"FAIL: Runtime Matrix lists more than one runtime; the minimum-runtime row '{row[0]}' needs a "
+                  "'Version-specific reason' naming the version-gated code path or OS behavior difference "
+                  "(otherwise test the target runtime only)", file=sys.stderr)
+            sys.exit(1)
+PY
+
 REAL_REQUIRED=$(jq -r '.platform_validation.real_boundary_test_required // empty' "$FEATURE_JSON")
 [ "$REAL_REQUIRED" = "true" ] \
   || fail "platform-bound feature must require a real platform boundary test"

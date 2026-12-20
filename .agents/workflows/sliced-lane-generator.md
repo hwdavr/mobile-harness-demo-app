@@ -164,24 +164,27 @@ it passes. A code change after any gate makes it and every later gate stale, and
 > [!IMPORTANT]
 > **Strict Verification Gate**: the slice passes only when `python3 harness/scripts/check-slice-passing.py --platform <android|ios> "$FEATURE_DIR" "$FEATURE_ID"` exits `0` on every affected platform. A failing acceptance test gets up to 3 fix retries; unresolved after 3 → record `--stage "Update State" --blocked "<reason>"`.
 
-1. Check off the slice's tasks in `tasks.md` with their commit hashes and update its `summary.md`
-   section. The Update State receipt below marks the slice passing; there is no status to edit.
-2. Reconcile product requirements per rule `PRODUCT-DOCS` and record the
+1. Commit each affected app repository with `python3 harness/scripts/commit-slice.py "$FEATURE_DIR"
+   --slice "$FEATURE_ID" --repository <android|ios> --message "feat(<area>): <description>" --path <file>...`
+   (the slice's reviewed files, listed individually; the Update State receipt needs its commit record).
+2. Run `python3 harness/scripts/update-slice-state.py "$FEATURE_DIR" --slice "$FEATURE_ID"`: it checks off the
+   slice's tasks in `tasks.md` with those commit hashes and sets the tracker row (`To be reviewed` once
+   every other slice is `passing`, else `In Progress`). **Never** set `To be human reviewed`: only the
+   evaluator does, through `harness-evaluation`. Update the slice's `summary.md` section; the Update State
+   receipt marks the slice passing, so there is no status to edit.
+3. Reconcile product requirements per rule `PRODUCT-DOCS` and record the
    `## Product Requirement Reconciliation` table in `summary.md`. Update overview links in
    `docs/product/product.md` only where navigation changes, and its `*Document last updated*` date.
    Relocation never renews approvals or runtime evidence. Do not edit capability
    requirements per slice: when every slice is `passing`, run
    `python3 harness/scripts/archive-change.py "$FEATURE_DIR"` once to merge the `specs/` deltas. Run
    `python3 harness/scripts/check-product-docs.py --change-dir "$FEATURE_DIR" --summary "$FEATURE_DIR/summary.md"`.
-3. When every slice is `passing` (`slice_plan.py status`), set the Harness Feature Tracker to
-   `To be reviewed` in place (never move or rename the workspace); otherwise keep it `In Progress`.
-   **Never** set `To be human reviewed`: only the evaluator does that, through `harness-evaluation`.
 4. When the slice's Journey required is Yes, register the journey in
    `docs/product/journey-registry.yaml` from the slice's `### Production Journey` table and
    run `bash harness/scripts/check-journey-registry.sh --platform <android|ios> --validate`.
-5. Run `bash harness/scripts/check-feature-lifecycle.sh`; do not claim completion or commit if it
-   fails. Commit only the slice's source, test, and product-documentation changes:
-   `git commit -m "feat(<area>): <short description>"`.
+5. Commit the common repo's slice files (`tasks.md`, journey registry, product docs) with
+   `commit-slice.py --repository common`, then run `bash harness/scripts/check-feature-lifecycle.sh`;
+   do not claim completion if it fails.
 
 Record `--stage "Update State" -- bash harness/scripts/check-feature-lifecycle.sh` (the receipt
 stores the commit).

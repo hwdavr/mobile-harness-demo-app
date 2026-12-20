@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-19
-**Status**: In Progress — next: US-3 Update State (Blocked)
+**Status**: Complete
 **Feature ID**: note-editor-formatting
 **Workspace**: `.scratch/2026-12-19-note-editor-formatting/`
 
@@ -39,8 +39,8 @@
 | Implement | US-3 | android, ios | Complete | 2026-12-20 18:27 | run by harness · log evidence/stage-gates/us-3-implement-ios.log |
 | Test | US-3 | android, ios | Complete | 2026-12-20 18:31 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2026-12-19-note-editor-for… |
 | Code Quality Fix | US-3 | android, ios | Complete | 2026-12-20 18:32 | run by harness · log evidence/stage-gates/us-3-code-quality-fix-ios.log |
-| Update State | US-3 | android, ios | Blocked | 2026-12-20 18:34 | Both strict slice gates pass; required slice commits and lifecycle transition remain. |
-| Clean Exit | US-3 | — | Pending | — |  |
+| Update State | US-3 | android, ios | Complete | 2026-12-20 18:43 | python3 harness/scripts/check-slice-passing.py --platform ios .scratch/2026-12-19-note-editor-formatting US-3 |
+| Clean Exit | US-3 | android, ios | Complete | 2026-12-20 18:44 | .scratch/2026-12-19-note-editor-formatting/summary.md |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance
@@ -643,7 +643,7 @@ Journey required (US-2): registered journeys SC-005 (formatted note saved: `Note
 
 ## Slice US-3
 
-- 2026-12-20 closeout evidence: iOS `evidence/test-results/ios/US-3-review-structure-refresh.xcresult` passed 26/26 structural tests; `evidence/test-results/ios/US-3-review-keyboard-captures.xcresult` passed 7/7 keyboard capture tests. User approved the seven current keyboard comparisons. The iOS visual evidence gate, affected journey gate, Implement, Test and Code Quality Fix passed. The strict slice gate passed on Android and iOS. Update State still requires slice commits and lifecycle transition.
+- 2026-12-20 closeout evidence: iOS `evidence/test-results/ios/US-3-review-structure-refresh.xcresult` passed 26/26 structural tests; `evidence/test-results/ios/US-3-review-keyboard-captures.xcresult` passed 7/7 keyboard capture tests. User approved the seven current keyboard comparisons. The iOS visual evidence gate, affected journey gate, Implement, Test and Code Quality Fix passed. The strict slice gate passed on Android and iOS. Update State recorded for both platforms; the lifecycle tracker passed.
 
 
 ### Context Provenance
@@ -769,10 +769,23 @@ Journey required (US-3): Yes. An undone edit is saved and the reopened editor st
 - Android Implement, Test and Code Quality Fix passed on the source used for the Android run. The iOS journey regression passed after the physical key edit.
   - iOS Implement, Test and Code Quality Fix passed and were recorded after the journey fix.
     The coverage gate measured 94.36% non-UI line coverage (`evidence/stage-gates/us-3-code-quality-fix-ios.log`).
-  - The stage progress check still flags the Android journey test as changed after its recorded commit.
   - Android: `check-journey-registry.sh --run-affected` passed 14 instrumented journeys (`evidence/logs/US-3/journey-registry-android.log`); the journey test now closes the soft IME before sending hardware shortcuts so the key is delivered to the focused app window (isolated pass 4.9 s, then combined 14/14 pass).
-- Visual conformance review of UI-01..UI-26 on both platforms is **not complete**. No captures, comparison images, findings, or `ui_verification.json` exist in this workspace. The existing review infrastructure does not yet match the approved state IDs/26-state contract: Android `NoteEditorReviewStates` / `NoteEditorStructureTest` / `NoteEditorReviewCaptureTest` still contain the delivered contract's old 30 states; iOS has `#Preview`s for UI-01..UI-10 and UI-14..UI-20 only (missing UI-24, UI-25 and keyboard-open states UI-11..UI-13, UI-21..UI-23, UI-26), and the iOS keyboard-open states need an XCUITest `*ReviewCaptureTests.swift` capture. The visual gate and T015 remain open; the slice cannot be set to passing or checked off until the user approves every state.
-- Known check-ui-contract runtime gap: iOS `check-ui-contract.py` currently rejects historical failing results for `EditorDraftJourneyTests#testBodySwipeDownDismissesKeyboardAndRestoresToolbar`; clean superseded result bundles or record a fresh passing run before the visual gate.
 - The original iOS simulator `FCD67129-0FD4-411B-A8D5-81D9C8889A31` failed to launch the signed app (`SBMainWorkspace` denial); a fresh iPhone 16e simulator `74226EBD-3070-44F1-8295-A7C5E7DE888F` (iOS 26.5) was used for the final iOS runs.
 - Registered US-3 journeys: `J-NOTE-EDITOR-HISTORY-REOPEN-ANDROID` and `J-NOTE-EDITOR-HISTORY-REOPEN-IOS` in `docs/product/journey-registry.yaml`.
-- Not committed: no git commit was made; `ios/.agents/skills/ios-testing/SKILL.md` has an unrelated modified/staged change and must be excluded from any US-3 commit.
+
+### Completion Checks
+
+- Android and iOS Implement, Test and Code Quality Fix receipts pass; see `evidence/stage-gates/us-3-implement-{android,ios}.log` and `evidence/stage-gates/us-3-code-quality-fix-{android,ios}.log`. The strict slice check passed on both platforms.
+- User approved all 26 visual states per platform; iOS structure 26/26 and keyboard capture 7/7 passed in `evidence/test-results/ios/US-3-review-structure-refresh.xcresult` and `US-3-review-keyboard-captures.xcresult`.
+- Product documentation and both journey registries validated; lifecycle tracker passed. App commits are recorded in `evidence/commits/US-3.json`.
+
+| Trigger | Result | Evidence |
+|---|---|---|
+| API | N/A | No API contract change in US-3. |
+| ROOM | N/A | No database migration. |
+| NAV | PASS | Registered journey gates passed on Android and iOS. |
+| UI | PASS | Approved `ui_verification.json` and visual evidence gates. |
+| PLATFORM | PASS | Required simulator and emulator journey evidence in Test Evidence. |
+| OBS | PASS | Full source rules passed in Code Quality Fix gates. |
+| RESET | N/A | No data reset operation. |
+| ADR | N/A | No new architectural decision required; product requirements archived. |

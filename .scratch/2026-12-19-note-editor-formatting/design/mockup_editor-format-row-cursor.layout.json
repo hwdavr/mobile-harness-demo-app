@@ -1,7 +1,7 @@
 {
   "version": 1,
   "tool": "openpencil",
-  "source": "UX/NotesApp.note-editor-formatting-candidate.fig",
+  "source": "UX/NotesApp.fig",
   "source_sha256": "bb8698c0aa2fa432e300155f7bdabb7277e0769732d8181c5fe86280746439c1",
   "frame": {
     "id": "0:13749",

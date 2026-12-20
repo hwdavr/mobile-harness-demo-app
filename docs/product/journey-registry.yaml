@@ -337,3 +337,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorFormatBoundaryTests/testFormattedDraftSurvivesLeavingAndRestart"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, the real Keychain-backed draft store and app termination and relaunch"
     post_return_assertion: "The reopened draft shows the same text and the bold mark on the first word"
+
+  - id: J-NOTE-EDITOR-HISTORY-REOPEN-ANDROID
+    platform: android
+    description: "Undo and redo body edits with the toolbar and hardware shortcuts, save the undone state and reopen the note with fresh history"
+    introduced_by: note-editor-formatting/US-3
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt
+    test_method: undoRedoShortcutsAndToolbarRoundTripThenReopenWithFreshHistory
+    gradle_selector: "com.example.notesapp.NoteEditorJourneyTest#undoRedoShortcutsAndToolbarRoundTripThenReopenWithFreshHistory"
+    boundary: "MainActivity launch root with a seeded signed-in session and the loopback note fixture; real Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y key events and toolbar buttons; API 34 emulator only"
+    post_return_assertion: "The reopened note shows the saved undone body with Undo and Redo disabled"
+
+  - id: J-NOTE-EDITOR-HISTORY-REOPEN-IOS
+    platform: ios
+    description: "Undo and redo body edits with the toolbar and hardware shortcuts, save the undone state and reopen the note with fresh history"
+    introduced_by: note-editor-formatting/US-3
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorFormatJourneyTests.swift
+    test_method: testHistoryToolsAndHardwareShortcutsAndReopen
+    xcode_selector: "NotesTakingAppiOSUITests/EditorFormatJourneyTests/testHistoryToolsAndHardwareShortcutsAndReopen"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, real keyboard and selection, hardware Command-Z and Shift-Command-Z, and a loopback PATCH"
+    post_return_assertion: "The reopened note shows the saved undone body with Undo and Redo disabled"

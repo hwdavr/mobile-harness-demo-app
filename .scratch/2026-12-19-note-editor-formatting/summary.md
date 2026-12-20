@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-19
-**Status**: In Progress — next: US-3 Orient (Pending)
+**Status**: In Progress — next: US-3 Update State (Blocked)
 **Feature ID**: note-editor-formatting
 **Workspace**: `.scratch/2026-12-19-note-editor-formatting/`
 
@@ -14,7 +14,7 @@
 | Stage | Scope | Platform | Status | Timestamp | Notes |
 |---|---|---|---|---|---|
 | Specify & Clarify | — | android, ios | Complete | 2026-12-19 12:38 | gate: check-stage-artifacts.sh harness-planning specify |
-| UX Design | — | android, ios | Complete | 2026-12-19 13:07 | gate: check-stage-artifacts.sh harness-planning ux-design |
+| UX Design | — | android, ios | Complete | 2026-12-20 13:25 | gate: check-stage-artifacts.sh harness-planning ux-design |
 | Implementation Plan & Analyze | — | android, ios | Complete | 2026-12-19 15:11 | gate: check-stage-artifacts.sh harness-planning analyze |
 | Approval | — | android, ios | Complete | 2026-12-19 15:18 | gate: check-stage-artifacts.sh harness-planning implementation-plan |
 | Orient | US-1 | android, ios | Complete | 2026-12-19 16:24 | gate: check-stage-artifacts.sh sliced-lane-generator orient |
@@ -33,13 +33,13 @@
 | Code Quality Fix | US-2 | android, ios | Complete | 2026-12-20 07:40 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | ios | Complete | 2026-12-20 07:42 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-2 | all | Complete | 2026-12-20 07:41 | .scratch/2026-12-19-note-editor-formatting/summary.md |
-| Orient | US-3 | — | Pending | — |  |
-| Setup | US-3 | — | Pending | — |  |
-| Verify Baseline | US-3 | — | Pending | — |  |
-| Implement | US-3 | — | Pending | — |  |
-| Test | US-3 | — | Pending | — |  |
-| Code Quality Fix | US-3 | — | Pending | — |  |
-| Update State | US-3 | — | Pending | — |  |
+| Orient | US-3 | android, ios | Complete | 2026-12-20 08:04 | gate: check-stage-artifacts.sh sliced-lane-generator orient |
+| Setup | US-3 | android, ios | Complete | 2026-12-20 08:04 | xcrun simctl list devices booted |
+| Verify Baseline | US-3 | android, ios | Complete | 2026-12-20 08:04 | reused by harness: source unchanged since Code Quality Fix [US-2] passed at 2026-12-20T07:40 (source_sha256 e… |
+| Implement | US-3 | android, ios | Complete | 2026-12-20 18:27 | run by harness · log evidence/stage-gates/us-3-implement-ios.log |
+| Test | US-3 | android, ios | Complete | 2026-12-20 18:31 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2026-12-19-note-editor-for… |
+| Code Quality Fix | US-3 | android, ios | Complete | 2026-12-20 18:32 | run by harness · log evidence/stage-gates/us-3-code-quality-fix-ios.log |
+| Update State | US-3 | android, ios | Blocked | 2026-12-20 18:34 | Both strict slice gates pass; required slice commits and lifecycle transition remain. |
 | Clean Exit | US-3 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
 
@@ -88,9 +88,9 @@
 
 | Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
 |---|---|---|---|---|
-| `docs/product/requirements/note-editor.md` | `The apps SHALL protect unsupported or ambiguous content from modification and display the bottom toolbar with its actions disabled.` | Retain | `specs/note-editor.md` FR-017 (MODIFIED) | US-2 verified fail-closed classification and inert controls on both platforms. The approved FR-017 update remains in the slice specification until the feature archive after US-3. |
-| `docs/product/requirements/note-editor.md` | `The Android and iOS apps SHALL open notes selected from Home and Folders in the editor with their available title and content, respecting access permissions.` | Retain | `specs/note-editor.md` FR-012 (MODIFIED: loading skeleton with a title bar added; AC-012–AC-013 unchanged, AC-014 cross-references the top-bar status) | US-1 delivered (loading skeleton with a title bar, top-bar read-only status): `check-slice-passing.py` exit 0 on android and ios; the capability file is merged by `archive-change.py` after US-3. Retained in the capability file until `archive-change.py` merges the spec delta after US-3 (rule `PRODUCT-DOCS`: no per-slice capability edits). |
-| `docs/product/requirements/note-editor.md` | `The apps SHALL retain recoverable local drafts for unsaved changes, isolated by account.` | Retain | `specs/note-editor.md` FR-015 (MODIFIED: pending-sync mark added; AC-022–AC-024 and AC-037–AC-039 unchanged) | US-1 delivered (top-bar Saving…/Pending sync status, draft-not-saved banner, draft retention unchanged AC-022–AC-024, AC-037–AC-039): `check-slice-passing.py` exit 0 on android and ios; the capability file is merged by `archive-change.py` after US-3. The status-above-the-title behavior is in no living scenario; it exists only in the delivered UI contract (UI-02, UI-03, UI-29, UI-30) and SC-006 and is superseded by FR-025 and FR-026 (read-only and unsupported messages are top-bar statuses, the banner is for draft not saved only). Retained in the capability file until `archive-change.py` merges the spec delta after US-3 (rule `PRODUCT-DOCS`: no per-slice capability edits). |
+| `docs/product/requirements/note-editor.md` | `The apps SHALL protect unsupported or ambiguous content from modification and display the bottom toolbar with its actions disabled.` | Replace | `docs/product/requirements/note-editor.md` FR-017 | US-2 verified fail-closed classification and inert controls on both platforms. The approved FR-017 update remains in the slice specification until the feature archive after US-3. |
+| `docs/product/requirements/note-editor.md` | `The Android and iOS apps SHALL open notes selected from Home and Folders in the editor with their available title and content, respecting access permissions.` | Replace | `docs/product/requirements/note-editor.md` FR-012 | US-1 delivered (loading skeleton with a title bar, top-bar read-only status): `check-slice-passing.py` exit 0 on android and ios; the capability file is merged by `archive-change.py` after US-3. Retained in the capability file until `archive-change.py` merges the spec delta after US-3 (rule `PRODUCT-DOCS`: no per-slice capability edits). |
+| `docs/product/requirements/note-editor.md` | `The apps SHALL retain recoverable local drafts for unsaved changes, isolated by account.` | Replace | `docs/product/requirements/note-editor.md` FR-015 | US-1 delivered (top-bar Saving…/Pending sync status, draft-not-saved banner, draft retention unchanged AC-022–AC-024, AC-037–AC-039): `check-slice-passing.py` exit 0 on android and ios; the capability file is merged by `archive-change.py` after US-3. The status-above-the-title behavior is in no living scenario; it exists only in the delivered UI contract (UI-02, UI-03, UI-29, UI-30) and SC-006 and is superseded by FR-025 and FR-026 (read-only and unsupported messages are top-bar statuses, the banner is for draft not saved only). Retained in the capability file until `archive-change.py` merges the spec delta after US-3 (rule `PRODUCT-DOCS`: no per-slice capability edits). |
 
 ## Stage Evidence
 
@@ -640,3 +640,139 @@ Journey required (US-2): registered journeys SC-005 (formatted note saved: `Note
 - Implement gate (--no-record) PASSED after the last code edit (`evidence/stage-gates/us-2-implement-android.log`).
 - IME boundary: composing text is driven through the focused view's real InputConnection (setComposingText/commitText) with the soft keyboard visible; not typed on the keyboard UI.
 - US-3 owns the approved visual conformance review.
+
+## Slice US-3
+
+- 2026-12-20 closeout evidence: iOS `evidence/test-results/ios/US-3-review-structure-refresh.xcresult` passed 26/26 structural tests; `evidence/test-results/ios/US-3-review-keyboard-captures.xcresult` passed 7/7 keyboard capture tests. User approved the seven current keyboard comparisons. The iOS visual evidence gate, affected journey gate, Implement, Test and Code Quality Fix passed. The strict slice gate passed on Android and iOS. Update State still requires slice commits and lifecycle transition.
+
+
+### Context Provenance
+
+- Approved plan: `implementation-plan.md`; `tasks.md` T012–T015. Slice: US-3 Undo and redo; design `UI_contract.md` UI-24..UI-26, with the slice owning the conformance review of UI-01..UI-26.
+- Key decision: the tracker row stays `In Progress` until the visual conformance review and the remaining exit gates pass.
+- 2026-12-20: User approved the small-screen toolbar and format-row captures shown in chat. Android
+  Roborazzi evidence is `evidence/android/ui/narrow-toolbar-{start,end}.png` and
+  `evidence/android/ui/narrow-format-{start,end}.png` (320 × 700 dp). iOS Swiftshot evidence is
+  `evidence/ios/narrow-review/en-US/iPhone SE (3rd generation)-editor-toolbar-format.png` and
+  `evidence/ios/narrow-review/en-US/iPhone SE (3rd generation)-editor-format-row-cursor.png`
+  (375 × 667 pt, virtual rendering). Approval applies to these narrow-screen captures.
+  Capture SHA-256 in the order format end/start, toolbar end/start (Android), toolbar/format (iOS):
+  `4b646d79c81d4f3679668feaa6b50ceb08c55c981d3aa4d43c5a8cd5f246d63d`,
+  `d77181d65b70907cd238952171b9ff032a15de4e5ef517358b633db9d8be08e9`,
+  `87203afa5ab085e3794edccc2e94f446fd2104b196fe851b95ec00d56edfae27`,
+  `017b377aab4341dd0ecb7f1ba9ffc57825fb4d04f2b393199a7224bc8547efd8`,
+  `7264e95dd39606f5e9964c3393cba9b7d2392db2a35e7aeb58a90478ecd64090`,
+  `a851a7d1bbbc10fff373ca0206af07c0540a534ba2210ee64fda9cc169d6bc43`.
+- After the scrolling changes, Android Implement, Test, and Code Quality Fix passed. The Android
+  unit and structural run passed 62 tests, including narrow-width scroll checks. The refreshed
+  Roborazzi review run passed 30 capture tests. The iOS Implement gate passed. The initial grouped
+  journey runs recorded two 13/14 results, each failing the hardware-undo assertion, and an
+  isolated pass on the previously used simulator. A third grouped run added a five-second wait for
+  the restored text and still failed the same assertion (13/14 passed).
+- Follow-up 2026-12-20: a two-journey run reproduced the failure when
+  `EditorFormatBoundaryTests/testFormattedDraftSurvivesLeavingAndRestart` ran immediately before
+  `EditorFormatJourneyTests/testHistoryToolsAndHardwareShortcutsAndReopen`
+  (`evidence/logs/US-3/ios-history-repro-pair.log`). Two test-only attempts did not resolve it:
+  refocusing the body and asserting keyboard focus before Command-Z
+  (`ios-history-pair-focus.log`), and returning Home and verifying keyboard dismissal at the end
+  of the preceding test (`ios-history-pair-cleanup.log`). Those attempts were removed. The first
+  journey passed in all three pair runs; the undo journey failed. Root cause remains unconfirmed.
+- The iOS undo journey now uses `typeKey("x", modifierFlags: [])` for the replacement edit and
+  asserts the exact edited text. The edit and both shortcuts use the same physical key API.
+  The two-journey reproduction passed on iPhone 16e (iOS 26.5, D3D6FFF4), covering Command-Z,
+  Shift-Command-Z, toolbar actions and reopening with fresh history (exit 0, 2 executed).
+  See `evidence/logs/US-3/ios-history-key-edit.log` and
+  `evidence/test-results/ios/US-3-history-key-edit.xcresult`.
+
+### Tests — android
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-3-AC-080 | note-editor#AC-080 | Unit (domain, shared model scenario) | sharedContracts/test-scenarios/note-editor-formatting-model.json | Shared history config plus typed edits under one second, selection movement, format, paste and delete | Typing under one second merges into one step; format, paste, delete and selection movement start a new step; marks and selections restore |
+| TC-US-3-AC-081 | note-editor#AC-081 | Unit (domain, shared model scenario) | sharedContracts/test-scenarios/note-editor-formatting-model.json | Record 101 steps with the shared intervals, undo 100 times, then make a new edit | Only the latest 100 steps undo; the oldest is dropped; a new edit discards redo |
+| TC-US-3-AC-052 | note-editor#AC-052 | Unit (ViewModel) | N/A — no API | Type body edits, undo, redo and make a new edit | Undo and Redo flags track available steps; a new edit discards redo |
+| TC-US-3-AC-053 | note-editor#AC-053 | Unit (ViewModel with draft store) | N/A — no API | Type, undo and redo, then read the stored draft | The stored draft body is the undone or redone body; title unchanged |
+| TC-US-3-AC-054 | note-editor#AC-054 | Unit (ViewModel) | N/A — no API | Rename title, edit body, undo and redo | Title keeps the renamed value and is not restored by history |
+| TC-US-3-AC-082 | note-editor#AC-082 | Unit (ViewModel) | N/A — no API | Undo then reopen; view latest after a conflict; reload newer content with `actionApplied` | History is empty after reopen, switch to latest and newer content replacement |
+| TC-US-3-AC-083 | note-editor#AC-083 | Unit (ViewModel) | N/A — no API | Read-only note edits and undo/redo; conflict recovery prompt | Undo and Redo are disabled and inert; body and saves unchanged |
+| TC-US-3-AC-009 | note-editor#AC-009 | On-device UI (registered journey) | N/A — no API | Open a new note, type body, press Ctrl+Z, Ctrl+Y, Ctrl+Z then Ctrl+Shift+Z, use toolbar Undo and Redo, rename the title, type body, undo/redo, Back and reopen | Hardware shortcuts and toolbar reverse and restore body edits; the title is unchanged by undo; reopened note shows the undo result |
+| TC-US-3-AC-010 | note-editor#AC-010 | On-device UI (registered journey) | N/A — no API | Saved undone body reopened from Home | Reopened note shows the undone body with Undo and Redo disabled |
+
+### Tests — ios
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-3-AC-080 | note-editor#AC-080 | Unit (domain, shared model scenario) | sharedContracts/test-scenarios/note-editor-formatting-model.json | Shared history config plus typed edits under one second, selection movement, format, paste and delete | Typing under one second merges into one step; format, paste and delete start a new step; marks and selections restore |
+| TC-US-3-AC-081 | note-editor#AC-081 | Unit (domain, shared model scenario) | sharedContracts/test-scenarios/note-editor-formatting-model.json | Record 101 steps with the shared intervals and undo 100 times | Only the latest 100 steps undo; the expected remaining text stays |
+| TC-US-3-AC-052 | note-editor#AC-052 | Unit (ViewModel) | N/A — no API | Type body edits, undo, redo and make a new edit | Undo and Redo flags track available steps; a new edit discards redo |
+| TC-US-3-AC-053 | note-editor#AC-053 | Unit (ViewModel with draft store) | N/A — no API | Type, undo and redo, then read the stored draft | The stored draft body is the undone or redone body |
+| TC-US-3-AC-054 | note-editor#AC-054 | Unit (ViewModel) | N/A — no API | Rename title, edit body, undo and redo | Title keeps the renamed value and is not restored by history |
+| TC-US-3-AC-082 | note-editor#AC-082 | Unit (ViewModel) | N/A — no API | Undo then replace body; switch to latest after conflict | History is empty after replacement, reopen and switch to latest |
+| TC-US-3-AC-083 | note-editor#AC-083 | Unit (ViewModel) | N/A — no API | Conflict recovery state and read-only note edits/undo/redo | Undo and Redo are disabled and inert; body unchanged |
+| TC-US-3-AC-009 | note-editor#AC-009 | On-device UI (registered journey) | N/A — no API | Type over a formatted word, press Command-Z and Shift-Command-Z, use toolbar Undo and Redo, Back and reopen | Hardware shortcuts and toolbar reverse and restore body edits; the reopened note shows the undo result |
+| TC-US-3-AC-010 | note-editor#AC-010 | On-device UI (registered journey) | N/A — no API | Saved undone body reopened from Home | Reopened note shows the undone body with Undo and Redo disabled |
+
+### Production Journey — android
+
+Journey required (US-3): Yes. An undone edit is saved and the reopened editor starts with fresh history (AC-010): saved state and recreation.
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-3-AC-010 | MainActivity Home new-note action (`home_floating_add`) | Open a new note, type body, undo/redo with Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y and the toolbar, rename title, undo/redo, Back, reopen from Home | Home (`notes_title_card` lists the saved title), then editor | Reopened editor shows the saved undone body and Undo and Redo are disabled |
+
+### Production Journey — ios
+
+Journey required (US-3): Yes. An undone edit is saved and the reopened editor starts with fresh history (AC-010): saved state and recreation.
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-3-AC-010 | `NotesTakingAppiOSApp` Home note card (`home_note_open`) | Open the note, type over a formatted word, Command-Z, Shift-Command-Z, toolbar Undo/Redo, Back, reopen from Home | Home (`home_floating_add` visible), then editor | Reopened editor shows the saved undone body and Undo and Redo are disabled |
+
+### Test Evidence — android
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-3-AC-052 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — 61 tests, 0 failures; `evidence/test-results/android/us3-unit-final/`; `./gradlew ktlintCheck detekt` exit 0 |
+| TC-US-3-AC-080 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest'` (in `android/`) | 0 | PASS — shared history config and `EditHistoryTest` cases pass; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-009 | `bash harness/scripts/run-android-instrumented-tests.sh --serial emulator-5556 --class com.example.notesapp.NoteEditorJourneyTest#undoRedoShortcutsAndToolbarRoundTripThenReopenWithFreshHistory --output-dir ../.scratch/2026-12-19-note-editor-formatting/evidence/test-results/android/us3-journey` (in `android/`) | 0 | PASS — 1 instrumented test OK on API 34 emulator-5556; `evidence/test-results/android/TEST-com.example.notesapp.NoteEditorJourneyTest_undoRedoShortcutsAndToolbarRoundTripThenReopenWithFreshHistory.xml` |
+| TC-US-3-AC-053 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — draft store undo/redo assertions in `EditorViewModelFormattingTest`; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-054 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — title-unchanged history assertions in `EditorViewModelFormattingTest`; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-082 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — history reset on latest/newer content in `EditorViewModelFormattingTest`; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-083 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — read-only and recovery history guard assertions in `EditorViewModelFormatGuardTest`; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-081 | `./gradlew :app:testDebugUnitTest --tests 'com.example.notesapp.domain.notes.editor.richtext.EditHistoryTest' --tests 'com.example.notesapp.domain.notes.editor.richtext.StyledTextModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormattingTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelFormatGuardTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelTest' --tests 'com.example.notesapp.ui.editor.viewmodel.EditorViewModelSyncTest'` (in `android/`) | 0 | PASS — 100-step limit and redo discard in `EditHistoryTest`; `evidence/test-results/android/us3-unit-final/` |
+| TC-US-3-AC-010 | `bash harness/scripts/run-android-instrumented-tests.sh --serial emulator-5556 --class com.example.notesapp.NoteEditorJourneyTest#undoRedoShortcutsAndToolbarRoundTripThenReopenWithFreshHistory --output-dir ../.scratch/2026-12-19-note-editor-formatting/evidence/test-results/android/us3-journey` (in `android/`) | 0 | PASS — reopened note shows the undo result with fresh history; `evidence/test-results/android/us3-journey/` |
+| Implement gate | `python3 harness/scripts/run-stage-gate.py .scratch/2026-12-19-note-editor-formatting --stage Implement --platform android --slice US-3` | 0 | PASS, recorded; `evidence/stage-gates/us-3-implement-android.log` |
+| US-3 journeys | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/check-journey-registry.sh --platform android --run-affected --feature-dir .scratch/2026-12-19-note-editor-formatting --slice US-3` | 0 | PASS — 14 journeys; `evidence/logs/US-3/journey-registry-android-retry.log`. Earlier run on emulator-5554 failed two journeys; the retry of both on that emulator reproduced the hardware-undo failure and passed draft recovery (`evidence/test-results/android/us3-journey-retry/`). |
+| Test gate traceability | `bash harness/scripts/check-acceptance-test-traceability.sh --platform android .scratch/2026-12-19-note-editor-formatting --test US-3` | 0 | PASS; `evidence/logs/US-3/test.android.log` |
+
+### Test Evidence — ios
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-3-AC-052 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`, after `xcodebuild build-for-testing`) | 0 | PASS — 25 tests in 2 suites; bundle `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-080 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — shared history config and `sharedHistoryGroupsTypingAndKeepsOnlyTheLatestSteps`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-009 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -resultBundlePath ../.scratch/2026-12-19-note-editor-formatting/evidence/test-results/ios/US-3-journey.xcresult -only-testing:NotesTakingAppiOSUITests/EditorFormatJourneyTests/testHistoryToolsAndHardwareShortcutsAndReopen -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180` (in `ios/`) | 0 | PASS — 1 test, 0 failures on iPhone 16e iOS 26.5; bundle `evidence/test-results/ios/US-3-journey.xcresult` |
+| TC-US-3-AC-053 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — draft store undo/redo assertions in `NoteEditorFormattingViewModelTests`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-054 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — title-unchanged history assertions in `NoteEditorFormattingViewModelTests`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-082 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — history reset on replacement/switch-to-latest in `NoteEditorFormattingViewModelTests`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-083 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — recovery and read-only history assertions in `NoteEditorFormattingViewModelTests`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-081 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/StyledTextModelTests -only-testing:NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests` (in `ios/`) | 0 | PASS — 100-step limit and expected remaining text in `StyledTextModelTests`; `evidence/test-results/ios/US-3-unit-final.xcresult` |
+| TC-US-3-AC-010 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=74226EBD-3070-44F1-8295-A7C5E7DE888F' -derivedDataPath Build -resultBundlePath ../.scratch/2026-12-19-note-editor-formatting/evidence/test-results/ios/US-3-journey.xcresult -only-testing:NotesTakingAppiOSUITests/EditorFormatJourneyTests/testHistoryToolsAndHardwareShortcutsAndReopen -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180` (in `ios/`) | 0 | PASS — reopened note shows the undo result with fresh history; `evidence/test-results/ios/US-3-journey.xcresult` |
+| Implement gate | `python3 harness/scripts/run-stage-gate.py .scratch/2026-12-19-note-editor-formatting --stage Implement --platform ios --slice US-3` | 0 | PASS, recorded; `evidence/stage-gates/us-3-implement-ios.log` |
+| US-3 journeys | `bash harness/scripts/check-journey-registry.sh --platform ios --run-affected --feature-dir .scratch/2026-12-19-note-editor-formatting --slice US-3` | 1 | Three grouped runs failed the hardware-undo journey (13/14 each); `evidence/logs/US-3/journey-registry-ios.log`, `journey-registry-ios-retry.log`, `journey-registry-ios-r3.log`. The isolated retry on simulator 74226EBD passed; `evidence/logs/US-3/ios-history-retry.log`. The third grouped run waited five seconds for the expected text and still failed. |
+| US-3 journeys after the physical key edit | `HARNESS_IOS_DESTINATION='platform=iOS Simulator,id=D3D6FFF4-004C-4541-BB09-1391776102CB' bash harness/scripts/check-journey-registry.sh --platform ios --run-affected --feature-dir .scratch/2026-12-19-note-editor-formatting --slice US-3` | 0 | PASS — 14 journeys, 0 failures, including hardware undo and redo and the formatted-draft journey. `evidence/logs/US-3/journey-registry-ios-key-edit.log` records the selectors and result bundle path. |
+| Test gate traceability | `bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2026-12-19-note-editor-formatting --test US-3` | 0 | PASS; `evidence/logs/US-3/test.ios.log` |
+
+### Completion Notes — US-3
+
+- Implemented on both platforms: bounded delta `EditHistory` with injected clocks and shared scenario (AC-080, AC-081), toolbar Undo/Redo and hardware/system shortcuts routed to the domain history (AC-009), autosaved undo/redo with title excluded (AC-052..AC-054), history resets on reopen/latest/newer content (AC-010, AC-082) and disabled history for read-only/recovery (AC-083). Android paste tracking and iOS `EditorUndoManager` route system undo to the same history.
+- Android Implement, Test and Code Quality Fix passed on the source used for the Android run. The iOS journey regression passed after the physical key edit.
+  - iOS Implement, Test and Code Quality Fix passed and were recorded after the journey fix.
+    The coverage gate measured 94.36% non-UI line coverage (`evidence/stage-gates/us-3-code-quality-fix-ios.log`).
+  - The stage progress check still flags the Android journey test as changed after its recorded commit.
+  - Android: `check-journey-registry.sh --run-affected` passed 14 instrumented journeys (`evidence/logs/US-3/journey-registry-android.log`); the journey test now closes the soft IME before sending hardware shortcuts so the key is delivered to the focused app window (isolated pass 4.9 s, then combined 14/14 pass).
+- Visual conformance review of UI-01..UI-26 on both platforms is **not complete**. No captures, comparison images, findings, or `ui_verification.json` exist in this workspace. The existing review infrastructure does not yet match the approved state IDs/26-state contract: Android `NoteEditorReviewStates` / `NoteEditorStructureTest` / `NoteEditorReviewCaptureTest` still contain the delivered contract's old 30 states; iOS has `#Preview`s for UI-01..UI-10 and UI-14..UI-20 only (missing UI-24, UI-25 and keyboard-open states UI-11..UI-13, UI-21..UI-23, UI-26), and the iOS keyboard-open states need an XCUITest `*ReviewCaptureTests.swift` capture. The visual gate and T015 remain open; the slice cannot be set to passing or checked off until the user approves every state.
+- Known check-ui-contract runtime gap: iOS `check-ui-contract.py` currently rejects historical failing results for `EditorDraftJourneyTests#testBodySwipeDownDismissesKeyboardAndRestoresToolbar`; clean superseded result bundles or record a fresh passing run before the visual gate.
+- The original iOS simulator `FCD67129-0FD4-411B-A8D5-81D9C8889A31` failed to launch the signed app (`SBMainWorkspace` denial); a fresh iPhone 16e simulator `74226EBD-3070-44F1-8295-A7C5E7DE888F` (iOS 26.5) was used for the final iOS runs.
+- Registered US-3 journeys: `J-NOTE-EDITOR-HISTORY-REOPEN-ANDROID` and `J-NOTE-EDITOR-HISTORY-REOPEN-IOS` in `docs/product/journey-registry.yaml`.
+- Not committed: no git commit was made; `ios/.agents/skills/ios-testing/SKILL.md` has an unrelated modified/staged change and must be excluded from any US-3 commit.

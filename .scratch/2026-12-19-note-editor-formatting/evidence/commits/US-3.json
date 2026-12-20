@@ -1,0 +1,55 @@
+{
+  "android": {
+    "base": "7dec80844e7ea6e77fc41acaf9dd6517cbaf775a",
+    "commit": "cae197aca3775c675db69e199423794750fbf4ff",
+    "paths": [
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt",
+      "app/src/main/java/com/example/notesapp/domain/notes/editor/richtext/EditHistory.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCallbacks.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorFormatRow.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorPasteTracker.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRoute.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorToolbar.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModel.kt",
+      "app/src/main/res/drawable/editor_tool_add.xml",
+      "app/src/main/res/drawable/editor_tool_checklist.xml",
+      "app/src/main/res/drawable/editor_tool_comment.xml",
+      "app/src/main/res/drawable/editor_tool_link.xml",
+      "app/src/main/res/drawable/editor_tool_redo.xml",
+      "app/src/main/res/drawable/editor_tool_undo.xml",
+      "app/src/test/java/com/example/notesapp/NoteEditorReviewStates.kt",
+      "app/src/test/java/com/example/notesapp/NoteEditorStructureTest.kt",
+      "app/src/test/java/com/example/notesapp/domain/notes/editor/richtext/EditHistoryTest.kt",
+      "app/src/test/java/com/example/notesapp/roborazzi/NoteEditorReviewCaptureTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelFormatGuardTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelFormattingTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelSyncTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelTest.kt"
+    ]
+  },
+  "ios": {
+    "base": "c3a40d2515cfc40483a26d23694e71f7d0559283",
+    "commit": "b634103250f70656e90706f750c768d4a2d745cb",
+    "paths": [
+      "NotesTakingAppiOS.xcodeproj/project.pbxproj",
+      "NotesTakingAppiOS/Domain/Notes/Richtext/EditHistory.swift",
+      "NotesTakingAppiOS/Domain/Notes/Richtext/StyledText+Edit.swift",
+      "NotesTakingAppiOS/ReviewPreviews/EditorReviewPreviews.swift",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel+Formatting.swift",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorFormatRow.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorScreen.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorStatusBar.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorToolbar.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorUndoManager.swift",
+      "NotesTakingAppiOS/Views/Editor/FormattedTextView.swift",
+      "NotesTakingAppiOSTests/NoteEditorFormattingViewModelTests.swift",
+      "NotesTakingAppiOSTests/StyledTextModelTests.swift",
+      "NotesTakingAppiOSUITests/EditorFormatJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorReviewCaptureTests.swift",
+      "NotesTakingAppiOSUITests/EditorReviewStructureTests.swift",
+      "harness/platform_adapter.py"
+    ]
+  }
+}

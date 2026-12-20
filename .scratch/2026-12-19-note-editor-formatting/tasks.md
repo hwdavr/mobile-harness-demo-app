@@ -21,7 +21,7 @@ Approved scope: [implementation-plan.md](implementation-plan.md) `## Slices` · 
 
 ## US-3 — Undo and redo
 
-- [ ] T012 Build the bounded delta edit history on both platforms with the shared history scenario: merge typing within one second, start a new step for format, paste and delete, keep the latest 100 steps (AC-080, AC-081)
-- [ ] T013 [SUI] [L10N] Enable Undo and Redo on the toolbar and the keyboard shortcuts (Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y on Android; the system routes on iOS), enabled only when a step exists, saved like any edit, leaving the title alone (AC-009, AC-052, AC-053, AC-054)
-- [ ] T014 Reset the history on reopen, on switching to the latest version and on newer content, and keep it disabled for read-only notes and during recovery (AC-010, AC-082, AC-083)
-- [ ] T015 Final checks: quality gates, coverage and architecture checks on both apps, the registered editor journeys, the conformance review of UI-01 to UI-26, and the Product Document Update (archive-change.py)
+- [x] T012 Build the bounded delta edit history on both platforms with the shared history scenario: merge typing within one second, start a new step for format, paste and delete, keep the latest 100 steps (AC-080, AC-081) — android cae197a, ios b634103
+- [x] T013 [SUI] [L10N] Enable Undo and Redo on the toolbar and the keyboard shortcuts (Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y on Android; the system routes on iOS), enabled only when a step exists, saved like any edit, leaving the title alone (AC-009, AC-052, AC-053, AC-054) — android cae197a, ios b634103
+- [x] T014 Reset the history on reopen, on switching to the latest version and on newer content, and keep it disabled for read-only notes and during recovery (AC-010, AC-082, AC-083) — android cae197a, ios b634103
+- [x] T015 Final checks: quality gates, coverage and architecture checks on both apps, the registered editor journeys, the conformance review of UI-01 to UI-26, and the Product Document Update (archive-change.py) — android cae197a, ios b634103

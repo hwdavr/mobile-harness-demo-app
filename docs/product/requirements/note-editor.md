@@ -1,7 +1,7 @@
 # Note Editor
 
 **Capability ID**: `note-editor`
-**Updated**: 2026-12-19
+**Updated**: 2026-12-20
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -12,32 +12,69 @@ Compose and revise rich notes.
 ## Requirements
 
 ### Requirement: FR-001 Format a selection
-The app SHALL format a selection as described below.
+The apps SHALL let the user apply bold, italic, underline, strikethrough and inline code to selected body text of an editable note from the format row, each as an independent mark that toggles.
 
 #### Scenario: AC-001 Format a selection
-- **WHEN** the user applies bold, italic, underline, strikethrough or inline code to selected text
-- **THEN** the selected range toggles the chosen mark.
+- **WHEN** the user applies bold, italic, underline, strikethrough or inline code to selected body text
+- **THEN** the selected range toggles the chosen mark, its text is unchanged, the selection is kept, and text outside the selection keeps its formatting.
+
+#### Scenario: AC-043 Mixed selection
+- **GIVEN** a selection in which only part of the text carries the mark
+- **WHEN** the user toggles that mark
+- **THEN** the whole selection receives the mark, and toggling again removes it from the whole selection.
+
+#### Scenario: AC-044 Marks combine
+- **WHEN** text carries several marks and the user toggles one of them
+- **THEN** only that mark changes and the others are kept.
+
+#### Scenario: AC-045 Selection across lines
+- **WHEN** the selection spans several lines
+- **THEN** the mark applies to the selected text of each line, and the lines and their order are unchanged.
 
 ### Requirement: FR-002 Set formatting for new typing
-The app SHALL set formatting for new typing as described below.
+The apps SHALL give text typed or pasted at a collapsed cursor the marks active at the cursor, and let the user change them by toggling a mark.
 
 #### Scenario: AC-002 Set formatting for new typing
 - **WHEN** a mark is toggled at a collapsed cursor
 - **THEN** newly typed text receives the active mark.
 
+#### Scenario: AC-046 Toggle again
+- **WHEN** the user toggles the same mark twice at a collapsed cursor before typing
+- **THEN** newly typed text receives the marks it would have received before the first toggle.
+
+#### Scenario: AC-047 Typing continues the marks at the cursor
+- **WHEN** the user types inside or directly after marked text without toggling a mark
+- **THEN** the new text carries the marks active at the cursor.
+
+#### Scenario: AC-048 Moving the cursor discards the toggle
+- **WHEN** the user toggles a mark at a collapsed cursor and then moves the cursor or changes the selection before typing
+- **THEN** the toggle is discarded and the marks active at the new position apply.
+
+#### Scenario: AC-049 Input method and paste
+- **WHEN** the user enters text through an input method, dictation or paste at a collapsed cursor
+- **THEN** no text is lost or altered, and the entered text carries the marks active at the cursor, pasted text arriving as plain text.
+
 ### Requirement: FR-003 Reset selection to Body
-The app SHALL reset selection to Body as described below.
+The apps SHALL let the user choose Body in the format row to remove all formatting from the selection, or from new typing at a collapsed cursor.
 
 #### Scenario: AC-003 Reset selection to Body
 - **WHEN** Body is selected over marked text
 - **THEN** marks are removed within the selection and surrounding text keeps its formatting.
 
+#### Scenario: AC-050 Body at a collapsed cursor
+- **WHEN** Body is chosen at a collapsed cursor
+- **THEN** all toggled and continued marks are cleared for new typing, existing text is unchanged, and nothing is recorded as an edit.
+
 ### Requirement: FR-004 Continue text formatting across a newline
-The app SHALL continue text formatting across a newline as described below.
+The apps SHALL start the line created by Enter as a plain paragraph that continues the marks active at the cursor; no heading, list or other block style is offered.
 
 #### Scenario: AC-004 Continue text formatting across a newline
 - **WHEN** Enter splits a formatted text block
-- **THEN** the new line preserves the block style and active typing marks.
+- **THEN** the new line is a paragraph and new typing there carries the marks active at the cursor.
+
+#### Scenario: AC-051 Split inside marked text
+- **WHEN** Enter is pressed inside a marked span
+- **THEN** both resulting lines keep that mark on their text.
 
 ### Requirement: FR-005 Insert and edit formulas
 The app SHALL insert and edit formulas as described below.
@@ -68,28 +105,52 @@ The app SHALL insert a label at the cursor as described below.
 - **THEN** the target note title is inserted as the link label.
 
 ### Requirement: FR-009 Undo and redo edits
-The app SHALL undo and redo edits as described below.
+The apps SHALL let the user undo and redo edits to body text and formatting of an editable note with the toolbar Undo and Redo tools and with keyboard shortcuts, leaving the title to the platform's own text-field behavior.
 
 #### Scenario: AC-009 Undo and redo edits
-- **WHEN** an editable note has an available history step
-- **THEN** toolbar actions or Ctrl+Z, Ctrl+Shift+Z and Ctrl+Y reverse or restore edits as applicable.
+- **WHEN** an editable note has an available history step and the user chooses Undo or Redo on the toolbar, or uses the platform's undo or redo shortcut
+- **THEN** the latest edit is reversed or restored, including its formatting, and on Android Ctrl+Z undoes and Ctrl+Shift+Z or Ctrl+Y redoes, while iOS uses the system undo and redo shortcuts.
+
+#### Scenario: AC-052 Enabled only when possible
+- **WHEN** no step can be undone or redone
+- **THEN** the matching toolbar tool is disabled, and a new edit after an undo discards the steps that could be redone.
+
+#### Scenario: AC-053 Undo is saved like an edit
+- **WHEN** an edit is undone or redone
+- **THEN** the resulting body is autosaved and kept in the local draft like any other edit.
+
+#### Scenario: AC-054 Title is not part of the history
+- **WHEN** the user undoes or redoes
+- **THEN** the title is unchanged by the toolbar tools.
 
 ### Requirement: FR-010 Start fresh history after reopening
-The app SHALL start fresh history after reopening as described below.
+The apps SHALL start every editor session with an empty edit history.
 
 #### Scenario: AC-010 Start fresh history after reopening
 - **WHEN** an edit is undone and the note is saved and reopened
 - **THEN** the saved content reflects the undo and the reopened editor starts fresh history.
 
 ### Requirement: FR-011 Guard read-only formatting
-The app SHALL guard read-only formatting as described below.
+The apps SHALL keep the format row, the formatting actions and the history unable to modify a note that is read-only or in conflict recovery.
 
 #### Scenario: AC-011 Guard read-only formatting
 - **WHEN** a read-only note is opened
 - **THEN** formatting and history controls cannot modify it.
 
+#### Scenario: AC-055 Read-only note shows its formatting
+- **WHEN** a read-only note contains only supported formatting
+- **THEN** it is shown with its formatting, the Format, Undo and Redo tools are disabled, and shortcuts do nothing.
+
+#### Scenario: AC-056 Unsupported content is not changed by formatting controls
+- **WHEN** a note with unsupported content is open
+- **THEN** its stored content is unchanged by any formatting or history control and remains byte-for-byte as stored.
+
+#### Scenario: AC-057 No change during recovery
+- **WHEN** conflict recovery is shown
+- **THEN** the formatting controls and history cannot modify the draft or the latest saved version.
+
 ### Requirement: FR-012 Open notes in the editor
-The Android and iOS apps SHALL open notes selected from Home and Folders in the editor with their available title and content, respecting access permissions.
+The Android and iOS apps SHALL open notes selected from Home and Folders in the editor with their available title and content, respecting access permissions, and SHALL show a skeleton placeholder, a title bar above the body lines, with the Back control while the note loads.
 
 #### Scenario: AC-012 Open existing note
 - **WHEN** a user selects an available note on Home or a supported Folders list
@@ -102,6 +163,36 @@ The Android and iOS apps SHALL open notes selected from Home and Folders in the 
 #### Scenario: AC-014 Read-only access
 - **WHEN** a user opens a note without edit permission
 - **THEN** the note is read-only and cannot be changed or saved.
+- **AND** the top bar shows "Read-only" as AC-107 states.
+
+#### Scenario: AC-084 Skeleton while loading
+- **WHEN** the editor is loading a note
+- **THEN** it shows, in the content area below the top bar, a skeleton with a shimmer made of a title bar above seven placeholder body lines in two paragraphs, and the Back control stays visible and works as AC-012 states.
+- **AND** the body lines follow the approved "note-reader-loading" design; the title bar is taller than a body line and narrower than the body lines, and is a deliberate addition, because that design has only body lines.
+- **AND** no progress ring and no loading label are visible, and the title and body fields are not shown.
+
+#### Scenario: AC-085 Reduced motion
+- **GIVEN** the operating system setting that reduces or removes animation is on
+- **WHEN** the editor is loading a note
+- **THEN** the skeleton, its title bar included, is shown static, with no shimmer or other motion.
+
+#### Scenario: AC-086 Loading is announced
+- **GIVEN** a screen reader is on
+- **WHEN** the editor starts loading a note
+- **THEN** it announces "Loading note…" once, the skeleton blocks, the title bar included, are hidden from the reader, and Back is reachable with its label.
+
+#### Scenario: AC-087 Loading ends
+- **WHEN** loading succeeds
+- **THEN** the skeleton is replaced by the note's title and body, shown together, and no shimmer keeps running.
+- **AND** when loading fails, the skeleton is replaced by the error and Retry of AC-013, and Retry shows the skeleton again.
+
+#### Scenario: AC-088 Skeleton fits the screen
+- **WHEN** the skeleton is shown at the largest text size, on the narrowest supported screen, with a right-to-left language, or with system bars and cutouts
+- **THEN** its title bar and lines stay inside the content width and safe areas, mirror for right-to-left, and need no horizontal scrolling.
+
+#### Scenario: AC-106 The title does not load first
+- **WHEN** the editor is loading a note
+- **THEN** the title bar is a plain placeholder with no text: no real title is shown early, neither one known from a list or from an earlier load nor a draft's, because the title and the body come from one note load and appear together when it succeeds (AC-087).
 
 ### Requirement: FR-013 Create notes
 The apps SHALL create a note from existing Home and Folders controls.
@@ -139,7 +230,7 @@ The apps SHALL autosave supported editable note title and body changes without l
 - **THEN** the prior account's note and draft are not exposed to the new account and late results cannot update its screen.
 
 ### Requirement: FR-015 Retain unsaved drafts
-The apps SHALL retain recoverable local drafts for unsaved changes, isolated by account.
+The apps SHALL retain recoverable local drafts for unsaved changes, isolated by account, and SHALL mark a draft that has not reached the service as pending sync.
 
 #### Scenario: AC-022 Leave with unsaved changes
 - **WHEN** the user leaves the editor with changes not yet saved and local draft persistence succeeds
@@ -165,6 +256,10 @@ The apps SHALL retain recoverable local drafts for unsaved changes, isolated by 
 - **WHEN** the user chooses Discard after local draft persistence fails
 - **THEN** the user can leave without those unsaved changes; the saved note remains unchanged and the failed draft is not presented as recoverable.
 
+#### Scenario: AC-089 Pending sync is shown in the top bar
+- **WHEN** an edit is durably stored in the local draft and has not reached the service
+- **THEN** the top bar shows "Pending sync", meaning it is saved on this device with sync pending, as FR-025 states, and shows it only after the draft is durably stored.
+
 ### Requirement: FR-016 Resolve save conflicts without overwriting
 The apps SHALL preserve the user's draft and latest saved version when an edit conflicts with a newer version.
 
@@ -184,31 +279,32 @@ The apps SHALL preserve the user's draft and latest saved version when an edit c
 - **WHEN** the latest version is saved successfully after a conflict
 - **THEN** the conflicting draft is kept as local history, is no longer unresolved, and does not disable note actions. Viewing history is out of scope for this change.
 
-### Requirement: FR-017 Protect unsupported content and defer toolbar actions
-The apps SHALL protect unsupported or ambiguous content from modification and display the bottom toolbar with its actions disabled.
+### Requirement: FR-017 Protect unsupported content and limit the toolbar actions
+The apps SHALL protect unsupported or ambiguous content from modification, and show the bottom toolbar with only Format, Undo and Redo able to act and the remaining actions disabled.
 
 #### Scenario: AC-028 Unsupported document
-- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss
-- **THEN** it is read-only, its original content is preserved, and the user is informed that editing is unavailable.
+- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a link, a formula, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a checked block or a block that is not a paragraph
+- **THEN** it is read-only, its original content is preserved, and the user is informed that editing is unavailable by the top-bar status "Editing unavailable" of AC-107.
 
-#### Scenario: AC-029 Toolbar actions deferred
+#### Scenario: AC-029 Toolbar actions
 - **WHEN** the editor shows its bottom toolbar
-- **THEN** the toolbar actions are visible and disabled and cannot change the note.
+- **THEN** Add, Checklist, Link, Mention, Comment and Smile are visible and disabled and cannot change the note.
+- **AND** Format is enabled for an editable note and Undo and Redo are enabled as FR-009 describes, and in a read-only note or during conflict recovery all nine tools are disabled.
 
 #### Scenario: AC-030 Keyboard
-- **WHEN** the software keyboard is visible
-- **THEN** the bottom toolbar is dismissed and returns when the keyboard is hidden.
+- **WHEN** the software keyboard is visible and the body is focused
+- **THEN** the bottom toolbar, or the format row when it is open, stays directly above the keyboard.
+- **AND** when the title is focused and the keyboard is visible the toolbar is dismissed, and it returns when the keyboard is hidden.
 
-
-#### Scenario: AC-040 Edit plain content
+#### Scenario: AC-040 Edit supported content
 - **GIVEN** the user has full access to an existing note
-- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document of unformatted paragraphs only
-- **THEN** it opens editable and shows its text line by line.
-- **AND** content that begins like a JSON object or array but cannot be read as one, or carries formatting or anything unrecognized, stays read-only.
+- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are unchecked paragraphs whose children carry only text and marks limited to bold, italic, underline, strikethrough and code
+- **THEN** it opens editable and shows its text line by line with its formatting.
+- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else, including any other key on a block or child, any other mark, a repeated or non-text mark entry or a line break inside a span, stays read-only.
 
-#### Scenario: AC-041 Save plain content
+#### Scenario: AC-041 Save supported content
 - **WHEN** an edit to an editable note is saved
-- **THEN** it is stored as a version-1 document of unformatted paragraphs, keeping the identity of each paragraph that was not removed.
+- **THEN** it is stored as a version-1 document of paragraphs, keeping the identity of each paragraph that was not removed.
 - **AND** opening a note without editing it never rewrites its stored content.
 
 ### Requirement: FR-018 Manage a note from More
@@ -240,3 +336,220 @@ The apps SHALL open the original eight-row More sheet from the editor and offer 
 #### Scenario: AC-036 Dismiss More
 - **WHEN** the user dismisses the More sheet without choosing an action
 - **THEN** the editor returns unchanged.
+
+### Requirement: FR-019 Open the text-format row
+The apps SHALL open a text-format row from the toolbar's Format tool in an editable note, offering Body, bold, italic, underline, strikethrough, link, inline code, formula and collapse controls, of which link and formula are visible and disabled.
+
+#### Scenario: AC-058 Open the row
+- **GIVEN** an editable note whose body is focused
+- **WHEN** the user chooses Format on the toolbar
+- **THEN** a format row replaces the toolbar tools and shows, in order, Body, bold, italic, underline, strikethrough, link, inline code, formula and collapse.
+- **AND** the keyboard stays open and the selection or cursor in the body is unchanged.
+
+#### Scenario: AC-059 Link and formula stay disabled
+- **WHEN** the format row is shown
+- **THEN** link and formula are visible and disabled and cannot change the note.
+
+#### Scenario: AC-060 Controls keep focus
+- **WHEN** the user uses any enabled format row control
+- **THEN** the body keeps focus, the keyboard stays open and the selection is not lost or moved, except where the control's own scenario says otherwise.
+
+#### Scenario: AC-061 Collapse
+- **WHEN** the user chooses collapse in the format row
+- **THEN** the toolbar tools return and the body keeps its focus, keyboard and selection.
+
+#### Scenario: AC-062 Row follows access
+- **WHEN** the note becomes read-only, or conflict recovery begins, while the format row is shown
+- **THEN** every format row control becomes disabled and the note is not changed.
+
+### Requirement: FR-020 Show the active formatting
+The apps SHALL show in the format row which of bold, italic, underline, strikethrough and inline code apply at the cursor or to the selection.
+
+#### Scenario: AC-063 Cursor state
+- **GIVEN** a collapsed cursor
+- **WHEN** the cursor rests in or after marked text, or the user has toggled a mark for new typing
+- **THEN** the controls of the marks that new typing would receive show as active and the others as inactive.
+
+#### Scenario: AC-064 Selection state
+- **GIVEN** a selection
+- **WHEN** every selected character carries a mark
+- **THEN** that mark's control shows as active; a mark carried by only part of the selection shows as inactive.
+
+#### Scenario: AC-065 State follows changes
+- **WHEN** the selection moves, a mark is toggled, Body is applied, or an edit is undone or redone
+- **THEN** the active states update immediately.
+
+#### Scenario: AC-066 State is exposed to accessibility
+- **WHEN** a screen reader reads a mark control
+- **THEN** it announces the control's name and whether it is active.
+
+### Requirement: FR-021 Store formatting as note content
+The apps SHALL save formatting as marks on the text of a version-1 document, so that a note formatted on one platform shows the same formatting on the other.
+
+#### Scenario: AC-067 Save and reopen formatted text
+- **WHEN** the user formats text and the note is saved and reopened
+- **THEN** the same text carries the same marks.
+
+#### Scenario: AC-068 Same note on both platforms
+- **WHEN** a note formatted on one platform is opened on the other
+- **THEN** it opens editable with the same text and the same marks.
+
+#### Scenario: AC-069 Canonical marks
+- **WHEN** formatted text is saved
+- **THEN** each span lists its marks without repeats in the order bold, italic, underline, strikethrough, code, adjacent spans with equal marks are saved as one span, and a span without text is not saved.
+
+#### Scenario: AC-070 Unformatted notes save as before
+- **WHEN** an edited note carries no formatting and is saved
+- **THEN** its stored content is exactly what the editor stored before this change.
+
+#### Scenario: AC-071 Remove the last formatting
+- **WHEN** the user removes the last mark from a note and it is saved
+- **THEN** the note is stored as an unformatted document.
+
+### Requirement: FR-022 Treat formatting as an edit
+The apps SHALL treat a change that adds, removes or alters formatting of body text as an edit for autosave, local drafts and recovery, and keep formatting in local drafts.
+
+#### Scenario: AC-072 Formatting-only change is saved
+- **WHEN** the user changes only the formatting of existing body text
+- **THEN** the note shows the same pending, saved and error states as for a text change, and the change is saved or retried like one.
+
+#### Scenario: AC-073 Toggling at the cursor is not an edit
+- **WHEN** the user toggles a mark at a collapsed cursor and types nothing
+- **THEN** no change is recorded, no remote note is created for a new note, and nothing is saved.
+
+#### Scenario: AC-074 Draft keeps formatting
+- **WHEN** the user leaves the editor or the app restarts with unsaved formatted text and the local draft is persisted
+- **THEN** returning to the note recovers the draft with its text and formatting.
+
+#### Scenario: AC-075 Older drafts still open
+- **GIVEN** a local draft written before this change
+- **WHEN** the same account returns to the note
+- **THEN** the draft is recovered with its text and without formatting, and is not lost.
+
+#### Scenario: AC-076 Draft persistence failure
+- **WHEN** a draft containing formatting cannot be persisted
+- **THEN** the editor follows AC-037, AC-038 and AC-039 and keeps the formatted text visible.
+
+### Requirement: FR-023 Keep formatting during conflict recovery
+The apps SHALL show a conflicting draft with its formatting, read-only, during conflict recovery, and SHALL NOT merge it with the latest saved version automatically.
+
+#### Scenario: AC-077 Formatted draft is shown read-only
+- **WHEN** the user views a kept or conflicting draft that contains formatting
+- **THEN** it is shown with its formatting, cannot be edited, and the formatting controls and history are disabled.
+
+#### Scenario: AC-078 Copy draft copies plain text
+- **WHEN** the user copies content from the draft into the latest saved version
+- **THEN** the text is copied without formatting and nothing is merged or overwritten automatically.
+
+#### Scenario: AC-079 Draft kept as history
+- **WHEN** the conflicting draft becomes local history after the latest version is saved (AC-042)
+- **THEN** its formatting remains stored with it.
+
+### Requirement: FR-024 Bound and reset the edit history
+The apps SHALL keep an edit history of body text and formatting for each editor session, limited to the latest 100 steps, and SHALL clear it when the note is reopened, when the editor switches to the latest saved version after a conflict, and when the editor replaces its content with a newer saved version.
+
+#### Scenario: AC-080 Typing merges into one step
+- **WHEN** the user types characters less than one second apart
+- **THEN** they form one history step, and a formatting change, a paste or a deletion starts a new step.
+
+#### Scenario: AC-081 Limit of 100 steps
+- **WHEN** more than 100 steps have been made in one session
+- **THEN** Undo can reverse only the latest 100 and then becomes disabled.
+
+#### Scenario: AC-082 History resets
+- **WHEN** the note is reopened, the user switches to the latest saved version after a conflict, or the editor replaces its content with a newer saved version
+- **THEN** Undo and Redo become disabled until a new edit is made.
+
+#### Scenario: AC-083 History needs an editable note
+- **WHEN** the note is read-only, or conflict recovery is shown
+- **THEN** Undo and Redo are disabled and no history is applied.
+
+### Requirement: FR-025 Show the editor status in the top bar
+The apps SHALL show at most one editor status at a time, as one line of short text with a small icon in the top bar between Back and More, and SHALL NOT show any status above the title or anywhere else that moves the title or body. The statuses are "Saving…" while a local write is in progress, "Pending sync" once the draft is saved on this device, "Read-only" for a note the user cannot edit, and "Editing unavailable" for a note whose content cannot be edited safely.
+
+#### Scenario: AC-090 Status never moves the note
+- **WHEN** a status appears, changes or disappears: "Saving…" and "Pending sync" while the user types or the note is saved, "Read-only" or "Editing unavailable" as the note opens or its access changes
+- **THEN** it is shown in the top bar between Back and More, and the position of the title and the body, and their scroll position, does not change.
+
+#### Scenario: AC-091 Back and More stay in place
+- **WHEN** a status is present, absent or changes
+- **THEN** Back and More keep their position, size and touch targets, and the status never covers or pushes them.
+
+#### Scenario: AC-092 Long status text
+- **WHEN** a status text is longer than the space between Back and More, because of a long translation, a large text size or a narrow screen
+- **THEN** it stays on one line and is cut with an ellipsis, it does not wrap or overlap Back or More, and a screen reader still reads the full wording.
+
+#### Scenario: AC-093 Status is truthful
+- **WHEN** a local write is in progress, succeeds or fails
+- **THEN** "Saving…" is shown only while a local write is in progress, "Pending sync" (saved on this device, sync pending) only after the draft is durably stored, and neither is shown when the write failed; the failure is shown as FR-026 describes.
+
+#### Scenario: AC-094 Status changes are announced politely
+- **GIVEN** a screen reader is on
+- **WHEN** the status reaches the settled state "Pending sync"
+- **THEN** its full wording, "Saved on this device, pending sync", is announced once without moving the reader's focus and without interrupting typing or dictation (a polite live region on Android, a polite announcement on iOS).
+- **AND** the saving state is not announced, and the status is exposed as plain text named by its full wording in the reading order between Back and More.
+
+#### Scenario: AC-095 Nothing to show
+- **WHEN** no edit has been made on an editable note, or the note is loading, failed to load, or in conflict recovery
+- **THEN** no status is shown and the top bar looks as it does without one.
+
+#### Scenario: AC-096 Status with the keyboard open
+- **WHEN** the keyboard is open and the body or the title is focused
+- **THEN** the top bar and its status stay visible and in place, and the toolbar or format row stays above the keyboard as AC-030 states.
+
+#### Scenario: AC-107 Read-only and unsupported statuses
+- **GIVEN** a note the user cannot edit (AC-014) or whose content cannot be edited safely (AC-028)
+- **WHEN** the note is shown
+- **THEN** from the first frame the note is shown, the top bar between Back and More shows "Read-only" (no edit permission) or "Editing unavailable" (unsupported content) with a small icon, as plain text that is not a control: it cannot be focused or tapped and starts no action.
+- **AND** the status does not appear, change or disappear while the user scrolls or selects text, nothing is shown for these notes above the title or as a banner, and the title and body do not move because of it.
+
+#### Scenario: AC-108 One status at a time, by precedence
+- **WHEN** more than one state could show a status
+- **THEN** the top bar shows exactly one, chosen in this order: "Read-only" when the user cannot edit the note, even if its content is also unsupported; otherwise "Editing unavailable" when its content is unsupported; otherwise, for an editable note, "Saving…" or "Pending sync" as the draft state says, or no status (AC-095, AC-100).
+- **AND** a read-only note and a note with unsupported content cannot be edited, so no draft status is shown for them; when a note becomes read-only while it is open, "Read-only" replaces any draft status at once.
+
+#### Scenario: AC-109 Information-only statuses are exposed and announced
+- **GIVEN** a screen reader is on
+- **WHEN** "Read-only" or "Editing unavailable" first appears, as the note opens or later when the note becomes read-only
+- **THEN** it is exposed as plain text in the reading order between Back and More, named by its full wording ("Read-only"; "Editing unavailable for this note."), and announced once, politely, without moving the reader's focus (a polite live region on Android, a polite announcement on iOS).
+- **AND** scrolling, selecting text, rotating the device or changing the text size does not announce it again.
+
+### Requirement: FR-026 Keep draft-not-saved in a fixed banner and the other failures in dialogs
+The apps SHALL show "Draft not saved locally", with Retry, in an inline banner at a fixed position directly below the top bar, SHALL keep save failure, local draft persistence failure on leaving and conflict in their approved dialogs, and SHALL NOT show the read-only and unsupported-content messages as banners (FR-025 shows them in the top bar).
+
+#### Scenario: AC-098 Draft not saved locally
+- **WHEN** the local draft cannot be persisted while the user edits
+- **THEN** a banner directly below the top bar, between it and the title, shows that the draft was not saved locally with a Retry action that retries persisting the current text, and no draft status is shown in the top bar.
+- **AND** the banner appears once per failure, never while writes succeed, takes no focus from the field being edited, keeps the selection and keeps the edited text visible, and is removed when the draft is persisted.
+
+#### Scenario: AC-099 Dialogs are unchanged
+- **WHEN** a save fails or its outcome is unknown, a draft cannot be persisted on leaving, or the service reports a conflict
+- **THEN** the editor shows the dialogs and choices of AC-020, AC-037–AC-039 and AC-025 as before this change.
+
+#### Scenario: AC-100 No draft status while a banner or dialog applies
+- **WHEN** the draft-not-saved banner or a dialog applies
+- **THEN** the top bar shows no draft status ("Saving…" or "Pending sync"), and the draft status returns when the state is resolved and a draft is stored.
+
+#### Scenario: AC-101 Banner is announced
+- **GIVEN** a screen reader is on
+- **WHEN** the draft-not-saved banner appears
+- **THEN** its text is announced once, assertively because user text is at risk, and the announcement does not take focus from the field being edited.
+
+#### Scenario: AC-102 Banner text wraps
+- **WHEN** the draft-not-saved banner message is longer than the screen width, or the text size is large
+- **THEN** it wraps to as many lines as needed and is never cut, and the title and body stay reachable by scrolling.
+
+### Requirement: FR-027 Share one shimmer component
+The apps SHALL provide the shimmer used for loading placeholders as one shared component per platform, listed in the design system registry, and SHALL use it for the editor's loading skeleton and the Home folder strip without changing Home.
+
+#### Scenario: AC-103 One shared shimmer
+- **WHEN** the editor loading skeleton and the Home folder-strip placeholders are shown
+- **THEN** both use the same shared shimmer on each platform, with the same sweep and timing, and no separate copy of the Home shimmer remains.
+
+#### Scenario: AC-104 Home loading is unchanged
+- **WHEN** Home loads its folders and notes
+- **THEN** the folder-strip placeholders look and behave as they did before this change (four placeholders of the same size, shape and colors, the same motion and timing, hidden from accessibility), and AC-012, AC-016 and AC-019 of Home still hold.
+
+#### Scenario: AC-105 Reduced motion applies everywhere
+- **WHEN** the operating system setting that reduces or removes animation is on
+- **THEN** every use of the shared shimmer, the editor skeleton and the Home placeholders, shows its static look without animation, as Home does today on each platform.

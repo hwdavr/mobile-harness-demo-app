@@ -41,6 +41,12 @@ Inspect relevant screens/controls on each affected platform and the clarified re
 screen/state before creating or editing design frames: loading, empty, ready, error, selected,
 disabled, overlay, and keyboard variants where applicable.
 
+Review approved UI contracts and design frames for the affected screens before deciding what to draw.
+Group scenarios under one state row when they share the same viewport, visible content and controls,
+and visual outcome. List the covered scenarios in State Details and keep their behavior checks.
+Multiple inputs may reference the same keyboard-closed or dismissed state when that screen is
+visually equivalent. Give distinct visual outcomes their own review reference.
+
 For equivalent Android and iOS states, use one shared state and design reference by default.
 Create platform-specific states only for visible differences, such as a different layout or control; a native keyboard alone is not one. Verify
 the shared state on each affected platform; shared artwork does not replace runtime evidence.
@@ -103,8 +109,9 @@ interface note once at the stage boundary. Follow its headless candidate, struct
 fresh-reopen, and visual inspection requirements. Preserve the existing design unless the user
 authorizes a change to it.
 
-Create one complete top-level screen frame per state that needs a design, using the declared viewport,
-content, controls, and keyboard behavior. Design and inspect each base state first, then generate
+For a changed state, start from the closest existing screen layout and focus edits on the affected
+region. Create each distinct layout once as a complete top-level screen frame using the declared
+viewport, content, controls, and keyboard behavior. Design and inspect each base state first, then generate
 every variant frame in one call with the design tool's variant step (OpenPencil: `make_variants.py`).
 A refused or failed variant becomes a full design; never edit a generated frame by hand. Reuse registered common components as design-tool instances
 where applicable. Screen-specific elements may remain local without registration or an exception.
@@ -119,6 +126,11 @@ Keep only the final export log per state, at a fixed path that each re-export ov
 iterations' logs and candidate exports are not kept.
 Font/asset failures and missing glyphs fail the reference gate. Inspect alignment, clipping,
 typography, icon identity, contrast, and required controls.
+
+Before placing new frames, inspect the occupied bounds of the destination page and place the frames
+with room for their canvas labels. After saving and reopening, check each new frame against existing
+artboards and the other new frames for overlap. Record the result in the design evidence alongside
+the per-frame exports and layout checks.
 
 
 ### 4. Gate, approve, and finalize

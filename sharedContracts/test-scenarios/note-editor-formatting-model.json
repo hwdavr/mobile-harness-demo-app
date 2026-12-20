@@ -3334,5 +3334,12 @@
         "typingOverride": null
       }
     }
-  ]
+  ],
+  "history": {
+    "typingIntervalMilliseconds": 999,
+    "separateIntervalMilliseconds": 1000,
+    "recordedSteps": 101,
+    "expectedUndoSteps": 100,
+    "expectedRemainingText": "x"
+  }
 }

@@ -53,7 +53,14 @@ def validate(ws, scope, receipts):
         raise ValueError(f"{scope} has no commit record. Run harness/scripts/commit-slice.py for each affected repository")
     records = json.loads(path.read_text())
     required = {r["platform"] for r in receipts if r.get("scope") == scope and r.get("platform") in ("android", "ios")}
-    required.add("common")
+    common = records.get("common")
+    if isinstance(common, dict) and "exception" in common and "commit" not in common:
+        # An explicit, user-approved exception from a common commit; it records who approved it and why.
+        exception = common["exception"]
+        if not isinstance(exception, dict) or not all(exception.get(key) for key in ("approved_by", "date", "reason")):
+            raise ValueError(f"{scope} common exception needs approved_by, date and reason")
+    else:
+        required.add("common")
     for name in sorted(required):
         record = records.get(name)
         if not record:

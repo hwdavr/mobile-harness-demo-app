@@ -789,3 +789,7 @@ Journey required (US-3): Yes. An undone edit is saved and the reopened editor st
 | OBS | PASS | Full source rules passed in Code Quality Fix gates. |
 | RESET | N/A | No data reset operation. |
 | ADR | N/A | No new architectural decision required; product requirements archived. |
+
+## Changes after delivery
+
+- Exception — approved by user, 2026-12-22: the iOS real-keyboard Pinyin UI test (note-editor#AC-049, SC-010) is replaced by the unit test `markedTextFromAnInputMethodCommitsWithoutLossAndKeepsTheChosenMark`, which drives marked text on the real `PlainTextView` and its delegate. No Pinyin keyboard is needed on the simulator; picking a candidate on the actual keyboard is no longer covered. 282 unit and 10 formatting UI tests passed.

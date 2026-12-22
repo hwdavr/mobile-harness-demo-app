@@ -1,7 +1,7 @@
 {
   "android": {
     "base": "45cbc31e91440270e3c330d2f48aa5bcc3eb8c4d",
-    "commit": "c8a90b0d507f5c3ca331118ef0f82a0863fa81a9",
+    "commit": "734b103dd31349fc92456f36558db89276463934",
     "paths": [
       "AGENTS.md",
       "app/build.gradle.kts",
@@ -35,7 +35,7 @@
   },
   "ios": {
     "base": "271515ddb5c09bbf5c6fbd5727fce2750ffeec23",
-    "commit": "d9b0a79205c55611f3a223c3c30ba329502050e8",
+    "commit": "1fb3eeac7c3de0270c13a7aeaff3e64cc5125d53",
     "paths": [
       "NotesTakingAppiOS.xcodeproj/project.pbxproj",
       "NotesTakingAppiOS/DesignSystem/Shimmer.swift",

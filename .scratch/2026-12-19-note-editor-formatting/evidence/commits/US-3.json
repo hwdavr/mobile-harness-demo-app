@@ -1,7 +1,7 @@
 {
   "android": {
     "base": "7dec80844e7ea6e77fc41acaf9dd6517cbaf775a",
-    "commit": "cae197aca3775c675db69e199423794750fbf4ff",
+    "commit": "e0ba40daf7a90be978bea5a364f3ab0acb7d6992",
     "paths": [
       "app/src/androidTest/java/com/example/notesapp/NoteEditorJourneyTest.kt",
       "app/src/main/java/com/example/notesapp/domain/notes/editor/richtext/EditHistory.kt",
@@ -30,7 +30,7 @@
   },
   "ios": {
     "base": "c3a40d2515cfc40483a26d23694e71f7d0559283",
-    "commit": "b634103250f70656e90706f750c768d4a2d745cb",
+    "commit": "8f84258a9c9b719b5043631dca39384c86ebf255",
     "paths": [
       "NotesTakingAppiOS.xcodeproj/project.pbxproj",
       "NotesTakingAppiOS/Domain/Notes/Richtext/EditHistory.swift",
@@ -51,5 +51,12 @@
       "NotesTakingAppiOSUITests/EditorReviewStructureTests.swift",
       "harness/platform_adapter.py"
     ]
+  },
+  "common": {
+    "exception": {
+      "approved_by": "user (chat, 2026-12-22)",
+      "date": "2026-12-22",
+      "reason": "US-3 has no common reviewed paths; the only staged common change is the note-editor-formulas tracker row, which belongs to another workspace."
+    }
   }
 }

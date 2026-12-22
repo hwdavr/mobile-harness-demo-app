@@ -1,7 +1,7 @@
 {
   "android": {
     "base": "c8a90b0d507f5c3ca331118ef0f82a0863fa81a9",
-    "commit": "7dec80844e7ea6e77fc41acaf9dd6517cbaf775a",
+    "commit": "b6fd1a99b96a87cae8895bb50ebbf0b1721bb21b",
     "paths": [
       "app/src/androidTest/java/com/example/notesapp/FormattedColdRestartDraftJourneyTest.kt",
       "app/src/androidTest/java/com/example/notesapp/FormattedDraftStoreCapsTest.kt",
@@ -49,7 +49,7 @@
   },
   "ios": {
     "base": "d9b0a79205c55611f3a223c3c30ba329502050e8",
-    "commit": "c3a40d2515cfc40483a26d23694e71f7d0559283",
+    "commit": "f35fe88a8a2bb2a4d586af1aa6849bf0a8b5c537",
     "paths": [
       "NotesTakingAppiOS.xcodeproj/project.pbxproj",
       "NotesTakingAppiOS/Data/Notes/Local/EditorDraftStore.swift",
@@ -92,7 +92,7 @@
   },
   "common": {
     "base": "653d4e83606f34dcd832640825bbbffae205e271",
-    "commit": "b5e8c56b25dcd4111e4c3faeb56fbbea1f0f6298",
+    "commit": "dc9b2f452f3c9caf4d1a9e38fdda794cc56dc477",
     "paths": [
       ".scratch/2026-12-19-note-editor-formatting/tasks.md",
       "docs/changes/harness-retro-2026-12-20-shared-scenario-traceability/retrospective.md",

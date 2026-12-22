@@ -321,7 +321,9 @@
     {
       "name": "formula child",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"type\":\"formula\",\"source\":\"x^2\"}],\"checked\":false}]}",
-      "editable": false
+      "editable": true,
+      "lines": ["\uFFFC"],
+      "formulaSources": ["x^2"]
     },
     {
       "name": "inline mention child",

@@ -73,7 +73,8 @@ All states use the 390x844 full-window viewport and are shared between platforms
 
 ### UI-03 — formula-insert-keyboard
 
-- Spacing (user change, 2026-12-22): 12 dp/pt below the buttons while the keyboard is open, also in UI-04; the frame shows 42.
+- Spacing (user change, 2026-12-23): under the buttons, 34 with the keyboard closed (UI-02, UI-05) and 12 with it open (UI-03, UI-04), per the design system, Bottom Buttons. User approved the updated frames on 2026-12-23.
+
 - Requirements: FR-005 AC-005, AC-114, AC-117.
 - Entry/exit and selected controls: Editing source in the insertion sheet with the system keyboard open; confirm inserts a valid formula.
 - Primary content and deterministic values: Source `x^2`; authentic keyboard asset marked `system-ime`.

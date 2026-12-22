@@ -15,7 +15,7 @@
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(swiftshot run:*)", 
-      "Bash(xcodebuild test:*)"
+      "Bash(cd ios && xcodebuild *)"
     ],
     "deny": [
       "Bash(git reset --hard*)",

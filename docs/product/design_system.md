@@ -132,6 +132,23 @@ validate final geometry on the target emulator or simulator.
 - Keep flat tool rails and overlays flat; do not turn them into cards or sheets without approval.
 - Respect safe areas, status bars, navigation/home indicators, cutouts, keyboards, and gesture insets.
 
+### Bottom Buttons
+
+Applies to every button or button row anchored at the bottom of a bottom sheet or of a screen (user,
+2026-12-23). The gap is measured from the buttons' bottom edge to what is directly below them.
+
+| Below the buttons | iOS (pt) | Android (dp) |
+|-------------------|----------|--------------|
+| Open keyboard | 12 above the keyboard | 12 above the keyboard |
+| Home indicator or navigation bar | End at the bottom safe area (34 on home-indicator iPhones); add nothing above it | Navigation bar height + 12 (36 with gesture navigation, 60 with three buttons) |
+| No system bar | 12 above the screen edge | 12 above the screen edge |
+
+- A button is never drawn under the home indicator or navigation bar.
+- Use the real system inset, not a fixed height. An Android bottom sheet reads the navigation bar height from the
+  screen behind it, because the sheet's own window may report none.
+- Check the gap on a real device or emulator, with the keyboard both open and closed.
+- Existing screens drawn to other spacing keep it until they are next changed.
+
 ## Component Contracts
 
 ### Component Registry

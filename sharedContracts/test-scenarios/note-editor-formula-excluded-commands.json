@@ -1,0 +1,106 @@
+{
+  "id": "note-editor-formula-excluded-commands",
+  "description": "Exact excluded LaTeX control words for note-editor AC-119. Validation must recognize whole control words and preserve existing unsupported formula data.",
+  "cases": [
+    {
+      "name": "excluded less than",
+      "source": "a \\ll b",
+      "excluded": true
+    },
+    {
+      "name": "excluded greater than",
+      "source": "a \\gg b",
+      "excluded": true
+    },
+    {
+      "name": "excluded inside group",
+      "source": "\\frac{a \\ll b}{c}",
+      "excluded": true
+    },
+    {
+      "name": "excluded adjacent to brace",
+      "source": "{\\gg}",
+      "excluded": true
+    },
+    {
+      "name": "longer control word ll",
+      "source": "\\llcustom",
+      "excluded": false
+    },
+    {
+      "name": "longer control word gg",
+      "source": "\\ggcustom",
+      "excluded": false
+    },
+    {
+      "name": "escaped backslash before letters",
+      "source": "\\\\ll",
+      "excluded": false
+    },
+    {
+      "name": "ordinary letters",
+      "source": "ll + gg",
+      "excluded": false
+    },
+    {
+      "name": "supported fraction example",
+      "source": "\\frac{a}{b}",
+      "excluded": false
+    }
+  ],
+  "preservationCases": [
+    {
+      "name": "excluded formula between edited text",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before \",\"marks\":[]},{\"type\":\"formula\",\"source\":\"a \\\\ll b\"},{\"text\":\" after\",\"marks\":[]}],\"checked\":false}]}",
+      "editBefore": "Revised ",
+      "editAfter": " ending",
+      "expectedFormula": {
+        "type": "formula",
+        "source": "a \\ll b"
+      },
+      "expectedBefore": "Revised ",
+      "expectedAfter": " ending"
+    },
+    {
+      "name": "multiple excluded formulas preserve their order",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"type\":\"formula\",\"source\":\"x \\\\gg y\"},{\"text\":\" and \",\"marks\":[]},{\"type\":\"formula\",\"source\":\"a \\\\ll b\"}],\"checked\":false}]}",
+      "expectedFormulas": [
+        {
+          "type": "formula",
+          "source": "x \\gg y"
+        },
+        {
+          "type": "formula",
+          "source": "a \\ll b"
+        }
+      ]
+    }
+  ],
+  "nestingCases": [
+    {
+      "name": "64 nested groups",
+      "source": "\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}",
+      "exceeds": false
+    },
+    {
+      "name": "65 nested groups",
+      "source": "\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{\\sqrt{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}",
+      "exceeds": true
+    },
+    {
+      "name": "escaped literal braces",
+      "source": "\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{\\{x\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}\\}",
+      "exceeds": false
+    },
+    {
+      "name": "escaped backslash before groups",
+      "source": "\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{\\\\{x}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}",
+      "exceeds": true
+    },
+    {
+      "name": "sequential groups",
+      "source": "{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}{x}",
+      "exceeds": false
+    }
+  ]
+}

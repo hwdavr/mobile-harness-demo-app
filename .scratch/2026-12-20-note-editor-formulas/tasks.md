@@ -1,0 +1,9 @@
+# Tasks — note-editor-formulas
+
+Approved scope: [intent.md](intent.md) and [specs/note-editor.md](specs/note-editor.md) · Resume at first unchecked task.
+
+- [x] T001 [SEC] Establish renderer parity, native feasibility, licenses and measured resource bounds; stop for scope decision if approved breadth is infeasible (AC-117). Evidence: shared parser corpus, pinned dependencies/notices, bounded native rendering, and both-platform API 34/iOS 26.5 runtime evidence. Commits: Android `56e5305942af9a51751939a331a209b8647119b3`; iOS `de530dc1f8610fa4c1aa49dd726580bb36435f60`.
+- [x] T002 Preserve atomic formula payload and source across save, sync, draft and history, including unavailable fallback (AC-110, AC-111, AC-113, AC-116, AC-041, AC-119). Evidence: Android/iOS codec, sync, encrypted draft, unit and production UI tests. Commits: Android `56e5305942af9a51751939a331a209b8647119b3`; iOS `de530dc1f8610fa4c1aa49dd726580bb36435f60`.
+- [x] T003 [SUI] [L10N] Provide accessible formula insertion, validation, cancellation, editing and wide scrolling (AC-005, AC-114, AC-115, AC-118). Evidence: 23 Android API 34 and 19 iOS UI tests plus 11-state capture/structure packets. Commits: Android `56e5305942af9a51751939a331a209b8647119b3`; iOS `de530dc1f8610fa4c1aa49dd726580bb36435f60`.
+- [x] T004 [SUI] Preserve read-only and unsupported-content guards and format-row keyboard behavior (AC-112, AC-028, AC-029, AC-030, AC-040, AC-058, AC-059, AC-060, AC-061, AC-062). Evidence: source rules, formula production UI tests, read-only/unsupported structure checks, and keyboard geometry assertions on both platforms. Commits: Android `56e5305942af9a51751939a331a209b8647119b3`; iOS `de530dc1f8610fa4c1aa49dd726580bb36435f60`.
+- [ ] T005 [OBS] Verify private recovery diagnostics, quality gates, conformance, device boundaries and Product Document Update.

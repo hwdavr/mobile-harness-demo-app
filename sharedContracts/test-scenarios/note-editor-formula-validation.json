@@ -1,0 +1,182 @@
+{
+  "id": "note-editor-formula-validation",
+  "description": "Representative shared native parser outcomes; this is not a complete grammar.",
+  "cases": [
+    {
+      "source": "x^2",
+      "supported": true
+    },
+    {
+      "source": "\\frac{a}{b}",
+      "supported": true
+    },
+    {
+      "source": "\\sqrt{x}",
+      "supported": true
+    },
+    {
+      "source": "x_i",
+      "supported": true
+    },
+    {
+      "source": "\\alpha+\\beta",
+      "supported": true
+    },
+    {
+      "source": "\\sum_{i=1}^n i",
+      "supported": true
+    },
+    {
+      "source": "\\int_0^1 x dx",
+      "supported": true
+    },
+    {
+      "source": "\\lim_{x\\to 0} x",
+      "supported": true
+    },
+    {
+      "source": "\\sin(x)",
+      "supported": true
+    },
+    {
+      "source": "\\log{x}",
+      "supported": true
+    },
+    {
+      "source": "\\pi",
+      "supported": true
+    },
+    {
+      "source": "\\infty",
+      "supported": true
+    },
+    {
+      "source": "\\sqrt[3]{x}",
+      "supported": true
+    },
+    {
+      "source": "\\binom{n}{k}",
+      "supported": true
+    },
+    {
+      "source": "\\left(\\frac{1}{x}\\right)",
+      "supported": true
+    },
+    {
+      "source": "\\vec{x}",
+      "supported": true
+    },
+    {
+      "source": "\\hat{x}",
+      "supported": true
+    },
+    {
+      "source": "\\overline{AB}",
+      "supported": true
+    },
+    {
+      "source": "\\cdot",
+      "supported": true
+    },
+    {
+      "source": "\\times",
+      "supported": true
+    },
+    {
+      "source": "\\leq",
+      "supported": true
+    },
+    {
+      "source": "\\neq",
+      "supported": true
+    },
+    {
+      "source": "\\mathbb{R}",
+      "supported": true
+    },
+    {
+      "source": "\\mathbf{x}",
+      "supported": true
+    },
+    {
+      "source": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "supported": true
+    },
+    {
+      "source": "\\square",
+      "supported": true
+    },
+    {
+      "source": "\\therefore x",
+      "supported": true
+    },
+    {
+      "source": "a\\diamond b",
+      "supported": true
+    },
+    {
+      "source": "",
+      "supported": false
+    },
+    {
+      "source": "   ",
+      "supported": false
+    },
+    {
+      "source": "\\frac{",
+      "supported": false
+    },
+    {
+      "source": "\\notarealcommand{x}",
+      "supported": false
+    },
+    {
+      "source": "a\\ll b",
+      "supported": false
+    },
+    {
+      "source": "a\\gg b",
+      "supported": false
+    },
+    {
+      "source": "xπ",
+      "supported": false
+    },
+    {
+      "source": "x😀",
+      "supported": false
+    },
+    {
+      "source": "x$y",
+      "supported": false
+    },
+    {
+      "source": "x%y",
+      "supported": false
+    },
+    {
+      "source": "x#y",
+      "supported": false
+    },
+    {
+      "source": "f'",
+      "supported": false
+    },
+    {
+      "source": "a~b",
+      "supported": false
+    },
+    {
+      "source": "x\\%y",
+      "supported": true
+    },
+    {
+      "source": "x\\#y",
+      "supported": true
+    },
+    {
+      "source": "\\{x\\}",
+      "supported": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-fix-editor-unfinished-word/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review of the unchanged format row against the approved design. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-format-row",
+          "design_image": "design/mockup_formula-format-row.png",
+          "review_capture": "evidence/ui/formula-format-row.png",
+          "comparison_image": "evidence/ui/compare/formula-format-row.png",
+          "capture_sha256": "521f48e0894a655d4a892a3edb01bd5a4c1d3882d23dbeb28b16e2977b42ee4d",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Identical image to the one approved for note-editor-formulas on 2026-12-23. Approved in chat: \"yes, approve the screenshot, close and commit it\".",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

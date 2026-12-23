@@ -83,8 +83,6 @@ The apps SHALL let users insert and revise inline formulas using supported LaTeX
 - **WHEN** a user confirms valid source at a cursor or selected text
 - **THEN** a rendered inline formula is inserted at the cursor or replaces the selection; tapping it opens its source for editing.
 
-> Known limitation (Android, 2026-12-23): a formula inserted while the keyboard's word is unfinished lands before that word.
-
 #### Scenario: AC-114 Invalid or empty source
 - **WHEN** the source is empty, invalid or unsupported
 - **THEN** an error explains the problem and the editor stays open until valid confirmation or cancellation, preserving source.

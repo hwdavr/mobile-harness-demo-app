@@ -25,3 +25,13 @@ or an ad-hoc change the user wants reviewed. The workspace is `$CHANGE_DIR` (`$F
    the user decides whether non-blocking findings are fixed.
 4. If no separate agent with fresh context is available, the review is Blocked; self-review never
    substitutes. Finish with `python3 harness/scripts/prune-harness-artifacts.py --apply` (rule `RETENTION`).
+
+**Re-review** (after REVISION REQUIRED, still a fresh evaluator):
+
+- Review only the repairs of the blocking findings and what they can break, starting from the last
+  `review.md`. List anything else as a follow-up; it blocks only if it is a security, data-loss or crash
+  problem.
+- Run the full unit tests and static checks once.
+- On devices, run only the affected test classes or methods, on one OS version per affected app. Add a
+  second version only when the repair depends on it.
+- Reuse an earlier device result only as rule `TEST` allows (matching fingerprints and an accepted receipt).

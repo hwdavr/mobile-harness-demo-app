@@ -182,6 +182,10 @@ All states use the 390x844 full-window viewport and are shared between platforms
 - Design-system exception: None.
 - Pen export check: Rendered and inspected with font-provider access; the illustrative expression exceeds the viewport and a scroll indicator is visible. User approved UI-12 on 2026-12-20.
 
+## Line Spacing
+
+At the user's request (2026-12-23) Android body lines are spaced as on iOS: 4 dp extra in the editor, 7 dp on the latest-version and draft views. Tall formulas take their own height.
+
 ## Planning Handoff
 
 The approved design covers all inventoried inputs, including the editable formula-unavailable state. UI-12 was approved by the user on 2026-12-20. The formula example is illustrative typography, not evidence of renderer output.

@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -79,10 +80,25 @@ def report(platform):
     return 0
 
 
+# A declaration's first line with nothing after its opening parenthesis, such as `internal fun Sheet(`.
+DECLARATION_OPENING = re.compile(r"^(?:(?:public|internal|private)\s+)?(?:suspend\s+)?(?:fun|func)\s+[\w.<>]+\($")
+
+
 def _import_only(clone):
-    """True for a clone made only of import/package lines: rename-tolerant matching finds many."""
+    """True for a clone made only of import/package lines: rename-tolerant matching finds many.
+
+    Such a block may run on into annotations (already ignored by the scan) and the opening line of one
+    declaration after the imports; that names a declaration and copies no code.
+    """
     lines = [line.strip() for line in clone.get("fragment", "").splitlines() if line.strip()]
-    return bool(lines) and all(line.startswith(("import ", "package ", "@testable import ")) for line in lines)
+    imports = ("import ", "package ", "@testable import ")
+    if not any(line.startswith(imports) for line in lines):
+        return False
+    if sum(1 for line in lines if DECLARATION_OPENING.match(line)) > 1:
+        return False
+    # An annotation alone on its line: nothing may follow its arguments.
+    return all(line.startswith(imports) or re.fullmatch(r"@\w+(?:\([^()]*\))?", line)
+               or DECLARATION_OPENING.match(line) for line in lines)
 
 
 def _location(app_source, side):

@@ -4,7 +4,7 @@
 **Mode override**: standard — approved by user, 2026-12-21
 **Mode Reason**: User explicitly selected Standard mode on 2026-12-21 after the router identified SEC triggers for untrusted formula rendering and sensitive encrypted draft payloads. The SEC controls and independent review requirement remain part of this Standard change.
 **Author**: User
-**Status**: Approved — user, 2026-12-21
+**Status**: Archived — 2026-12-23
 **Prior scope approval**: Approved — user, 2026-12-20 (including exclusion of `\ll` and `\gg`); implementation plan approved by user, 2026-12-21.
 **Platforms**: android, ios
 **Design source**: `UX/NotesApp.fig` — approved states in `UI_contract.md`
@@ -167,6 +167,8 @@ Product decisions and alternatives are recorded above. The implementation pins n
 
 ## Result
 
+Review: independent: review.md — APPROVED WITH RISKS (2026-12-23, eighth review, limited to opening a formula mid-word; earlier blocking findings repaired and re-reviewed). Risk: no fully clean API 29 device run.
+
 - 2026-12-21: The user selected Standard mode. The approved `intent.md` and `specs/note-editor.md` are the Standard contract; the earlier rigorous implementation plan is retained at `evidence/historical-rigorous-implementation-plan.md` as planning history only. It is not canonical for this workflow.
 
 - 2026-12-21: Found that AndroidMath silently discards non-ASCII and certain special literal characters, while iosMath rejects or interprets them differently. Both validators now reject those literals before parsing while preserving escaped control-symbol handling; seven cross-platform rejection examples and three accepted escaped-symbol examples were added to the shared corpus. The Android corpus failed before the fix and passed afterward with ktlint; the iOS simulator StyledTextModelTests passed all 20 tests, including the expanded corpus. This prevents silent meaning changes but is not a complete renderer parity proof; inline mathematical rendering and the remaining workflow gates are still open.
@@ -201,3 +203,15 @@ Product decisions and alternatives are recorded above. The implementation pins n
 - 2026-12-23: `testSavedEditPersistsAcrossBackAndReopen` fixed (test only, user-approved): it no longer requires exactly one PATCH; it checks the last save's title and body, the base version of each save, and that no edit was sent twice. 5/5 iterations PASS on iPhone 16e.
 
 Implementation baseline: common `cc1bf1bb2b38b4a25e095fecd6438468904e343a`, Android `cae197aca3775c675db69e199423794750fbf4ff`, iOS `57ce448c7bb411c05399a5cad20a50a6720bdc09`. Pre-existing local changes in all three repositories must be preserved. Prior implementation work exists; approved scope, security checks and independent review remain required.
+
+- 2026-12-23: Seven independent reviews returned REVISION REQUIRED; their blocking findings are repaired and all 11 UI states are approved on both (`ui_verification.json`). The jscpd and iOS journey items above are resolved. A focused re-review of the last Android repair (opening a formula mid-word) is pending. Current evidence: `evidence/current-workflow.md`.
+
+- 2026-12-23: At the user's request, the Android editor now spaces its lines as iOS does (4 dp; 7 dp on the recovery views). This also affects notes without formulas.
+
+- 2026-12-23 (closing): the user approved closing and committing. Commits: Android `a1705fb`, iOS `69f752a`.
+  - Android: ktlint, detekt, lint, assemble, unit tests (596), coverage 85.88%, source rules and jscpd PASS; tagged device classes 79/79 and affected journeys 14/14 on API 34. API 29 has no fully clean run: 65/66 twice, a different test failing each time, neither opening a formula.
+  - iOS: unit tests 287/287, coverage 94.52%, source rules, SwiftLint and jscpd PASS; affected journeys 14/14 and the classes holding tagged tests plus the formula UI classes 95/95.
+  - All 11 UI states approved on both apps. Every tagged test has a passing result under `evidence/test-results/`.
+  - Three existing Android unit tests gained the missing `note-editor#AC-113` tag (comments only).
+  - Known limitations accepted at closing are listed in `evidence/current-workflow.md`; on Android a formula inserted while the keyboard's word is unfinished lands before that word (AC-005).
+Self-check: pass

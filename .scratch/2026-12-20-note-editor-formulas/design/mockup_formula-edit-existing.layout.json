@@ -2,7 +2,7 @@
   "version": 1,
   "tool": "openpencil",
   "source": "UX/NotesApp.fig",
-  "source_sha256": "a7174af569c8e03733ab5f5b87f0dfa89cd630a633eecb6d11c1809d704461e5",
+  "source_sha256": "1e9032da0b77433e89c91e139ba544ddffab5de570d73ca36dcb0b959657c87b",
   "frame": {
     "id": "0:14862",
     "name": "formula-edit-existing",
@@ -1373,9 +1373,9 @@
       "name": "formula_sheet",
       "type": "FRAME",
       "x": 0,
-      "y": 572,
+      "y": 579,
       "width": 390,
-      "height": 272,
+      "height": 265,
       "style": {
         "fills": [
           {
@@ -1398,7 +1398,7 @@
       "name": "Grabber",
       "type": "RECTANGLE",
       "x": 177,
-      "y": 580,
+      "y": 587,
       "width": 36,
       "height": 5,
       "style": {
@@ -1418,7 +1418,7 @@
       "name": "formula_source",
       "type": "FRAME",
       "x": 16,
-      "y": 663,
+      "y": 670,
       "width": 358,
       "height": 48,
       "style": {
@@ -1447,7 +1447,7 @@
       "name": "formula_source_text",
       "type": "TEXT",
       "x": 28,
-      "y": 678.5,
+      "y": 686,
       "width": 23,
       "height": 17,
       "text": {
@@ -1471,7 +1471,7 @@
       "name": "formula_cancel",
       "type": "FRAME",
       "x": 16,
-      "y": 753,
+      "y": 760,
       "width": 171,
       "height": 50,
       "style": {
@@ -1491,7 +1491,7 @@
       "name": "Folder name",
       "type": "TEXT",
       "x": 16,
-      "y": 753,
+      "y": 760,
       "width": 171,
       "height": 50,
       "text": {
@@ -1516,7 +1516,7 @@
       "name": "formula_confirm",
       "type": "FRAME",
       "x": 203,
-      "y": 753,
+      "y": 760,
       "width": 171,
       "height": 50,
       "style": {
@@ -1536,7 +1536,7 @@
       "name": "Folder name",
       "type": "TEXT",
       "x": 203,
-      "y": 753,
+      "y": 760,
       "width": 171,
       "height": 50,
       "text": {
@@ -1561,7 +1561,7 @@
       "name": "formula_heading",
       "type": "TEXT",
       "x": 16,
-      "y": 599,
+      "y": 606,
       "width": 76,
       "height": 26,
       "text": {
@@ -1585,7 +1585,7 @@
       "name": "formula_label",
       "type": "TEXT",
       "x": 16,
-      "y": 638,
+      "y": 645,
       "width": 42,
       "height": 20,
       "text": {

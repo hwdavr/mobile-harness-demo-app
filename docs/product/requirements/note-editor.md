@@ -1,7 +1,7 @@
 # Note Editor
 
 **Capability ID**: `note-editor`
-**Updated**: 2026-12-20
+**Updated**: 2026-12-23
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -77,11 +77,38 @@ The apps SHALL start the line created by Enter as a plain paragraph that continu
 - **THEN** both resulting lines keep that mark on their text.
 
 ### Requirement: FR-005 Insert and edit formulas
-The app SHALL insert and edit formulas as described below.
+The apps SHALL let users insert and revise inline formulas using supported LaTeX-style source from the Format row or by tapping an existing formula.
 
 #### Scenario: AC-005 Insert and edit formulas
-- **WHEN** a valid formula is inserted or an existing formula is reopened
-- **THEN** the editor shows the rendered formula and exposes its source for editing.
+- **WHEN** a user confirms valid source at a cursor or selected text
+- **THEN** a rendered inline formula is inserted at the cursor or replaces the selection; tapping it opens its source for editing.
+
+> Known limitation (Android, 2026-12-23): a formula inserted while the keyboard's word is unfinished lands before that word.
+
+#### Scenario: AC-114 Invalid or empty source
+- **WHEN** the source is empty, invalid or unsupported
+- **THEN** an error explains the problem and the editor stays open until valid confirmation or cancellation, preserving source.
+
+#### Scenario: AC-115 Cancel
+- **WHEN** the user cancels insertion or editing
+- **THEN** the original selection or formula remains unchanged.
+
+#### Scenario: AC-116 Atomic edit and history
+- **WHEN** a user selects or deletes a formula, or confirms insertion or a change
+- **THEN** the formula behaves as one inline unit and each confirmed insertion or change is one undoable edit.
+
+#### Scenario: AC-117 Common syntax
+- **WHEN** the user enters `x^2` or `\frac{a}{b}`
+- **THEN** both platforms accept and render the same mathematical meaning.
+
+#### Scenario: AC-118 Wide formula
+- **WHEN** a rendered inline formula is wider than the available note content width
+- **THEN** it stays within the available width and can be scrolled horizontally to reveal its full rendering.
+- **AND** its complete source remains accessible and can be edited when the note and formula are editable.
+
+#### Scenario: AC-119 Excluded commands
+- **WHEN** a formula contains the command `\ll` or `\gg`
+- **THEN** both platforms treat the expression as unsupported and preserve existing formula data under AC-113.
 
 ### Requirement: FR-006 Choose internal link targets
 The app SHALL choose internal link targets as described below.
@@ -283,7 +310,7 @@ The apps SHALL preserve the user's draft and latest saved version when an edit c
 The apps SHALL protect unsupported or ambiguous content from modification, and show the bottom toolbar with only Format, Undo and Redo able to act and the remaining actions disabled.
 
 #### Scenario: AC-028 Unsupported document
-- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a link, a formula, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a checked block or a block that is not a paragraph
+- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a link, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a checked block or a block that is not a paragraph
 - **THEN** it is read-only, its original content is preserved, and the user is informed that editing is unavailable by the top-bar status "Editing unavailable" of AC-107.
 
 #### Scenario: AC-029 Toolbar actions
@@ -298,9 +325,9 @@ The apps SHALL protect unsupported or ambiguous content from modification, and s
 
 #### Scenario: AC-040 Edit supported content
 - **GIVEN** the user has full access to an existing note
-- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are unchecked paragraphs whose children carry only text and marks limited to bold, italic, underline, strikethrough and code
+- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are unchecked paragraphs whose children carry formulas, including unsupported expressions that can be preserved unchanged, or text and marks limited to bold, italic, underline, strikethrough and code
 - **THEN** it opens editable and shows its text line by line with its formatting.
-- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else, including any other key on a block or child, any other mark, a repeated or non-text mark entry or a line break inside a span, stays read-only.
+- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else that cannot be preserved safely, including an unrecognized block or child, any other mark, a repeated or non-text mark entry or a line break inside a span, stays read-only.
 
 #### Scenario: AC-041 Save supported content
 - **WHEN** an edit to an editable note is saved
@@ -338,7 +365,7 @@ The apps SHALL open the original eight-row More sheet from the editor and offer 
 - **THEN** the editor returns unchanged.
 
 ### Requirement: FR-019 Open the text-format row
-The apps SHALL open a text-format row from the toolbar's Format tool in an editable note, offering Body, bold, italic, underline, strikethrough, link, inline code, formula and collapse controls, of which link and formula are visible and disabled.
+The apps SHALL open a text-format row from the toolbar's Format tool in an editable note, offering Body, bold, italic, underline, strikethrough, link, inline code, formula and collapse controls, of which link is visible and disabled and formula is enabled.
 
 #### Scenario: AC-058 Open the row
 - **GIVEN** an editable note whose body is focused
@@ -346,9 +373,9 @@ The apps SHALL open a text-format row from the toolbar's Format tool in an edita
 - **THEN** a format row replaces the toolbar tools and shows, in order, Body, bold, italic, underline, strikethrough, link, inline code, formula and collapse.
 - **AND** the keyboard stays open and the selection or cursor in the body is unchanged.
 
-#### Scenario: AC-059 Link and formula stay disabled
+#### Scenario: AC-059 Link stays disabled
 - **WHEN** the format row is shown
-- **THEN** link and formula are visible and disabled and cannot change the note.
+- **THEN** link is visible and disabled and cannot change the note; formula is enabled for an editable note.
 
 #### Scenario: AC-060 Controls keep focus
 - **WHEN** the user uses any enabled format row control
@@ -553,3 +580,24 @@ The apps SHALL provide the shimmer used for loading placeholders as one shared c
 #### Scenario: AC-105 Reduced motion applies everywhere
 - **WHEN** the operating system setting that reduces or removes animation is on
 - **THEN** every use of the shared shimmer, the editor skeleton and the Home placeholders, shows its static look without animation, as Home does today on each platform.
+
+### Requirement: FR-028 Preserve inline formulas
+The apps SHALL retain formula source and rendered meaning in saved notes and recoverable drafts across Android and iOS, while protecting unsupported expressions from destructive changes.
+
+#### Scenario: AC-110 Save and cross-platform reopen
+- **WHEN** a note containing a supported formula is saved and reopened on either platform
+- **THEN** its source and rendered meaning are retained and the formula remains editable with permission.
+
+#### Scenario: AC-111 Recover a draft
+- **WHEN** an unsaved draft with a formula is recovered after leaving or restarting
+- **THEN** its formula source and rendered meaning are retained, subject to existing draft failure and conflict recovery rules.
+
+#### Scenario: AC-112 Read-only formula
+- **WHEN** a read-only note contains supported formulas
+- **THEN** formulas are rendered and cannot be changed.
+
+#### Scenario: AC-113 Unsupported expression
+- **WHEN** a note contains an unsupported expression
+- **THEN** an editable note remains editable around the formula, and saving, reopening, draft recovery and sync preserve the unsupported formula's original data unchanged.
+- **AND** the formula is shown as unavailable with its source accessible, and it is protected from modification while surrounding content is edited.
+- **AND** explicit selection and deletion of that formula removes it as one unit and can be undone. Ordinary edits outside the formula do not remove or alter it.

@@ -1,5 +1,7 @@
 # Independent formula review — Blocked
 
+Superseded: the current verdict is in `../review.md`.
+
 ## Confirmed blocking correctness finding
 
 **iOS: valid formulas disappear into unavailable fallback when a note contains more than 32 distinct valid sources.** `ios/NotesTakingAppiOS/ViewModels/EditorViewModel+Formatting.swift:44` validates all formulas before triggering a single render revision. `ios/NotesTakingAppiOS/Data/Notes/Formula/NativeFormulaValidator.swift:54` retains only 32 parsed lists, evicting earlier entries at lines 61–62. `ios/NotesTakingAppiOS/Views/Editor/MarkStyle.swift:53` fetches each model from this cache and lines 149–150 render only when present; otherwise it installs unavailable fallback. Thus opening a note with 33 distinct supported formulas causes the first to be displayed unavailable, violating AC-110, AC-112 and AC-117. A shared global cache can also evict models while another editor is active. Add a regression exercising actual rendering for more than 32 sources and retain the models needed by the current document.

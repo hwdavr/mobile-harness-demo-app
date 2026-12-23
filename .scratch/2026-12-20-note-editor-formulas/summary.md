@@ -10,9 +10,9 @@
 
 The user selected Standard mode on 2026-12-21. The approved `intent.md` and `specs/note-editor.md` are canonical. The earlier rigorous implementation plan is retained only as planning history.
 
-Android and iOS implementation, unit, static, coverage, formula boundary, draft, save/reopen, capture, and structure evidence is recorded under `evidence/`. The Android affected journey registry passes 14/14. The iOS affected registry passes 14/14 (2026-12-22); the earlier 13/14 was caused by a Pinyin keyboard on the iPhone 16e simulator, not by the app. The full current evidence is in `evidence/current-workflow.md` and `evidence/security-review.md`.
+Implementation is complete on both apps. All 11 UI states are approved on both (`ui_verification.json`, 2026-12-23). Current test and gate results are in `evidence/current-workflow.md`; SEC evidence is in `evidence/security-review.md`.
 
-T001–T004 have feature commits recorded in `tasks.md`; final commit hashes for the latest working-tree repairs must be recorded before completion. T005 remains open. The Android jscpd exception decision and per-state UI conformance decisions remain pending. Independent SEC review, Product Document Update/archive, final self-check, and tracker closeout are still required.
+Eight independent reviews ran. The first seven returned REVISION REQUIRED and their blocking findings are repaired; the eighth, limited to the last repair, returned APPROVED WITH RISKS (`review.md`). T001–T004 have feature commits recorded in `tasks.md`. Closed 2026-12-23: Android `a1705fb`, iOS `69f752a`; T005 is checked.
 
 ## Historical planning-stage trace
 
@@ -29,9 +29,17 @@ The table below is retained as generated history from the earlier rigorous plann
 | Approval | — | android, ios | Complete | 2026-12-21 07:33 | gate: check-stage-artifacts.sh harness-planning implementation-plan |
 <!-- STAGE_PROGRESS_END -->
 
-## Current blockers
+## Follow-ups (no blockers)
 
-- Android jscpd has two exact report-bound import/`@Composable` context matches awaiting user decision.
-- UI conformance approval is required for 11 Android and 11 iOS states. No approval artifact exists yet.
-- Independent SEC review is required and must assess the final diff and evidence.
-- Product docs, final source commits, final tasks, review, and lifecycle closeout remain open.
+- Follow-ups listed in `evidence/current-workflow.md`, for the user to schedule.
+
+## Product Requirement Reconciliation
+
+| Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
+|---|---|---|---|---|
+| docs/product/requirements/note-editor.md | The app SHALL insert and edit formulas as described below. | Replace | note-editor.md FR-005 | Unit, device and UI tests on both apps. Known limitation on Android (AC-005): a formula inserted while the keyboard's word is unfinished lands before that word. |
+| docs/product/requirements/note-editor.md | including a link, a formula, an inline mention | Replace | note-editor.md FR-017 AC-028 | Formulas are now editable content; codec and editor tests on both apps. |
+| docs/product/requirements/note-editor.md | whose children carry only text and marks | Replace | note-editor.md FR-017 AC-040 | Shared content classification scenario and codec tests on both apps. |
+| docs/product/requirements/note-editor.md | of which link and formula are visible and disabled. | Replace | note-editor.md FR-019 | Format row tests on both apps. |
+| docs/product/requirements/note-editor.md | link and formula are visible and disabled and cannot change the note. | Replace | note-editor.md FR-019 AC-059 | Format row tests on both apps. |
+| docs/product/requirements/note-export.md | Markdown preserves formula source and PDF uses the rendered representation. | Confirm unchanged | note-export.md FR-005 AC-005 | Unchanged because export is outside this change; no export code changed and it was not verified here. |

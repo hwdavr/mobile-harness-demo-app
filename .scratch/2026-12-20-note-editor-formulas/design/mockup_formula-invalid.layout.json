@@ -2,7 +2,7 @@
   "version": 1,
   "tool": "openpencil",
   "source": "UX/NotesApp.fig",
-  "source_sha256": "a7174af569c8e03733ab5f5b87f0dfa89cd630a633eecb6d11c1809d704461e5",
+  "source_sha256": "1e9032da0b77433e89c91e139ba544ddffab5de570d73ca36dcb0b959657c87b",
   "frame": {
     "id": "0:14992",
     "name": "formula-invalid",
@@ -1274,9 +1274,9 @@
       "name": "formula_sheet",
       "type": "FRAME",
       "x": 0,
-      "y": 266.0916748046875,
+      "y": 295.0916748046875,
       "width": 390,
-      "height": 272,
+      "height": 243,
       "style": {
         "fills": [
           {
@@ -1299,7 +1299,7 @@
       "name": "Grabber",
       "type": "RECTANGLE",
       "x": 177,
-      "y": 274.0916748046875,
+      "y": 303.0916748046875,
       "width": 36,
       "height": 5,
       "style": {
@@ -1319,7 +1319,7 @@
       "name": "formula_source",
       "type": "FRAME",
       "x": 16,
-      "y": 357.0916748046875,
+      "y": 386.0916748046875,
       "width": 358,
       "height": 48,
       "style": {
@@ -1348,7 +1348,7 @@
       "name": "formula_source_text",
       "type": "TEXT",
       "x": 28,
-      "y": 372.5916748046875,
+      "y": 402.0916748046875,
       "width": 38,
       "height": 17,
       "text": {
@@ -1372,7 +1372,7 @@
       "name": "formula_source_caret",
       "type": "RECTANGLE",
       "x": 68,
-      "y": 371.0916748046875,
+      "y": 400.0916748046875,
       "width": 2,
       "height": 20,
       "style": {
@@ -1391,7 +1391,7 @@
       "name": "formula_cancel",
       "type": "FRAME",
       "x": 16,
-      "y": 447.0916748046875,
+      "y": 476.0916748046875,
       "width": 171,
       "height": 50,
       "style": {
@@ -1411,7 +1411,7 @@
       "name": "Folder name",
       "type": "TEXT",
       "x": 16,
-      "y": 447.0916748046875,
+      "y": 476.0916748046875,
       "width": 171,
       "height": 50,
       "text": {
@@ -1436,7 +1436,7 @@
       "name": "formula_confirm",
       "type": "FRAME",
       "x": 203,
-      "y": 447.0916748046875,
+      "y": 476.0916748046875,
       "width": 171,
       "height": 50,
       "style": {
@@ -1456,7 +1456,7 @@
       "name": "Folder name",
       "type": "TEXT",
       "x": 203,
-      "y": 447.0916748046875,
+      "y": 476.0916748046875,
       "width": 171,
       "height": 50,
       "text": {
@@ -1481,7 +1481,7 @@
       "name": "formula_heading",
       "type": "TEXT",
       "x": 16,
-      "y": 293.0916748046875,
+      "y": 322.0916748046875,
       "width": 76,
       "height": 26,
       "text": {
@@ -1505,7 +1505,7 @@
       "name": "formula_label",
       "type": "TEXT",
       "x": 16,
-      "y": 332.0916748046875,
+      "y": 361.0916748046875,
       "width": 42,
       "height": 20,
       "text": {
@@ -1529,7 +1529,7 @@
       "name": "formula_error",
       "type": "TEXT",
       "x": 16,
-      "y": 417.0916748046875,
+      "y": 446.0916748046875,
       "width": 182,
       "height": 15,
       "text": {

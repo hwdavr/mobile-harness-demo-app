@@ -197,9 +197,19 @@ else:
 
         imports = "import a.B\nimport a.C\n"
         code = "fun a() {\n  val x = 1\n}\n"
+        opening = imports + "\n@Composable\ninternal fun Sheet("
+        signature = "@Composable\ninternal fun Sheet("
         cases = (
             ("old clones only", [clone("A.kt", "B.kt", code, False)], 0),
             ("new import block only", [clone("A.kt", "B.kt", imports, True)], 0),
+            ("imports running into a declaration's opening line", [clone("A.kt", "B.kt", opening, True)], 0),
+            ("a declaration opening without imports", [clone("A.kt", "B.kt", signature, True)], 1),
+            ("imports running into parameters", [clone("A.kt", "B.kt", opening + "\n  a: Int,", True)], 1),
+            ("imports running into an annotated statement",
+             [clone("A.kt", "B.kt", imports + "@Suppress(1) val x = read(2)", True)], 1),
+            ("imports running into two declaration openings",
+             [clone("A.kt", "B.kt", opening + "\n@Composable\nfun Row(", True)], 1),
+            ("imports running into a body", [clone("A.kt", "B.kt", imports + code, True)], 1),
             ("new code clone", [clone("A.kt", "B.kt", code, True), clone("C.kt", "D.kt", imports, True)], 1),
         )
         for label, clones, expected in cases:

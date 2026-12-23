@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-20-note-editor-formulas/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "captures in evidence/ui",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-format-row",
+          "design_image": "design/mockup_formula-format-row.png",
+          "review_capture": "evidence/android/ui/formula-format-row.png",
+          "comparison_image": "evidence/android/ui/compare/formula-format-row.png",
+          "capture_sha256": "521f48e0894a655d4a892a3edb01bd5a4c1d3882d23dbeb28b16e2977b42ee4d",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/android/ui/formula-insert-empty.png",
+          "comparison_image": "evidence/android/ui/compare/formula-insert-empty.png",
+          "capture_sha256": "dc09febf2009488b6e47f2bdd80208a5db838495a2e2172485c11c7d5c7c7863",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: 24 dp gesture bar gives 36 dp under closed-keyboard sheet buttons (design 34); font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "d8fcf0f697142672f8fb941708c90c81e9b8be1c0a47f051ffe25657eaac81ba",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: 24 dp gesture bar gives 36 dp under closed-keyboard sheet buttons (design 34); font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/android/ui/formula-invalid.png",
+          "comparison_image": "evidence/android/ui/compare/formula-invalid.png",
+          "capture_sha256": "ff99f773ab38df4d0df6ef3aebaae4523ccae2af92bed6a231468be03791ed8c",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: 24 dp gesture bar gives 36 dp under closed-keyboard sheet buttons (design 34); font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/android/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/android/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "fcddb96534d2c7b7f0353e945f69b914a67b2220e0c1c012de3379f45b89e09a",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-rendered",
+          "design_image": "design/mockup_formula-rendered.png",
+          "review_capture": "evidence/android/ui/formula-rendered.png",
+          "comparison_image": "evidence/android/ui/compare/formula-rendered.png",
+          "capture_sha256": "215a60baaa7f35e5db4fc4622a37dbf0f9f76cf56f056fcca6f8aec8ad2e5a88",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-readonly",
+          "design_image": "design/mockup_formula-readonly.png",
+          "review_capture": "evidence/android/ui/formula-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/formula-readonly.png",
+          "capture_sha256": "192200fe4e710710d57af7ce25a20c0b7e741b72ce6c60b7d93b857e977a319f",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-title-keyboard",
+          "design_image": "design/mockup_formula-title-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-title-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/formula-title-keyboard.png",
+          "capture_sha256": "079e5229c34ab9ac719df0b8d3522ff44d0e9b32129f669e403995b70d06c75a",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-body-keyboard",
+          "design_image": "design/mockup_formula-body-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-body-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/formula-body-keyboard.png",
+          "capture_sha256": "b32a6dd5eab0f3702d457c215e39c3105328186953f96764d1c01e605ca9b5a8",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-unavailable",
+          "design_image": "design/mockup_formula-unavailable.png",
+          "review_capture": "evidence/android/ui/formula-unavailable.png",
+          "comparison_image": "evidence/android/ui/compare/formula-unavailable.png",
+          "capture_sha256": "09e8f45e35b991c87cb96f3a338f223014cca1e648d1f7c5a35d29b7360344ed",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-wide-scroll",
+          "design_image": "design/mockup_formula-wide-scroll.png",
+          "review_capture": "evidence/android/ui/formula-wide-scroll.png",
+          "comparison_image": "evidence/android/ui/compare/formula-wide-scroll.png",
+          "capture_sha256": "bd40e0a5074aa901096c8130c24a0aa6fc9a332b8742f6257d599159474565fc",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the line spacing change.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-20-note-editor-formulas/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "XCUITest simulator (iPhone 16e)",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "build": "PASS",
+        "swiftlint": "PASS",
+        "source_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-format-row",
+          "design_image": "design/mockup_formula-format-row.png",
+          "review_capture": "evidence/ios/ui/formula-format-row.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-format-row.png",
+          "capture_sha256": "553fb71c7b0768c95c946901644f1ff7f81b53bbc5f964c3e27eb42a99a8f604",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/ios/ui/formula-insert-empty.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-insert-empty.png",
+          "capture_sha256": "0b74a5cd1c0f3ec87c3a9a3a7d3a076380b07b965e9ed4b660314c5b1f81721b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "955e7a4fa7734c1fbb0826160f33a8f2a12e2b675537d8d75bf9807868023811",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/ios/ui/formula-invalid.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-invalid.png",
+          "capture_sha256": "ccd2352a77709e28b75b765b3e0ec4a32f38131e714e8d5cab3b63e92b665a5d",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/ios/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "8a84ffeed572306a84751d82f8a7a4e4c4b9712effccb292cebab56320e97fa4",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the text-baseline fix.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-rendered",
+          "design_image": "design/mockup_formula-rendered.png",
+          "review_capture": "evidence/ios/ui/formula-rendered.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-rendered.png",
+          "capture_sha256": "59275d5da727e5c497ab7e8ec0c77fc06c4b1cb9b6f1424dc935b6de3c9e8ceb",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the text-baseline fix.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-readonly",
+          "design_image": "design/mockup_formula-readonly.png",
+          "review_capture": "evidence/ios/ui/formula-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-readonly.png",
+          "capture_sha256": "0fd590f5cff203c3a90458fc4007b9353f8afc692e944eeee6da572bff4a4b89",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the text-baseline fix.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-title-keyboard",
+          "design_image": "design/mockup_formula-title-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-title-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-title-keyboard.png",
+          "capture_sha256": "653d0d98e328c1a50cd498b5a44350b2b2f70f835ed8b17c0e6f79fa6b3c6f76",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-body-keyboard",
+          "design_image": "design/mockup_formula-body-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-body-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-body-keyboard.png",
+          "capture_sha256": "fd72a3f4c667c9bf489ba0cbc0814ece5f9aa420ef6c681e76ecfbda58a13f75",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the text-baseline fix.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-unavailable",
+          "design_image": "design/mockup_formula-unavailable.png",
+          "review_capture": "evidence/ios/ui/formula-unavailable.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-unavailable.png",
+          "capture_sha256": "5db8a56fbb6ec65eff570ced3b119523a3270b7be9202da56a65291c7cff72e5",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved with the comparison page: format row in regular weight without underline/strikethrough and </> icon differ from design; simulator clock, no Pending sync; font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-wide-scroll",
+          "design_image": "design/mockup_formula-wide-scroll.png",
+          "review_capture": "evidence/ios/ui/formula-wide-scroll.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-wide-scroll.png",
+          "capture_sha256": "e9ded465c16160aaa8032f00ae2576cc4cb01523294bb422f72d1dca76effb32",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-23",
+          "review_notes": "Approved in chat after the text-baseline fix.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

@@ -70,7 +70,8 @@ The gate fails (exit 1) only on clones **added** since a base commit of that app
 duplication that already existed never blocks. `--jscpd-gate` uses the app commit of the scope's
 Verify Baseline receipt, or `--jscpd-base REF`; with neither it fails. It matches renamed copies too
 (`--ignore-identifiers --ignore-literals --ignore-annotations`) and ignores clones made only of
-`import` lines. The report is `.scratch/jscpd/<platform>/jscpd-new.json`, and each added clone is
+`import` lines, including ones that run on into annotations and the opening line of the next
+declaration. The report is `.scratch/jscpd/<platform>/jscpd-new.json`, and each added clone is
 printed with both locations. Remove the duplication; an exception needs user approval recorded in
 the change's evidence. The gate fails by default. With `--jscpd-exceptions`, it passes only when a
 version 1 JSON manifest records the same platform, resolved base commit, every new clone's

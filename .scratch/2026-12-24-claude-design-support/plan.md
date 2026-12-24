@@ -1,6 +1,6 @@
 # Plan: Claude Design As A Supported Design Tool
 
-**Status**: Proposed — awaiting user approval; nothing here is built
+**Status**: Proposed — Phase 0 answered 2026-12-24; Phases 1–4 await user approval and are not built
 **Date**: 2026-12-24
 **Kind**: Harness change (no app source, no product requirement)
 **Requested by**: user, for a new product that will be designed in Claude Design
@@ -44,26 +44,74 @@ Yes. Implementation skills and structure tests on both apps read sizes, gaps, te
 { "version": 1, "tool": "claude-design", "source": "UX/claude-design", "canvas": "<canvas URL>" }
 ```
 
-`UX/claude-design/manifest.json` records each frozen file's SHA-256, its canvas path and when it was frozen.
 Approval stays in `UI_contract.md`.
+
+## How designs are stored
+
+Each product keeps its own copies in its own repository:
+
+```
+UX/
+├── design-system/              the four layers
+├── design-tool.json            selected tool and canvas link
+└── claude-design/
+    ├── manifest.json           where each file came from
+    ├── NotesList.dc.html       a screen
+    ├── NotesList.png           a picture of it, for review
+    ├── NoteCard.dc.html        a shared component
+    ├── tokens.css              a shared stylesheet
+    ├── support.js              Claude Design's display script
+    ├── _blob/<id>              uploaded images
+    └── fonts/                  font files and their licenses
+```
+
+- **Keep it flat.** Screens find components and stylesheets by relative path, so subfolders would mean editing the
+  links, and a copy would no longer match its canvas hash.
+- **Store finished screens only.** The canvas holds drafts. Copy a screen when it is ready for approval, with every
+  component, stylesheet, image and font it uses.
+- **Never edit a copy.** Change the canvas, copy the screen again, and approve it again.
+- **Images** keep their canvas path (`/_blob/<id>`), which the extractor serves from `_blob/`.
+- **Fonts:** screens link to Google Fonts, which is unreachable offline. The extractor supplies the same families
+  from `fonts/` while rendering, without changing the screen file.
+- **`support.js`** is needed to display a screen, so a copy keeps working if Claude Design changes. Update it on
+  purpose, then extract every screen again. Check its license terms before committing it to a public repository.
+- **`manifest.json`** records each file's canvas path, SHA-256 and freeze time, and which files each screen uses.
+- **A canvas link is not a copy.** The canvas can change or be deleted.
+
+Until Phase 1 exists, the agent can copy the files and compare hashes by hand, but no gate checks the copies.
 
 ## Phases
 
-### Phase 0 — Answer the open questions (scratch only, no repo change)
+### Phase 0 — Open questions, answered 2026-12-24 (scratch only, no repo change)
 
-| Question | How to test | If the answer is no |
+| Question | Answer | Tested with |
 |---|---|---|
-| Does a `data-node` attribute survive edits made on the canvas? | You edit a test screen by hand; compare the file before and after | Assign IDs when freezing and match them to the previous copy by structure |
-| Can imported components and an installed design system be rendered offline? | Freeze one screen that uses both | Allow only plain markup in approved screens, and refuse the rest |
-| Are downloaded files byte-identical to the canvas hashes? | Hash one downloaded screen | Stop: without this there is no trustworthy copy |
-| Do two extractions give the same JSON, with fonts loaded from the repo? | Extract twice with the network off | Fix the font set and rounding before continuing |
+| Does a `data-node` attribute survive edits made on the canvas? | **Yes** | Four hand edits (text, color, duplicate, move); every ID was kept |
+| Can imported components and an installed design system be rendered offline? | **Components: yes. Design system: not tested** | Three imported cards and a shared stylesheet, network off; the account has no design system to install |
+| Are downloaded files byte-identical to the canvas hashes? | **Yes** | Four files on the test canvas and two notes app screens |
+| Do two extractions give the same JSON? | **Yes, once fonts are handled** | Test screen with a font served from a file: 20 of 20 runs identical. Three notes app screens with this Mac's own fonts: 5 of 5 each |
 
-⛔ **Stop**: report the answers. A "no" may change the phases below.
+What the tests showed, and where the plan handles it:
+
+| Finding | Handled in |
+|---|---|
+| Duplicating an element on the canvas duplicates its IDs | Phase 1: unique IDs |
+| An ID on an imported component is dropped when rendered, and the IDs inside it repeat for every copy | Phase 1: unique IDs |
+| Measuring before the font loaded gave wrong text widths in 6 of 10 runs | Phase 1: fonts |
+| Without stored fonts, a screen silently uses whatever the computer has | Phase 1: fonts |
+| A color edit on the canvas replaced `var(--primary)` with a raw value (`#A6AEFF`) | Phase 2: raw color check |
+
+**Not tested**: an installed design system, uploaded images, components that run their own scripts, grouping or
+deleting elements, and edits inside a shared component. Phase 1 tests each one or refuses it.
 
 ### Phase 1 — Extractor
 
 - New `harness/scripts/design_adapters/claude_design_layout.py`: takes a frozen screen and node, writes the
   version 1 layout JSON and a scale-1 PNG.
+- Gives every element in the layout a unique ID: tells duplicated elements apart, and adds the component copy to the
+  IDs inside it ("second card, title"). It never changes the screen file.
+- Loads fonts only from `UX/claude-design/fonts/`, waits until they have loaded before measuring, and refuses the
+  screen if a font it uses is missing or fails to load.
 - Handles gradients with direction, separate corner radii and borders, shadows, letter spacing, italic,
   underline, strikethrough and mixed text styles without duplicating text.
 - Lists every file the screen depends on with its hash, so changing a shared component makes the screens that use
@@ -72,8 +120,8 @@ Approval stays in `UI_contract.md`.
   on (the pilot had turned it off).
 - Fails clearly for a missing browser, a missing font, an unsupported feature or a frame size that differs from the
   viewport. It never writes a partial file.
-- New `claude_design_freeze.py`: verifies downloaded files against the canvas hashes and updates the manifest. The
-  agent does the download itself, because scripts have no canvas access.
+- New `claude_design_freeze.py`: verifies downloaded files against the canvas hashes, refuses a screen when a file it
+  uses is missing, and updates the manifest. The agent does the download itself, because scripts have no canvas access.
 
 **Done when** the pilot's three screens still match OpenPencil within the contract tolerance, and tests cover each
 failure above.
@@ -81,10 +129,11 @@ failure above.
 ### Phase 2 — Gates
 
 - `check-ui-contract.py`: accept `.dc.html` sources as `claude-design`; check dependency hashes when present.
+- Flag raw color values that should be design-system colors, before the user is asked to approve the screen.
 - Update `design-tool-config-template.json`, `design-layout-template.json`, `UI_contract-template.md`,
   `visual-target-template.json`.
 - Extend the `design-layout-adapter` and `ui-contract` contract tests (both platforms): a valid screen passes; a
-  changed screen, changed dependency, wrong tool and wrong size each fail.
+  changed screen, changed dependency, raw color, wrong tool and wrong size each fail.
 - Add the new tests to `.agents/gates/ci-checks.md` and the browser to `harness/tools/registry.yaml`.
 
 **Done when** the new and existing OpenPencil and pen.dev contract tests pass.
@@ -128,4 +177,4 @@ Afterwards, update the README's design tool sections. The remaining skills are a
 | 1 | Where the new product lives | A new repository made from this harness, so its product docs, design system and apps start clean |
 | 2 | Where Claude Design support is built | Here, before creating the new repository, so it inherits the support |
 | 3 | What approved screens may contain | Plain markup plus shared components; no scripts or live data |
-| 4 | Whether to wait for this support | No: steps 1–4 of the new-product flow do not need it, so product and style work can start in parallel |
+| 4 | Whether to wait for this support | No: steps 1–5 of the new-product flow do not need it, so product and style work can start in parallel |

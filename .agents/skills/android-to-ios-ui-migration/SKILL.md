@@ -16,7 +16,7 @@ prove the rendered result. Do not translate Compose code line-for-line into Swif
 - Android source for the target screen and its directly used components, theme, string resources,
   and navigation state.
 - The approved Android design/screenshot or Pencil/Figma reference, if available.
-- `docs/product/design_system.md` and the affected iOS SwiftUI code.
+- `UX/design-system/README.md` and the affected iOS SwiftUI code.
 - rule `ARCH` (skip if already loaded this session), rule `SUI`,
   rules `L10N`, `NAV`,
   rule `IMPL` (skip if already loaded this session),

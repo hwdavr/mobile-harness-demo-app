@@ -24,7 +24,7 @@ limits; the record stays here).
 Load only: root `AGENTS.md`, each affected platform `AGENTS.md` and rule `ARCH`, the one affected
 capability file under `docs/product/requirements/` (behavior, bug-fix, screen), and the
 `android-unit-test` / `ios-unit-test` skill. A change that edits or adds a screen also loads rule
-`SUI`, `docs/product/design_system.md` (Component Registry), and the `ui-verification` skill, plus
+`SUI`, `UX/design-system/README.md` (Component Registry), and the `ui-verification` skill, plus
 rule `L10N` when copy changes; `appearance` adds the `design-to-ui` skill when its design source is a
 frame; `screen` adds rules `NAV` and `RUNTIME-EVIDENCE`. Load any other rule only for a `Required`
 row. Do not load the Harness Feature Tracker, `harness-planning`, `bug-fixing`, or the plan
@@ -57,7 +57,7 @@ otherwise stop and return to `harness-router` with the failing item:
       gesture, callback, or analytics. `screen` adds its one new screen. `config` edits only existing
       dependency versions and config values, changes no production source, and is undone by reverting it.
 - [ ] UI (`behavior`, `appearance`, `screen`): `appearance` follows its design source: a frame the
-      user names, an approved `UI_contract.md` state, or `docs/product/design_system.md`; theme or
+      user names, an approved `UI_contract.md` state, or `UX/design-system/README.md`; theme or
       shared-component edits only when the user wants every consumer to change
       (`**Shared change**: Approved — …`). An approved design-system exception is listed in the record.
 - [ ] Visible `behavior`: record the design reference for each affected state under `**Design source**:`

@@ -67,7 +67,7 @@ authorities; linked capability requirements give product intent. Load only the s
 `## Slice $FEATURE_ID` section of `summary.md`; it records their paths and hashes as Context
 Provenance and does not duplicate scope, acceptance criteria, or the Rule Applicability matrix.
 Platform-bound features (`platform_validation.required: true`) read the plan's Platform Capability
-Matrix. When the index reports `affects_ui: true`, read `docs/product/design_system.md`, `UI_contract.md`, and each
+Matrix. When the index reports `affects_ui: true`, read `UX/design-system/README.md`, `UI_contract.md`, and each
 state's `design/*.layout.json` (`check-ui-contract.py` rejects a stale one); PNG exports are a
 review aid only.
 Gate: `bash harness/scripts/check-stage-artifacts.sh --platform <android|ios> sliced-lane-generator orient "$FEATURE_DIR" "$FEATURE_ID"`
@@ -96,7 +96,7 @@ not stages. Nothing is recorded during the build. The build is done when every i
 
 - **Scope**: only the layers and conditional rules the slice selects, including test-target
   infrastructure when the slice owns a deterministic loopback boundary. UI follows
-  `docs/product/design_system.md` plus approved exceptions; production ViewModels/repositories stay
+  `UX/design-system/README.md` plus approved exceptions; production ViewModels/repositories stay
   unaware of fixture selection. Rule `IMPL` holds: no stubs, TODOs, or no-op branches.
 - **Tests table**: the slice's `### Tests` table in `summary.md`
   ([summary template](../../harness/templates/summary-template.md)) has one primary test per In scope

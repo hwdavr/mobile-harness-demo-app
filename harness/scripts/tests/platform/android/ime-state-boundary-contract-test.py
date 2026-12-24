@@ -71,7 +71,7 @@ class ImeContractTest(unittest.TestCase):
                 f"design/mockup_{name}.png | 430x932 | {regions} | Search field; results; Done | "
                 f"None — fixture screen | {name}-fixture | UI-0{index} |"
             )
-        text = ("# UI contract\n\nProject design system: `docs/product/design_system.md`\n\n## Screen States\n\n"
+        text = ("# UI contract\n\nProject design system: `UX/design-system/README.md`\n\n## Screen States\n\n"
                 + "\n".join(rows) + "\n")
         if inventory:
             text += (
@@ -254,7 +254,9 @@ class SearchImeTest {
         (self.root / "docs/product/requirements/search.md").write_text(
             "# Search\n\n## Requirements\n\n### FR-001 — Results stay visible\n\n**Acceptance criteria**\n\n"
             "- **AC-001**: Given the keyboard is open, when results load, then they stay above the IME.\n")
-        (self.root / "docs/product/design_system.md").write_text(
+        (self.root / "UX/design-system").mkdir(parents=True, exist_ok=True)
+        (self.root / "UX/design-system/README.md").write_text("# Design System\n")
+        (self.root / "UX/design-system/components.md").write_text(
             "# Design System\n\n### Component Registry\n\n"
             "| Component | Pen component | Composable | Required testTag | Wraps Material |\n|---|---|---|---|---|\n"
             "| SearchField | comp/search | ui/components/SearchField.kt | search_input | TextField |\n")

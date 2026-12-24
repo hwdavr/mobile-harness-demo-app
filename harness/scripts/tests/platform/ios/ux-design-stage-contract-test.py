@@ -73,7 +73,7 @@ HEADER = ("| Screen | State ID | Design source | Design node ID | Design node ro
 
 
 def contract(design, components="`SaveButton`", state="ready"):
-    return ("# UI Contract\n\nProject design system: `docs/product/design_system.md`\n\n## Screen States\n\n" + HEADER +
+    return ("# UI Contract\n\nProject design system: `UX/design-system/README.md`\n\n## Screen States\n\n" + HEADER +
             f"| Editor | {state} | {design} | 430x932 | primary-content; state-controls; persistent-controls | "
             f"Save button enabled | {components} | ready-fixture | UI-01 |\n")
 
@@ -90,7 +90,9 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     (workspace / "specs/editor.md").write_text(DELTA)
     (workspace / "intent.md").write_text(INTENT + UI_SCOPE)
     approved = [workspace / "intent.md", workspace / "specs/editor.md"]
-    (project / "docs/product/design_system.md").write_text(
+    (project / "UX/design-system").mkdir(parents=True)
+    (project / "UX/design-system/README.md").write_text("# Design System\n")
+    (project / "UX/design-system/components.md").write_text(
         "# Design System\n\n### iOS Component Registry\n\n"
         "| Component | Pen component | SwiftUI view | Required accessibilityIdentifier | Wraps SwiftUI |\n|---|---|---|---|---|\n"
         f"| SaveButton | comp/save | {APP_TARGET}/Views/Components/SaveButton.swift | save_button | Button |\n")
@@ -127,6 +129,20 @@ with tempfile.TemporaryDirectory(prefix="ux-design-stage-") as temporary:
     (workspace / "design/editor-ready.png").unlink()
     run_gate(project, "ux-design", workspace, "missing or empty design PNG")
     png(workspace / "design/editor-ready.png", 430, 932)
+
+    # Records approved before the design system moved cite its former path and stay valid; no citation does not.
+    cited = contract(complete)
+    (workspace / "UI_contract.md").write_text(
+        cited.replace("UX/design-system/README.md", "docs/product/design_system.md"))
+    run_gate(project, "ux-design", workspace)
+    (workspace / "UI_contract.md").write_text(cited.replace("UX/design-system/README.md", "design.md"))
+    run_gate(project, "ux-design", workspace, "must reference UX/design-system/README.md")
+    (workspace / "UI_contract.md").write_text(cited)
+    registry = project / "UX/design-system/components.md"
+    registry_text = registry.read_text()
+    registry.unlink()
+    run_gate(project, "ux-design", workspace, "UX/design-system/components.md is required for UX design")
+    registry.write_text(registry_text)
 
     # UX never rewrites the approved change artifacts.
     assert [path.read_text() for path in approved] == approved_block

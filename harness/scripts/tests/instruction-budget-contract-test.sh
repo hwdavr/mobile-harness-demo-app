@@ -54,7 +54,7 @@ if rg -q '(android|ios)-security\.md' "$CONTEXT_SKILL"; then
 fi
 
 # Complex UI review per platform: common review docs plus the platform rules and review skills.
-# docs/product/design_system.md is a product artifact; it counts when present.
+# The design system layers a UI change must read are product artifacts; they count when present.
 for platform in android ios; do
   case "$platform" in
     android) APP=android; ARCH=android-architecture.md; SUI=compose-rules.md; P=android ;;
@@ -62,7 +62,8 @@ for platform in android ios; do
   esac
   [ -f "$PROJECT_ROOT/$APP/AGENTS.md" ] || continue
   DESIGN_SYSTEM=""
-  [ ! -f "$PROJECT_ROOT/docs/product/design_system.md" ] || DESIGN_SYSTEM=docs/product/design_system.md
+  [ ! -d "$PROJECT_ROOT/UX/design-system" ] ||
+    DESIGN_SYSTEM="UX/design-system/README.md UX/design-system/visual-rules.md UX/design-system/components.md UX/design-system/business-knowledge.md"
   UI_REVIEW_BYTES=$(sum_bytes \
     AGENTS.md \
     "$APP/AGENTS.md" \

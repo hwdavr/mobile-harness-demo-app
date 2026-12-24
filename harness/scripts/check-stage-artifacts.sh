@@ -169,18 +169,23 @@ spec_has_ui() {
 
 require_ui_contract() {
   local specification="$1"
+  local design_system layer
   shift
   require_file "UI_contract.md" "UI state contract"
-  if [ ! -f "$(harness_product_root "$WORKSPACE_ROOT")/docs/product/design_system.md" ]; then
-    echo "FAIL: docs/product/design_system.md is required for UX design." >&2
-    exit 1
-  fi
-  if ! grep -Fq "docs/product/design_system.md" "$DOCS_DIR/UI_contract.md"; then
-    echo "FAIL: $DOCS_DIR/UI_contract.md must reference docs/product/design_system.md." >&2
+  design_system="$(harness_product_root "$WORKSPACE_ROOT")/UX/design-system"
+  for layer in README.md components.md; do
+    if [ ! -f "$design_system/$layer" ]; then
+      echo "FAIL: UX/design-system/$layer is required for UX design." >&2
+      exit 1
+    fi
+  done
+  # Contracts approved before 2026-12-24 cite the document's former path; approved records are not rewritten.
+  if ! grep -Fq -e "UX/design-system/" -e "docs/product/design_system.md" "$DOCS_DIR/UI_contract.md"; then
+    echo "FAIL: $DOCS_DIR/UI_contract.md must reference UX/design-system/README.md." >&2
     exit 1
   fi
   python3 "$SCRIPT_DIR/check-ui-contract.py" "$DOCS_DIR/UI_contract.md" --spec "$specification" \
-    --design-system "$(harness_product_root "$WORKSPACE_ROOT")/docs/product/design_system.md" "$@"
+    --design-system "$design_system/components.md" "$@"
 }
 
 require_plan_rules() {
@@ -257,7 +262,7 @@ require_ui_verification() {
   require_file "$report_name" "UI conformance review report"
   bash "$SCRIPT_DIR/check-ui-verification-artifact.sh" "$DOCS_DIR" "$report_name" "$HARNESS_PLATFORM"
   python3 "$SCRIPT_DIR/check-ui-contract.py" "$DOCS_DIR/UI_contract.md" --spec "$COMPOSED_SPEC" \
-    --design-system "$(harness_product_root "$WORKSPACE_ROOT")/docs/product/design_system.md" \
+    --design-system "$(harness_product_root "$WORKSPACE_ROOT")/UX/design-system/components.md" \
     --plan "$PLAN" --report "$DOCS_DIR/$report_name" --test-plan "$TESTS_SRC" \
     --evidence-root "$evidence_root" \
     --runtime --project-root "$PROJECT_ROOT"

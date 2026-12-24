@@ -74,7 +74,7 @@ printf '%s\n' "$output" | grep -Fq 'keyboard=not-present' || fail_test "prompt o
 
 kb_output=$(bash "$PROMPT_TOOL" --target "$FIXTURE_ROOT/visual-target.json" --state editor-keyboard)
 printf '%s\n' "$kb_output" | grep -Fq 'keyboard=fixture' || fail_test "prompt omitted keyboard handling"
-printf '%s\n' "$kb_output" | grep -Fq 'docs/product/reference_components/Pixel 8/keyboard_dark.png' || fail_test "prompt omitted emulator keyboard reference component"
+printf '%s\n' "$kb_output" | grep -Fq 'UX/design-system/assets/reference_components/Pixel 8/keyboard_dark.png' || fail_test "prompt omitted emulator keyboard reference component"
 
 expect_failure "has no content state 'missing-state'" bash "$PROMPT_TOOL" --target "$FIXTURE_ROOT/visual-target.json" --state missing-state
 expect_failure "visual target manifest not found" bash "$PROMPT_TOOL" --target "$FIXTURE_ROOT/missing.json" --state editor-empty

@@ -3,7 +3,7 @@
 A categorized set of platform-neutral mobile UI/UX rules for quick scanning during feature design and
 review. Each rule names the native mechanism per platform as *(Android: …; iOS: …)*. Follow each
 platform's conventions where they differ (Material 3 on Android, Human Interface Guidelines on iOS)
-unless `docs/product/design_system.md` defines a shared token.
+unless `UX/design-system/visual-rules.md` defines a shared token.
 
 ---
 

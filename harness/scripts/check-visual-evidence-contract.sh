@@ -99,9 +99,8 @@ fi
 REPORT="$FEATURE_DIR/$REPORT_NAME"
 [ -f "$REPORT" ] || fail "missing $REPORT (record the conformance review before the slice can pass)"
 args=("$CONTRACT" --test-plan "$TEST_PLAN" --report "$REPORT" --evidence-root "$EVIDENCE_ROOT" --runtime --project-root "$ROOT_DIR")
-DESIGN_SYSTEM="$(harness_product_root "$ROOT_DIR")/docs/product/design_system.md"
-if [ -f "$DESIGN_SYSTEM" ]; then
-  args+=(--design-system "$DESIGN_SYSTEM")
-fi
+DESIGN_SYSTEM="$(harness_product_root "$ROOT_DIR")/UX/design-system/components.md"
+[ -f "$DESIGN_SYSTEM" ] || fail "missing $DESIGN_SYSTEM (the Component Registry reused components are checked against)"
+args+=(--design-system "$DESIGN_SYSTEM")
 python3 "$SCRIPT_DIR/check-ui-contract.py" "${args[@]}"
 echo "PASS: every UI state has an approved conformance review."

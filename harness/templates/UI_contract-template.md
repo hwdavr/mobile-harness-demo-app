@@ -1,6 +1,6 @@
 # UI Contract — <feature>
 
-**Project design system**: `docs/product/design_system.md`
+**Project design system**: `UX/design-system/README.md`
 **Related spec**: `intent.md` (UI scope, stories, flow) and `specs/<capability>.md` in this workspace
 **Reference status**: Inventory / Pen design in progress / Awaiting approval / Approved — <user, YYYY-MM-DD> (the approval record; no separate approval file)
 

@@ -68,7 +68,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 - **No business logic in UI views**
 - **No DTOs outside the data layer**
 - **No hardcoded strings** — use platform string resources
-- **All UI work follows `docs/product/design_system.md`** — feature designs override it only with an explicit user-approved exception
+- **All UI work follows `UX/design-system/README.md`** — feature designs override it only with an explicit user-approved exception
 - **All interactive elements have a stable test identifier**
 - **Every new feature must have tests**
 - **Platform-bound features** require a capability matrix and a real on-device boundary test per affected platform; fake evidence is supplemental. Missing runtimes/devices/models/locales/permissions/services fail loudly, never PASS.

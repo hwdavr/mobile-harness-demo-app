@@ -40,7 +40,7 @@ model is fine); only the recorded result counts.
    reuse or extend; a new one is justified only when nothing fits.
 4. **Contracts.** Check whichever the anchors reach: `sharedContracts/openapi.yaml`,
    `docs/product/journey-registry.yaml`, analytics event definitions, the Component Registry in
-   `docs/product/design_system.md`, and localized strings. Absent ones are `none`.
+   `UX/design-system/components.md`, and localized strings. Absent ones are `none`.
 5. **Existing tests.** Say which of the touched behavior and related criteria tests already cover, and
    the gaps.
 6. **Past knowledge.** Search `docs/knowledge/` (ADRs, past bugs, pitfalls) by anchor and open only

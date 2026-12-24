@@ -105,8 +105,9 @@ MD
 
 setup_project() {
   rm -rf "$ROOT"/{docs,.scratch,app,UX}
-  mkdir -p "$ROOT/docs/product/requirements" "$ROOT/.scratch" "$ROOT/app/src/test/java/example/roborazzi"
-  cat > "$ROOT/docs/product/design_system.md" <<'MD'
+  mkdir -p "$ROOT/docs/product/requirements" "$ROOT/UX/design-system" "$ROOT/.scratch" "$ROOT/app/src/test/java/example/roborazzi"
+  echo "# Design System" > "$ROOT/UX/design-system/README.md"
+  cat > "$ROOT/UX/design-system/components.md" <<'MD'
 # Design System
 
 ## Component Contracts
@@ -209,7 +210,7 @@ write_ui_contract() {  # $1 = reused components cell, $2 = design fields (Pendin
   cat > "$W/UI_contract.md" <<MD
 # UI Contract — share-expiry
 
-**Project design system**: \`docs/product/design_system.md\`
+**Project design system**: \`UX/design-system/README.md\`
 
 ## Screen States
 

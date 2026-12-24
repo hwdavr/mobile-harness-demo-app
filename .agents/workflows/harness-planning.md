@@ -71,7 +71,7 @@ Two or more stories: ⛔ STOP for specification approval. One story: continue; a
 ### Stage 2 — UX Design *(UI scope; otherwise record N/A)*
 
 **INVOKE** `ux-design`. Input: the `intent.md` UI scope, stories, and navigation, supplied visual inputs, and
-`docs/product/design_system.md` with its Component Registry.
+`UX/design-system/README.md` with its Component Registry.
 
 1. Write `$FEATURE_DIR/UI_contract.md` (every state, viewport = design frame size, controls, fixtures,
    IME behavior; design references and reused components may be `Pending`). Gate:

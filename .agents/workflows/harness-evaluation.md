@@ -44,7 +44,7 @@ decisions, and unapproved exceptions are review failures.
 - Verify the slice's status from receipts: `python3 harness/scripts/lib/slice_plan.py status "$FEATURE_DIR"`.
 - Validate the platform contract with `bash harness/scripts/check-platform-evidence.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`. The Platform Capability Matrix (in the plan's platform contract) exists only for platform-bound features; for those, a missing matrix, missing required API row, pending/unavailable/skipped environment, or non-zero real-boundary test is a review failure. Non-platform features declare `- **Platform-bound**: No — <reason>` in the plan. Do not convert any failure into a pass because the environment is inconvenient.
 - When the plan's `## Slices` makes this slice the conformance-review owner (Visual verification Yes), run `bash harness/scripts/check-visual-evidence-contract.sh --platform <android|ios> "$FEATURE_DIR" --evaluate`: every `UI_contract.md` state needs a review capture at its Viewport, a passing structural check, its registered components called from the changed UI files, and the user's approval. Rich-text appearance rows must pass the rendered-output (span-style) contract. A screenshot golden recorded from the implementation is a review finding, not evidence.
-- If the change affects UI, read `docs/product/design_system.md`, `$FEATURE_DIR/UI_contract.md`, its canonical Pen source, and mapped exports. Treat unexplained deviations from the global design system as review findings.
+- If the change affects UI, read `UX/design-system/README.md`, `$FEATURE_DIR/UI_contract.md`, its canonical Pen source, and mapped exports. Treat unexplained deviations from the global design system as review findings.
 
 ---
 

@@ -26,7 +26,7 @@ evidence at stage completion, approval, or blockers. Design approval does not au
 ## Load
 
 - `intent.md` (UI scope, stories, navigation), the `specs/` scenarios, and supplied visual inputs
-- `docs/product/design_system.md`, including its Component Registry
+- `UX/design-system/README.md`, including its Component Registry
 - `harness/templates/UI_contract-template.md`
 - `harness/templates/visual-target-template.json` only when generating mockups with `visual-target-prompt.sh`
 - `skills/ux-design/references/quick-reference.md` and `references/pro-rules.md` as needed

@@ -51,11 +51,11 @@ In `$WS` create:
 
 Validate before implementation, from the repo root with the common gate
 (`harness/scripts/check-ui-contract.py --platform <app>`), passing
-`docs/product/design_system.md` as `--design-system` and the app checkout as `--project-root`:
+`UX/design-system/components.md` as `--design-system` and the app checkout as `--project-root`:
 
 ```bash
 python3 harness/scripts/check-ui-contract.py --platform <android|ios> "$WS/UI_contract.md" \
-  --design-system docs/product/design_system.md --project-root <android|ios>
+  --design-system UX/design-system/components.md --project-root <android|ios>
 ```
 
 ## 3. Implement
@@ -70,7 +70,7 @@ ViewModel, mapper, navigation, and analytics steps are out of scope; record UiSt
 applicable (no state change).
 
 - Take colors (`style`, `text.color`), corner radii, shadows, gaps, paddings, sizes, line heights, and icon
-  identities from `layout.json`; map each color to a `docs/product/design_system.md` token or the app's
+  identities from `layout.json`; map each color to a `UX/design-system/visual-rules.md` token or the app's
   theme constant, with no new color literal in a view. Use the
   matching semantic token; where none is within the contract tolerance (4dp/pt), it is a
   design-system exception the user approves in the record, not a raw value.

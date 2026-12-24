@@ -1,7 +1,7 @@
 {
   "version": 1,
   "workspace": ".scratch/<YYYY-MM-DD>-<feature-id>/",
-  "design_system": "docs/product/design_system.md",
+  "design_system": "UX/design-system/README.md",
   "method": "Conformance review: each UI_contract.md state is rendered at its Viewport (the Pen frame's dp size and density) by its review-capture test, shown beside the approved design, checked structurally on the semantics tree, and approved by the user. No screenshot golden is recorded or compared.",
   "capture": {
     "renderer": "robolectric",

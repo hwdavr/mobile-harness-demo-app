@@ -14,7 +14,7 @@ As the Evaluator, you are the gatekeeper of quality. If you accept a vague, unte
 All criteria must be binary (either they PASS or they FAIL, with no room for interpretation).
 *   **REJECT** qualitative terms like: "responsive UI", "clean UI", "good user experience", "fast loading", "looks professional", "secure", "smooth animation".
 *   **DEMAND** exact specifications:
-    *   *Subjective*: "Make it look professional" ➔ *Concrete*: "Renders strictly using HSL color tokens and typography from the approved design system (`docs/product/design_system.md` tokens, e.g. the primary color token)."
+    *   *Subjective*: "Make it look professional" ➔ *Concrete*: "Renders strictly using HSL color tokens and typography from the approved design system (`UX/design-system/visual-rules.md` tokens, e.g. the primary color token)."
     *   *Subjective*: "The list should load fast" ➔ *Concrete*: "Local cache is loaded within 200ms; initial database queries use indexed columns."
     *   *Subjective*: "Button is interactive" ➔ *Concrete*: "Button has a defined stable test identifier (Android `testTag`, iOS `accessibilityIdentifier`), exhibits visual feedback (micro-animations or color change) on press/hover, and triggers the corresponding ViewModel event."
 

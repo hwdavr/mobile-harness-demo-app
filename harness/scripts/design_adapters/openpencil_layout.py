@@ -7,7 +7,7 @@ Reads the source read-only through `openpencil eval` (Figma plugin API) and writ
 layout described in harness/templates/design-layout-template.json. Coordinates are relative to the
 frame. Each node's `style` carries its fills, strokes, corner radius, opacity and shadows as
 resolved values (hex colors), and a text node's `text.color`, letter spacing, alignment and case: the
-implementation maps them to the design system (docs/product/design_system.md). Text box widths of auto-width text can be stale in the source; rely on text size, line
+implementation maps them to the design system (UX/design-system/visual-rules.md). Text box widths of auto-width text can be stale in the source; rely on text size, line
 height, gaps and paddings, not on text box widths. Fails loudly when the CLI is missing or the node
 does not resolve to a top-level frame.
 """

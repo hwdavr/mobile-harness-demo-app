@@ -189,7 +189,7 @@ it. A real excerpt (Home search):
 **2. The agent drives the design tool.** The [`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md)
 skill reads [`UX/design-tool.json`](UX/design-tool.json) — OpenPencil (`.fig`) or pen.dev (`.pen`)
 — and draws one frame per state using the tokens and registered components in
-`docs/product/design_system.md`. An off-system value needs your approval. The frames are exported
+`UX/design-system/README.md`. An off-system value needs your approval. The frames are exported
 as review images:
 
 <table>
@@ -342,7 +342,7 @@ each app. The apps are git submodules, so your apps stay in their own repositori
    architecture (layer names, DI framework, design-system components).
 5. **Replace the product docs**: [`docs/product/product.md`](docs/product/product.md) (capabilities
    and the feature tracker), `docs/product/requirements/` (one file per capability), and
-   `docs/product/design_system.md`.
+   the four design layers under [`UX/design-system/`](UX/design-system/README.md).
 6. **Verify the harness** before the first change:
    ```sh
    bash harness/scripts/check-feature-lifecycle.sh

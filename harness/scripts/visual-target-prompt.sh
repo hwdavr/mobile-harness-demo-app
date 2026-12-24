@@ -105,7 +105,7 @@ for key in ("reference", "content_state", "dynamic_regions"):
 keyboard_region = next((r for r in state["dynamic_regions"] if r.get("kind") == "keyboard"), None)
 keyboard_ref = ""
 if keyboard_region and keyboard_region.get("handling") != "not-present":
-    ref_comp_path = f"docs/product/reference_components/{device}/keyboard_{appearance}.png"
+    ref_comp_path = f"UX/design-system/assets/reference_components/{device}/keyboard_{appearance}.png"
     keyboard_ref = f" For keyboard rendering, use the authentic emulator reference component: {ref_comp_path}."
 
 platform_style = {

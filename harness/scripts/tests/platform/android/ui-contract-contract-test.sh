@@ -43,14 +43,14 @@ PY
 }
 
 W="$FIXTURE/.scratch/2026-11-09-transform"
-mkdir -p "$W/design" "$W/evidence/ui" "$FIXTURE/docs/product" "$FIXTURE/app/src/main/java/example" \
+mkdir -p "$W/design" "$W/evidence/ui" "$FIXTURE/docs/product" "$FIXTURE/UX/design-system" "$FIXTURE/app/src/main/java/example" \
   "$FIXTURE/app/src/test/java/example/roborazzi" "$FIXTURE/app/src/androidTest/java/example"
 printf 'Pen fixture' > "$W/design/source.pen"
 png "$W/design/mockup_crop.png" 430 932
 png "$W/design/mockup_rotate.png" 430 932
 python3 "$HARNESS_COMMON_ROOT/harness/scripts/tests/design_layout_fixture.py" "$W/design/source.pen" crop-node 430 932 "$W/design/mockup_crop.layout.json"
 python3 "$HARNESS_COMMON_ROOT/harness/scripts/tests/design_layout_fixture.py" "$W/design/source.pen" rotate-node 430 932 "$W/design/mockup_rotate.layout.json"
-cat > "$FIXTURE/docs/product/design_system.md" <<'MD'
+cat > "$FIXTURE/UX/design-system/components.md" <<'MD'
 # Design System
 
 ### Component Registry
@@ -62,7 +62,7 @@ cat > "$FIXTURE/docs/product/design_system.md" <<'MD'
 MD
 cat > "$W/UI_contract.md" <<'MD'
 # UI Contract
-Project design system: `docs/product/design_system.md`
+Project design system: `UX/design-system/README.md`
 
 ## Screen States
 
@@ -139,7 +139,7 @@ cat > "$W/ui_verification.json" <<'JSON'
 JSON
 
 C="$W/UI_contract.md"
-DS="$FIXTURE/docs/product/design_system.md"
+DS="$FIXTURE/UX/design-system/components.md"
 full() {
   python3 "$CHECK" "$C" --spec "$FIXTURE/spec.md" --design-system "$DS" --plan "$W/implementation-plan.md" \
     --test-plan "$W/test-plan.md" --report "$W/ui_verification.json" --runtime --project-root "$FIXTURE"

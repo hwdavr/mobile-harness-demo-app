@@ -17,7 +17,7 @@ As the Architect & Planner, you are responsible for defining a bulletproof, 100%
 
 ### 2. Tighten Acceptance Criteria (AC)
 Ensure all criteria are binary (either they PASS or they FAIL, with no room for interpretation):
-*   **Eliminate Subjectivity**: Replace terms like "looks professional," "responsive," or "fast" with explicit design system tokens, layout parameters, or numeric latency targets (e.g. "Renders using HSL color tokens from the design system (`docs/product/design_system.md`)," "cached query loads in < 200ms").
+*   **Eliminate Subjectivity**: Replace terms like "looks professional," "responsive," or "fast" with explicit design system tokens, layout parameters, or numeric latency targets (e.g. "Renders using HSL color tokens from the design system (`UX/design-system/visual-rules.md`)," "cached query loads in < 200ms").
 *   **Enforce Non-Negotiables**:
     *   **No Hardcoded Strings**: All UI text must load from the platform's localized string resources.
     *   **Required Test Tags**: Every interactive component must have a documented stable test identifier for on-device tests.

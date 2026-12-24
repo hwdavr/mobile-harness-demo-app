@@ -21,6 +21,9 @@ __pycache__/
 !.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/jscpd-exceptions*.json
 !.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/stage-receipts.jsonl
 !.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/commits/*.json
+# Side-by-side design comparison images, kept for review
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/design/fig-compare/*.png
+!.scratch/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*/evidence/**/compare/*.png
 
 # Raw QA run output; cite results in workspace summaries instead (see .agents/rules/artifact-retention.md)
 .qa-artifacts/

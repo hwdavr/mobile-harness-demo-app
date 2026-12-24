@@ -2,7 +2,7 @@
   "version": 1,
   "tool": "openpencil",
   "source": "UX/NotesApp.fig",
-  "source_sha256": "95606b3fcdc2f3cfac0fa0bd23bf0f3e4ea6ff0edf79f39f985d4600430e8c5e",
+  "source_sha256": "81b296de4e3dd91448804e1c34be141b16f0b023879c6ee4fb248b5bd911f023",
   "frame": {
     "id": "0:15347",
     "name": "link-picker-results",

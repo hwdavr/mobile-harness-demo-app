@@ -26,7 +26,11 @@ evidence at stage completion, approval, or blockers. Design approval does not au
 ## Load
 
 - `intent.md` (UI scope, stories, navigation), the `specs/` scenarios, and supplied visual inputs
-- `UX/design-system/README.md`, including its Component Registry
+- `UX/design-system/README.md` (precedence, exceptions) and its layers:
+  - `visual-rules.md`: colors, typography, spacing, touch, accessibility
+  - `components.md`: Component Registry and page templates
+  - `business-knowledge.md`: which pattern to use when, and how it must behave
+  - `assets/README.md`: when the keyboard or other system UI is visible
 - `harness/templates/UI_contract-template.md`
 - `harness/templates/visual-target-template.json` only when generating mockups with `visual-target-prompt.sh`
 - `skills/ux-design/references/quick-reference.md` and `references/pro-rules.md` as needed

@@ -24,7 +24,8 @@ limits; the record stays here).
 Load only: root `AGENTS.md`, each affected platform `AGENTS.md` and rule `ARCH`, the one affected
 capability file under `docs/product/requirements/` (behavior, bug-fix, screen), and the
 `android-unit-test` / `ios-unit-test` skill. A change that edits or adds a screen also loads rule
-`SUI`, `UX/design-system/README.md` (Component Registry), and the `ui-verification` skill, plus
+`SUI`, `UX/design-system/README.md` with its `components.md` (Component Registry) and
+`business-knowledge.md`, and the `ui-verification` skill, plus
 rule `L10N` when copy changes; `appearance` adds the `design-to-ui` skill when its design source is a
 frame; `screen` adds rules `NAV` and `RUNTIME-EVIDENCE`. Load any other rule only for a `Required`
 row. Do not load the Harness Feature Tracker, `harness-planning`, `bug-fixing`, or the plan

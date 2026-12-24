@@ -38,6 +38,9 @@ A check that reads the design system fails when the Component Registry is missin
   `evaluator-negotiate`, `planner-negotiate`; Android `compose-rules.md`, `android-implementation`,
   `android-ui-layer`, `ui-verification`; iOS `swiftui-rules.md`, `ios-implementation`, `ios-ui-layer`,
   `ui-verification`.
+- **Follow-up wording (approved by the user, 2026-12-24)**: `ux-design`, `harness-planning`, `quick-change` and the
+  three `ui-verification` skills name the layer files directly. A path to the README alone placed the Component Registry
+  in the wrong file and left business knowledge to an indirect pointer.
 - **Checks**: `check-stage-artifacts.sh` requires `README.md` and `components.md`, and accepts a `UI_contract.md` that
   cites either `UX/design-system/` or the former path, so approved `.scratch/` records stay unchanged.
   `check-visual-evidence-contract.sh` and `kotlin_ast_checker.py` now fail when the registry is missing. The Kotlin
@@ -61,7 +64,7 @@ A check that reads the design system fails when the Component Registry is missin
 - `UX/NotesApp.pen:27527` links to the old keyboard path. `.pen` files are edited only through pen.dev, which was not
   running. `UX/NotesApp.fig` is the current design source.
 - Instruction budgets were already over their limits on `main`: iOS L1 25,221 bytes of 25,000 (now 25,218) and Android
-  UI review 131,076 of 130,000 (now 131,338; the layer headers add 262).
+  UI review 131,076 of 130,000 (now 131,546; the layer headers and file names add 470).
 - Failing on `main` for unrelated reasons: `journey-registry-contract-test.sh` (Android),
   `visual-comparison-contract-test.sh` (both apps), `localization-rules-contract-test.sh` (iOS). The iOS
   `ui-comparison-contract-test.py` calls a script the iOS app does not have.

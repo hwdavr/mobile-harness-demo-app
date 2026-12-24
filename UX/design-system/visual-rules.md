@@ -14,8 +14,8 @@ Part of the [Notes App Design System](README.md), which sets precedence and how 
 
 ## Color Tokens
 
-The design file `UX/NotesApp.fig` uses exactly these 17 distinct colors (`surface` and `onPrimary` share white), and the
-apps' color constants carry the same values. Android reads them through `AppColors`, iOS through `AppColors` and
+The design file `UX/NotesApp.fig` uses exactly 17 of these colors (`surface` and `onPrimary` share white); `sheetGrabber`
+and `sheetButton` were added from the apps (user, 2026-12-24). The apps' color constants carry the same values. Android reads them through `AppColors`, iOS through `AppColors` and
 `ThemeColors`. A color that is not in these tables needs user approval and a row here first.
 
 ### Primary & Surface Tokens
@@ -30,6 +30,8 @@ apps' color constants carry the same values. Android reads them through `AppColo
 | `textSecondary` | `#686380` | `#B0B0B0` | Subtitles, metadata, placeholders, supporting labels and icons. 5.32:1 on `background`, 5.70:1 on `surface`. |
 | `border` | `#E7E3F6` | `#333333` | Outlines, card borders, dividers, input strokes. |
 | `neutralFill` | `#E6EAF2` | — | Search field and neutral card fills, illustration shadows. |
+| `sheetGrabber` | `#C7CCD9` | — | Grab handle at the top of a bottom sheet. Decorative: 1.50:1 on `background`, so it never carries text or meaning alone. |
+| `sheetButton` | `#E6E8F5` | — | Fill of a bottom sheet's Cancel button, with a `textPrimary` label (14.5:1). |
 | `searchIcon` | `#8E959B` | `#B0B0B0` | Search field icon tint, row separators. Decorative: 2.5:1 on `neutralFill`, so it never carries text. |
 | `error` | `#B23A3A` | `#CF6679` | Destructive actions, validation errors, error states. 5.51:1 on `background`. |
 

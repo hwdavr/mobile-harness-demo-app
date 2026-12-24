@@ -391,7 +391,8 @@ While adding features:
 **Design tool.** Use any tool for steps 2–4, including Claude Design: an agent can read its screens directly
 to build the prototype. From step 6 on, screens go through
 [`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil, pen.dev, and
-[Claude Design](.agents/skills/ui-design-tool/references/claude-design.md). With Claude Design you draft on the
+[Claude Design](.agents/skills/ui-design-tool/references/claude-design.md). This repo draws new screens in Claude
+Design; its older screens stay in `UX/NotesApp.fig`. With Claude Design you draft on the
 canvas; the agent then copies each finished screen into `UX/claude-design/`, you approve that copy, and automatic
 checks compare the design against it. This support is new: it has not yet taken a full feature through both apps.
 

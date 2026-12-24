@@ -1,6 +1,6 @@
 # Plan: Claude Design As A Supported Design Tool
 
-**Status**: Approved — user, 2026-12-24. Phase 0 answered; Phases 1–3 built. Phase 4 trial passed; the default waits for the new product's repo
+**Status**: Approved — user, 2026-12-24. Phase 0 answered; Phases 1–3 built. Phase 4 trial passed; Claude Design is this repo's default
 **Date**: 2026-12-24
 **Kind**: Harness change (no app source, no product requirement)
 **Requested by**: user, for a new product that will be designed in Claude Design
@@ -187,7 +187,9 @@ is updated. No agent has followed the new instructions on a real screen yet; Pha
 **Done when** both apps pass the conformance review for that screen and you approve it.
 
 **Progress (2026-12-24)**: in `.scratch/2026-12-24-claude-design-trial/`, approved by the user, who accepted
-the sheet height differences. **Still to do**: step 2, once the new product's repo exists. Trial screen: the formula
+the sheet height differences. The user then made Claude Design this
+repo's default too, which replaces step 2's "keeps OpenPencil". **Still to do**: the same setting in the new product's
+repo, once it exists. Trial screen: the formula
 sheet, four states, two with the keyboard open. Both apps already have it, so the trial changes no app code.
 
 - Drawn on the test canvas, downloaded, copied and extracted; the design gate passes on Android and iOS.
@@ -195,8 +197,9 @@ sheet, four states, two with the keyboard open. Both apps already have it, so th
   the real-keyboard open and close tests pass on both.
 - The delivered apps differ from both designs: the sheet top is 14–42 dp (Android) and 8.5–20 pt (iOS) away.
 - The gate's color rule showed two app colors missing from `visual-rules.md`: the sheet's grab handle `#C7CCD9` and the
-  Cancel button `#E6E8F5`. The drawing uses listed colors instead.
-- Not covered: building new UI from a Claude Design layout. `support.js` still has no checked license.
+  Cancel button `#E6E8F5`. The drawing uses listed colors instead; the user has since added both to the table.
+- Not covered: building new UI from a Claude Design layout. `support.js` is committed by the user's
+  choice; its license is still unconfirmed.
 
 ## Risks
 

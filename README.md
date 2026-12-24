@@ -357,20 +357,26 @@ The harness is built for an app on both platforms; a single-platform setup has n
 
 ## Starting a new product
 
-Set up the project first ([above](#use-it-in-your-own-project)), then go from idea to features in this
-order. Steps 1–5 happen once; step 6 repeats for every feature.
+Learn with a quick prototype first, then use the harness for the product you ship. Steps 1–6 happen once;
+step 7 repeats for every feature.
 
 | Step | What you do | Move on when |
 |---|---|---|
 | **1. Product** | Run [`product-explore`](.agents/skills/product-explore/SKILL.md) for the goals, users, first release, and roadmap | You approve the scope in `docs/product/product.md` |
-| **2. Main journeys** | List the 3–5 most important tasks and the screens they need | You know which screens matter most |
+| **2. Main screens** | List the 3–5 most important tasks and design only the 3–5 screens they need, not the whole app | You know which screens matter most |
 | **3. Style** | Try 2–3 clearly different styles on the **same three screens**: a list, an editor, and a form or sheet | You pick one style |
-| **4. Small design system** | Extract only what those screens use — colors, type, spacing, and 5–8 components — into the four layers under [`UX/design-system/`](UX/design-system/README.md) | Light, dark, and contrast are checked |
-| **5. First feature** | Specify, design, and build one complete feature on Android and iOS, with every state | It works on real devices, and you have corrected the design system from what you learned |
-| **6. Each later feature** | Specify → design the states → approve → build → review, through the [three modes](#three-modes-chosen-by-risk) | Its gates pass and you approve each screen |
+| **4. Prototype** | Have an agent build those screens on **one platform**, straight from the design, without the harness | You have used it and know what to keep, change, or drop |
+| **5. Small design system** | Extract only what worked into the four layers under [`UX/design-system/`](UX/design-system/README.md): visual rules, 5–8 components, assets, and the **business rules** the screens must follow, such as limits, permissions, and wording | Light, dark, and contrast are checked |
+| **6. First real feature** | [Set up the project](#use-it-in-your-own-project), then specify, design, and build one complete feature on Android and iOS, with every state | It works on real devices, and you have corrected the design system from what you learned |
+| **7. Each later feature** | Specify → design the states → approve → build → review, through the [three modes](#three-modes-chosen-by-risk) | Its gates pass and you approve each screen |
 
-Don't treat the design system as settled before step 5. A style exploration shows ideal screens; long
-text, empty lists, errors, the keyboard, and dark mode are what test it.
+**Keep the prototype separate.** Build it in its own folder or repository, with sample data and no real
+accounts or secrets. It is there to learn from: rebuild what you keep through step 6 instead of copying its
+code into the product. Start step 6 as soon as you need sign-in, saved user data, sync, payments, or the
+second platform.
+
+Don't treat the design system as settled before step 6. A prototype mostly shows ideal screens; long text,
+empty lists, errors, the keyboard, and dark mode are what test it.
 
 While adding features:
 
@@ -382,10 +388,12 @@ While adding features:
 - **Change the system on purpose.** Fine-tuning one screen must not change shared colors or components.
   Approve a shared change separately, then update the design system and both apps together.
 
-**Design tool.** You can explore styles (step 3) in any tool, including Claude Design. From step 5 on,
-screens go through [`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil
-and pen.dev. Claude Design support is [planned](.scratch/2026-12-24-claude-design-support/plan.md), not
-built.
+**Design tool.** Use any tool for steps 2–4, including Claude Design: an agent can read its screens directly
+to build the prototype. From step 6 on, screens go through
+[`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil and pen.dev. Claude
+Design support is [planned](.scratch/2026-12-24-claude-design-support/plan.md), not built. It adds a fixed,
+approved copy of each screen and automatic checks against it; until then, redraw the screens you keep in a
+supported tool.
 
 ---
 

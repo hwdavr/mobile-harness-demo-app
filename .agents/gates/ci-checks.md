@@ -18,7 +18,9 @@ Each app owns its full gate list in its own `.agents/gates/ci-checks.md`, run fr
 | Coverage (80% overall, 90% new ViewModels/use cases) | `check-coverage.sh` on Kover XML | `check-coverage.sh` on `.xcresult` |
 | Formatting / static analysis / lint | ktlint, detekt, Android Lint | SwiftLint |
 | Full source rules bundle (architecture, UI framework, localization, navigation, assertions, AI/security) | `bash harness/scripts/check-full-source-rules.sh` | `bash harness/scripts/check-full-source-rules.sh` |
-| On-device UI tests (when UI or navigation changed) | `run-android-instrumented-tests.sh --all` | XCUITest via `xcodebuild … test` |
+| On-device UI tests (when UI or navigation changed): affected journeys and the changed screens' test classes | `run-android-instrumented-tests.sh --class …` | `xcodebuild … test -only-testing:…` |
+
+Run a full UI suite only when there is a need, and only after the user approves that run. Say why it is needed and roughly how long it takes.
 
 A platform check that a common workflow names but the app does not provide is recorded as
 **missing (not run)**; it is never PASS.

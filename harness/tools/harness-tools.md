@@ -82,6 +82,9 @@ set exactly: extra, missing, changed, or stale clones fail. A raw report file SH
 recorded alongside the manifest as evidence, but it is not used by the gate because the scan timestamp
 changes on every run. The report hash is computed by `duplication._report_content_sha256`.
 
+Accepted matches are listed in [`docs/knowledge/pitfalls/jscpd-accepted-clones.md`](../../docs/knowledge/pitfalls/jscpd-accepted-clones.md):
+check it before reworking or asking about a match, and add every newly approved exception to it.
+
 ### Advisory report
 
 ```sh

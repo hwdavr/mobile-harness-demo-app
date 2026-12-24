@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "platform": "android",
+ "base_commit": "2be91ed9a7803bc2b292d9ceffe79ea63ced3094",
+ "report_content_sha256": "8b5d863d2aee77e222196682902b94645dc5c3425b4a7c5162384fc8ddca4111",
+ "approved_by": "hwdavr",
+ "approved_on": "2026-12-24",
+ "approval_reason": "Look-alike code with different purposes; merging it would mean contrived helpers.",
+ "exceptions": [
+  {
+   "fingerprint": "f14eba2e14e9058a2b059acc8399c04ebde8080957f118f2cacb60ba1526b5ac",
+   "reason": "Import and declaration lines that only share a shape.",
+   "first": "android/app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftMarksJson.kt:3-9",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorLinkActions.kt:7-11"
+  },
+  {
+   "fingerprint": "d7dbbb55d705d33134b7ab5662f06b1d02e5d75045c518fa8f3c36b640fe5608",
+   "reason": "Draft fields saved and read field by field; the links line sits beside marks and formulas.",
+   "first": "android/app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:19-24",
+   "second": "android/app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:63-67"
+  },
+  {
+   "fingerprint": "ef4147334059ee766c23520c3b124325ee3e969490e742a20db37b385fad1ac0",
+   "reason": "Draft fields saved and read field by field; the links line sits beside marks and formulas.",
+   "first": "android/app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:49-57",
+   "second": "android/app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:73-81"
+  },
+  {
+   "fingerprint": "d63b138871f6a3768bab585e067805bf7aa159776fe67bd4634bb0af86e302de",
+   "reason": "Draft fields saved and read field by field; the links line sits beside marks and formulas.",
+   "first": "android/app/src/main/java/com/example/notesapp/domain/notes/editor/DraftStore.kt:60-66",
+   "second": "android/app/src/main/java/com/example/notesapp/domain/notes/editor/DraftStore.kt:87-93"
+  },
+  {
+   "fingerprint": "f49d7a0d8f395c2a187a1daaa585b014467ad4f01127109e356cb63acdeee28b",
+   "reason": "Dialog enum entries: data, not logic.",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRecovery.kt:66-71",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRecovery.kt:68-79"
+  },
+  {
+   "fingerprint": "7b17e63a43d20d6e50de54270203ecc8520dfe5fc8210b5bccc85c2273ffff33",
+   "reason": "Compose layout of the same shape on unrelated screens (header, button, spinner or rail).",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/EditorScreen.kt:146-152",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/LinkPickerScreen.kt:104-110"
+  },
+  {
+   "fingerprint": "e19314b2e4fa62a18a254adbf8e51e652232b39956190a5e3bc627d1f1059eac",
+   "reason": "Compose layout of the same shape on unrelated screens (header, button, spinner or rail).",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/EditorToolbar.kt:31-37",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt:39-45"
+  },
+  {
+   "fingerprint": "a20ec766464bee59f26351233510cbdfbea82e2b19ce0e8ff25b411f10801b0b",
+   "reason": "Compose layout of the same shape on unrelated screens (header, button, spinner or rail).",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/LinkPickerScreen.kt:89-96",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/items/screen/ItemActions.kt:376-379"
+  },
+  {
+   "fingerprint": "7be739cee6b31cf7707c90fa8adaa0da9bf6f75977b4c04bd960f2623acec01f",
+   "reason": "Compose layout of the same shape on unrelated screens (header, button, spinner or rail).",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/screen/LinkPickerScreen.kt:157-167",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt:155-165"
+  },
+  {
+   "fingerprint": "183789e2fe77e7ee25458e5977813fea064a743d34be940eccbdb8dc6ba04740",
+   "reason": "Import and declaration lines that only share a shape.",
+   "first": "android/app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorFormulaActions.kt:8-13",
+   "second": "android/app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorLinkActions.kt:20-25"
+  }
+ ]
+}

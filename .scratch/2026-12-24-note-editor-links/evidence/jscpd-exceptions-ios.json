@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "platform": "ios",
+ "base_commit": "96a80b8a205363e31948f4cacc458aca4077db2c",
+ "report_content_sha256": "0e79b9c82d4c73f95e7a31fc8ce2ad002cb3098ba0194fb8786d9ec20af65cfc",
+ "approved_by": "hwdavr",
+ "approved_on": "2026-12-24",
+ "approval_reason": "Look-alike code with different purposes; merging it would mean contrived helpers.",
+ "exceptions": [
+  {
+   "fingerprint": "4b4e419666728baa6435f3dc073cd75507c7fbd25344c3ef974dee935da8a4ae",
+   "reason": "Draft fields saved and read field by field; the links line sits beside marks and formulas.",
+   "first": "ios/NotesTakingAppiOS/Data/Notes/Local/EditorDraftStore.swift:64-69",
+   "second": "ios/NotesTakingAppiOS/Domain/Notes/NoteSync.swift:75-80"
+  },
+  {
+   "fingerprint": "9af5f3340a04f4db63d3d017b7c36f50e77995d735a5b1c0388a593920ad6c45",
+   "reason": "Initialiser assignments of unrelated dependencies.",
+   "first": "ios/NotesTakingAppiOS/ViewModels/EditorViewModel.swift:129-138",
+   "second": "ios/NotesTakingAppiOS/ViewModels/EditorViewModel.swift:130-139"
+  }
+ ]
+}

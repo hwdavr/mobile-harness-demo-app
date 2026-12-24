@@ -1,7 +1,7 @@
 # note-editor-links — Internal note links
 
 **Mode**: standard
-**Status**: Approved — user, 2026-12-24
+**Status**: Archived — 2026-12-24
 **Platforms**: android, ios
 **Input**: "Use harness-router to pick up the next feature" (the user chose "Internal note links" on 2026-12-24)
 **Design source**: approved `UI_contract.md` states (frames in `UX/NotesApp.fig`)
@@ -132,9 +132,20 @@ Executed evidence (test results under `evidence/test-results/<platform>/`):
 - UI conformance: nine states approved by the user on both platforms (`ui_verification.json`); both validators pass.
 - Parity: same acceptance criteria on both apps.
 - Added by the user during review: state messages are centered (design system "State Messages" rule).
-- jscpd new-clone gate: 10 Android and 2 iOS matches remain, pending an approved exception.
+- jscpd new-clone gate: pass with 10 Android and 2 iOS matches accepted by the user on 2026-12-24
+  (`evidence/jscpd-exceptions-<platform>.json`; record in `docs/knowledge/pitfalls/jscpd-accepted-clones.md`).
 
 Review: self-review — read the production diff of both apps (model, codec, draft storage, view models, editor UI).
 A link target is matched against the loaded item list and never placed in a URL. No blocking finding. Non-blocking:
 links in a read-only note are not exposed as screen-reader actions; iOS `linkTarget(of:)` returns an unusual
 tuple type.
+
+Added after review at the user's request: UI tests run without animations (iOS launch flag, Android runner), and full
+UI suites now need the user's approval.
+
+- After those changes: both completion gates pass; on a new simulator the toolbar, format, review-structure, motion,
+  remaining tagged and link UI tests pass; full-source rules, ktlint, detekt and both jscpd gates pass.
+- Not run: the two iOS Reduce Motion "on" tests (they need that simulator setting); the full iOS UI suite (stopped at
+  the user's request).
+
+Self-check: pass

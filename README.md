@@ -248,7 +248,8 @@ freezes what was built. The reference is always the approved design.
 
 Use [Product Explore](.agents/skills/product-explore/SKILL.md) to shape a new product or revisit
 product-wide scope, priorities, or architecture. Approve the proposed specification and roadmap
-before they are recorded in `docs/product/product.md`. When you select a roadmap item for delivery,
+before they are recorded in `docs/product/product.md`; [Starting a new product](#starting-a-new-product)
+shows the whole path from idea to features. When you select a roadmap item for delivery,
 the router uses that context and starts the existing feature workflow.
 
 The [`harness-router`](.agents/skills/harness-router/SKILL.md) picks the mode from risk and
@@ -354,6 +355,40 @@ The harness is built for an app on both platforms; a single-platform setup has n
 
 ---
 
+## Starting a new product
+
+Set up the project first ([above](#use-it-in-your-own-project)), then go from idea to features in this
+order. Steps 1–5 happen once; step 6 repeats for every feature.
+
+| Step | What you do | Move on when |
+|---|---|---|
+| **1. Product** | Run [`product-explore`](.agents/skills/product-explore/SKILL.md) for the goals, users, first release, and roadmap | You approve the scope in `docs/product/product.md` |
+| **2. Main journeys** | List the 3–5 most important tasks and the screens they need | You know which screens matter most |
+| **3. Style** | Try 2–3 clearly different styles on the **same three screens**: a list, an editor, and a form or sheet | You pick one style |
+| **4. Small design system** | Extract only what those screens use — colors, type, spacing, and 5–8 components — into the four layers under [`UX/design-system/`](UX/design-system/README.md) | Light, dark, and contrast are checked |
+| **5. First feature** | Specify, design, and build one complete feature on Android and iOS, with every state | It works on real devices, and you have corrected the design system from what you learned |
+| **6. Each later feature** | Specify → design the states → approve → build → review, through the [three modes](#three-modes-chosen-by-risk) | Its gates pass and you approve each screen |
+
+Don't treat the design system as settled before step 5. A style exploration shows ideal screens; long
+text, empty lists, errors, the keyboard, and dark mode are what test it.
+
+While adding features:
+
+- **Specify before you draw.** Decide the behavior and the list of states first, so the picture never
+  decides the product.
+- **Reuse before creating.** Give the design tool the design system every time, and have it list
+  anything new it needed.
+- **Add a component when it repeats.** A one-off stays in its feature; on its second use, register it.
+- **Change the system on purpose.** Fine-tuning one screen must not change shared colors or components.
+  Approve a shared change separately, then update the design system and both apps together.
+
+**Design tool.** You can explore styles (step 3) in any tool, including Claude Design. From step 5 on,
+screens go through [`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil
+and pen.dev. Claude Design support is [planned](.scratch/2026-12-24-claude-design-support/plan.md), not
+built.
+
+---
+
 ## Repository layout
 
 ```text
@@ -369,8 +404,9 @@ harness/
   evals/                   behavioral evals for the agent
   tools/                   optional tool registry and guides
 docs/
-  product/                 capabilities, feature tracker, requirements, design system
+  product/                 capabilities, feature tracker, requirements
   changes/                 audit trail: one directory per delivered change
+UX/                        design files, design tool choice, and the four-layer design system
 sharedContracts/           OpenAPI contract and shared JSON test scenarios
 android/   ios/            the apps (submodules), each with its platform harness
 .scratch/                  per-change workspaces (not versioned)

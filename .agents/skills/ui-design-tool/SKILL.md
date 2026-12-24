@@ -1,6 +1,6 @@
 ---
 name: ui-design-tool
-description: Drive the project's configured UI design tool (pen.dev or OpenPencil) to create, inspect, and edit screen designs.
+description: Drive the project's configured UI design tool (pen.dev, OpenPencil or Claude Design) to create, inspect, and edit screen designs.
 ---
 
 # UI Design Tool
@@ -16,12 +16,13 @@ Read `UX/design-tool.json` (format: `harness/templates/design-tool-config-templa
 |---|---|---|
 | `pen.dev` | `*.pen` | [references/pen-dev.md](references/pen-dev.md) |
 | `openpencil` | `*.fig` | [references/openpencil.md](references/openpencil.md) |
+| `claude-design` | `UX/claude-design` folder, plus the `canvas` link | [references/claude-design.md](references/claude-design.md) |
 
-- Missing file, unknown `tool`, or a `source` whose extension does not match the tool: stop and ask
+- Missing file, unknown `tool`, or a `source` that does not match the tool: stop and ask
   the user which tool and source to use. Do not guess and do not fall back to another tool.
-- A request that names a design file of the other tool's format (for example a `.fig` while the
+- A request that names another tool's design (for example a `.fig` or a Claude Design link while the
   project is on pen.dev) is a tool switch: confirm with the user before using it.
-- Load only the selected adapter. Never call one tool's commands on the other tool's file.
+- Load only the selected adapter. Never call one tool's commands on another tool's file.
 - Read `UX/design-system/README.md` before creating or editing a frame. Use its colors and design
   tokens; an off-system value needs the user's approval, recorded in the report.
 
@@ -34,11 +35,12 @@ Whatever the tool, the run must:
 2. **Inspect before editing**: record the hierarchy, reusable components, and the target's node ID;
    export a before image.
 3. **Edit on a candidate copy**, minimally, preserving unrelated screens and shared components
-   unless the user authorizes a shared change.
+   unless the user authorizes a shared change. In Claude Design the canvas is the candidate.
 4. **Verify** structurally (pre/post node snapshots) and visually (export the affected screen-frame
    as PNG and view it). A check that cannot run is reported as unavailable, never as passed.
 5. **Promote only after explicit user approval** of that exact candidate, then reopen the promoted
-   source and render it once more.
+   source and render it once more. In Claude Design, copy the screens into the repository first; the
+   user approves that copy.
 6. **Extract layout** for every contract state: run the adapter's extraction script to write
    `design/<state image stem>.layout.json` (`harness/templates/design-layout-template.json`) from
    the screen-frame node. The layout, not the PNG, is the design reference for implementation and
@@ -53,9 +55,9 @@ to pass first. Reuse one state and frame across platforms when their visible sta
 platform-specific visible differences require their own states. For each distinct contract state,
 create one top-level screen frame at the state's Viewport,
 following the common-component reuse rule in `ux-design`, then fill the row: `Design source` (the configured
-`source`), `Design node ID`, `Design node role` = `screen-frame`, and `Design image` (the PNG export
+`source`; for Claude Design, the screen's file in that folder), `Design node ID`, `Design node role` = `screen-frame`, and `Design image` (the PNG export
 at `design/mockup_<screen_state>.png`), then extract its layout (contract item 6).
-`check-ui-contract.py` accepts `.pen` and `.fig` sources.
+`check-ui-contract.py` accepts `.pen`, `.fig` and stored `.dc.html` sources.
 
 ## Report
 

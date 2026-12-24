@@ -187,8 +187,8 @@ it. A real excerpt (Home search):
 | `home-search-failed` | 390x844 | field enabled with query; one shared error with one Retry |
 
 **2. The agent drives the design tool.** The [`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md)
-skill reads [`UX/design-tool.json`](UX/design-tool.json) — OpenPencil (`.fig`) or pen.dev (`.pen`)
-— and draws one frame per state using the tokens and registered components in
+skill reads [`UX/design-tool.json`](UX/design-tool.json) — OpenPencil (`.fig`), pen.dev (`.pen`),
+or Claude Design (screens copied into `UX/claude-design/`) — and draws one frame per state using the tokens and registered components in
 `UX/design-system/README.md`. An off-system value needs your approval. The frames are exported
 as review images:
 
@@ -390,10 +390,10 @@ While adding features:
 
 **Design tool.** Use any tool for steps 2–4, including Claude Design: an agent can read its screens directly
 to build the prototype. From step 6 on, screens go through
-[`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil and pen.dev. Claude
-Design support is [planned](.scratch/2026-12-24-claude-design-support/plan.md), not built. It adds a fixed,
-approved copy of each screen and automatic checks against it; until then, redraw the screens you keep in a
-supported tool.
+[`ui-design-tool`](.agents/skills/ui-design-tool/SKILL.md), which supports OpenPencil, pen.dev, and
+[Claude Design](.agents/skills/ui-design-tool/references/claude-design.md). With Claude Design you draft on the
+canvas; the agent then copies each finished screen into `UX/claude-design/`, you approve that copy, and automatic
+checks compare the design against it. This support is new: it has not yet taken a full feature through both apps.
 
 ---
 

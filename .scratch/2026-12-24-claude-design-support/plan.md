@@ -1,7 +1,6 @@
 # Plan: Claude Design As A Supported Design Tool
 
-**Status**: Approved — user, 2026-12-24. Phase 0 answered; Phases 1 and 2 built. Phase 3 still needs approval of its
-file list and proposed changes before any instruction file is edited
+**Status**: Approved — user, 2026-12-24. Phase 0 answered; Phases 1–3 built. Phase 4 trial passed; the default waits for the new product's repo
 **Date**: 2026-12-24
 **Kind**: Harness change (no app source, no product requirement)
 **Requested by**: user, for a new product that will be designed in Claude Design
@@ -162,7 +161,7 @@ platforms: rejected with raw colors, accepted once they used variables.
   approval: `- Raw color allowed in <file>: <color> — approved by <user>, <YYYY-MM-DD>: <reason>`.
 - `design_check.py` tells the user to use the copy and extract scripts for Claude Design; it compares `.fig` and `.pen` only.
 
-### Phase 3 — Instructions ⛔ needs approval of this list
+### Phase 3 — Instructions
 
 | File | Change |
 |---|---|
@@ -174,6 +173,9 @@ platforms: rejected with raw colors, accepted once they used variables.
 
 Afterwards, update the README's design tool sections. The remaining skills are already tool-neutral.
 
+**Result (2026-12-24)**: approved by the user and applied exactly as in [phase3-proposal.md](phase3-proposal.md); the README
+is updated. No agent has followed the new instructions on a real screen yet; Phase 4 does that.
+
 ### Phase 4 — Trial, then default
 
 1. Build one small screen with several states, including an open keyboard, in Claude Design and take it through every
@@ -183,6 +185,18 @@ Afterwards, update the README's design tool sections. The remaining skills are a
 3. Write the retrospective in `docs/changes/`.
 
 **Done when** both apps pass the conformance review for that screen and you approve it.
+
+**Progress (2026-12-24)**: in `.scratch/2026-12-24-claude-design-trial/`, approved by the user, who accepted
+the sheet height differences. **Still to do**: step 2, once the new product's repo exists. Trial screen: the formula
+sheet, four states, two with the keyboard open. Both apps already have it, so the trial changes no app code.
+
+- Drawn on the test canvas, downloaded, copied and extracted; the design gate passes on Android and iOS.
+- Sheet positions equal the approved OpenPencil frames. Structure tests pass: Android 4 of 4, iOS 4 of 4;
+  the real-keyboard open and close tests pass on both.
+- The delivered apps differ from both designs: the sheet top is 14–42 dp (Android) and 8.5–20 pt (iOS) away.
+- The gate's color rule showed two app colors missing from `visual-rules.md`: the sheet's grab handle `#C7CCD9` and the
+  Cancel button `#E6E8F5`. The drawing uses listed colors instead.
+- Not covered: building new UI from a Claude Design layout. `support.js` still has no checked license.
 
 ## Risks
 

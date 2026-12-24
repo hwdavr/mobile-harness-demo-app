@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insert formula: typing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="formula.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-node="FormulaInsertKeyboard" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--background); color: var(--text-primary); font-family: Inter, sans-serif">
+<dc-import name="EditorBackdrop" hint-size="390px,844px"></dc-import>
+<div data-node="formula_sheet" style="position: absolute; left: 0; top: 136px; width: 390px; height: 402px; box-sizing: border-box; padding: 27px 16px 12px; display: flex; flex-direction: column; border-radius: 16px 16px 0 0; background: var(--background)">
+<div data-node="grab-handle" style="position: absolute; left: 177px; top: 8px; width: 36px; height: 5px; border-radius: 2.5px; background: var(--grab-handle)"></div>
+<span data-node="formula_heading" style="font-size: 18px; line-height: 26px; font-weight: 600">Insert formula</span>
+<div data-node="formula_source" style="position: relative; margin-top: 15px; height: 96px; flex: none; box-sizing: border-box; padding: 15px 11px; border: 1px solid var(--border); border-radius: 14px; background: var(--background)">
+<span data-node="formula_label" style="position: absolute; left: 7px; top: -9px; padding: 0 4px; font-size: 12px; line-height: 16px; background: var(--background); color: var(--text-secondary)">LaTeX formula</span>
+<div data-node="source-text" style="font-size: 14px; line-height: 17px; color: var(--text-primary); overflow-wrap: anywhere">\begin{pmatrix}\sum_{i=1}^{n}x_i\\\int_{0}^{1}f(x)\,dx\\\frac{a}{b}\end{pmatrix}<span data-node="caret" style="display: inline-block; width: 2px; height: 17px; vertical-align: top; background: var(--primary)"></span></div>
+</div>
+
+<span data-node="formula_preview_label" style="margin-top: 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary)">Preview</span>
+<div data-node="formula_preview" style="flex: 1; display: flex; align-items: center; gap: 8px">
+<svg data-node="paren-left" aria-hidden="true" width="12" height="96" viewBox="0 0 12 96" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" style="display: block; flex: none"><path d="M10 2C-1 28 -1 68 10 94"></path></svg>
+<div data-node="matrix" style="display: flex; flex-direction: column; align-items: center">
+<span data-node="row-sum" style="font-size: 18px; line-height: 30px">∑<sub style="font-size: 11px; line-height: 0">i=1</sub><sup style="font-size: 11px; line-height: 0">n</sup> x<sub style="font-size: 11px; line-height: 0">i</sub></span>
+<span data-node="row-integral" style="font-size: 18px; line-height: 30px">∫<sub style="font-size: 11px; line-height: 0">0</sub><sup style="font-size: 11px; line-height: 0">1</sup> f(x) dx</span>
+<div data-node="fraction" style="display: flex; flex-direction: column; align-items: center"><span data-node="numerator" style="font-size: 14px; line-height: 18px">a</span><div data-node="fraction-bar" style="width: 16px; height: 1px; background: var(--text-primary)"></div><span data-node="denominator" style="font-size: 14px; line-height: 18px">b</span></div>
+</div>
+<svg data-node="paren-right" aria-hidden="true" width="12" height="96" viewBox="0 0 12 96" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" style="display: block; flex: none"><path d="M2 2C13 28 13 68 2 94"></path></svg>
+</div>
+<div data-node="actions" style="flex: none; display: flex; gap: 16px">
+<dc-import name="SheetCancelButton" hint-size="171px,50px"></dc-import>
+<button data-node="formula_confirm" style="width: 171px; height: 50px; margin: 0; padding: 0; border: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--primary); color: var(--on-primary); font-family: Inter, sans-serif"><span data-node="confirm-label" style="font-size: 16px; line-height: 20px; font-weight: 600">Insert</span></button>
+</div>
+</div>
+<img data-node="system-ime" alt="Keyboard" src="/_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca" style="position: absolute; left: 0; top: 538px; width: 390px; height: 306px; display: block">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

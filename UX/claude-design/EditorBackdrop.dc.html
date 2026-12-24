@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimmed editor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="formula.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-node="backdrop" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--text-primary); font-family: Inter, sans-serif">
+<div data-node="status-bar" style="height: 62px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--background)">
+<span data-node="time" style="font-size: 16px; line-height: 20px">9:41</span>
+<div data-node="status-icons" style="display: flex; align-items: center; gap: 8px">
+<svg data-node="signal" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"></path></svg>
+<svg data-node="wifi" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+<svg data-node="battery" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M22 14v-4M6 10v4M10 10v4M14 10v4M4 6h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"></path></svg>
+</div>
+</div>
+<div data-node="top-bar" style="height: 56px; box-sizing: border-box; padding: 0 3px; display: flex; align-items: center; background: var(--background)">
+<div data-node="editor_back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg data-node="back-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="m15 18-6-6 6-6"></path></svg></div>
+<div data-node="editor_sync_status" style="flex: 1; padding-left: 4px; display: flex; align-items: center; gap: 6px"><svg data-node="pending-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span data-node="sync-text" style="font-size: 13px; line-height: 16px; font-weight: 500; color: var(--text-secondary)">Pending sync</span></div>
+<div data-node="editor_more" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg data-node="more-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: none"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></div>
+</div>
+<div data-node="note" style="padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<span data-node="editor_title" style="font-size: 24px; line-height: 29px; font-weight: 700">Meeting notes</span>
+<span data-node="editor_body" style="font-size: 14px; line-height: 21px">{{ body }}</span>
+</div>
+<div data-node="scrim" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: var(--scrim)"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"body":{"editor":"text","default":"Discuss roadmap for the next release."},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return { body: this.props.body ?? 'Discuss roadmap for the next release.' }; }
+}
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@ evidence at stage completion, approval, or blockers. Design approval does not au
 - `harness/templates/UI_contract-template.md`
 - `harness/templates/visual-target-template.json` only when generating mockups with `visual-target-prompt.sh`
 - `skills/ux-design/references/quick-reference.md` and `references/pro-rules.md` as needed
-- `ui-design-tool` (it reads `UX/design-tool.json` and loads the pen.dev or OpenPencil adapter) after the inventory gate passes
+- `ui-design-tool` (it reads `UX/design-tool.json` and loads the pen.dev, OpenPencil or Claude Design adapter) after the inventory gate passes
 
 ## Execute
 
@@ -116,16 +116,16 @@ authorizes a change to it.
 For a changed state, start from the closest existing screen layout and focus edits on the affected
 region. Create each distinct layout once as a complete top-level screen frame using the declared
 viewport, content, controls, and keyboard behavior. Design and inspect each base state first, then generate
-every variant frame in one call with the design tool's variant step (OpenPencil: `make_variants.py`).
+every variant frame in one call with the design tool's variant step (OpenPencil: `make_variants.py`). Claude Design has no variant step: design every state in full.
 A refused or failed variant becomes a full design; never edit a generated frame by hand. Reuse registered common components as design-tool instances
 where applicable. Screen-specific elements may remain local without registration or an exception.
 Propose a new registry entry when an element is intended to be a common component; approve that entry
 with the design. Deviations from an applicable registered component require an approved exception.
 Record each state's reused components in the contract. Update only that row's design source, node ID, node role,
 and exported PNG after rendering and inspecting it. A control-only crop cannot replace a complete
-screen reference. The design source (`.pen` or `.fig`) contains the actual visual design; the PNG is its review export.
+screen reference. The design source (`.pen`, `.fig` or stored `.dc.html`) contains the actual visual design; the PNG is its review export.
 
-Capture complete export logs. For pen.dev, run `bash harness/scripts/check-pen-export-log.sh <log>`; for OpenPencil, keep the export output.
+Capture complete export logs. For pen.dev, run `bash harness/scripts/check-pen-export-log.sh <log>`; for OpenPencil and Claude Design, keep the export output.
 Keep only the final export log per state, at a fixed path that each re-export overwrites; earlier
 iterations' logs and candidate exports are not kept.
 Font/asset failures and missing glyphs fail the reference gate. Inspect alignment, clipping,

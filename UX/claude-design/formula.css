@@ -1,0 +1,2 @@
+/* Colors come from UX/design-system/visual-rules.md; see-through ones are a listed color with an opacity. */
+:root{--background:#F4F7FF;--surface:#FFFFFF;--text-primary:#191627;--text-secondary:#686380;--primary:#6E7BFF;--on-primary:#FFFFFF;--border:#E7E3F6;--neutral-fill:#E6EAF2;--error:#B23A3A;--primary-disabled:rgba(110,123,255,0.5);--scrim:rgba(25,22,39,0.3);--grab-handle:rgba(142,149,155,0.45)}

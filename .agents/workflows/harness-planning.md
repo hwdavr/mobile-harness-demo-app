@@ -77,7 +77,7 @@ Two or more stories: ⛔ STOP for specification approval. One story: continue; a
    IME behavior; design references and reused components may be `Pending`). Gate:
    `check-stage-artifacts.sh --platform <android|ios> harness-planning ui-contract "$FEATURE_DIR"`.
 2. **INVOKE** `ui-design-tool` with that contract; it drives the tool set in `UX/design-tool.json`
-   (pen.dev or OpenPencil). Follow the `ux-design` common-component reuse rule; record each state's design node,
+   (pen.dev, OpenPencil or Claude Design). Follow the `ux-design` common-component reuse rule; record each state's design node,
    export, and reused components. Gate:
    `check-stage-artifacts.sh --platform <android|ios> harness-planning ux-design "$FEATURE_DIR"`.
 

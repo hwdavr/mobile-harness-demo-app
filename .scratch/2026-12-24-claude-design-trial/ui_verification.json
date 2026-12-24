@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-claude-design-trial/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each UI_contract.md state beside its Claude Design drawing, checked structurally, decided by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/android/ui/formula-insert-empty.png",
+          "comparison_image": "evidence/android/ui/compare/formula-insert-empty.png",
+          "capture_sha256": "0d7193816205d18d7568c627a4dec4e53ea0c188d606091cb24fe69b838f7f9b",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "acf8dd787d48d7015d4f7f2d9825745d4cb5ffb8fcefd6b6326553e744736994",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/android/ui/formula-invalid.png",
+          "comparison_image": "evidence/android/ui/compare/formula-invalid.png",
+          "capture_sha256": "0d1460eeb9c33ad1b2a3b67f05e2c2a73de5920b73105cf6c1c3c891076d688e",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/android/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/android/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "109bf82980b06042851176ac3b54a91df559997316b20bc28d149f8a8b31e67b",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-claude-design-trial/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each UI_contract.md state beside its Claude Design drawing, checked structurally, decided by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot and simulator",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/ios/ui/formula-insert-empty.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-insert-empty.png",
+          "capture_sha256": "6544968532f4b63e5781935091b6d291891a05a80aa774902acc5166b65c02a6",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "bc9379ce3f81139ddda8b7c2a265730e2e90975b62c75b47010f8e18c62c5fa2",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/ios/ui/formula-invalid.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-invalid.png",
+          "capture_sha256": "62d87758f82e18a6a45d0c82480e1227db9ca1ec8ce8b2c70bf7afcf7a2ed2d3",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/ios/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "903f73cc056bc046acef1f8d9559376e49d77bd203a6bcf520ee1ac6b1f21a4c",
+          "structural_result": "PASS",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "user",
+          "approved_on": "2026-12-24",
+          "review_notes": "User accepted the sheet height differences listed in compare/findings.md.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: design-to-ui
-description: Design-source steps for a quick-change appearance change whose target is a .fig/.pen frame the user names (Android or iOS). Resolves the frame, extracts layout, implements, verifies.
+description: Design-source steps for a quick-change appearance change whose target is a .fig/.pen frame or Claude Design screen the user names (Android or iOS). Resolves the frame, extracts layout, implements, verifies.
 ---
 
 # Design to UI
@@ -41,6 +41,15 @@ In `$WS` create:
   python3 harness/scripts/design_adapters/openpencil_layout.py --source <source.fig> \
     --node <frame-id> --out "$WS/design/mockup_<screen>_<state>.layout.json"
   ```
+
+  Claude Design, from the same root and outside the agent sandbox (it also writes the PNG):
+
+  ```bash
+  python3 harness/scripts/design_adapters/claude_design_layout.py --source UX/claude-design/<Screen>.dc.html \
+    --node <Screen> --out "$WS/design/mockup_<screen>_<state>.layout.json"
+  ```
+
+  A screen that is only on the canvas must be copied and approved first, through `ui-design-tool`.
 
   pen.dev has no extractor yet: report the state as blocked. Never hand-author the layout or derive
   it from the PNG. Re-extract after any source change (the gate compares `source_sha256`).

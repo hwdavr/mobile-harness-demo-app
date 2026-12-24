@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "files": {
+    "FormulaInsertEmpty.dc.html": {
+      "canvas_path": "project/FormulaInsertEmpty.dc.html",
+      "sha256": "dc667d7717c36dbab8275d9cf18fa872b8206c8f2afde2a58066d16acbc53779",
+      "frozen_at": "2026-12-24T11:47:38Z",
+      "uses": [
+        "EditorBackdrop.dc.html",
+        "SheetCancelButton.dc.html",
+        "formula.css",
+        "support.js"
+      ]
+    },
+    "support.js": {
+      "canvas_path": "artifact-type/dc-runtime.js",
+      "sha256": "1246157b23363c2a1f1636f7e62f5ed4f2cc07f081a54aad8841353f50142688",
+      "frozen_at": "2026-12-24T11:47:38Z"
+    },
+    "formula.css": {
+      "canvas_path": "project/formula.css",
+      "sha256": "d8b0aae5a0a1e70d4f4548e33545ff85d90dd65d79ade4d66782fd7c26296097",
+      "frozen_at": "2026-12-24T11:47:38Z"
+    },
+    "EditorBackdrop.dc.html": {
+      "canvas_path": "project/EditorBackdrop.dc.html",
+      "sha256": "2281e95c81bfec4164618f354a7452299558304eb30b3535f120d5733e407bf5",
+      "frozen_at": "2026-12-24T11:47:38Z"
+    },
+    "SheetCancelButton.dc.html": {
+      "canvas_path": "project/SheetCancelButton.dc.html",
+      "sha256": "4c5515b1404a0e4324d651787b59158f63326fd9567f61895925df88454c64c6",
+      "frozen_at": "2026-12-24T11:47:38Z"
+    },
+    "FormulaInsertKeyboard.dc.html": {
+      "canvas_path": "project/FormulaInsertKeyboard.dc.html",
+      "sha256": "1cd8b9f6839c7cd43f09ff7e90e1a9dc24a76fe7bc71da3841a6ccb506327757",
+      "frozen_at": "2026-12-24T11:47:38Z",
+      "uses": [
+        "EditorBackdrop.dc.html",
+        "SheetCancelButton.dc.html",
+        "_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca",
+        "formula.css",
+        "support.js"
+      ]
+    },
+    "_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca": {
+      "canvas_path": "_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca",
+      "sha256": "8c9f698e8828e8833ffcc355ca34a365b52208de9cb471c64d82868d1726fda6",
+      "frozen_at": "2026-12-24T11:47:38Z"
+    },
+    "FormulaInvalid.dc.html": {
+      "canvas_path": "project/FormulaInvalid.dc.html",
+      "sha256": "577abef1014b9bbf8e83ec9e3734c8913f5d3b98ed60be0b2695fa241a696d48",
+      "frozen_at": "2026-12-24T11:47:38Z",
+      "uses": [
+        "EditorBackdrop.dc.html",
+        "SheetCancelButton.dc.html",
+        "_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca",
+        "formula.css",
+        "support.js"
+      ]
+    },
+    "FormulaEditExisting.dc.html": {
+      "canvas_path": "project/FormulaEditExisting.dc.html",
+      "sha256": "d8827e27e9f7ca05a1154c0971be63d5e34e5823771597d871d848ce2ce6fb91",
+      "frozen_at": "2026-12-24T11:47:38Z",
+      "uses": [
+        "EditorBackdrop.dc.html",
+        "SheetCancelButton.dc.html",
+        "formula.css",
+        "support.js"
+      ]
+    }
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": "400",
+      "style": "normal",
+      "file": "fonts/Inter-400-normal.ttf",
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"
+    },
+    {
+      "family": "Inter",
+      "weight": "500",
+      "style": "normal",
+      "file": "fonts/Inter-500-normal.ttf",
+      "sha256": "8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63"
+    },
+    {
+      "family": "Inter",
+      "weight": "600",
+      "style": "normal",
+      "file": "fonts/Inter-600-normal.ttf",
+      "sha256": "e7a1aaf7eda9f2fad4131725fa556265ec75ca7b2d756260173a040363e8d4f7"
+    },
+    {
+      "family": "Inter",
+      "weight": "700",
+      "style": "normal",
+      "file": "fonts/Inter-700-normal.ttf",
+      "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e"
+    }
+  ],
+  "canvas": "https://claude.ai/artifact/1NBr6WxaJmemQj6sS65rj9"
+}

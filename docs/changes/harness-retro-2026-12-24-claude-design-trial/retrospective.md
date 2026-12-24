@@ -36,8 +36,8 @@ The user approved the drawings and both apps' match on 2026-12-24.
 - The screen already existed in both apps. Building a new screen from a Claude Design layout is untested; the new
   product's first screen is that test.
 - No license was found for Claude Design's own code in `UX/claude-design/support.js`, which the saved screens need to
-  open. The user was told and chose to commit it (2026-12-24). Confirm the terms before sharing the repo publicly.
-- The Inter fonts were copied without their license file.
+  open. The user was told and chose to commit it (2026-12-24). The repo is
+  public; the user chose to push the file with its license unconfirmed.
 - A Claude design system installed on the canvas was not tried.
 
 ## Default tool

@@ -363,3 +363,31 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorFormatJourneyTests/testHistoryToolsAndHardwareShortcutsAndReopen"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, real keyboard and selection, hardware Command-Z and Shift-Command-Z, and a loopback PATCH"
     post_return_assertion: "The reopened note shows the saved undone body with Undo and Redo disabled"
+
+  - id: J-NOTE-LINK-ANDROID
+    platform: android
+    description: "Create a note from Home, link a note picked in the link picker, open it through the link and come back"
+    introduced_by: note-editor-links
+    destinations:
+      - Home
+      - Note editor
+      - Link picker
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteLinkJourneyTest.kt
+    test_method: linkANoteOpenItAndComeBack
+    gradle_selector: "com.example.notesapp.NoteLinkJourneyTest#linkANoteOpenItAndComeBack"
+    boundary: "MainActivity launch root with a seeded signed-in session and the shipping encrypted draft store; note reads are answered by the loopback fixture case noteLinkJourney; no live host is verified"
+    post_return_assertion: "The editor that holds the link shows its text again after Back from the linked note"
+
+  - id: J-NOTE-LINK-IOS
+    platform: ios
+    description: "Create a note from Home, link a note picked in the link picker, open it through the link and come back"
+    introduced_by: note-editor-links
+    destinations:
+      - Home
+      - Note editor
+      - Link picker
+    test_file: NotesTakingAppiOSUITests/EditorLinkJourneyTests.swift
+    test_method: testLinkANoteOpenItAndComeBack
+    xcode_selector: "NotesTakingAppiOSUITests/EditorLinkJourneyTests/testLinkANoteOpenItAndComeBack"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; note reads are answered by the loopback fixture from home-preview-items.json; no live host is verified"
+    post_return_assertion: "The editor that holds the link shows its text again after Back from the linked note"

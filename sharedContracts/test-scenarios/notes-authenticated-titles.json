@@ -55,6 +55,131 @@
     }
   },
   "cases": {
+    "noteLinkJourney": {
+      "session": "authorizationCodeGrant",
+      "notes": [
+        {
+          "authorization": "fixture-access-account-one",
+          "status": 200,
+          "body": [
+            {
+              "id": "note_001",
+              "type": "note",
+              "name": "Groceries",
+              "content": "Milk, eggs, bread",
+              "version": 4
+            },
+            {
+              "id": "note_002",
+              "type": "note",
+              "name": null,
+              "content": "Untitled body text",
+              "version": 2
+            },
+            {
+              "id": "note_003",
+              "type": "note",
+              "name": "   ",
+              "content": "Whitespace title body",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "authorization": "fixture-access-account-one",
+          "status": 200,
+          "body": [
+            {
+              "id": "note_001",
+              "type": "note",
+              "name": "Groceries",
+              "content": "Milk, eggs, bread",
+              "version": 4
+            },
+            {
+              "id": "note_002",
+              "type": "note",
+              "name": null,
+              "content": "Untitled body text",
+              "version": 2
+            },
+            {
+              "id": "note_003",
+              "type": "note",
+              "name": "   ",
+              "content": "Whitespace title body",
+              "version": 1
+            }
+          ]
+        },
+        {
+          "authorization": "fixture-access-account-one",
+          "status": 200,
+          "body": [
+            {
+              "id": "note_001",
+              "type": "note",
+              "name": "Groceries",
+              "content": "Milk, eggs, bread",
+              "version": 4
+            },
+            {
+              "id": "note_002",
+              "type": "note",
+              "name": null,
+              "content": "Untitled body text",
+              "version": 2
+            },
+            {
+              "id": "note_003",
+              "type": "note",
+              "name": "   ",
+              "content": "Whitespace title body",
+              "version": 1
+            }
+          ],
+          "query": "type=note"
+        },
+        {
+          "authorization": "fixture-access-account-one",
+          "status": 200,
+          "body": [
+            {
+              "id": "note_001",
+              "type": "note",
+              "name": "Groceries",
+              "content": "Milk, eggs, bread",
+              "version": 4
+            },
+            {
+              "id": "note_002",
+              "type": "note",
+              "name": null,
+              "content": "Untitled body text",
+              "version": 2
+            },
+            {
+              "id": "note_003",
+              "type": "note",
+              "name": "   ",
+              "content": "Whitespace title body",
+              "version": 1
+            }
+          ],
+          "query": "type=note"
+        }
+      ],
+      "renewal": null,
+      "change": null,
+      "expected": {
+        "home": "loaded",
+        "notesRequests": 4,
+        "renewRequests": 0,
+        "retries": 0,
+        "sampleNotesVisible": false,
+        "noteBodiesVisible": true
+      }
+    },
     "titlesLoaded": {
       "session": "authorizationCodeGrant",
       "notes": [

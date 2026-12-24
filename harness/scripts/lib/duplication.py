@@ -19,18 +19,23 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import harness_platform  # noqa: E402
+
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE_SCOPES = {
-    "android": ("android/app/src/main", "kotlin"),
-    "ios": ("ios/NotesTakingAppiOS", "swift"),
-}
 # Each app is its own git repository (a submodule), so a base ref is resolved inside it.
 APP_ROOTS = {"android": "android", "ios": "ios"}
 # Copies that only differ in names, literals, or annotations count as clones for the gate.
 RENAME_TOLERANT = ["--ignore-identifiers", "--ignore-literals", "--ignore-annotations"]
 SETUP_HINT = "See harness/tools/harness-tools.md#jscpd."
 TIMEOUT = 300
+
+
+def source_scope(platform):
+    """(source folder from the common root, jscpd language), from the app's platform adapter."""
+    adapter = harness_platform.load(platform)
+    return f"{APP_ROOTS[platform]}/{adapter.MAIN_SOURCE_DIR}", adapter.LANGUAGE.lower()
 
 
 def _output(name):
@@ -53,7 +58,7 @@ def _scan(command, cwd, receipt):
 
 def report(platform):
     """Advisory report: exact clones, similar functions and near-miss clones, and complexity."""
-    source, language = SOURCE_SCOPES[platform]
+    source, language = source_scope(platform)
     output = _output(platform)
     base = ["jscpd", "--format", language, "--output", str(output), "--no-tips"]
     runs = [
@@ -175,7 +180,7 @@ def _check_exception_manifest(manifest_path, platform, base_commit, report, adde
 
 def new_clones(platform, base_ref, exceptions_path=None):
     """Gate: fail when the app's sources gained clones (renamed copies included) since base_ref."""
-    source, language = SOURCE_SCOPES[platform]
+    source, language = source_scope(platform)
     app = APP_ROOTS[platform]
     app_source = source[len(app) + 1:]
     app_root = ROOT / app
@@ -227,8 +232,8 @@ def new_clones(platform, base_ref, exceptions_path=None):
 
 def compare(android_path=None, ios_path=None):
     """Advisory: pair Android functions with iOS functions by meaning (local embedding model)."""
-    android_path = android_path or SOURCE_SCOPES["android"][0]
-    ios_path = ios_path or SOURCE_SCOPES["ios"][0]
+    android_path = android_path or source_scope("android")[0]
+    ios_path = ios_path or source_scope("ios")[0]
     for path in (android_path, ios_path):
         if not (ROOT / path).exists():
             print(f"jscpd compare: {path} does not exist", file=sys.stderr)
@@ -248,7 +253,7 @@ def compare(android_path=None, ios_path=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--platform", choices=SOURCE_SCOPES)
+    parser.add_argument("--platform", choices=APP_ROOTS)
     parser.add_argument("--new-since", metavar="REF", help="gate: fail on clones added since REF")
     parser.add_argument("--exceptions", metavar="JSON", help="approved, report-bound clone exceptions for --new-since")
     parser.add_argument("--compare", action="store_true", help="compare Android and iOS functions")

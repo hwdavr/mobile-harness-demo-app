@@ -3,7 +3,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "$0")/.." && pwd)"
 resolver="$script_dir/resolve-wiremock-jar.sh"
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/wiremock-jar.XXXXXX")"
 trap 'rm -rf "$tmp_dir"' EXIT
 
 mkdir -p "$tmp_dir/harnesslens" "$tmp_dir/configured"

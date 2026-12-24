@@ -68,7 +68,8 @@ class JourneyImpactContract(unittest.TestCase):
             source = ROOT / platform
             app = self.root / platform
             adapter = Path("harness/platform_adapter.py")
-            write(app, adapter, (source / adapter).read_text(encoding="utf-8"))
+            for name in (adapter, adapter.with_name("app.json")):
+                write(app, name, (source / name).read_text(encoding="utf-8"))
             write(app, ".gitignore", "**/__pycache__/\n")
             for entry in entries:
                 if f"\n    platform: {platform}\n" in entry:

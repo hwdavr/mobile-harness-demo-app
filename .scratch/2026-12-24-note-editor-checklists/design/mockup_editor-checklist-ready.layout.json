@@ -1,0 +1,1053 @@
+{
+  "version": 1,
+  "tool": "claude-design",
+  "source": "UX/claude-design/ChecklistIdle.dc.html",
+  "source_sha256": "f236a5131f90cdf455369c1a64c06a745512aac40ae75f5d0607cbd2da381f4f",
+  "dependencies": [
+    {
+      "path": "editor.css",
+      "sha256": "cd52e6871d921a468ae05d33b1a0c44e864d7266797eb7e10df996ca00a28438"
+    },
+    {
+      "path": "fonts/Inter-400-normal.ttf",
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"
+    },
+    {
+      "path": "fonts/Inter-500-normal.ttf",
+      "sha256": "8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63"
+    },
+    {
+      "path": "fonts/Inter-700-normal.ttf",
+      "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e"
+    },
+    {
+      "path": "support.js",
+      "sha256": "1246157b23363c2a1f1636f7e62f5ed4f2cc07f081a54aad8841353f50142688"
+    }
+  ],
+  "renderer": "HeadlessChrome/141.0.7390.37",
+  "frame": {
+    "id": "ChecklistIdle",
+    "name": "ChecklistIdle",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "ChecklistIdle",
+      "path": "ChecklistIdle",
+      "name": "ChecklistIdle",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-bar",
+      "path": "ChecklistIdle/status-bar",
+      "name": "status-bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 62,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          16,
+          0,
+          16
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "path": "ChecklistIdle/status-bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 16,
+      "y": 21,
+      "width": 31.06,
+      "height": 20,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 16,
+        "lineHeight": 20,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-icons",
+      "path": "ChecklistIdle/status-bar/status-icons",
+      "name": "status-icons",
+      "type": "FRAME",
+      "x": 308,
+      "y": 22,
+      "width": 66,
+      "height": 18,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "signal",
+      "path": "ChecklistIdle/status-bar/status-icons/signal",
+      "name": "signal",
+      "type": "VECTOR",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "wifi",
+      "path": "ChecklistIdle/status-bar/status-icons/wifi",
+      "name": "wifi",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "battery",
+      "path": "ChecklistIdle/status-bar/status-icons/battery",
+      "name": "battery",
+      "type": "VECTOR",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "top-bar",
+      "path": "ChecklistIdle/top-bar",
+      "name": "top-bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 62,
+      "width": 390,
+      "height": 56,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          3,
+          0,
+          3
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor_back",
+      "path": "ChecklistIdle/top-bar/editor_back",
+      "name": "editor_back",
+      "type": "FRAME",
+      "x": 3,
+      "y": 66,
+      "width": 48,
+      "height": 48,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "back-icon",
+      "path": "ChecklistIdle/top-bar/editor_back/back-icon",
+      "name": "back-icon",
+      "type": "VECTOR",
+      "x": 16,
+      "y": 79,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "editor_sync_status",
+      "path": "ChecklistIdle/top-bar/editor_sync_status",
+      "name": "editor_sync_status",
+      "type": "FRAME",
+      "x": 51,
+      "y": 82,
+      "width": 288,
+      "height": 16,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 6,
+        "padding": [
+          0,
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "pending-icon",
+      "path": "ChecklistIdle/top-bar/editor_sync_status/pending-icon",
+      "name": "pending-icon",
+      "type": "VECTOR",
+      "x": 55,
+      "y": 82,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "sync-text",
+      "path": "ChecklistIdle/top-bar/editor_sync_status/sync-text",
+      "name": "sync-text",
+      "type": "TEXT",
+      "x": 77,
+      "y": 82,
+      "width": 84.17,
+      "height": 16,
+      "text": {
+        "characters": "Pending sync",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontWeight": 500,
+        "fontSize": 13,
+        "lineHeight": 16,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor_more",
+      "path": "ChecklistIdle/top-bar/editor_more",
+      "name": "editor_more",
+      "type": "FRAME",
+      "x": 339,
+      "y": 66,
+      "width": 48,
+      "height": 48,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "more-icon",
+      "path": "ChecklistIdle/top-bar/editor_more/more-icon",
+      "name": "more-icon",
+      "type": "VECTOR",
+      "x": 352,
+      "y": 79,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "note",
+      "path": "ChecklistIdle/note",
+      "name": "note",
+      "type": "FRAME",
+      "x": 0,
+      "y": 118,
+      "width": 390,
+      "height": 240,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [
+          20,
+          16,
+          20,
+          16
+        ]
+      }
+    },
+    {
+      "id": "editor_title",
+      "path": "ChecklistIdle/note/editor_title",
+      "name": "editor_title",
+      "type": "TEXT",
+      "x": 16,
+      "y": 138,
+      "width": 358,
+      "height": 29,
+      "text": {
+        "characters": "Launch plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Bold",
+        "fontWeight": 700,
+        "fontSize": 24,
+        "lineHeight": 29,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor_body",
+      "path": "ChecklistIdle/note/editor_body",
+      "name": "editor_body",
+      "type": "FRAME",
+      "x": 16,
+      "y": 179,
+      "width": 358,
+      "height": 159,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "line-1",
+      "path": "ChecklistIdle/note/editor_body/line-1",
+      "name": "line-1",
+      "type": "TEXT",
+      "x": 16,
+      "y": 179,
+      "width": 358,
+      "height": 21,
+      "text": {
+        "characters": "Before the release:",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 21,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "item-1",
+      "path": "ChecklistIdle/note/editor_body/item-1",
+      "name": "item-1",
+      "type": "FRAME",
+      "x": 16,
+      "y": 200,
+      "width": 358,
+      "height": 32,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          5.5,
+          0,
+          5.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "editor_checkbox_1",
+      "path": "ChecklistIdle/note/editor_body/item-1/editor_checkbox_1",
+      "name": "editor_checkbox_1",
+      "type": "FRAME",
+      "x": 16,
+      "y": 205.5,
+      "width": 20,
+      "height": 20,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 6
+      }
+    },
+    {
+      "id": "check-1",
+      "path": "ChecklistIdle/note/editor_body/item-1/editor_checkbox_1/check-1",
+      "name": "check-1",
+      "type": "VECTOR",
+      "x": 19,
+      "y": 208.5,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "id": "item-text-1",
+      "path": "ChecklistIdle/note/editor_body/item-1/item-text-1",
+      "name": "item-text-1",
+      "type": "TEXT",
+      "x": 44,
+      "y": 205.5,
+      "width": 330,
+      "height": 21,
+      "text": {
+        "characters": "Confirm the date",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 21,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "decoration": "STRIKETHROUGH"
+      }
+    },
+    {
+      "id": "item-2",
+      "path": "ChecklistIdle/note/editor_body/item-2",
+      "name": "item-2",
+      "type": "FRAME",
+      "x": 16,
+      "y": 232,
+      "width": 358,
+      "height": 53,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          5.5,
+          0,
+          5.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "editor_checkbox_2",
+      "path": "ChecklistIdle/note/editor_body/item-2/editor_checkbox_2",
+      "name": "editor_checkbox_2",
+      "type": "FRAME",
+      "x": 16,
+      "y": 237.5,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 6
+      }
+    },
+    {
+      "id": "item-text-2",
+      "path": "ChecklistIdle/note/editor_body/item-2/item-text-2",
+      "name": "item-text-2",
+      "type": "TEXT",
+      "x": 44,
+      "y": 237.5,
+      "width": 330,
+      "height": 42,
+      "text": {
+        "characters": "Send the draft announcement to the design and support teams for review",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 21,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "item-3",
+      "path": "ChecklistIdle/note/editor_body/item-3",
+      "name": "item-3",
+      "type": "FRAME",
+      "x": 16,
+      "y": 285,
+      "width": 358,
+      "height": 32,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          5.5,
+          0,
+          5.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "editor_checkbox_3",
+      "path": "ChecklistIdle/note/editor_body/item-3/editor_checkbox_3",
+      "name": "editor_checkbox_3",
+      "type": "FRAME",
+      "x": 16,
+      "y": 290.5,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 6
+      }
+    },
+    {
+      "id": "item-text-3",
+      "path": "ChecklistIdle/note/editor_body/item-3/item-text-3",
+      "name": "item-text-3",
+      "type": "TEXT",
+      "x": 44,
+      "y": 290.5,
+      "width": 330,
+      "height": 21,
+      "text": {
+        "characters": "Book the demo room",
+        "fontFamily": "Inter",
+        "fontStyle": "Bold",
+        "fontWeight": 700,
+        "fontSize": 14,
+        "lineHeight": 21,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "runs": [
+          {
+            "id": "bold-run",
+            "characters": "Book",
+            "fontFamily": "Inter",
+            "fontStyle": "Bold",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "lineHeight": 21,
+            "color": [
+              {
+                "type": "SOLID",
+                "color": "#191627",
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "characters": " the demo room",
+            "fontFamily": "Inter",
+            "fontStyle": "Regular",
+            "fontWeight": 400,
+            "fontSize": 14,
+            "lineHeight": 21,
+            "color": [
+              {
+                "type": "SOLID",
+                "color": "#191627",
+                "opacity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-2",
+      "path": "ChecklistIdle/note/editor_body/line-2",
+      "name": "line-2",
+      "type": "TEXT",
+      "x": 16,
+      "y": 317,
+      "width": 358,
+      "height": 21,
+      "text": {
+        "characters": "Notes from Monday are in the shared folder.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 14,
+        "lineHeight": 21,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "bottom-bar",
+      "path": "ChecklistIdle/bottom-bar",
+      "name": "bottom-bar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 784,
+      "width": 390,
+      "height": 60,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "toolbar",
+      "path": "ChecklistIdle/bottom-bar/toolbar",
+      "name": "toolbar",
+      "type": "FRAME",
+      "x": 16,
+      "y": 790,
+      "width": 358,
+      "height": 48,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          8,
+          0,
+          8
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 16
+      }
+    },
+    {
+      "id": "editor_tool_add",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_add",
+      "name": "editor_tool_add",
+      "type": "FRAME",
+      "x": 24,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "icon-add",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_add/icon-add",
+      "name": "icon-add",
+      "type": "VECTOR",
+      "x": 31,
+      "y": 803,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "editor_tool_format",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_format",
+      "name": "editor_tool_format",
+      "type": "FRAME",
+      "x": 64.25,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8
+      }
+    },
+    {
+      "id": "icon-format",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_format/icon-format",
+      "name": "icon-format",
+      "type": "TEXT",
+      "x": 72.23,
+      "y": 804.5,
+      "width": 20.03,
+      "height": 19,
+      "text": {
+        "characters": "Aa",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 16,
+        "lineHeight": 19,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor_tool_checklist",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_checklist",
+      "name": "editor_tool_checklist",
+      "type": "FRAME",
+      "x": 104.5,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8
+      }
+    },
+    {
+      "id": "icon-checklist",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_checklist/icon-checklist",
+      "name": "icon-checklist",
+      "type": "VECTOR",
+      "x": 112.5,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "editor_tool_link",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_link",
+      "name": "editor_tool_link",
+      "type": "FRAME",
+      "x": 144.75,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8
+      }
+    },
+    {
+      "id": "icon-link",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_link/icon-link",
+      "name": "icon-link",
+      "type": "VECTOR",
+      "x": 152.75,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "editor_tool_mention",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_mention",
+      "name": "editor_tool_mention",
+      "type": "FRAME",
+      "x": 185,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "icon-mention",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_mention/icon-mention",
+      "name": "icon-mention",
+      "type": "TEXT",
+      "x": 193.33,
+      "y": 802,
+      "width": 19.33,
+      "height": 24,
+      "text": {
+        "characters": "@",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "fontSize": 20,
+        "lineHeight": 24,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor_tool_comment",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_comment",
+      "name": "editor_tool_comment",
+      "type": "FRAME",
+      "x": 225.25,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "icon-comment",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_comment/icon-comment",
+      "name": "icon-comment",
+      "type": "VECTOR",
+      "x": 233.25,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "editor_tool_smile",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_smile",
+      "name": "editor_tool_smile",
+      "type": "FRAME",
+      "x": 265.5,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "icon-smile",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_smile/icon-smile",
+      "name": "icon-smile",
+      "type": "VECTOR",
+      "x": 273.5,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "editor_tool_undo",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_undo",
+      "name": "editor_tool_undo",
+      "type": "FRAME",
+      "x": 305.75,
+      "y": 796,
+      "width": 28,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8
+      }
+    },
+    {
+      "id": "icon-undo",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_undo/icon-undo",
+      "name": "icon-undo",
+      "type": "VECTOR",
+      "x": 309.25,
+      "y": 803.5,
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "editor_tool_redo",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_redo",
+      "name": "editor_tool_redo",
+      "type": "FRAME",
+      "x": 338,
+      "y": 796,
+      "width": 28,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "icon-redo",
+      "path": "ChecklistIdle/bottom-bar/toolbar/editor_tool_redo/icon-redo",
+      "name": "icon-redo",
+      "type": "VECTOR",
+      "x": 341.5,
+      "y": 803.5,
+      "width": 21,
+      "height": 21
+    }
+  ]
+}

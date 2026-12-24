@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "4168c4c096e5e4e0a0fae6377134e7debdf0c133",
+  "report_content_sha256": "64dcb395b36fda5e2c37a5649155e7b108987a8b820827ff0b7868220183a5c4",
+  "approved_by": "hwdavr",
+  "approved_on": "2026-12-24",
+  "approval_reason": "Approved in chat on 2026-12-24: \"Approve all six screens and the seven look-alikes\".",
+  "exceptions": [
+    {
+      "fingerprint": "e758dd6fd29e2cb5cf441b1ab5a17226d550a34d2d2c563ab82bb79580499712",
+      "reason": "Two draft types with memberwise initializers for the same body fields.",
+      "first": "Domain/Notes/EditorDraft.swift:15-21",
+      "second": "Domain/Notes/NoteSync.swift:29-34"
+    },
+    {
+      "fingerprint": "52c75000cdf76b40b838f1038c80b2c88fbf18b0575174bd7d12edb2a7d451dd",
+      "reason": "Two draft types with memberwise initializers for the same body fields.",
+      "first": "Domain/Notes/EditorDraft.swift:16-23",
+      "second": "Domain/Notes/NoteSync.swift:29-36"
+    },
+    {
+      "fingerprint": "2c1fd7709f755b216f08d2ee5e072b21cdbc8a424e09bb85318039fa4a16e1d8",
+      "reason": "Two optional draft fields decoded the same way with different checks.",
+      "first": "Domain/Notes/NoteSync.swift:54-60",
+      "second": "Domain/Notes/NoteSync.swift:71-77"
+    }
+  ]
+}

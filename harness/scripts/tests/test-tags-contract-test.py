@@ -123,6 +123,11 @@ def test_scan_and_results(base: Path, roots: dict) -> None:
         expect_failure(error, "did not pass")
         junit(report, [(cls, name, True)])
         expect(error() is None, f"{platform}: a passing result was rejected: {error()}")
+        if platform == "ios":  # A test with arguments is reported with their labels.
+            junit(report, [(cls, "testPin(_:named:)", True)])
+            expect(error() is None, f"a test with arguments was not matched: {error()}")
+            junit(report, [(cls, "testPin(_:named:)", False)])
+            expect_failure(error, "did not pass")
     expect(test_tags.tagged_mode(base / "2026-12-10-x") and not test_tags.tagged_mode(base / "2026-12-09-x"),
            "the cut-off date is wrong")
 

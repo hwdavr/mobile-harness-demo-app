@@ -49,6 +49,7 @@ Lifecycle rules:
 | fix-editor-unfinished-word | Insert and Undo while a word is unfinished | [.scratch/2026-12-24-fix-editor-unfinished-word/](../../.scratch/2026-12-24-fix-editor-unfinished-word/) | Complete | 2026-12-24 | Android. Standard-mode bug fix, delivered 2026-12-24. Bold and other marks mid-word, and iOS, not checked. |
 | formula-sheet-preview | Formula sheet with live preview | [.scratch/2026-12-24-formula-sheet-preview/](../../.scratch/2026-12-24-formula-sheet-preview/) | Complete | 2026-12-24 | Android + iOS. Standard mode. Plan, design and built screens approved 2026-12-24. |
 | note-editor-links | Internal note links | [.scratch/2026-12-24-note-editor-links/](../../.scratch/2026-12-24-note-editor-links/) | Complete | 2026-12-24 | Android + iOS. Standard mode. Intent, spec deltas and 9 UI states approved by the user 2026-12-24. |
+| note-editor-checklists | Checklists in notes | [.scratch/2026-12-24-note-editor-checklists/](../../.scratch/2026-12-24-note-editor-checklists/) | Complete | 2026-12-24 | Android + iOS. Standard mode. Intent, spec deltas and 3 UI states approved by the user 2026-12-24. |
 <!-- HARNESS_TRACKER_END -->
 
 ## Capability Index

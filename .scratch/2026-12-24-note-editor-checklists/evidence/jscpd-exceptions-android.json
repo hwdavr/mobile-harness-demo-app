@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "578009331ba819dddec785fd656f24850cd0de2a",
+  "report_content_sha256": "0530c78b5236c374c2b3b206bff41e5887d0fc785d15dc521272fb7e4f021aac",
+  "approved_by": "hwdavr",
+  "approved_on": "2026-12-24",
+  "approval_reason": "Approved in chat on 2026-12-24: \"Approve all six screens and the seven look-alikes\".",
+  "exceptions": [
+    {
+      "fingerprint": "0dd2077422d17aac9f7e3fd2b60981dc96d2163eeeec549d18a4f4dede444664",
+      "reason": "Two draft fields with the same list shape; each checks different positions.",
+      "first": "java/com/example/notesapp/data/notes/local/editor/DraftItemJson.kt:11-17",
+      "second": "java/com/example/notesapp/data/notes/local/editor/DraftLinkJson.kt:11-17"
+    },
+    {
+      "fingerprint": "c8ca982afefd1ee3ed40545b714a85ef826d0119fdd398dcd33c94eda737c9fb",
+      "reason": "The pending save and the kept draft list the same fields for different records.",
+      "first": "java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:51-57",
+      "second": "java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt:77-83"
+    },
+    {
+      "fingerprint": "81f2902c8d1502525dfcc8740666560b59ad38139577cb9564f8a4b32b4e93b7",
+      "reason": "Two draft types declare the same body fields as constructor properties.",
+      "first": "java/com/example/notesapp/domain/notes/editor/DraftStore.kt:63-70",
+      "second": "java/com/example/notesapp/domain/notes/editor/DraftStore.kt:91-98"
+    },
+    {
+      "fingerprint": "f9709af4af6cad3329e8883b944af45c4c67be60dec35a5fdd20cea569494a33",
+      "reason": "Unrelated lists of callback properties with default values.",
+      "first": "java/com/example/notesapp/ui/editor/screen/EditorCallbacks.kt:29-34",
+      "second": "java/com/example/notesapp/ui/tabs/screen/MainTabsScreen.kt:157-162"
+    }
+  ]
+}

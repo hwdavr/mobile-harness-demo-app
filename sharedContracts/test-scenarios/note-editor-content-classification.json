@@ -1,6 +1,6 @@
 {
   "id": "note-editor-content-classification",
-  "description": "Which stored content the editor may edit and what it shows (note-editor AC-040, AC-041, AC-069, AC-070). Editable cases list the lines shown and, where marks matter, the runs per paragraph (text and marks, canonical order, adjacent equal runs merged, runs without text dropped); absent runs mean each line is one unmarked run. Offsets are never stored here: runs are compared as text. Read-only cases must stay byte-identical after opening. writeCases list runs as the editor holds them and the runs a saved-then-read document must show.",
+  "description": "Which stored content the editor may edit and what it shows (note-editor AC-028, AC-040, AC-041, AC-069, AC-070). Editable cases list the lines shown and, where marks matter, the runs per paragraph (text and marks, canonical order, adjacent equal runs merged, runs without text dropped); absent runs mean each line is one unmarked run. checked lists, per line, null for a plain line or the item's tick; absent means every line is plain. Offsets are never stored here: runs are compared as text. Read-only cases must stay byte-identical after opening. writeCases list runs as the editor holds them and the runs a saved-then-read document must show.",
   "cases": [
     {
       "name": "empty",
@@ -459,6 +459,42 @@
     {
       "name": "inline id without a link target",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"inlineId\":\"n-1\"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "checklist items",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"List\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"checkbox\",\"children\":[{\"text\":\"Milk\",\"marks\":[]}],\"checked\":true},{\"id\":\"block-3\",\"type\":\"checkbox\",\"children\":[{\"text\":\"\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "List",
+        "Milk",
+        ""
+      ],
+      "checked": [
+        null,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "checklist item without a checked key",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"checkbox\",\"children\":[{\"text\":\"Milk\",\"marks\":[]}]}]}",
+      "editable": true,
+      "lines": [
+        "Milk"
+      ],
+      "checked": [
+        false
+      ]
+    },
+    {
+      "name": "checklist item with a tick that is not a boolean",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"checkbox\",\"children\":[{\"text\":\"Milk\",\"marks\":[]}],\"checked\":\"yes\"}]}",
+      "editable": false
+    },
+    {
+      "name": "checklist item beside a heading",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"checkbox\",\"children\":[{\"text\":\"Milk\",\"marks\":[]}],\"checked\":true},{\"id\":\"block-2\",\"type\":\"heading\",\"children\":[{\"text\":\"Head\",\"marks\":[]}],\"checked\":false}]}",
       "editable": false
     }
   ],

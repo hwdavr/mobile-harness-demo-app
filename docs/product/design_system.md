@@ -206,6 +206,14 @@ Used for a note or folder on the Home and Folders tabs; both tabs share one styl
 
 - A failed favorite or archive request shows a centered dialog over a scrim: title, message, and one OK button.
 
+### State Messages
+
+- A loading, empty, no-results or error message that stands in for a screen's content is centered both ways in the
+  free space below the fixed header and search field, and above any bottom action or the open keyboard. A progress
+  indicator and its message are centered as one group. Bottom actions such as Retry stay at the bottom.
+- Applies to new and changed screens (approved by user, 2026-12-24); other existing screens keep their approved
+  layout until they are next redesigned.
+
 ### Search & Filter Controls
 
 - Search container uses `searchBackground`; icon uses `searchIcon`; placeholder uses `textSecondary`.

@@ -370,6 +370,96 @@
       "name": "duplicate block ids",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"a\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"b\",\"marks\":[]}],\"checked\":false}]}",
       "editable": false
+    },
+    {
+      "name": "internal note link",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"See \",\"marks\":[]},{\"text\":\"Road\",\"marks\":[\"bold\"],\"linkTargetId\":\"n-1\",\"inlineId\":\"n-1\"},{\"text\":\"map\",\"marks\":[],\"linkTargetId\":\"n-1\",\"inlineId\":\"n-1\"},{\"text\":\" today\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "See Roadmap today"
+      ],
+      "runs": [
+        [
+          {
+            "text": "See ",
+            "marks": []
+          },
+          {
+            "text": "Road",
+            "marks": [
+              "bold"
+            ]
+          },
+          {
+            "text": "map today",
+            "marks": []
+          }
+        ]
+      ],
+      "links": [
+        [
+          {
+            "text": "Roadmap",
+            "target": "n-1"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "internal note link without an inline id",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"linkTargetId\":\"n-1\"}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Plan"
+      ],
+      "links": [
+        [
+          {
+            "text": "Plan",
+            "target": "n-1"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "two adjacent links to different notes",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"One\",\"marks\":[],\"linkTargetId\":\"n-1\",\"inlineId\":\"n-1\"},{\"text\":\"Two\",\"marks\":[],\"linkTargetId\":\"n-2\",\"inlineId\":\"n-2\"}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "OneTwo"
+      ],
+      "links": [
+        [
+          {
+            "text": "One",
+            "target": "n-1"
+          },
+          {
+            "text": "Two",
+            "target": "n-2"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "link whose inline id names something else",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"linkTargetId\":\"n-1\",\"inlineId\":\"other\"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "link with a blank target",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"linkTargetId\":\" \",\"inlineId\":\" \"}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "link with a target that is not text",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"linkTargetId\":7}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "inline id without a link target",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Plan\",\"marks\":[],\"inlineId\":\"n-1\"}],\"checked\":false}]}",
+      "editable": false
     }
   ],
   "writeCases": [

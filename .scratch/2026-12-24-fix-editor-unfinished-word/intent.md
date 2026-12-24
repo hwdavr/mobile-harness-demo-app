@@ -118,3 +118,6 @@ discard redo steps.
 
 Self-check: pass
 
+Evidence rerun, 2026-12-24: the original raw results were deleted by accident. `evidence/test-results/` now holds a
+rerun on Android `f7e8c68` plus uncommitted harness changes, not the original runs:
+Android 652/652 unit tests and 35/35 tagged device tests (API 34).

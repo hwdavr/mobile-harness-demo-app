@@ -103,8 +103,8 @@ matches against the code and prioritize blocks touched by the current change. No
 ```sh
 jscpd --semantic-download          # once: CodeRankEmbed, 548 MB from huggingface.co
 python3 harness/scripts/lib/duplication.py --compare \
-  --android android/app/src/main/java/com/example/notesapp/ui/folders \
-  --ios ios/NotesTakingAppiOS/Views/Tabs
+  --android android/app/src/main/java/<package path>/ui/<feature> \
+  --ios ios/<AppTarget>/Views/<Feature>
 ```
 
 Pairs each Android function with its closest iOS function by meaning, using the local embedding

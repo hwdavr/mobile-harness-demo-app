@@ -86,7 +86,7 @@ check_routing_contract() {
 
 check_routing_contract "$PROJECT_ROOT"
 
-fixture_dir="$(mktemp -d)"
+fixture_dir="$(mktemp -d "${TMPDIR:-/tmp}/agent-routing.XXXXXX")"
 trap 'rm -rf "$fixture_dir"' EXIT
 mkdir -p "$fixture_dir/.agents/workflows" "$fixture_dir/.agents/agents"
 cp "$PROJECT_ROOT/AGENTS.md" "$fixture_dir/AGENTS.md"

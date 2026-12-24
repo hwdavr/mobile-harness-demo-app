@@ -71,6 +71,39 @@
         "formula.css",
         "support.js"
       ]
+    },
+    "ChecklistIdle.dc.html": {
+      "canvas_path": "project/ChecklistIdle.dc.html",
+      "sha256": "f236a5131f90cdf455369c1a64c06a745512aac40ae75f5d0607cbd2da381f4f",
+      "frozen_at": "2026-12-24T13:58:44Z",
+      "uses": [
+        "editor.css",
+        "support.js"
+      ]
+    },
+    "editor.css": {
+      "canvas_path": "project/editor.css",
+      "sha256": "cd52e6871d921a468ae05d33b1a0c44e864d7266797eb7e10df996ca00a28438",
+      "frozen_at": "2026-12-24T13:58:44Z"
+    },
+    "ChecklistKeyboard.dc.html": {
+      "canvas_path": "project/ChecklistKeyboard.dc.html",
+      "sha256": "87d981f6e9ec2fe2704b50758a46852d475160d822b51bd48fbacdd3e8ab018d",
+      "frozen_at": "2026-12-24T13:58:44Z",
+      "uses": [
+        "_blob/c8a0ccca55c9ea14f2c2a01c6398d4ca",
+        "editor.css",
+        "support.js"
+      ]
+    },
+    "ChecklistReadOnly.dc.html": {
+      "canvas_path": "project/ChecklistReadOnly.dc.html",
+      "sha256": "cda1bf7a565ea0c04a83ff918be797558070fe65019ff178fa8c18e59c79ac71",
+      "frozen_at": "2026-12-24T13:58:44Z",
+      "uses": [
+        "editor.css",
+        "support.js"
+      ]
     }
   },
   "fonts": [

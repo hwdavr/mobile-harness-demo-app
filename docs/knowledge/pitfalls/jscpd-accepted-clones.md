@@ -29,3 +29,15 @@ ignore pattern is used, because either would also hide real duplication added la
 | ios | `EditorViewModel.swift:129-138` | `EditorViewModel.swift:130-139` | Initialiser assignments of unrelated dependencies. |
 
 Follow-up candidate: a shared loading indicator with its label for Home and the link picker.
+
+## note-editor-checklists (approved by the user, 2026-12-24)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `DraftItemJson.kt:11-17` | `DraftLinkJson.kt:11-17` | Two draft fields with the same list shape; each checks different positions. |
+| android | `DraftSyncJson.kt:51-57` | `DraftSyncJson.kt:77-83` | The pending save and the kept draft list the same fields for different records. |
+| android | `DraftStore.kt:63-70` | `DraftStore.kt:91-98` | Two draft types declare the same body fields as constructor properties. |
+| android | `EditorCallbacks.kt:29-34` | `MainTabsScreen.kt:157-162` | Unrelated lists of callback properties with default values. |
+| ios | `EditorDraft.swift:15-21` | `NoteSync.swift:29-34` | Two draft types with memberwise initializers for the same body fields. |
+| ios | `EditorDraft.swift:16-23` | `NoteSync.swift:29-36` | Two draft types with memberwise initializers for the same body fields. |
+| ios | `NoteSync.swift:54-60` | `NoteSync.swift:71-77` | Two optional draft fields decoded the same way with different checks. |

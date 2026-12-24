@@ -3,7 +3,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 checker="$script_dir/../check-pen-export-log.sh"
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/pen-export-log.XXXXXX")"
 trap 'rm -rf "$tmp_dir"' EXIT
 
 clean_log="$tmp_dir/clean.log"

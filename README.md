@@ -324,34 +324,29 @@ evidence.
 
 ## Use it in your own project
 
-The harness is split in two: a **common** part (this repository) and a **platform** part inside
-each app. The apps are git submodules, so your apps stay in their own repositories.
+This repository holds both the harness and its example notes app. The setup script creates a separate project with
+the harness only, using your names. It writes to a new folder and changes nothing here.
 
-1. **Fork this repository** and point the submodules at your apps:
-   ```sh
-   git submodule set-url android https://github.com/<you>/<your-android-app>.git
-   git submodule set-url ios https://github.com/<you>/<your-ios-app>.git
-   git submodule update --init --remote
-   ```
-2. **Copy the platform harness** from the example apps into each of yours: `AGENTS.md`,
-   `.agents/` (platform rules, skills, gates), and `harness/` (`platform_adapter.py` and
-   `scripts/`).
-3. **Describe your app in `harness/platform_adapter.py`** — package name, source and test folders,
-   destinations file, test runner. The common gates read only this adapter, so they never hardcode
-   your paths.
-4. **Tune the source rules** in each app's `.agents/rules/` and `harness/scripts/` to your
-   architecture (layer names, DI framework, design-system components).
-5. **Replace the product docs**: [`docs/product/product.md`](docs/product/product.md) (capabilities
-   and the feature tracker), `docs/product/requirements/` (one file per capability), and
-   the four design layers under [`UX/design-system/`](UX/design-system/README.md).
-6. **Verify the harness** before the first change:
-   ```sh
-   bash harness/scripts/check-feature-lifecycle.sh
-   bash harness/scripts/tests/run-platform-gate-tests.sh
-   python3 harness/scripts/run-evals.py --validate
-   ```
+```sh
+python3 harness/scripts/init-project.py --output ../acme-tasks --name "Acme Tasks" \
+  --android-package com.acme.tasks --ios-target AcmeTasks
+```
 
-The harness is built for an app on both platforms; a single-platform setup has not been tested.
+| You get | Left behind |
+|---|---|
+| Common rules, skills, workflows, gates, hooks, and templates | `.scratch/` workspaces and `docs/changes/` |
+| The platform harness in `android/` and `ios/`, with your package and Xcode target | The notes app's source code |
+| An empty feature tracker, journey registry, design system, and API contract | Its requirements, designs, API, and test scenarios |
+
+Then follow **Finish the setup** in the new project's `README.md`: add your apps as submodules, check the app facts,
+tune the platform rules to your architecture, and define the product with `product-explore`.
+
+**App facts live in one file per app**, `harness/app.json`: package or Xcode target, simulator, routes, and the paths
+each feature owns. `harness/platform_adapter.py` reads it, and the common gates read the adapter. A contract test
+(`harness/scripts/tests/project-setup-contract-test.py`) fails if the example app's names return to the harness code.
+
+The new project is a copy: later harness fixes here do not reach it automatically. The harness is built for an app on
+both platforms; a single-platform setup has not been tested.
 
 ---
 

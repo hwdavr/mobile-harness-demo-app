@@ -69,7 +69,8 @@ class RequiredChecks(unittest.TestCase):
         shutil.copy(COMMON / ".agents/project-rules.yml", self.root / ".agents/project-rules.yml")
         for platform in ("android", "ios"):
             (self.root / platform / "harness").mkdir(parents=True)
-            shutil.copy(COMMON / platform / "harness/platform_adapter.py", self.root / platform / "harness")
+            for name in ("platform_adapter.py", "app.json"):
+                shutil.copy(COMMON / platform / "harness" / name, self.root / platform / "harness")
         for repo in ("android", "ios", "."):
             git(self.root / repo, "init", "-q", "-b", "main")
         (self.root / ".gitignore").write_text("android/\nios/\n")

@@ -6,7 +6,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PRUNE="$SCRIPT_DIR/../prune-harness-artifacts.py"
-W="$(mktemp -d)"
+W="$(mktemp -d "${TMPDIR:-/tmp}/prune-harness-artifacts.XXXXXX")"
 trap 'rm -rf "$W"' EXIT
 
 fail_test() { echo "FAIL: $1" >&2; exit 1; }

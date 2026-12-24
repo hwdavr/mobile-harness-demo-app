@@ -4,20 +4,25 @@
 Invariant: the coverage run measures the unit-test target only (check-coverage.sh excludes views, design
 system, previews and UI-test support, so UI tests add no measured coverage); it never runs the UI-test
 target, whose full run exceeds the gate timeout. UI-test runs may opt in to parallel simulators."""
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 lib = Path(__file__).resolve().parents[1] / "lib"
+simulator = json.loads((lib.parents[2] / "ios/harness/app.json").read_text(encoding="utf-8"))["simulator"]
 program = """
 import sys
 sys.path.insert(0, sys.argv[1])
+import harness_platform
 import stage_gates
+excluded = [arg for name in harness_platform.load('ios').COVERAGE_OPTIONAL_EXCLUDED_TARGETS
+            for arg in ('--exclude-target-if-present', name)]
 commands = stage_gates.gate_commands('ios', stage_gates.CODE_QUALITY)
 assert commands[2][:2] == ['python3', 'harness/scripts/check-test-simulator.py'] and commands[2][2] == sys.argv[2]
 assert commands[4][commands[4].index('-destination') + 1] == sys.argv[2]
-assert commands[5][-2:] == ['--exclude-target-if-present', 'Auth0']
+assert [arg for arg in commands[5] if arg in excluded] == excluded, 'conditional exclusions come from app.json'
 assert '-only-testing:NotesTakingAppiOSTests' in commands[4], 'coverage run must select the unit target only'
 assert not any('UITests' in arg for arg in commands[4]), 'coverage run must not run the UI-test target'
 """
@@ -26,7 +31,7 @@ for destination in (None, "platform=iOS Simulator,id=portable-test-id"):
     env.pop("HARNESS_IOS_DESTINATION", None)
     if destination is not None:
         env["HARNESS_IOS_DESTINATION"] = destination
-    expected = destination or "platform=iOS Simulator,name=iPhone 16e"
+    expected = destination or f"platform=iOS Simulator,name={simulator}"
     subprocess.run([sys.executable, "-c", program, str(lib), expected], env=env, check=True)
 print("PASS: default and overridden iOS destinations and conditional coverage target are wired to the gate, after the simulator size check")
 

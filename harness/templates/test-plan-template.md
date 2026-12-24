@@ -67,9 +67,9 @@ The integration and instrumented requirements below apply to maintained regressi
 
 | Layer | Included | Reason |
 |-------|----------|--------|
-| Unit tests (Android `app/src/test/`; iOS `NotesTakingAppiOSTests/`) | ✅ / ❌ | |
+| Unit tests (Android `app/src/test/`; iOS `<AppTarget>Tests/`) | ✅ / ❌ | |
 | Integration tests (unit-test targets, or the on-device loopback boundary) | ✅ / ❌ | |
-| On-device UI tests (Android instrumented `app/src/androidTest/`; iOS XCUITest `NotesTakingAppiOSUITests/`) | ✅ / ❌ | |
+| On-device UI tests (Android instrumented `app/src/androidTest/`; iOS XCUITest `<AppTarget>UITests/`) | ✅ / ❌ | |
 | Ephemeral exploration (`exploratory-qa` / `agent-device`) | ✅ / ❌ | |
 
 
@@ -167,6 +167,6 @@ bash harness/scripts/check-coverage.sh app/build/reports/kover/reportDebug.xml
 ANDROID_SERIAL=<device> bash harness/scripts/run-android-instrumented-tests.sh --all  # instrumented UI tests (when UI changed)
 
 # iOS
-xcodebuild -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination '<simulator>' -derivedDataPath Build test -enableCodeCoverage YES
+xcodebuild -project <AppTarget>.xcodeproj -scheme <AppTarget> -destination '<simulator>' -derivedDataPath Build test -enableCodeCoverage YES
 bash harness/scripts/check-coverage.sh "$(find Build/Logs/Test -maxdepth 1 -type d -name '*.xcresult' -print -quit)"
 ```

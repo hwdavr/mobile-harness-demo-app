@@ -99,3 +99,7 @@ Base commits: common `be71365`, android `3cd47f4`, ios `69f752a`.
 - Added after close (2026-12-24, user request): Android device test `aTallMatrixPreviewScrollsInsideTheSheetAboveTheKeyboard` (14-row matrix, AC-120); screenshot `evidence/android/ui/formula-tall-preview.png`.
 - Found after close (2026-12-24, user): with a very tall formula the Android sheet reached into the status bar, and the iOS buttons lost their 12 pt space above the keyboard (it was leftover height, not padding). Both fixed; each tall-formula test failed without its fix and passes with it. Reruns: Android gates exit 0, 32/32 device tests, coverage 85.88%; iOS 292 unit and 26 formula UI tests; no new clones; journeys 14/14 on both (Android's undo/redo journey failed once, then passed). Review: self-review of this fix.
 
+Evidence rerun, 2026-12-24: the original raw results were deleted by accident. `evidence/test-results/` now holds a
+rerun on Android `f7e8c68` and iOS `e30797b` plus uncommitted harness changes, not the original runs:
+Android 652/652 unit tests and 35/35 tagged device tests (API 34);
+iOS 318/318 unit tests and 44/44 tagged device tests (newly created iPhone 16e simulators).

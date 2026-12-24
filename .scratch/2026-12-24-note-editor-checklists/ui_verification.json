@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-note-editor-checklists/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS",
+        "lintDebug": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-ready",
+          "design_image": "design/mockup_editor-checklist-ready.png",
+          "review_capture": "evidence/android/ui/editor-checklist-ready.png",
+          "comparison_image": "evidence/android/ui/compare/editor-checklist-ready.png",
+          "capture_sha256": "1cd7023e681d86a4cf991b2cb6693d0616bd27a952a549345f67c246a92e2d21",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: Roboto text, simulated status bar 5 dp shorter, a plain line after an item about 3 dp closer.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-keyboard",
+          "design_image": "design/mockup_editor-checklist-keyboard.png",
+          "review_capture": "evidence/android/ui/editor-checklist-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/editor-checklist-keyboard.png",
+          "capture_sha256": "506a754ce699afbca5ef05bd1cb74dcd36154beb3a379aa49456f0e32440856d",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: Roboto text, simulated status bar 5 dp shorter, a plain line after an item about 3 dp closer. Major difference accepted: the cursor in a blank item is as tall as its row until text is typed.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-readonly",
+          "design_image": "design/mockup_editor-checklist-readonly.png",
+          "review_capture": "evidence/android/ui/editor-checklist-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/editor-checklist-readonly.png",
+          "capture_sha256": "e71f83bfaecb7cd5c0becfb07c28871e42a10836bc0d8a87a8b56ad756a775f6",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: Roboto text, simulated status bar 5 dp shorter, a plain line after an item about 3 dp closer.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-note-editor-checklists/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot and XCUITest (iPhone 16e)",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "xcodebuild": "PASS",
+        "full_source_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-ready",
+          "design_image": "design/mockup_editor-checklist-ready.png",
+          "review_capture": "evidence/ios/ui/editor-checklist-ready.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-checklist-ready.png",
+          "capture_sha256": "c95c23b9cb70fb3083a5fd5c034a9a2e3ef5965bce26451835f79c713d502c5f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: San Francisco text and SF Symbols, system status bar.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-keyboard",
+          "design_image": "design/mockup_editor-checklist-keyboard.png",
+          "review_capture": "evidence/ios/ui/editor-checklist-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-checklist-keyboard.png",
+          "capture_sha256": "7c9d19f79d416b7d208b5f0a9efed6baab71ebd331218dd62348d4caaf708ec4",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: San Francisco text and SF Symbols, system status bar. The system keyboard has a suggestion bar.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-readonly",
+          "design_image": "design/mockup_editor-checklist-readonly.png",
+          "review_capture": "evidence/ios/ui/editor-checklist-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-checklist-readonly.png",
+          "capture_sha256": "89fa97fe7c6e881896044f6b1fc63068d732d1eedc3f8d27f4ebba15f8c9c437",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"Approve all six screens and the seven look-alikes\"). Minor differences accepted: San Francisco text and SF Symbols, system status bar.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

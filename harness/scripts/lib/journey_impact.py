@@ -3,27 +3,12 @@
 from pathlib import Path
 import subprocess
 
+import harness_platform
 import stage_progress
 
 
-ANDROID_UI = "app/src/main/java/com/example/notesapp/ui/"
-IOS_VIEWS = "NotesTakingAppiOS/Views/"
-
-# Entries describe feature-owned paths. Shared navigation, components, data, test
-# support and build inputs stay outside these lists and cause a full run.
-AREAS = {
-    "android": {
-        ANDROID_UI + "editor/": "Note editor",
-        ANDROID_UI + "folders/": "Folders",
-    },
-    "ios": {
-        IOS_VIEWS + "Editor/": "Note editor",
-        IOS_VIEWS + "Tabs/FoldersScreen.swift": "Folders",
-        IOS_VIEWS + "Tabs/FoldersSheets.swift": "Folders",
-        IOS_VIEWS + "Tabs/FoldersTree.swift": "Folders",
-        IOS_VIEWS + "Tabs/FoldersSearchResults.swift": "Folders",
-    },
-}
+# Each app's JOURNEY_AREAS (harness/app.json) lists its feature-owned paths. Shared navigation, components,
+# data, test support and build inputs stay outside those lists and cause a full run.
 COMMON_INPUTS = ("sharedContracts", "docs/product/journey-registry.yaml", "harness", ".agents")
 
 
@@ -73,11 +58,12 @@ def select(journeys, platform, app_root, common_root, app_base, common_base, reg
     if not app_changes:
         return journeys, ["Full journey suite: no app changes found against the baseline."]
 
+    areas = harness_platform.load(platform).JOURNEY_AREAS
     selected = set()
     reasons = []
     for path in app_changes:
         destinations = {
-            destination for area, destination in AREAS[platform].items()
+            destination for area, destination in areas.items()
             if path == area or (area.endswith("/") and path.startswith(area))
         }
         matches = [

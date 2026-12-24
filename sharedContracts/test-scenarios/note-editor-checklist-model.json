@@ -1,0 +1,1010 @@
+{
+  "id": "note-editor-checklist-model",
+  "description": "Pure checklist rules shared by Android and iOS (note-editor AC-142, AC-143, AC-145, AC-146, AC-150 to AC-155, AC-157). Offsets are UTF-16 code units. items lists every checklist item by the offset where its line starts, and its tick; a line not listed is plain. Ops: toggle (the Checklist tool), tick (args.start is the item's line start), edit (args.newText and args.newSelection are what the platform field reports, args.pasted marks a paste), backspaceAtStart (Backspace that cannot change the text because the cursor is at offset 0). replacesField is true when the model keeps its own text instead of the reported one. Every case that changes the body is one history step: Undo restores the input text, items and selection, and Redo the expected ones.",
+  "cases": [
+    {
+      "name": "convert the cursor line",
+      "ac": "AC-142",
+      "text": "One\nTwo\nThree",
+      "items": [],
+      "selection": {
+        "start": 5,
+        "end": 5
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 4,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "convert a selection, blank line included",
+      "ac": "AC-142",
+      "text": "One\n\nTwo",
+      "items": [],
+      "selection": {
+        "start": 1,
+        "end": 6
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "One\n\nTwo",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 4,
+            "checked": false
+          },
+          {
+            "start": 5,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 6
+        }
+      }
+    },
+    {
+      "name": "a mixed selection converts and keeps ticks",
+      "ac": "AC-142",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 10
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 4,
+            "checked": true
+          },
+          {
+            "start": 8,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 10
+        }
+      }
+    },
+    {
+      "name": "a selection that ends at a line start does not touch that line",
+      "ac": "AC-142",
+      "text": "One\nTwo\nThree",
+      "items": [],
+      "selection": {
+        "start": 0,
+        "end": 4
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "convert an empty note",
+      "ac": "AC-142",
+      "text": "",
+      "items": [],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    {
+      "name": "all items become plain lines",
+      "ac": "AC-143",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        },
+        {
+          "start": 4,
+          "checked": false
+        },
+        {
+          "start": 8,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 6
+      },
+      "op": "toggle",
+      "args": {},
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 8,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 6
+        }
+      }
+    },
+    {
+      "name": "tick keeps the cursor",
+      "ac": "AC-145",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 0,
+          "checked": false
+        },
+        {
+          "start": 4,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 9,
+        "end": 9
+      },
+      "op": "tick",
+      "args": {
+        "start": 4
+      },
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 4,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 9,
+          "end": 9
+        }
+      }
+    },
+    {
+      "name": "untick",
+      "ac": "AC-146",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "op": "tick",
+      "args": {
+        "start": 4
+      },
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 4,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        }
+      }
+    },
+    {
+      "name": "tick on a plain line does nothing",
+      "ac": "AC-145",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "op": "tick",
+      "args": {
+        "start": 0
+      },
+      "expected": {
+        "text": "One\nTwo\nThree",
+        "items": [
+          {
+            "start": 4,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        }
+      }
+    },
+    {
+      "name": "enter splits an item",
+      "ac": "AC-150",
+      "text": "OneTwo",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\nTwo",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          },
+          {
+            "start": 4,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "enter at the end adds a blank item",
+      "ac": "AC-150",
+      "text": "One\nTwo",
+      "items": [
+        {
+          "start": 0,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\nTwo",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "One\n\nTwo",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 4,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "enter at the very start keeps the tick with the text",
+      "ac": "AC-150",
+      "text": "A\nOne",
+      "items": [
+        {
+          "start": 2,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "op": "edit",
+      "args": {
+        "newText": "A\n\nOne",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "A\n\nOne",
+        "items": [
+          {
+            "start": 2,
+            "checked": false
+          },
+          {
+            "start": 3,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "enter in a plain line adds a plain line",
+      "ac": "AC-150",
+      "text": "One\nTwo",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\nTwo",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "One\n\nTwo",
+        "items": [
+          {
+            "start": 5,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "enter on a blank item ends it",
+      "ac": "AC-151",
+      "text": "One\n",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        },
+        {
+          "start": 4,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "One\n",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": true
+      }
+    },
+    {
+      "name": "enter on a blank item in the middle",
+      "ac": "AC-151",
+      "text": "A\n\nB",
+      "items": [
+        {
+          "start": 0,
+          "checked": false
+        },
+        {
+          "start": 2,
+          "checked": true
+        },
+        {
+          "start": 3,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "op": "edit",
+      "args": {
+        "newText": "A\n\n\nB",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "A\n\nB",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 3,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        },
+        "replacesField": true
+      }
+    },
+    {
+      "name": "backspace at an item start makes it plain",
+      "ac": "AC-152",
+      "text": "One\nTwo",
+      "items": [
+        {
+          "start": 0,
+          "checked": false
+        },
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "OneTwo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": true
+      }
+    },
+    {
+      "name": "backspace at the start of the note",
+      "ac": "AC-152",
+      "text": "One",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "backspaceAtStart",
+      "args": {},
+      "expected": {
+        "text": "One",
+        "items": [],
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "replacesField": true
+      }
+    },
+    {
+      "name": "backspace at the start of a plain first line does nothing",
+      "ac": "AC-152",
+      "text": "One",
+      "items": [],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "backspaceAtStart",
+      "args": {},
+      "expected": {
+        "text": "One",
+        "items": [],
+        "selection": {
+          "start": 0,
+          "end": 0
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "backspace at a plain line start joins the item above",
+      "ac": "AC-153",
+      "text": "One\nTwo",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "OneTwo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "OneTwo",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "forward delete at a line end joins the item below",
+      "ac": "AC-153",
+      "text": "One\nTwo",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "op": "edit",
+      "args": {
+        "newText": "OneTwo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "OneTwo",
+        "items": [],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "deleting across items keeps the first",
+      "ac": "AC-153",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        },
+        {
+          "start": 4,
+          "checked": false
+        },
+        {
+          "start": 8,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 10
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Oree",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "Oree",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "deleting across from a plain line is plain",
+      "ac": "AC-153",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 4,
+          "checked": true
+        },
+        {
+          "start": 8,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 5
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Owo\nThree",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "Owo\nThree",
+        "items": [
+          {
+            "start": 4,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "paste several lines into an item",
+      "ac": "AC-154",
+      "text": "AB\nC",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        },
+        {
+          "start": 3,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Ax\ny\nzB\nC",
+        "newSelection": {
+          "start": 6,
+          "end": 6
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Ax\ny\nzB\nC",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          },
+          {
+            "start": 3,
+            "checked": false
+          },
+          {
+            "start": 5,
+            "checked": false
+          },
+          {
+            "start": 8,
+            "checked": true
+          }
+        ],
+        "selection": {
+          "start": 6,
+          "end": 6
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "paste at the very start of an item",
+      "ac": "AC-154",
+      "text": "AB",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "edit",
+      "args": {
+        "newText": "x\nyAB",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "x\nyAB",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          },
+          {
+            "start": 2,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "paste a line break into a blank item adds an item",
+      "ac": "AC-154",
+      "text": "",
+      "items": [
+        {
+          "start": 0,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "edit",
+      "args": {
+        "newText": "\n",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "\n",
+        "items": [
+          {
+            "start": 0,
+            "checked": false
+          },
+          {
+            "start": 1,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "paste several lines into a plain line",
+      "ac": "AC-154",
+      "text": "AB",
+      "items": [],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Ax\nyB",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Ax\nyB",
+        "items": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": false
+      }
+    },
+    {
+      "name": "typing in an item keeps every item",
+      "ac": "AC-157",
+      "text": "One\nTwo\nThree",
+      "items": [
+        {
+          "start": 0,
+          "checked": true
+        },
+        {
+          "start": 8,
+          "checked": false
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 3
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Ones\nTwo\nThree",
+        "newSelection": {
+          "start": 4,
+          "end": 4
+        },
+        "pasted": false
+      },
+      "expected": {
+        "text": "Ones\nTwo\nThree",
+        "items": [
+          {
+            "start": 0,
+            "checked": true
+          },
+          {
+            "start": 9,
+            "checked": false
+          }
+        ],
+        "selection": {
+          "start": 4,
+          "end": 4
+        },
+        "replacesField": false
+      }
+    }
+  ]
+}

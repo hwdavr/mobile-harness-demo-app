@@ -3,7 +3,7 @@
 Bug fix: write in `summary.md` during Testing when the `NAV` Rule Applicability row is `Required` (a slice uses its `### Production Journey` table). Heading is gate-checked; keep it verbatim.
 
 > **Platform note**: test paths and commands below are Android examples. For iOS work use the iOS
-> app's equivalents (`NotesTakingAppiOSTests/` / XCUITest `NotesTakingAppiOSUITests/`,
+> app's equivalents (`<AppTarget>Tests/` / XCUITest `<AppTarget>UITests/`,
 > `xcodebuild test … -only-testing:<Target>/<Class>[/<method>]`); the iOS gates validate the same
 > section with Swift paths.
 

@@ -2,7 +2,7 @@
   "version": 1,
   "tool": "openpencil",
   "source": "UX/NotesApp.fig",
-  "source_sha256": "e38bfffef7ba74b1ee2bc47ec9a3b9fc444f77df4e63d33eb34c1bde19988e86",
+  "source_sha256": "95606b3fcdc2f3cfac0fa0bd23bf0f3e4ea6ff0edf79f39f985d4600430e8c5e",
   "frame": {
     "id": "0:15472",
     "name": "link-picker-failed",
@@ -469,7 +469,7 @@
       "name": "link_picker_message",
       "type": "TEXT",
       "x": 20,
-      "y": 257.2516403198242,
+      "y": 461.2516403198242,
       "width": 350,
       "height": 15,
       "text": {

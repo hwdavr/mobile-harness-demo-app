@@ -10,6 +10,8 @@
 - Product decisions (user, 2026-12-24): a tap on a link offers Open and Remove link (read-only notes open directly); a lost target keeps the link and says so; candidates are all non-archived notes including shared, searched by title and text.
 - Editable input inventory: `link_picker_search` (new), `editor_body` (existing).
 - Design-system exceptions: None
+- State messages (UI-03 to UI-06) are centered in the free space, per the design system's State Messages rule
+  (user, 2026-12-24); their frames were updated to match.
 - Reused registered components: none apply; the existing search field, "Move to" header and dialog code are reused but are not in the registry.
 
 ## Screen States

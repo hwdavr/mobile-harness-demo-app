@@ -10,6 +10,9 @@ build, lint, and coverage receipts tied to the exact commit, each UI state rende
 approved design, and real device runs for anything that touches the platform. Nobody has to read
 the diff or tap through the app.
 
+**Starting your own app?** One script creates a new project with this harness and your names:
+[set up a new project](#use-it-in-your-own-project).
+
 The agent writes and runs these tests for every change, picking the lowest layer that proves each
 requirement:
 

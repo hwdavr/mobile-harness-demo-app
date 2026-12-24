@@ -2,7 +2,7 @@
 
 The [tool registry](registry.yaml) lists the harness tools that need user setup.
 
-Both tools are opt-in and independent. They use the existing source review and Code Quality Fix
+Graphify and jscpd are opt-in and independent. They use the existing source review and Code Quality Fix
 workflow. The platform architecture, lint, test and coverage checks still provide the required
 harness evidence.
 
@@ -128,3 +128,15 @@ Known blind spots, each seen on this project (2026-12-12); check them before rec
 
 Read the paired files side by side: in these cases the behavior matched, and the real differences
 (a response-size cap and timeouts set differently) only showed up by reading the code.
+
+## Chromium for Claude Design
+
+`harness/scripts/design_adapters/claude_design_layout.py` draws stored Claude Design screens in Chromium. It is needed only
+when `UX/design-tool.json` selects `claude-design`. Install Playwright's headless build, or set `HLS_CHROMIUM` to another one:
+
+```bash
+npx playwright install chromium-headless-shell
+```
+
+Run the extractor outside the agent sandbox, where Chromium cannot start. A missing browser fails the extraction; no
+other tool is substituted.

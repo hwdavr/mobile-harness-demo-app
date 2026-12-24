@@ -76,13 +76,15 @@ bash harness/scripts/tests/archive-change-contract-test.sh
 ```
 **Must pass** when product docs, the archive step, or the tracker format change.
 
-### 5. Design tooling (when Pen / OpenPencil artifacts change)
+### 5. Design tooling (when Pen / OpenPencil / Claude Design artifacts change)
 ```bash
 bash harness/scripts/tests/pen-export-log-contract-test.sh
 python3 harness/scripts/tests/openpencil-preservation-contract-test.py
 python3 harness/scripts/tests/design-layout-adapter-contract-test.py
 python3 harness/scripts/tests/design-check-contract-test.py
 python3 harness/scripts/tests/design-variants-contract-test.py   # live case needs openpencil; outside the sandbox
+python3 harness/scripts/tests/claude-design-adapter-contract-test.py   # needs Chromium and openpencil's fonts; outside the sandbox
+python3 harness/scripts/tests/claude-design-gate-contract-test.py
 ```
 
 ### 6. QA regression registry (when exploratory QA promotes a regression)

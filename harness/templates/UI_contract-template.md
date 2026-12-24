@@ -39,6 +39,11 @@ The **Design image** is a review aid. Each state's design reference is `<Design 
 (`design-layout-template.json`), extracted from the design source by the tool adapter
 (`ui-design-tool`); `check-ui-contract.py` rejects a missing, stale, or mismatched layout.
 
+For Claude Design, the source is the stored copy `UX/claude-design/<Screen>.dc.html`, never the canvas, and the node ID
+is `<Screen>`. Screens take colors from design-system variables; the gate rejects any other color unless the user
+approved it on its own line under Research Decisions:
+`- Raw color allowed in <file>: <color> — approved by <user>, <YYYY-MM-DD>: <reason>`
+
 **Reused components** lists the design-system Component Registry entries the state uses (taken from
 the component instances in the Pen design), or `None — <reason>` when no registered common component
 applies. Screen-specific elements need no registry entry or exception. Follow the common-component

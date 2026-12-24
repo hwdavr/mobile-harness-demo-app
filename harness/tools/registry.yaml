@@ -26,3 +26,10 @@ tools:
     check: jscpd --version
     # --compare also needs the local embedding model once: jscpd --semantic-download (548 MB).
     setup: harness/tools/harness-tools.md#jscpd
+
+  chromium:
+    required_for: [claude-design]
+    environment:
+      HLS_CHROMIUM: Optional path to a headless-capable Chromium; default is Playwright's chromium-headless-shell.
+    check: npx playwright install --list
+    setup: harness/tools/harness-tools.md#chromium-for-claude-design

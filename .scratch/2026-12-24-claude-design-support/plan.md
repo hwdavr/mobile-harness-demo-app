@@ -1,6 +1,7 @@
 # Plan: Claude Design As A Supported Design Tool
 
-**Status**: Proposed — Phase 0 answered 2026-12-24; Phases 1–4 await user approval and are not built
+**Status**: Approved — user, 2026-12-24. Phase 0 answered; Phases 1 and 2 built. Phase 3 still needs approval of its
+file list and proposed changes before any instruction file is edited
 **Date**: 2026-12-24
 **Kind**: Harness change (no app source, no product requirement)
 **Requested by**: user, for a new product that will be designed in Claude Design
@@ -126,6 +127,20 @@ deleting elements, and edits inside a shared component. Phase 1 tests each one o
 **Done when** the pilot's three screens still match OpenPencil within the contract tolerance, and tests cover each
 failure above.
 
+**Result (2026-12-24)**: built, with 12 tests in `harness/scripts/tests/claude-design-adapter-contract-test.py`.
+
+| Check | Result |
+|---|---|
+| Tests | 12 of 12 pass, with the stand-in script and with Claude Design's real one |
+| Notion disconnect, Editor format | Every text, font size and color matches OpenPencil. Every non-text box is within 1px and text starts within 1.5px |
+| Folders tree | **Misses the 4px position tolerance.** Every text, font size and color matches and 68 of 83 non-text boxes are within 1px, but text is up to 8px off vertically, as in the pilot: the copied screen leaves line height to the browser, which uses less than OpenPencil |
+
+- `support.js` is not committed here: its license is unchecked. The tests use a stand-in; set
+  `HLS_CLAUDE_DESIGN_RUNTIME` to run them against the real script.
+- Uploaded images are now tested. Refused: scripts, live data, blend modes, filters, list markers and other features
+  the layout cannot describe. Still untested: an installed design system.
+- Set an explicit line height on text in new designs, so both tools and both apps agree on text position.
+
 ### Phase 2 — Gates
 
 - `check-ui-contract.py`: accept `.dc.html` sources as `claude-design`; check dependency hashes when present.
@@ -137,6 +152,15 @@ failure above.
 - Add the new tests to `.agents/gates/ci-checks.md` and the browser to `harness/tools/registry.yaml`.
 
 **Done when** the new and existing OpenPencil and pen.dev contract tests pass.
+
+**Result (2026-12-24)**: built. `claude-design-gate-contract-test.py` has 9 tests, each run for Android and iOS, and the
+existing OpenPencil, pen.dev and UI contract tests still pass. A real screen went through copy, extract and gate on both
+platforms: rejected with raw colors, accepted once they used variables.
+
+- **Color rule**: screens and components use variables; a stored stylesheet defines them, only from colors listed in
+  `UX/design-system/visual-rules.md`. Anything else fails before approval, unless `UI_contract.md` records the user's
+  approval: `- Raw color allowed in <file>: <color> — approved by <user>, <YYYY-MM-DD>: <reason>`.
+- `design_check.py` tells the user to use the copy and extract scripts for Claude Design; it compares `.fig` and `.pen` only.
 
 ### Phase 3 — Instructions ⛔ needs approval of this list
 

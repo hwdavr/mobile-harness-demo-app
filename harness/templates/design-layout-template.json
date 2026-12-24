@@ -3,6 +3,8 @@
   "tool": "openpencil",
   "source": "UX/<App>.fig",
   "source_sha256": "<sha256 of the source file when extracted>",
+  "dependencies": [{"path": "<claude-design only: each stored file the screen used, relative to its folder>", "sha256": "<sha256>"}],
+  "renderer": "<claude-design only: browser version>",
   "frame": {"id": "<top-level screen-frame node id>", "name": "<frame name>", "width": 430, "height": 932},
   "nodes": [
     {

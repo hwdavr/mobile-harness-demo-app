@@ -9,9 +9,9 @@
     "height": 915
   },
   "locale": "en-US",
-  "design_tool": "<pen.dev | openpencil — from UX/design-tool.json>",
-  "design_source": "<UX/NotesApp.pen | UX/NotesApp.fig>",
-  "design_node_id": "<screen-frame node id>",
+  "design_tool": "<pen.dev | openpencil | claude-design — from UX/design-tool.json>",
+  "design_source": "<UX/NotesApp.pen | UX/NotesApp.fig | UX/claude-design/<Screen>.dc.html>",
+  "design_node_id": "<screen-frame node id; for claude-design, the screen file name without .dc.html>",
   "states": {
     "<stable-content-state-id>": {
       "content_state_id": "<stable-content-state-id>",

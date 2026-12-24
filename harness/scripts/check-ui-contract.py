@@ -30,6 +30,8 @@ import harness_platform  # noqa: E402  (harness/scripts/lib/harness_platform.py)
 import design_variants  # noqa: E402  (harness/scripts/lib/design_variants.py)
 import ui_report  # noqa: E402  (harness/scripts/lib/ui_report.py)
 import test_tags  # noqa: E402  (harness/scripts/lib/test_tags.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent / "design_adapters"))
+import claude_design_source as claude_design  # noqa: E402  (harness/scripts/design_adapters/claude_design_source.py)
 
 # Set from --platform in main(); the app's platform adapter and its UI_CONTRACT rules.
 ADAPTER = None
@@ -141,8 +143,9 @@ def registry(design_system):
     return names
 
 
-# Native design-tool sources (UX/design-tool.json): pen.dev `.pen`, OpenPencil `.fig`.
-DESIGN_SOURCE_SUFFIXES = (".pen", ".fig")
+# Native design-tool sources (UX/design-tool.json): pen.dev `.pen`, OpenPencil `.fig`, stored Claude Design screens.
+LAYOUT_TOOLS = {".pen": "pen.dev", ".fig": "openpencil", claude_design.SCREEN_SUFFIX: "claude-design"}
+DESIGN_SOURCE_SUFFIXES = tuple(LAYOUT_TOOLS)
 
 
 def existing_path(contract, value):
@@ -155,7 +158,37 @@ def existing_path(contract, value):
     return next((path for path in candidates if path.is_file() and path.stat().st_size > 0), None)
 
 
-LAYOUT_TOOLS = {".pen": "pen.dev", ".fig": "openpencil"}
+def raw_color_exceptions(contract):
+    """{(file, color)} from lines `- Raw color allowed in <file>: <color> — approved by <user>, <YYYY-MM-DD>: <reason>`."""
+    pattern = re.compile(r"^- Raw color allowed in `?([\w./-]+)`?: `?([^`]+?)`? — approved by [^<>,]+, \d{4}-\d{2}-\d{2}: \S.{9,}$", re.M)
+    return {(file, color.lower()) for file, color in pattern.findall(contract.read_text(encoding="utf-8"))}
+
+
+def validate_claude_design(contract, state, layout_ref, layout, source_path):
+    """A stored Claude Design screen still matches its canvas copy and layout, and uses design-system colors."""
+    folder = source_path.parent
+    try:
+        stored = claude_design.Stored(folder)
+        scans = claude_design.used_files(source_path.name, stored.read)
+        dependencies = {item["path"]: item["sha256"] for item in layout.get("dependencies") or []}
+        if claude_design.RUNTIME not in dependencies:
+            fail(f"{layout_ref} does not list the files the screen uses; re-extract it with claude_design_layout.py")
+        for path, digest in dependencies.items():
+            if claude_design.sha256(stored.read(path)) != digest:
+                fail(f"{layout_ref} was extracted with an older {path}; re-run claude_design_layout.py "
+                     "and review what changed")
+        allowed = raw_color_exceptions(contract)
+        problems = [f"{file}: {color}: {problem}" for file, color, problem in claude_design.color_problems(
+            scans, claude_design.palette(folder.parent / "design-system/visual-rules.md"))
+            if (file, color.lower()) not in allowed]
+    except (KeyError, TypeError) as error:
+        fail(f"{layout_ref} has an invalid dependencies list: {error}")
+    except claude_design.DesignError as error:
+        fail(f"state {state}: {error}")
+    if problems:
+        fail(f"state {state} uses colors outside the design system: {'; '.join(problems)}. Fix them on the canvas and copy "
+             "the screen again, or record the user's approval as '- Raw color allowed in <file>: <color> — approved by "
+             "<user>, <YYYY-MM-DD>: <reason>'")
 
 
 def validate_layout(contract, state, source, source_path, node, image, viewport_size):
@@ -175,9 +208,9 @@ def validate_layout(contract, state, source, source_path, node, image, viewport_
         nodes, recorded_hash = layout["nodes"], layout["source_sha256"]
     except (json.JSONDecodeError, KeyError, TypeError) as error:
         fail(f"{layout_ref} is not a valid design layout (see harness/templates/design-layout-template.json): {error}")
-    suffix = Path(source).suffix
-    if layout.get("version") != 1 or tool != LAYOUT_TOOLS[suffix]:
-        fail(f"{layout_ref} must be version 1 for tool {LAYOUT_TOOLS[suffix]} (source {source})")
+    expected_tool = next(name for suffix, name in LAYOUT_TOOLS.items() if source.endswith(suffix))
+    if layout.get("version") != 1 or tool != expected_tool:
+        fail(f"{layout_ref} must be version 1 for tool {expected_tool} (source {source})")
     if not isinstance(nodes, list) or not nodes or not all(
             isinstance(item, dict) and {"id", "path", "name", "type", "x", "y", "width", "height"} <= item.keys()
             for item in nodes):
@@ -191,6 +224,8 @@ def validate_layout(contract, state, source, source_path, node, image, viewport_
     if recorded_hash != hashlib.sha256(source_path.read_bytes()).hexdigest():
         fail(f"{layout_ref} was extracted from an older {source}; re-run the design tool adapter script "
              f"(harness/scripts/design_adapters/) and review what changed")
+    if tool == "claude-design":
+        validate_claude_design(contract, state, layout_ref, layout, source_path)
 
 
 def png_dimensions(path):

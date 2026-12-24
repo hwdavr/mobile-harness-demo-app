@@ -243,6 +243,10 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     tool = a.tool or configured_tool()
+    if tool == "claude-design":
+        print("FAIL: design_check.py compares .fig or .pen candidates; Claude Design screens are checked when they are "
+              "copied (claude_design_freeze.py) and extracted (claude_design_layout.py)", file=sys.stderr)
+        return 2
     if tool not in TOOLS:
         print(f"FAIL: no valid tool in {CONFIG} ({tool!r}); pass --tool openpencil or --tool pen.dev", file=sys.stderr)
         return 2

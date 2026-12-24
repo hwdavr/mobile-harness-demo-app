@@ -119,3 +119,22 @@ None.
 ## Result
 
 Base commits before implementation: common `d65c593`, android `2be91ed`, ios `96a80b8`.
+
+Executed evidence (test results under `evidence/test-results/<platform>/`):
+
+- Android: build, ktlint, detekt, Android Lint and full-source rules pass; 649 unit tests pass; coverage 85.31%;
+  localisation checker passes.
+- iOS: full-source rules and localisation checker pass; 315 unit tests pass; coverage 94.28%.
+- Journeys (`--run-affected`): 15 on each platform pass, including J-NOTE-LINK-ANDROID and J-NOTE-LINK-IOS. The link
+  journey tests were then extended with real-keyboard checks and rerun: pass on both.
+- Android instrumented suite on API 34: 207 of 210 passed before the last changes; the two reduced-motion tests pass
+  with animations off, and the formula image export helper runs only through Gradle. API 29 had further failures.
+- UI conformance: nine states approved by the user on both platforms (`ui_verification.json`); both validators pass.
+- Parity: same acceptance criteria on both apps.
+- Added by the user during review: state messages are centered (design system "State Messages" rule).
+- jscpd new-clone gate: 10 Android and 2 iOS matches remain, pending an approved exception.
+
+Review: self-review — read the production diff of both apps (model, codec, draft storage, view models, editor UI).
+A link target is matched against the loaded item list and never placed in a URL. No blocking finding. Non-blocking:
+links in a read-only note are not exposed as screen-reader actions; iOS `linkTarget(of:)` returns an unusual
+tuple type.

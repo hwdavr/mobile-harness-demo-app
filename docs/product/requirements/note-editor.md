@@ -1,7 +1,7 @@
 # Note Editor
 
 **Capability ID**: `note-editor`
-**Updated**: 2026-12-23
+**Updated**: 2026-12-24
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -107,6 +107,29 @@ The apps SHALL let users insert and revise inline formulas using supported LaTeX
 #### Scenario: AC-119 Excluded commands
 - **WHEN** a formula contains the command `\ll` or `\gg`
 - **THEN** both platforms treat the expression as unsupported and preserve existing formula data under AC-113.
+
+#### Scenario: AC-120 Live preview
+- **WHEN** the formula sheet holds valid source
+- **THEN** a Preview section below the source field shows the rendered formula, and it updates as the source changes.
+- **AND** a preview wider than the sheet can be scrolled horizontally, and a taller one stays reachable by scrolling, with the sheet's buttons still visible above the keyboard.
+
+#### Scenario: AC-121 Preview without a rendering
+- **WHEN** the source is empty
+- **THEN** the Preview section says "Enter a formula to preview it."
+- **WHEN** the source is invalid or unsupported
+- **THEN** the Preview section shows the raw source in secondary text, the field shows the error "Enter a valid formula before inserting.", and confirmation is unavailable.
+- **WHEN** accepted source cannot be rendered
+- **THEN** the Preview section says "Preview unavailable".
+
+#### Scenario: AC-122 Matrix environments
+- **WHEN** the user enters a `pmatrix` or `bmatrix` environment whose cells hold sums, integrals or fractions
+- **THEN** both platforms accept it and render the same mathematical meaning in the preview and in the note.
+
+#### Scenario: AC-123 Sheet titles and actions
+- **WHEN** the sheet opens to insert a formula
+- **THEN** it is titled "Insert formula" and offers Cancel and Insert.
+- **WHEN** it opens on an existing formula
+- **THEN** it is titled "Edit formula" and offers Cancel and Update.
 
 ### Requirement: FR-006 Choose internal link targets
 The app SHALL choose internal link targets as described below.

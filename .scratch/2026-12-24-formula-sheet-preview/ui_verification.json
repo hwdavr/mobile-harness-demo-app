@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-formula-sheet-preview/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user against the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS",
+        "lintDebug": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/android/ui/formula-insert-empty.png",
+          "capture_sha256": "0d7193816205d18d7568c627a4dec4e53ea0c188d606091cb24fe69b838f7f9b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\").",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-insert-keyboard.png",
+          "capture_sha256": "acf8dd787d48d7015d4f7f2d9825745d4cb5ffb8fcefd6b6326553e744736994",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\").",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/android/ui/formula-invalid.png",
+          "capture_sha256": "0d1460eeb9c33ad1b2a3b67f05e2c2a73de5920b73105cf6c1c3c891076d688e",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\").",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/android/ui/formula-edit-existing.png",
+          "capture_sha256": "109bf82980b06042851176ac3b54a91df559997316b20bc28d149f8a8b31e67b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\").",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-24-formula-sheet-preview/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user against the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "simulator screenshot (XCUITest), iPhone 16e",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "xcodebuild": "PASS",
+        "swiftlint": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-empty",
+          "design_image": "design/mockup_formula-insert-empty.png",
+          "review_capture": "evidence/ios/ui/formula-insert-empty.png",
+          "capture_sha256": "d5f17d9f334664791c26eda29f110df88d7942923a96f64ef4957c5d581e101e",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\"). A later fix clips scrolled content of a tall preview; this state has nothing to scroll.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-insert-keyboard.png",
+          "capture_sha256": "b2b63e004027b3c518fe29595ab542e58e4464e04723c7836532c77896bac4aa",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\"). A later fix clips scrolled content of a tall preview; this state has nothing to scroll.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-invalid",
+          "design_image": "design/mockup_formula-invalid.png",
+          "review_capture": "evidence/ios/ui/formula-invalid.png",
+          "capture_sha256": "38699785cfac24cec45b3dca464a342bbd6cbd4fd33b4a4185716bc929ff1697",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\"). A later fix clips scrolled content of a tall preview; this state has nothing to scroll.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/ios/ui/formula-edit-existing.png",
+          "capture_sha256": "7a76e14d046b00d59ea855b30839f098f1c9167a89c4e0271a873080b9f24e62",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-24",
+          "review_notes": "Approved in chat (\"looks right\"). A later fix clips scrolled content of a tall preview; this state has nothing to scroll.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

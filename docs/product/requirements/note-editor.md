@@ -691,6 +691,12 @@ The apps SHALL show an internal link label in link style and let the user open i
 - **WHEN** the user taps a link label in a read-only note or during conflict recovery
 - **THEN** the target opens directly and the note is not changed.
 
+#### Scenario: AC-141 Screen reader in a read-only note
+- **GIVEN** a screen reader is on, in a read-only note or in the draft shown during conflict recovery
+- **WHEN** the screen reader reaches a link
+- **THEN** each link is announced as a link with its label
+- **AND** activating it opens the target as AC-138 does, with the unavailable messages of AC-139 and AC-140.
+
 ### Requirement: FR-030 Keep links to unavailable notes
 The apps SHALL keep a link whose target cannot be opened, and tell the user when they try to open it.
 

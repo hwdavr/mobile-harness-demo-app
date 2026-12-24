@@ -1,0 +1,871 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "e38bfffef7ba74b1ee2bc47ec9a3b9fc444f77df4e63d33eb34c1bde19988e86",
+  "frame": {
+    "id": "0:15391",
+    "name": "link-picker-search-keyboard",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:15391",
+      "path": "link-picker-search-keyboard",
+      "name": "link-picker-search-keyboard",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#F3F7FF",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#EDF3FF",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:18056",
+      "path": "link-picker-search-keyboard/system status bar",
+      "name": "system status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 57.25164031982422
+    },
+    {
+      "id": "0:18057",
+      "path": "link-picker-search-keyboard/system status bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 14.774617195129395,
+      "y": 19.853391855955124,
+      "width": 29,
+      "height": 18,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14.774617195129395,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:18058",
+      "path": "link-picker-search-keyboard/system status bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 20.315098643302917,
+      "width": 60.94529724121094,
+      "height": 16.621444702148438,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:18059",
+      "path": "link-picker-search-keyboard/system status bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:18060",
+      "path": "link-picker-search-keyboard/system status bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:18061",
+      "path": "link-picker-search-keyboard/system status bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:18062",
+      "path": "link-picker-search-keyboard/system status bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:18063",
+      "path": "link-picker-search-keyboard/system status bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:18064",
+      "path": "link-picker-search-keyboard/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:18065",
+      "path": "link-picker-search-keyboard/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15392",
+      "path": "link-picker-search-keyboard/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 57.25164031982422,
+      "width": 390,
+      "height": 786.7483520507812
+    },
+    {
+      "id": "0:15393",
+      "path": "link-picker-search-keyboard/content/link_picker_back",
+      "name": "link_picker_back",
+      "type": "FRAME",
+      "x": 36,
+      "y": 91.25164031982422,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:15394",
+      "path": "link-picker-search-keyboard/content/link_picker_back/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 42,
+      "y": 95.25164031982422,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15395",
+      "path": "link-picker-search-keyboard/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 73.25164031982422,
+      "width": 200,
+      "height": 26,
+      "text": {
+        "characters": "Link to note",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15396",
+      "path": "link-picker-search-keyboard/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 97.25164031982422,
+      "width": 88,
+      "height": 16,
+      "text": {
+        "characters": "Meeting notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15397",
+      "path": "link-picker-search-keyboard/content/link_picker_search",
+      "name": "link_picker_search",
+      "type": "FRAME",
+      "x": 16,
+      "y": 129.25164031982422,
+      "width": 358,
+      "height": 37,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          11.080963134765625,
+          0,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 7.39
+      }
+    },
+    {
+      "id": "0:15398",
+      "path": "link-picker-search-keyboard/content/link_picker_search/search",
+      "name": "search",
+      "type": "FRAME",
+      "x": 27.080963134765625,
+      "y": 140.33260345458984,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:15399",
+      "path": "link-picker-search-keyboard/content/link_picker_search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 37.080963134765625,
+      "y": 150.33260345458984,
+      "width": 3,
+      "height": 3,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.38,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15400",
+      "path": "link-picker-search-keyboard/content/link_picker_search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 29.080963134765625,
+      "y": 142.33260345458984,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.25,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15401",
+      "path": "link-picker-search-keyboard/content/link_picker_search/queryBox",
+      "name": "queryBox",
+      "type": "FRAME",
+      "x": 49.242889404296875,
+      "y": 137.71991157531738,
+      "width": 241.65866088867188,
+      "height": 20,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 1,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:15402",
+      "path": "link-picker-search-keyboard/content/link_picker_search/queryBox/query",
+      "name": "query",
+      "type": "TEXT",
+      "x": 49.242889404296875,
+      "y": 139.71991157531738,
+      "width": 38,
+      "height": 16,
+      "text": {
+        "characters": "plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12.927789688110352,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15403",
+      "path": "link-picker-search-keyboard/content/link_picker_search/clearButton",
+      "name": "clearButton",
+      "type": "FRAME",
+      "x": 346.9190368652344,
+      "y": 139.75164031982422,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:15404",
+      "path": "link-picker-search-keyboard/content/link_picker_search/clearButton/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 350.9190368652344,
+      "y": 143.75164031982422,
+      "width": 8,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15405",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan",
+      "name": "link_picker_note Release plan",
+      "type": "FRAME",
+      "x": 16,
+      "y": 178.25164031982422,
+      "width": 358,
+      "height": 84,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E7E3F6",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:15406",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 30,
+      "y": 192.25164031982422,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:15407",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 33,
+      "y": 194.25164031982422,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15408",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 36,
+      "y": 194.25164031982422,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15409",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 58,
+      "y": 192.25164031982422,
+      "width": 302,
+      "height": 17,
+      "text": {
+        "characters": "Release plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15410",
+      "path": "link-picker-search-keyboard/content/link_picker_note Release plan/link_picker_note_preview",
+      "name": "link_picker_note_preview",
+      "type": "TEXT",
+      "x": 58,
+      "y": 216.25164031982422,
+      "width": 302,
+      "height": 34,
+      "text": {
+        "characters": "Freeze on Friday. QA sign-off before the store\nsubmission, then a staged rollout next week.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": 17,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15411",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan",
+      "name": "link_picker_note Day 1 plan",
+      "type": "FRAME",
+      "x": 16,
+      "y": 270.2516403198242,
+      "width": 358,
+      "height": 84,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E7E3F6",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:15412",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 30,
+      "y": 284.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:15413",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 33,
+      "y": 286.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15414",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 36,
+      "y": 286.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15415",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 58,
+      "y": 284.2516403198242,
+      "width": 302,
+      "height": 17,
+      "text": {
+        "characters": "Day 1 plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15416",
+      "path": "link-picker-search-keyboard/content/link_picker_note Day 1 plan/link_picker_note_preview",
+      "name": "link_picker_note_preview",
+      "type": "TEXT",
+      "x": 58,
+      "y": 308.2516403198242,
+      "width": 302,
+      "height": 34,
+      "text": {
+        "characters": "Morning: Peak Tram. Afternoon plan: Sheung Wan\nmarkets, then the Star Ferry back to Central.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": 17,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15417",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap",
+      "name": "link_picker_note Quarterly roadmap",
+      "type": "FRAME",
+      "x": 16,
+      "y": 362.2516403198242,
+      "width": 358,
+      "height": 84,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E7E3F6",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:15418",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 30,
+      "y": 376.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:15419",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 33,
+      "y": 378.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15420",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 36,
+      "y": 378.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:15421",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 58,
+      "y": 376.2516403198242,
+      "width": 302,
+      "height": 17,
+      "text": {
+        "characters": "Quarterly roadmap",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15422",
+      "path": "link-picker-search-keyboard/content/link_picker_note Quarterly roadmap/link_picker_note_preview",
+      "name": "link_picker_note_preview",
+      "type": "TEXT",
+      "x": 58,
+      "y": 400.2516403198242,
+      "width": 302,
+      "height": 34,
+      "text": {
+        "characters": "Q3 goals: ship note links and search, then offline\ndrafts and sharing before the end of September.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": 17,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:15423",
+      "path": "link-picker-search-keyboard/system-ime",
+      "name": "system-ime",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 538.0916748046875,
+      "width": 390,
+      "height": 305.9083251953125,
+      "style": {
+        "fills": [
+          {
+            "type": "IMAGE"
+          }
+        ]
+      }
+    }
+  ]
+}

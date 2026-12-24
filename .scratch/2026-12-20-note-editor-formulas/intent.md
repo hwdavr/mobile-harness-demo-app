@@ -215,3 +215,8 @@ Implementation baseline: common `cc1bf1bb2b38b4a25e095fecd6438468904e343a`, Andr
   - Three existing Android unit tests gained the missing `note-editor#AC-113` tag (comments only).
   - Known limitations accepted at closing are listed in `evidence/current-workflow.md`; on Android a formula inserted while the keyboard's word is unfinished lands before that word (AC-005).
 Self-check: pass
+
+Evidence rerun, 2026-12-24: the original raw results were deleted by accident. `evidence/test-results/` now holds a
+rerun on Android `f7e8c68` and iOS `e30797b` plus uncommitted harness changes, not the original runs:
+Android 652/652 unit tests and 35/35 tagged device tests (API 34);
+iOS 318/318 unit tests and 44/44 tagged device tests (newly created iPhone 16e simulators).

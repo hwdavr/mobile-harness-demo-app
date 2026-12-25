@@ -154,3 +154,8 @@ Evidence rerun, 2026-12-24: the original raw results were deleted by accident. `
 rerun on Android `f7e8c68` and iOS `e30797b` plus uncommitted harness changes, not the original runs:
 Android 652/652 unit tests and 35/35 tagged device tests (API 34);
 iOS 318/318 unit tests and 44/44 tagged device tests (newly created iPhone 16e simulators).
+
+Checklist tests, 2026-12-25: `note-editor-checklists` added tests that carry this feature's tags. Their results are in
+`checklist-rerun/` under each platform: Android 676/676 unit tests and 3/3 tagged device tests (API 34); iOS 338/338
+unit tests and 3/3 tagged device tests (newly created iPhone 16e simulator). The app code is Android `a87e82c` and
+iOS `415a7d6`; only harness files changed after those commits.

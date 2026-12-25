@@ -1,0 +1,1149 @@
+{
+  "id": "note-editor-block-model",
+  "description": "Pure block type rules shared by Android and iOS (note-editor AC-004, AC-051, AC-168 to AC-173, AC-181, AC-182, AC-187). Offsets are UTF-16 code units. blocks lists every line that is not body text by the offset where it starts: type is the stored block type, checked defaults to false and open to true. Ops: setType (args.type, null for Text), edit (args.newText and args.newSelection are what the platform field reports, args.pasted marks a paste), backspaceAtStart (Backspace that cannot change the text because the cursor is at offset 0). Every case that changes the body is one history step: Undo restores the input text, blocks and selection, and Redo the expected ones.",
+  "cases": [
+    {
+      "name": "give the cursor line a type",
+      "ac": "AC-187",
+      "text": "One\nTwo",
+      "blocks": [],
+      "selection": {
+        "start": 5,
+        "end": 5
+      },
+      "op": "setType",
+      "args": {
+        "type": "heading_2"
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "blocks": [
+          {
+            "start": 4,
+            "type": "heading_2"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "give every touched line a type, blank ones too",
+      "ac": "AC-187",
+      "text": "One\n\nTwo\nRest",
+      "blocks": [],
+      "selection": {
+        "start": 1,
+        "end": 7
+      },
+      "op": "setType",
+      "args": {
+        "type": "bulleted"
+      },
+      "expected": {
+        "text": "One\n\nTwo\nRest",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "bulleted"
+          },
+          {
+            "start": 4,
+            "type": "bulleted"
+          },
+          {
+            "start": 5,
+            "type": "bulleted"
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 7
+        }
+      }
+    },
+    {
+      "name": "a selection ending where a line starts leaves that line",
+      "ac": "AC-187",
+      "text": "One\nTwo",
+      "blocks": [],
+      "selection": {
+        "start": 0,
+        "end": 4
+      },
+      "op": "setType",
+      "args": {
+        "type": "quote"
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "quote"
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "changing a to-do loses its tick",
+      "ac": "AC-187",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "checkbox",
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 2
+      },
+      "op": "setType",
+      "args": {
+        "type": "callout"
+      },
+      "expected": {
+        "text": "Milk",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "callout"
+          }
+        ],
+        "selection": {
+          "start": 2,
+          "end": 2
+        }
+      }
+    },
+    {
+      "name": "choosing Text makes body lines",
+      "ac": "AC-187",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_1"
+        },
+        {
+          "start": 4,
+          "type": "numbered"
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 7
+      },
+      "op": "setType",
+      "args": {
+        "type": null
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "blocks": [],
+        "selection": {
+          "start": 0,
+          "end": 7
+        }
+      }
+    },
+    {
+      "name": "a line that already has the type keeps its state",
+      "ac": "AC-187",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "toggle",
+          "open": false
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 7
+      },
+      "op": "setType",
+      "args": {
+        "type": "toggle"
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "toggle",
+            "open": false
+          },
+          {
+            "start": 4,
+            "type": "toggle"
+          }
+        ],
+        "selection": {
+          "start": 0,
+          "end": 7
+        }
+      }
+    },
+    {
+      "name": "Enter at the end of a heading_1 line gives a body line",
+      "ac": "AC-168",
+      "text": "Head",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_1"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Head\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Head\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "heading_1"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter at the end of a heading_4 line gives a body line",
+      "ac": "AC-168",
+      "text": "Head",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_4"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Head\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Head\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "heading_4"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter at the end of a toggle line gives a body line",
+      "ac": "AC-168",
+      "text": "Head",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "toggle"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Head\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Head\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "toggle"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter inside a heading keeps the first part only",
+      "ac": "AC-169",
+      "text": "Heading",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_3"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Head\ning",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Head\ning",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "heading_3"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter at the start of a heading adds a body line above",
+      "ac": "AC-170",
+      "text": "Head",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_2"
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "edit",
+      "args": {
+        "newText": "\nHead",
+        "newSelection": {
+          "start": 1,
+          "end": 1
+        }
+      },
+      "expected": {
+        "text": "\nHead",
+        "blocks": [
+          {
+            "start": 1,
+            "type": "heading_2"
+          }
+        ],
+        "selection": {
+          "start": 1,
+          "end": 1
+        }
+      }
+    },
+    {
+      "name": "Enter in a bulleted line continues the type",
+      "ac": "AC-004",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "bulleted"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "bulleted"
+          },
+          {
+            "start": 5,
+            "type": "bulleted"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter in a numbered line continues the type",
+      "ac": "AC-004",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "numbered"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "numbered"
+          },
+          {
+            "start": 5,
+            "type": "numbered"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter in a checkbox line continues the type",
+      "ac": "AC-004",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "checkbox"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "checkbox"
+          },
+          {
+            "start": 5,
+            "type": "checkbox"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter in a quote line continues the type",
+      "ac": "AC-004",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "quote"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "quote"
+          },
+          {
+            "start": 5,
+            "type": "quote"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter in a callout line continues the type",
+      "ac": "AC-004",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "callout"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "callout"
+          },
+          {
+            "start": 5,
+            "type": "callout"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "a continued to-do starts unticked",
+      "ac": "AC-051",
+      "text": "Milk",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "checkbox",
+          "checked": true
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Milk\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "Milk\n",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "checkbox",
+            "checked": true
+          },
+          {
+            "start": 5,
+            "type": "checkbox"
+          }
+        ],
+        "selection": {
+          "start": 5,
+          "end": 5
+        }
+      }
+    },
+    {
+      "name": "Enter on a blank bulleted line makes it body text",
+      "ac": "AC-171",
+      "text": "One\n",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "bulleted"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "One\n",
+        "blocks": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "Enter on a blank quote line makes it body text",
+      "ac": "AC-171",
+      "text": "One\n",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "quote"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "One\n",
+        "blocks": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "Enter on a blank heading_1 line makes it body text",
+      "ac": "AC-171",
+      "text": "One\n",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "heading_1"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "One\n",
+        "blocks": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "Enter on a blank toggle line makes it body text",
+      "ac": "AC-171",
+      "text": "One\n",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "toggle"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "One\n\n",
+        "newSelection": {
+          "start": 5,
+          "end": 5
+        }
+      },
+      "expected": {
+        "text": "One\n",
+        "blocks": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "Backspace at the start of a typed line makes it body text without joining",
+      "ac": "AC-172",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "numbered"
+        }
+      ],
+      "selection": {
+        "start": 4,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "OneTwo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "One\nTwo",
+        "blocks": [],
+        "selection": {
+          "start": 4,
+          "end": 4
+        }
+      }
+    },
+    {
+      "name": "Backspace at the start of the first line makes it body text",
+      "ac": "AC-172",
+      "text": "Head",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_1"
+        }
+      ],
+      "selection": {
+        "start": 0,
+        "end": 0
+      },
+      "op": "backspaceAtStart",
+      "args": {},
+      "expected": {
+        "text": "Head",
+        "blocks": [],
+        "selection": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    {
+      "name": "joining keeps the type of the first line",
+      "ac": "AC-173",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "quote"
+        },
+        {
+          "start": 4,
+          "type": "heading_1"
+        }
+      ],
+      "selection": {
+        "start": 3,
+        "end": 4
+      },
+      "op": "edit",
+      "args": {
+        "newText": "OneTwo",
+        "newSelection": {
+          "start": 3,
+          "end": 3
+        }
+      },
+      "expected": {
+        "text": "OneTwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "quote"
+          }
+        ],
+        "selection": {
+          "start": 3,
+          "end": 3
+        }
+      }
+    },
+    {
+      "name": "joining onto a body line gives body text",
+      "ac": "AC-173",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "start": 4,
+          "type": "bulleted"
+        }
+      ],
+      "selection": {
+        "start": 2,
+        "end": 5
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Onwo",
+        "newSelection": {
+          "start": 2,
+          "end": 2
+        }
+      },
+      "expected": {
+        "text": "Onwo",
+        "blocks": [],
+        "selection": {
+          "start": 2,
+          "end": 2
+        }
+      }
+    },
+    {
+      "name": "pasted lines repeat a bulleted line",
+      "ac": "AC-181",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "bulleted"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "bulleted"
+          },
+          {
+            "start": 5,
+            "type": "bulleted"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "pasted lines repeat a numbered line",
+      "ac": "AC-181",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "numbered"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "numbered"
+          },
+          {
+            "start": 5,
+            "type": "numbered"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "pasted lines repeat a checkbox line",
+      "ac": "AC-181",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "checkbox"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "checkbox"
+          },
+          {
+            "start": 5,
+            "type": "checkbox"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "pasted lines repeat a quote line",
+      "ac": "AC-181",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "quote"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "quote"
+          },
+          {
+            "start": 5,
+            "type": "quote"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "pasted lines repeat a callout line",
+      "ac": "AC-181",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "callout"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "callout"
+          },
+          {
+            "start": 5,
+            "type": "callout"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "further pasted lines after a heading_2 line are body text",
+      "ac": "AC-182",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "heading_2"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "heading_2"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    },
+    {
+      "name": "further pasted lines after a toggle line are body text",
+      "ac": "AC-182",
+      "text": "A",
+      "blocks": [
+        {
+          "start": 0,
+          "type": "toggle"
+        }
+      ],
+      "selection": {
+        "start": 1,
+        "end": 1
+      },
+      "op": "edit",
+      "args": {
+        "newText": "Aone\ntwo",
+        "newSelection": {
+          "start": 8,
+          "end": 8
+        },
+        "pasted": true
+      },
+      "expected": {
+        "text": "Aone\ntwo",
+        "blocks": [
+          {
+            "start": 0,
+            "type": "toggle"
+          }
+        ],
+        "selection": {
+          "start": 8,
+          "end": 8
+        }
+      }
+    }
+  ]
+}

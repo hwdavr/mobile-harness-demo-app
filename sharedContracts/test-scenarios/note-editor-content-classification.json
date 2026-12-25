@@ -1,6 +1,6 @@
 {
   "id": "note-editor-content-classification",
-  "description": "Which stored content the editor may edit and what it shows (note-editor AC-028, AC-040, AC-041, AC-069, AC-070). Editable cases list the lines shown and, where marks matter, the runs per paragraph (text and marks, canonical order, adjacent equal runs merged, runs without text dropped); absent runs mean each line is one unmarked run. checked lists, per line, null for a plain line or the item's tick; absent means every line is plain. Offsets are never stored here: runs are compared as text. Read-only cases must stay byte-identical after opening. writeCases list runs as the editor holds them and the runs a saved-then-read document must show.",
+  "description": "Which stored content the editor may edit and what it shows (note-editor AC-028, AC-040, AC-041, AC-069, AC-070). Editable cases list the lines shown and, where marks matter, the runs per paragraph (text and marks, canonical order, adjacent equal runs merged, runs without text dropped); absent runs mean each line is one unmarked run. checked lists, per line, null for a plain line or the item's tick; absent means every line is plain. types lists, per line, the stored block type (null for body text); closed lists the indexes of closed toggle lines. Offsets are never stored here: runs are compared as text. Read-only cases must stay byte-identical after opening. writeCases list runs as the editor holds them and the runs a saved-then-read document must show.",
   "cases": [
     {
       "name": "empty",
@@ -269,9 +269,16 @@
       "editable": false
     },
     {
-      "name": "non-paragraph block",
+      "name": "heading stored by the earlier app as plain heading",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"heading\",\"children\":[{\"text\":\"Head\",\"marks\":[]}],\"checked\":false}]}",
-      "editable": false
+      "editable": true,
+      "lines": [
+        "Head"
+      ],
+      "types": [
+        "heading_1"
+      ],
+      "note": "Was read-only before block types."
     },
     {
       "name": "unknown key",
@@ -322,8 +329,12 @@
       "name": "formula child",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"type\":\"formula\",\"source\":\"x^2\"}],\"checked\":false}]}",
       "editable": true,
-      "lines": ["\uFFFC"],
-      "formulaSources": ["x^2"]
+      "lines": [
+        "￼"
+      ],
+      "formulaSources": [
+        "x^2"
+      ]
     },
     {
       "name": "inline mention child",
@@ -495,6 +506,119 @@
     {
       "name": "checklist item beside a heading",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"checkbox\",\"children\":[{\"text\":\"Milk\",\"marks\":[]}],\"checked\":true},{\"id\":\"block-2\",\"type\":\"heading\",\"children\":[{\"text\":\"Head\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Milk",
+        "Head"
+      ],
+      "checked": [
+        true,
+        null
+      ],
+      "types": [
+        "checkbox",
+        "heading_1"
+      ],
+      "note": "Was read-only before block types."
+    },
+    {
+      "name": "every basic block type",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"heading_1\",\"children\":[{\"text\":\"heading_1\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"heading_2\",\"children\":[{\"text\":\"heading_2\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-3\",\"type\":\"heading_3\",\"children\":[{\"text\":\"heading_3\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-4\",\"type\":\"heading_4\",\"children\":[{\"text\":\"heading_4\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-5\",\"type\":\"bulleted\",\"children\":[{\"text\":\"bulleted\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-6\",\"type\":\"numbered\",\"children\":[{\"text\":\"numbered\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-7\",\"type\":\"callout\",\"children\":[{\"text\":\"callout\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-8\",\"type\":\"quote\",\"children\":[{\"text\":\"quote\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-9\",\"type\":\"toggle\",\"children\":[{\"text\":\"toggle\",\"marks\":[]}],\"checked\":false,\"expanded\":true},{\"id\":\"block-10\",\"type\":\"toggle\",\"children\":[{\"text\":\"closed\",\"marks\":[]}],\"checked\":false,\"expanded\":false},{\"id\":\"block-11\",\"type\":\"paragraph\",\"children\":[{\"text\":\"body\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "heading_1",
+        "heading_2",
+        "heading_3",
+        "heading_4",
+        "bulleted",
+        "numbered",
+        "callout",
+        "quote",
+        "toggle",
+        "closed",
+        "body"
+      ],
+      "types": [
+        "heading_1",
+        "heading_2",
+        "heading_3",
+        "heading_4",
+        "bulleted",
+        "numbered",
+        "callout",
+        "quote",
+        "toggle",
+        "toggle",
+        null
+      ],
+      "closed": [
+        9
+      ]
+    },
+    {
+      "name": "toggle without an expanded key is open",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"toggle\",\"children\":[{\"text\":\"Open\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Open"
+      ],
+      "types": [
+        "toggle"
+      ]
+    },
+    {
+      "name": "advanced block code",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block mermaid",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block web_bookmark",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"web_bookmark\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block chart",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"chart\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block image",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"image\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block table",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"table\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "advanced block voice",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"voice\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "expanded on a block that is not a toggle",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"quote\",\"children\":[{\"text\":\"q\",\"marks\":[]}],\"checked\":false,\"expanded\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "expanded that is not a boolean",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"toggle\",\"children\":[{\"text\":\"t\",\"marks\":[]}],\"checked\":false,\"expanded\":\"no\"}]}",
+      "editable": false
+    },
+    {
+      "name": "ticked heading",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"heading_2\",\"children\":[{\"text\":\"h\",\"marks\":[]}],\"checked\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "unknown block type",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"divider\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
       "editable": false
     }
   ],

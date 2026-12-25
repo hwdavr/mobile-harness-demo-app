@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-25-note-editor-blocks/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS",
+        "lintDebug": "PASS",
+        "compose_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-ready",
+          "design_image": "design/mockup_editor-blocks-ready.png",
+          "review_capture": "evidence/android/ui/editor-blocks-ready.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-ready.png",
+          "capture_sha256": "cf5fc0952208ad7afd0ca88d4d2cef5a2e17cfc78b6995f2cd012cc53e1ed088",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-more",
+          "design_image": "design/mockup_editor-blocks-more.png",
+          "review_capture": "evidence/android/ui/editor-blocks-more.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-more.png",
+          "capture_sha256": "bb9665d7d27596a2d384ad4c1be0abe3aa9a42be2e0046da4e60f64ed723662c",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel",
+          "design_image": "design/mockup_editor-blocks-panel.png",
+          "review_capture": "evidence/android/ui/editor-blocks-panel.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-panel.png",
+          "capture_sha256": "966465d7f764cac7acc2c055e0c1406e9a70a6132ca24eb945365edbb74bd814",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-advanced",
+          "design_image": "design/mockup_editor-blocks-panel-advanced.png",
+          "review_capture": "evidence/android/ui/editor-blocks-panel-advanced.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-panel-advanced.png",
+          "capture_sha256": "f9d9d25745021c4b3b3cd3e9db06c8bb69df667c5fd4f3ff8e526e8c80fb8663",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-keyboard",
+          "design_image": "design/mockup_editor-blocks-keyboard.png",
+          "review_capture": "evidence/android/ui/editor-blocks-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-keyboard.png",
+          "capture_sha256": "1a822e75a32772d82b808584b2a21b5b0d1f9f233478afeef119bacb056ba35d",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-readonly",
+          "design_image": "design/mockup_editor-blocks-readonly.png",
+          "review_capture": "evidence/android/ui/editor-blocks-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-readonly.png",
+          "capture_sha256": "bba736e487307257b7a1335b16ff6c30b0da71f7bd4d088c27e1e503cea90fa1",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-25-note-editor-blocks/",
+      "design_system": "docs/product/design_system.md",
+      "method": "Conformance review: each UI_contract.md state shown to the user beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot and XCUITest (iPhone 16e)",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "xcodebuild": "PASS",
+        "full_source_rules": "PASS",
+        "swiftui_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-ready",
+          "design_image": "design/mockup_editor-blocks-ready.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-ready.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-ready.png",
+          "capture_sha256": "f458040b037db015c31d04b4c7a3c7d45c2016e1103c1234bf20511a7bc21dda",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-more",
+          "design_image": "design/mockup_editor-blocks-more.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-more.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-more.png",
+          "capture_sha256": "848f7ea36f36ce6652f0e64553f20401b962cd9a24263a607a1882424ee918ee",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel",
+          "design_image": "design/mockup_editor-blocks-panel.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-panel.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-panel.png",
+          "capture_sha256": "441f7828864b36269c30a2443e091bc763c61ebf6c6bc668ec69399fd71db22c",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-advanced",
+          "design_image": "design/mockup_editor-blocks-panel-advanced.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-panel-advanced.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-panel-advanced.png",
+          "capture_sha256": "66fce5675aa21e664980b76ab64c77de26b729a255022c5b40cd655f222a325e",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-keyboard",
+          "design_image": "design/mockup_editor-blocks-keyboard.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-keyboard.png",
+          "capture_sha256": "4c7bef5438e0935b9bae95065e650487dde7d743b4616fb4db8391d6df959df1",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-readonly",
+          "design_image": "design/mockup_editor-blocks-readonly.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-readonly.png",
+          "capture_sha256": "ab29f4b73bec9921f7449e7e85de1eae4a9dfb05d416708c86f6b5450601222c",
+          "reused_components": [
+            "None \u2014 no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-25",
+          "review_notes": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\". Accepted: plain text lines keep the editor's existing line spacing; other minor differences as listed in the comparison findings.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

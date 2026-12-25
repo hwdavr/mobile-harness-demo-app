@@ -41,3 +41,20 @@ Follow-up candidate: a shared loading indicator with its label for Home and the 
 | ios | `EditorDraft.swift:15-21` | `NoteSync.swift:29-34` | Two draft types with memberwise initializers for the same body fields. |
 | ios | `EditorDraft.swift:16-23` | `NoteSync.swift:29-36` | Two draft types with memberwise initializers for the same body fields. |
 | ios | `NoteSync.swift:54-60` | `NoteSync.swift:71-77` | Two optional draft fields decoded the same way with different checks. |
+
+## note-editor-blocks (approved by the user, 2026-12-25)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `DraftStore.kt:63-70` | `DraftStore.kt:91-98` | Two draft types declare the same body fields as constructor properties. |
+| android | `EditorBlocksPanel.kt:62-71` | `EditorBlocksPanel.kt:70-79` | Block panel tile table: data, not logic. |
+| android | `EditorChecklist.kt:36-41` | `EditorLinkBar.kt:41-46` | Import and declaration lines that only share a shape. |
+| android | `EditorScreen.kt:159-164` | `LinkPickerScreen.kt:104-109` | Compose header layout of the same shape on unrelated screens. |
+| ios | `EditorDraft.swift:15-21` | `NoteSync.swift:29-34` | Two draft types with memberwise initializers for the same body fields. |
+| ios | `EditorDraft.swift:16-23` | `NoteSync.swift:29-36` | Two draft types with memberwise initializers for the same body fields. |
+| ios | `AppTabsReviewPreviews.swift:81-93` | `EditorBlocksPanel.swift:38-43` | Data tables of the same shape: preview sample data and the block panel tiles. |
+| ios | `AppTabsReviewPreviews.swift:82-93` | `EditorBlocksPanel.swift:41-44` | Data tables of the same shape: preview sample data and the block panel tiles. |
+| ios | `BlockLook.swift:41-49` | `BlockLook.swift:42-50` | Switch cases that map each block type to its own value. |
+| ios | `EditorBlocksPanel.swift:16-23` | `EditorBlocksPanel.swift:18-25` | Block panel tile table: data, not logic. |
+| ios | `EditorBlocksPanel.swift:23-33` | `EditorBlocksPanel.swift:25-34` | Block panel tile table: data, not logic. |
+| ios | `EditorBlocksPanel.swift:39-44` | `EditorBlocksPanel.swift:41-45` | Block panel tile table: data, not logic. |

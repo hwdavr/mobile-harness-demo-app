@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "f31c6ad0995a76b459086cfca925a38b4c44877f",
+  "report_content_sha256": "b6dc97a7ecd2d76a363644a77672fae11cb4221cc638021cbf01409b64148d0b",
+  "approved_by": "hwdavr",
+  "approved_on": "2026-12-25",
+  "approval_reason": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\".",
+  "exceptions": [
+    {
+      "fingerprint": "3bd10e922234eac73864658107a699b40540c7fa641857e3eb3394784eb8cff3",
+      "reason": "Two draft types with memberwise initializers for the same body fields.",
+      "first": "Domain/Notes/EditorDraft.swift:15-21",
+      "second": "Domain/Notes/NoteSync.swift:29-34"
+    },
+    {
+      "fingerprint": "38f3acccd669c030d19601da5343b025494da5d7705dfdfc71433d5581319c0a",
+      "reason": "Two draft types with memberwise initializers for the same body fields.",
+      "first": "Domain/Notes/EditorDraft.swift:16-23",
+      "second": "Domain/Notes/NoteSync.swift:29-36"
+    },
+    {
+      "fingerprint": "db6e3e69106c73338d65beff83674cef02abb5fc96a243d611ceffdf33a1bc8a",
+      "reason": "Data tables of the same shape: preview sample data and the block panel tiles.",
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:81-93",
+      "second": "Views/Editor/EditorBlocksPanel.swift:38-43"
+    },
+    {
+      "fingerprint": "72dfdb0fe012198c2a3b24b2d8b0a355f0ce8d11d5f12304c15752ff5bc19829",
+      "reason": "Data tables of the same shape: preview sample data and the block panel tiles.",
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:82-93",
+      "second": "Views/Editor/EditorBlocksPanel.swift:41-44"
+    },
+    {
+      "fingerprint": "2770727c6d6396184ef3e6fdebf88fd1d12746f10f681f146c5ab9f880b0e834",
+      "reason": "Switch cases that map each block type to its own value.",
+      "first": "Views/Editor/BlockLook.swift:41-49",
+      "second": "Views/Editor/BlockLook.swift:42-50"
+    },
+    {
+      "fingerprint": "5ed3c14b00c069c3df8ae2eccfe6e44c2b86252cf2535d881f1bb45821c1c08b",
+      "reason": "Block panel tile table: data, not logic.",
+      "first": "Views/Editor/EditorBlocksPanel.swift:16-23",
+      "second": "Views/Editor/EditorBlocksPanel.swift:18-25"
+    },
+    {
+      "fingerprint": "4c8339197dd9a65f7950472c4132fa23b5021099a17f1069a95a7387bdb00a34",
+      "reason": "Block panel tile table: data, not logic.",
+      "first": "Views/Editor/EditorBlocksPanel.swift:23-33",
+      "second": "Views/Editor/EditorBlocksPanel.swift:25-34"
+    },
+    {
+      "fingerprint": "4ccb4a3a87dc0b86a2b33d1648d64e6c40111f1addc6dacfb3cc89b3e56b5ed7",
+      "reason": "Block panel tile table: data, not logic.",
+      "first": "Views/Editor/EditorBlocksPanel.swift:39-44",
+      "second": "Views/Editor/EditorBlocksPanel.swift:41-45"
+    }
+  ]
+}

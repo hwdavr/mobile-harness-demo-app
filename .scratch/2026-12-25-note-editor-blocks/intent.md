@@ -1,7 +1,7 @@
 # note-editor-blocks — Headings, lists and other basic blocks
 
 **Mode**: standard
-**Status**: Approved — user, 2026-12-25
+**Status**: Archived — 2026-12-25
 **Platforms**: android, ios
 **Input**: "Use harness-router to implement the next feature" (the user chose "Headings and lists", then all 11 block types, on 2026-12-25)
 **Design source**: `UI_contract.md` states (frames in `UX/NotesApp.fig`)
@@ -141,4 +141,19 @@ None.
 
 ## Result
 
-Not started.
+- Base commits: common `74ca674`, android `65362d3`, ios `f31c6ad`.
+- Approval: intent, spec deltas, six screens and the 44 x 32 toggle arrow target (user, 2026-12-25). Screen conformance on
+  both apps and 12 duplicate-code exceptions (4 Android, 8 iOS): "Approved, all six screens on both apps, and the
+  duplicate-code exceptions" (user, 2026-12-25).
+- Android: assembleDebug, unit tests, ktlint, detekt, Android Lint, Compose rules, full-source rules and localization
+  pass; coverage 86.14%; 77 editor device tests (six classes) pass on API 34.
+- iOS: 352 unit tests, full-source rules, SwiftUI rules and localization pass; coverage 94.55%; 86 editor UI tests pass
+  on newly created iPhone 16e simulators. The shared simulator keeps the on-screen keyboard off-screen (the same test
+  fails there on the base commit), and in long batches a new one can too; those classes passed when run on their own.
+- Older tests that expected Add to be disabled, or hidden toggle text to show, were updated on both apps.
+- UI: `ui_verification.json`; accepted difference: plain Text lines keep the editor's existing line spacing.
+- Not checked: block styles in the draft recovery views were not reviewed visually.
+- Known limitation: on iOS, VoiceOver reads the text a closed toggle hides through the text view's value.
+- Review: author review of the diff; no independent review trigger (no security, auth or network change). No findings
+  that needed a change.
+- Self-check: pass.

@@ -1,7 +1,7 @@
 # Document Blocks
 
 **Capability ID**: `document-blocks`
-**Updated**: 2026-11-29
+**Updated**: 2026-12-25
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -12,18 +12,19 @@ Structure notes using content blocks.
 ## Requirements
 
 ### Requirement: FR-001 Offer the basic block catalog
-The app SHALL offer the basic block catalog as described below.
+The app SHALL offer the basic and advanced block catalog, enabling the blocks it can edit.
 
 #### Scenario: AC-001 Offer the basic block catalog
-- **WHEN** the user opens Basic blocks
-- **THEN** the panel offers Body, headings 1–4, bulleted and numbered lists, to-do, toggle, callout and quote.
+- **WHEN** the user opens the blocks panel
+- **THEN** "Basic blocks" offers Text, headings 1–4, bulleted and numbered lists, to-do, toggle, callout and quote.
+- **AND** "Advanced blocks" shows Code, Web bookmark, Mermaid, Bar chart, Line chart and Pie chart, disabled until each is delivered.
 
 ### Requirement: FR-002 Insert relative to focus
-The app SHALL insert relative to focus as described below.
+The app SHALL apply a chosen basic block type to the lines touched by the cursor or selection.
 
 #### Scenario: AC-002 Insert relative to focus
 - **WHEN** a block type is chosen
-- **THEN** the block appears after the focused block or at the end if there is no focus, and the panel closes.
+- **THEN** every touched line, a blank one included, takes that type, no line is added, and the panel closes.
 
 ### Requirement: FR-003 Dismiss without an insertion
 The app SHALL dismiss without an insertion as described below.

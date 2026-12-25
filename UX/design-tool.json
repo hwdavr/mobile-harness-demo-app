@@ -1,7 +1,6 @@
 {
   "version": 1,
-  "tool": "claude-design",
-  "source": "UX/claude-design",
-  "canvas": "https://claude.ai/artifact/1NBr6WxaJmemQj6sS65rj9",
-  "notes": "New screens use Claude Design. Screens drawn before 2026-12-24 stay in UX/NotesApp.fig (OpenPencil). The ui-design-tool skill reads this file and loads only the matching adapter."
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "notes": "tool is one of: pen.dev (source *.pen), openpencil (source *.fig) or claude-design (source is the folder UX/claude-design, plus \"canvas\": the canvas URL). Screens already drawn in Claude Design stay in UX/claude-design. The ui-design-tool skill reads this file and loads only the matching adapter."
 }

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "65362d35e6b46934552c08bd35e7c7c753598ad3",
+  "report_content_sha256": "1d0589ba862294fcbdc0e182b42938ce20e35aa5efba97621fb99d38967c3c73",
+  "approved_by": "hwdavr",
+  "approved_on": "2026-12-25",
+  "approval_reason": "Approved in chat on 2026-12-25: \"Approved, all six screens on both apps, and the duplicate-code exceptions\".",
+  "exceptions": [
+    {
+      "fingerprint": "e55c5ca8b60344d74565c5c69d4526dceb2db87a65b48363f91c7671dd3732ed",
+      "reason": "Two draft types declare the same body fields as constructor properties.",
+      "first": "java/com/example/notesapp/domain/notes/editor/DraftStore.kt:63-70",
+      "second": "java/com/example/notesapp/domain/notes/editor/DraftStore.kt:91-98"
+    },
+    {
+      "fingerprint": "8352e386fb11ac0d3016e69c65d426c821001daf22f242f60e8df94b0f3a6565",
+      "reason": "Block panel tile table: data, not logic.",
+      "first": "java/com/example/notesapp/ui/editor/screen/EditorBlocksPanel.kt:62-71",
+      "second": "java/com/example/notesapp/ui/editor/screen/EditorBlocksPanel.kt:70-79"
+    },
+    {
+      "fingerprint": "6908fdd5a62595809347a9ab99e6071956fb7af4c0544d89970eb784ee2946ec",
+      "reason": "Import and declaration lines that only share a shape.",
+      "first": "java/com/example/notesapp/ui/editor/screen/EditorChecklist.kt:36-41",
+      "second": "java/com/example/notesapp/ui/editor/screen/EditorLinkBar.kt:41-46"
+    },
+    {
+      "fingerprint": "6e622520bd0aa495c8b4a207d4dba07e5235f30bfbbe12dfd9478ebcc534bfc8",
+      "reason": "Compose header layout of the same shape on unrelated screens.",
+      "first": "java/com/example/notesapp/ui/editor/screen/EditorScreen.kt:159-164",
+      "second": "java/com/example/notesapp/ui/editor/screen/LinkPickerScreen.kt:104-109"
+    }
+  ]
+}

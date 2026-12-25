@@ -327,8 +327,9 @@ evidence.
 
 ## Use it in your own project
 
-This repository holds both the harness and its example notes app. The setup script creates a separate project with
-the harness only, using your names. It writes to a new folder and changes nothing here.
+The harness lives in its own repository, [mobile-harness-engineering](https://github.com/hwdavr/mobile-harness-engineering),
+and this example notes app uses it as the `harness-core` submodule. `harness/`, `.agents/` and the apps' harness scripts
+are links into it. The setup script creates a separate project that uses the same submodule, with your names.
 
 ```sh
 python3 harness/scripts/init-project.py --output ../acme-tasks --name "Acme Tasks" \
@@ -337,7 +338,7 @@ python3 harness/scripts/init-project.py --output ../acme-tasks --name "Acme Task
 
 | You get | Left behind |
 |---|---|
-| Common rules, skills, workflows, gates, hooks, and templates | `.scratch/` workspaces and `docs/changes/` |
+| The shared rules, skills, workflows, gates, hooks, and templates, through links | `.scratch/` workspaces and `docs/changes/` |
 | The platform harness in `android/` and `ios/`, with your package and Xcode target | The notes app's source code |
 | An empty feature tracker, journey registry, design system, and API contract | Its requirements, designs, API, and test scenarios |
 
@@ -348,7 +349,8 @@ tune the platform rules to your architecture, and define the product with `produ
 each feature owns. `harness/platform_adapter.py` reads it, and the common gates read the adapter. A contract test
 (`harness/scripts/tests/project-setup-contract-test.py`) fails if the example app's names return to the harness code.
 
-The new project is a copy: later harness fixes here do not reach it automatically. The harness is built for an app on
+Projects share harness fixes: change the harness in its own repository, then update the submodule in each project
+(`git submodule update --remote harness-core`). For an existing project, see the harness's README. The harness is built for an app on
 both platforms; a single-platform setup has not been tested.
 
 ---

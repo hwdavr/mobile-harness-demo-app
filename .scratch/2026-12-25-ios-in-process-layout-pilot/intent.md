@@ -59,3 +59,13 @@ Deliberate breaks, made in a throwaway copy (13; the last three ran only the sta
 
 Gap: opening a saved note from Home shows the loading view in `MainTabView`, which neither the two in-process skeleton tests nor
 the `editor-skeleton-*` previews draw. Those two XCUITests cannot be retired on this evidence.
+
+### Replacement, 2026-12-25
+
+The user asked to replace the ten old tests once the wording change was merged. Their `state:` tags moved to the in-process
+tests and the ten XCUITests were removed; 16 XCUITests remain in `EditorReviewStructureTests`, both skeleton states included.
+
+- Unit suite: 364 passed. The two skeleton XCUITests and the format-toolbar one: 3 of 3 passed.
+- `check-full-source-rules.sh` and `check-test-assertions-quality.sh` exit 0.
+- Not run: the UI contract gates of `note-editor-formatting` and `read-only-link-a11y`, which cite these states. Neither
+  workspace has saved iOS test results on this machine.

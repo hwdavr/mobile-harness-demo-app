@@ -9,8 +9,8 @@ Part of the [Notes App Design System](README.md), which sets precedence and how 
 - White surfaces (`surface` `#FFFFFF`) for cards, dialogs, floating panels, and bottom sheets.
 - One blue (`primary` `#6E7BFF`) is the brand accent for buttons, the selected tab, links, and highlights.
 - High-contrast dark text (`textPrimary` `#191627`) with subtle borders (`border` `#E7E3F6`) and fills (`neutralFill` `#E6EAF2`).
-- Dark theme (`#121212` background, `#1E1E1E` surface, `#9B8CFF` primary) follows the system setting on both platforms.
-  Only tokens with a Dark value below are designed for it; the others have no dark design yet.
+- Dark theme (`#121212` background, `#1E1E1E` surface, `#9B8CFF` primary): each app follows the Light, Dark or System
+  (default, follows the device) choice in Settings. Every screen supports both; see Dark Theme below.
 
 ## Color Tokens
 
@@ -29,9 +29,9 @@ and `sheetButton` were added from the apps (user, 2026-12-24). The apps' color c
 | `textPrimary` | `#191627` | `#E1E1E1` | Titles, body text, headline ink. 16.5:1 on `background`. |
 | `textSecondary` | `#686380` | `#B0B0B0` | Subtitles, metadata, placeholders, supporting labels and icons. 5.32:1 on `background`, 5.70:1 on `surface`. |
 | `border` | `#E7E3F6` | `#333333` | Outlines, card borders, dividers, input strokes. |
-| `neutralFill` | `#E6EAF2` | — | Search field and neutral card fills, illustration shadows. |
-| `sheetGrabber` | `#C7CCD9` | — | Grab handle at the top of a bottom sheet. Decorative: 1.50:1 on `background`, so it never carries text or meaning alone. |
-| `sheetButton` | `#E6E8F5` | — | Fill of a bottom sheet's Cancel button, with a `textPrimary` label (14.5:1). |
+| `neutralFill` | `#E6EAF2` | `#2A2A2A` | Search field and neutral card fills, illustration shadows. |
+| `sheetGrabber` | `#C7CCD9` | `#55555A` | Grab handle at the top of a bottom sheet. Decorative: 1.50:1 on `background`, so it never carries text or meaning alone. |
+| `sheetButton` | `#E6E8F5` | `#2E2E2E` | Fill of a bottom sheet's Cancel button, with a `textPrimary` label (14.5:1). |
 | `searchIcon` | `#8E959B` | `#B0B0B0` | Search field icon tint, row separators. Decorative: 2.5:1 on `neutralFill`, so it never carries text. |
 | `error` | `#B23A3A` | `#CF6679` | Destructive actions, validation errors, error states. 5.51:1 on `background`. |
 
@@ -39,16 +39,36 @@ and `sheetButton` were added from the apps (user, 2026-12-24). The apps' color c
 
 | Token | Light Hex | Dark Hex | Intended role |
 |-------|-----------|----------|---------------|
-| `accentPurple` | `#E7E4FF` | — | Lavender card and folder fill. |
-| `accentMint` | `#DDF5EC` | — | Mint card and folder fill. |
-| `accentYellow` | `#FFF1CC` | — | Yellow card and Favorites fill. |
-| `selectedOutline` | `#14906A` | — | Selected folder outline and green icons (notes, success). |
-| `avatar` | `#E8C39D` | — | Avatar fill and illustration accents. |
-| `iconStar` | `#D99A00` | — | Star and Favorites icon. |
-| `iconPlane` | `#9A3412` | — | Illustration and Sign out accents. |
-| `iconGlobe` | `#2563EB` | — | Globe and briefcase icons. |
+| `accentPurple` | `#E7E4FF` | `#2D2946` | Lavender card and folder fill. |
+| `accentMint` | `#DDF5EC` | `#1D3A2F` | Mint card and folder fill. |
+| `accentYellow` | `#FFF1CC` | `#3D3420` | Yellow card and Favorites fill. |
+| `selectedOutline` | `#14906A` | `#4CC79B` | Selected folder outline and green icons (notes, success). |
+| `avatar` | `#E8C39D` | `#7A5A3D` | Avatar fill and illustration accents. |
+| `iconStar` | `#D99A00` | `#F2C14E` | Star and Favorites icon. |
+| `iconPlane` | `#9A3412` | `#F2A97E` | Illustration and Sign out accents; strings in highlighted code. |
+| `iconGlobe` | `#2563EB` | `#8AB4F8` | Globe and briefcase icons; keywords in highlighted code. |
 
 Text on `accentPurple`, `accentMint`, and `accentYellow` is `textPrimary` or `textSecondary` (at least 5.08:1).
+
+### Code Highlighting Colors
+
+Code blocks (user, 2026-12-26), on the card's `background`: keywords `iconGlobe`, strings `iconPlane`, comments
+`textSecondary`, other code `textPrimary`. Dark roles are at least 5.8:1, also on a `primary` 24% selection. Highlighting
+libraries may color differently.
+
+### Dark Theme
+
+Approved by the user, 2026-12-26 (`note-editor-code-blocks`).
+
+- Text on `accentPurple`, `accentMint` and `accentYellow` stays `textPrimary` or `textSecondary` (at least 5.6:1).
+  `textPrimary` is 11.0:1 on `neutralFill`, 10.4:1 on `sheetButton`, 4.8:1 on `avatar`; `selectedOutline`,
+  `iconStar` and `primary` icons are at least 4.4:1 on every dark fill.
+- Content over `primary` or `error` is `onPrimary`.
+- Background gradients are flat `background`; shimmer runs `neutralFill` to `border`.
+- Scrims are black at the light opacity.
+- Illustrations and images keep their artwork.
+- Untokened light colors: `#E5E8F5` maps to `sheetButton`, `#EDF0FF` to `neutralFill`, `#6B708A` to `textSecondary`.
+- The platform draws the keyboard, menus and alerts in the current theme.
 
 ### Color Rules
 

@@ -569,7 +569,65 @@
     {
       "name": "advanced block code",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "Before",
+        "x"
+      ],
+      "note": "Was read-only before code blocks were supported."
+    },
+    {
+      "name": "code block with a mark",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[\"bold\"]}],\"checked\":false,\"language\":\"kotlin\"}]}",
       "editable": false
+    },
+    {
+      "name": "code block with a link",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[],\"linkTargetId\":\"note-2\"}],\"checked\":false,\"language\":\"kotlin\"}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with a formula",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"type\":\"formula\",\"source\":\"x^2\"}],\"checked\":false,\"language\":\"kotlin\"}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with an unknown entry",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"language\":\"kotlin\",\"wrap\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with an open flag",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"language\":\"kotlin\",\"expanded\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with a language that is not text",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"language\":3}]}",
+      "editable": false
+    },
+    {
+      "name": "ticked code block",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":true,\"language\":\"kotlin\"}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with two runs",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"a\",\"marks\":[]},{\"text\":\"b\",\"marks\":[]}],\"checked\":false,\"language\":\"kotlin\"}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with no run",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[],\"checked\":false,\"language\":\"kotlin\"}]}",
+      "editable": false
+    },
+    {
+      "name": "code block with several lines",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"code\",\"children\":[{\"text\":\"a\\n\\n  b\",\"marks\":[]}],\"checked\":false,\"language\":\"kotlin\"}]}",
+      "editable": true,
+      "lines": [
+        "a\n\n  b"
+      ]
     },
     {
       "name": "advanced block mermaid",

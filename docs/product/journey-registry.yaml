@@ -391,3 +391,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorLinkJourneyTests/testLinkANoteOpenItAndComeBack"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; note reads are answered by the loopback fixture from home-preview-items.json; no live host is verified"
     post_return_assertion: "The editor that holds the link shows its text again after Back from the linked note"
+
+  - id: J-NOTE-CODE-ANDROID
+    platform: android
+    description: "Add a code block to a note, leave and reopen it"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorCodeJourneyTest.kt
+    test_method: addCodeTypeItSaveAndReopen
+    gradle_selector: "com.example.notesapp.NoteEditorCodeJourneyTest#addCodeTypeItSaveAndReopen"
+    boundary: "MainActivity launch root with a seeded signed-in session, the shipping draft store and loopback note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "The reopened note shows the typed code in its saved block"
+
+  - id: J-NOTE-CODE-IOS
+    platform: ios
+    description: "Add a code block to a note, leave and reopen it"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorCodeJourneyTests.swift
+    test_method: testACodeDraftSurvivesLeavingAndRestart
+    xcode_selector: "NotesTakingAppiOSUITests/EditorCodeJourneyTests/testACodeDraftSurvivesLeavingAndRestart"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, an app restart and loopback note requests; no live host is verified"
+    post_return_assertion: "Code block and body text are restored from the draft"

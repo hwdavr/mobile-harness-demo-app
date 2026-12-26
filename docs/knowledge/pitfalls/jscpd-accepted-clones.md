@@ -58,3 +58,24 @@ Follow-up candidate: a shared loading indicator with its label for Home and the 
 | ios | `EditorBlocksPanel.swift:16-23` | `EditorBlocksPanel.swift:18-25` | Block panel tile table: data, not logic. |
 | ios | `EditorBlocksPanel.swift:23-33` | `EditorBlocksPanel.swift:25-34` | Block panel tile table: data, not logic. |
 | ios | `EditorBlocksPanel.swift:39-44` | `EditorBlocksPanel.swift:41-45` | Block panel tile table: data, not logic. |
+
+## note-editor-code-blocks US-3 (approved by the user, 2026-12-26)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `EditorFormulaSheet.kt:54-59` | `MainTabsScreen.kt:42-48` | Import and declaration lines that only share a shape. |
+| android | `LinkPickerScreen.kt:89-96` | `ItemActions.kt:376-379` | Layout of the same shape on separate controls; new only because its color lines changed. |
+| android | `AppColors.kt:10-29` | `AppColors.kt:11-30` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:35-53` | `AppColors.kt:36-54` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:35-44` | `AppColors.kt:58-67` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:35-42` | `AppColors.kt:71-78` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:45-54` | `AppColors.kt:68-77` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:48-55` | `AppColors.kt:72-79` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:90-101` | `AppColors.kt:92-102` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:102-107` | `AppColors.kt:103-108` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:111-119` | `AppColors.kt:112-120` | Color token tables: parallel data lines, not logic. |
+| android | `AppColors.kt:120-125` | `AppColors.kt:121-126` | Color token tables: parallel data lines, not logic. |
+| ios | `AppColors.swift:5-14` | `AppColors.swift:6-15` | Color token tables: parallel data lines, not logic. |
+| ios | `ThemeColors.swift:17-26` | `ThemeColors.swift:18-27` | Color token tables: parallel data lines, not logic. |
+| ios | `MoveScreen.swift:77-84` | `MoveScreen.swift:198-207` | Layout of the same shape on separate controls; new only because its color lines changed. |
+| ios | `SettingsScreen.swift:56-65` | `SettingsScreen.swift:82-91` | Layout of the same shape on separate controls; new only because its color lines changed. |

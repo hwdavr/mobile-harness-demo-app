@@ -443,3 +443,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorCodeJourneyTests/testACodeDraftSurvivesLeavingAndRestart"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, an app restart and loopback note requests; no live host is verified"
     post_return_assertion: "Code block and body text are restored from the draft"
+
+  - id: J-THEME-DARK-ANDROID
+    platform: android
+    description: "Switch the device to dark while a note is being typed and keep working"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/DarkThemeJourneyTest.kt
+    test_method: aDeviceThemeChangeKeepsTheScreenAndTypedText
+    gradle_selector: "com.example.notesapp.DarkThemeJourneyTest#aDeviceThemeChangeKeepsTheScreenAndTypedText"
+    boundary: "MainActivity launch root with a seeded signed-in session, the real device night setting and loopback note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "The reopened note has the typed text"
+
+  - id: J-THEME-DARK-IOS
+    platform: ios
+    description: "Switch the device to dark while a note is being typed and keep working"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/DarkThemeJourneyTests.swift
+    test_method: testADeviceThemeChangeKeepsTheScreenAndTypedText
+    xcode_selector: "NotesTakingAppiOSUITests/DarkThemeJourneyTests/testADeviceThemeChangeKeepsTheScreenAndTypedText"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, the real device appearance and loopback note requests; no live host is verified"
+    post_return_assertion: "Home is dark after Back and the typed text was saved once"

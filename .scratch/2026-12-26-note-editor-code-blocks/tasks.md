@@ -22,9 +22,9 @@ US-2, `app-navigation-and-settings.md` in US-3 and `settings-tab.md` in US-4, un
 
 ## US-3 — Use the app in dark theme
 
-- [ ] T011 [SUI] Both apps follow the device theme on every screen, including editor text, formulas, system bars and launch, with light unchanged (AC-008, AC-009, AC-011, AC-012, AC-013; code-blocks AC-057)
-- [ ] T012 [SUI] A device theme change keeps the screen and input, and a dark start draws no light screen (AC-010, AC-014)
-- [ ] T013 [SUI] The add-name, rename and description sheets leave 12 under their buttons with the keyboard open (SC-009)
+- [x] T011 [SUI] Both apps follow the device theme on every screen, including editor text, formulas, system bars and launch, with light unchanged (AC-008, AC-009, AC-011, AC-012, AC-013; code-blocks AC-057) — android 666e0da, ios 8371964
+- [x] T012 [SUI] A device theme change keeps the screen and input, and a dark start draws no light screen (AC-010, AC-014) — android 666e0da, ios 8371964
+- [x] T013 [SUI] The add-name, rename and description sheets leave 12 under their buttons with the keyboard open (SC-009) — android 666e0da, ios 8371964
 
 ## US-4 — Choose the theme in Settings
 

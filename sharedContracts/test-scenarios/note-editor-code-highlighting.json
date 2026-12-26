@@ -1,0 +1,545 @@
+{
+  "id": "note-editor-code-highlighting",
+  "description": "One sample per language of code-blocks#AC-041 with the ranges highlight.js gives it on both platforms (intent#SC-003). start and end are UTF-16 offsets, end excluded; text repeats that range for a reader. Plain Text has none.",
+  "samples": [
+    {
+      "language": "kotlin",
+      "code": "// tag\nfun releaseTag(version: String): String {\n    val tag = \"v${version.trim()}\" + null\n    return tag\n}",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 10,
+          "kind": "keyword",
+          "text": "fun"
+        },
+        {
+          "start": 53,
+          "end": 56,
+          "kind": "keyword",
+          "text": "val"
+        },
+        {
+          "start": 63,
+          "end": 65,
+          "kind": "string",
+          "text": "\"v"
+        },
+        {
+          "start": 82,
+          "end": 83,
+          "kind": "string",
+          "text": "\""
+        },
+        {
+          "start": 86,
+          "end": 90,
+          "kind": "keyword",
+          "text": "null"
+        },
+        {
+          "start": 95,
+          "end": 101,
+          "kind": "keyword",
+          "text": "return"
+        }
+      ]
+    },
+    {
+      "language": "swift",
+      "code": "// tag\nfunc releaseTag(_ version: String) -> String {\n    let tag = \"v\\(version)\"\n    return self.clean(tag)\n}",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 11,
+          "kind": "keyword",
+          "text": "func"
+        },
+        {
+          "start": 23,
+          "end": 24,
+          "kind": "keyword",
+          "text": "_"
+        },
+        {
+          "start": 58,
+          "end": 61,
+          "kind": "keyword",
+          "text": "let"
+        },
+        {
+          "start": 68,
+          "end": 70,
+          "kind": "string",
+          "text": "\"v"
+        },
+        {
+          "start": 80,
+          "end": 81,
+          "kind": "string",
+          "text": "\""
+        },
+        {
+          "start": 86,
+          "end": 92,
+          "kind": "keyword",
+          "text": "return"
+        },
+        {
+          "start": 93,
+          "end": 97,
+          "kind": "keyword",
+          "text": "self"
+        }
+      ]
+    },
+    {
+      "language": "java",
+      "code": "// tag\npublic class A { String b = \"c\"; }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "kind": "keyword",
+          "text": "public"
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "kind": "keyword",
+          "text": "class"
+        },
+        {
+          "start": 35,
+          "end": 38,
+          "kind": "string",
+          "text": "\"c\""
+        }
+      ]
+    },
+    {
+      "language": "javascript",
+      "code": "// tag\nconst a = \"b\"; function c() { return true; }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 12,
+          "kind": "keyword",
+          "text": "const"
+        },
+        {
+          "start": 17,
+          "end": 20,
+          "kind": "string",
+          "text": "\"b\""
+        },
+        {
+          "start": 22,
+          "end": 30,
+          "kind": "keyword",
+          "text": "function"
+        },
+        {
+          "start": 37,
+          "end": 43,
+          "kind": "keyword",
+          "text": "return"
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "kind": "keyword",
+          "text": "true"
+        }
+      ]
+    },
+    {
+      "language": "python",
+      "code": "# tag\ndef a():\n    return \"b\"",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 5,
+          "kind": "comment",
+          "text": "# tag"
+        },
+        {
+          "start": 6,
+          "end": 9,
+          "kind": "keyword",
+          "text": "def"
+        },
+        {
+          "start": 19,
+          "end": 25,
+          "kind": "keyword",
+          "text": "return"
+        },
+        {
+          "start": 26,
+          "end": 29,
+          "kind": "string",
+          "text": "\"b\""
+        }
+      ]
+    },
+    {
+      "language": "json",
+      "code": "{\"a\": \"b\", \"c\": true, \"d\": null}",
+      "tokens": [
+        {
+          "start": 6,
+          "end": 9,
+          "kind": "string",
+          "text": "\"b\""
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "kind": "keyword",
+          "text": "true"
+        },
+        {
+          "start": 27,
+          "end": 31,
+          "kind": "keyword",
+          "text": "null"
+        }
+      ]
+    },
+    {
+      "language": "shell",
+      "code": "# tag\nif [ -n \"$A\" ]; then echo \"b\"; fi",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 5,
+          "kind": "comment",
+          "text": "# tag"
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "kind": "keyword",
+          "text": "if"
+        },
+        {
+          "start": 14,
+          "end": 18,
+          "kind": "string",
+          "text": "\"$A\""
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "kind": "keyword",
+          "text": "then"
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "kind": "string",
+          "text": "\"b\""
+        },
+        {
+          "start": 37,
+          "end": 39,
+          "kind": "keyword",
+          "text": "fi"
+        }
+      ]
+    },
+    {
+      "language": "typescript",
+      "code": "// tag\nconst a: string = \"b\"; interface C {}",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 12,
+          "kind": "keyword",
+          "text": "const"
+        },
+        {
+          "start": 25,
+          "end": 28,
+          "kind": "string",
+          "text": "\"b\""
+        },
+        {
+          "start": 30,
+          "end": 39,
+          "kind": "keyword",
+          "text": "interface"
+        }
+      ]
+    },
+    {
+      "language": "html",
+      "code": "<!-- tag -->\n<div class=\"a\">b</div>\n<script>const c = \"d\";</script>",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 12,
+          "kind": "comment",
+          "text": "<!-- tag -->"
+        },
+        {
+          "start": 14,
+          "end": 17,
+          "kind": "keyword",
+          "text": "div"
+        },
+        {
+          "start": 24,
+          "end": 27,
+          "kind": "string",
+          "text": "\"a\""
+        },
+        {
+          "start": 31,
+          "end": 34,
+          "kind": "keyword",
+          "text": "div"
+        },
+        {
+          "start": 37,
+          "end": 43,
+          "kind": "keyword",
+          "text": "script"
+        },
+        {
+          "start": 44,
+          "end": 49,
+          "kind": "keyword",
+          "text": "const"
+        },
+        {
+          "start": 54,
+          "end": 57,
+          "kind": "string",
+          "text": "\"d\""
+        },
+        {
+          "start": 60,
+          "end": 66,
+          "kind": "keyword",
+          "text": "script"
+        }
+      ]
+    },
+    {
+      "language": "css",
+      "code": "/* tag */\n.a, p:hover { content: \"b\"; }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 9,
+          "kind": "comment",
+          "text": "/* tag */"
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "kind": "keyword",
+          "text": ".a"
+        },
+        {
+          "start": 14,
+          "end": 21,
+          "kind": "keyword",
+          "text": "p:hover"
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "kind": "string",
+          "text": "\"b\""
+        }
+      ]
+    },
+    {
+      "language": "sql",
+      "code": "-- tag\nSELECT a FROM b WHERE c = 'd';",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "-- tag"
+        },
+        {
+          "start": 7,
+          "end": 13,
+          "kind": "keyword",
+          "text": "SELECT"
+        },
+        {
+          "start": 16,
+          "end": 20,
+          "kind": "keyword",
+          "text": "FROM"
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "kind": "keyword",
+          "text": "WHERE"
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "kind": "string",
+          "text": "'d'"
+        }
+      ]
+    },
+    {
+      "language": "c",
+      "code": "// tag\n#include <stdio.h>\nint main() { return 0; }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "kind": "keyword",
+          "text": "include"
+        },
+        {
+          "start": 16,
+          "end": 25,
+          "kind": "string",
+          "text": "<stdio.h>"
+        },
+        {
+          "start": 39,
+          "end": 45,
+          "kind": "keyword",
+          "text": "return"
+        }
+      ]
+    },
+    {
+      "language": "cpp",
+      "code": "// tag\nclass A { std::string b = \"c\"; };",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 12,
+          "kind": "keyword",
+          "text": "class"
+        },
+        {
+          "start": 33,
+          "end": 36,
+          "kind": "string",
+          "text": "\"c\""
+        }
+      ]
+    },
+    {
+      "language": "go",
+      "code": "// tag\nfunc a() string { return \"b\" }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 11,
+          "kind": "keyword",
+          "text": "func"
+        },
+        {
+          "start": 25,
+          "end": 31,
+          "kind": "keyword",
+          "text": "return"
+        },
+        {
+          "start": 32,
+          "end": 35,
+          "kind": "string",
+          "text": "\"b\""
+        }
+      ]
+    },
+    {
+      "language": "rust",
+      "code": "// tag\nfn a() -> &str { let b = \"😀\"; b }",
+      "tokens": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "comment",
+          "text": "// tag"
+        },
+        {
+          "start": 7,
+          "end": 9,
+          "kind": "keyword",
+          "text": "fn"
+        },
+        {
+          "start": 24,
+          "end": 27,
+          "kind": "keyword",
+          "text": "let"
+        },
+        {
+          "start": 32,
+          "end": 36,
+          "kind": "string",
+          "text": "\"😀\""
+        }
+      ]
+    },
+    {
+      "language": "plaintext",
+      "code": "fun a() = \"b\" // c",
+      "tokens": []
+    }
+  ]
+}

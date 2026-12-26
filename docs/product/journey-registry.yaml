@@ -392,6 +392,32 @@ journeys:
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session; note reads are answered by the loopback fixture from home-preview-items.json; no live host is verified"
     post_return_assertion: "The editor that holds the link shows its text again after Back from the linked note"
 
+  - id: J-NOTE-CODE-LANGUAGE-ANDROID
+    platform: android
+    description: "Choose a code block's language, leave and reopen the note"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorCodeJourneyTest.kt
+    test_method: chooseALanguageSeeItColoredAndReopen
+    gradle_selector: "com.example.notesapp.NoteEditorCodeJourneyTest#chooseALanguageSeeItColoredAndReopen"
+    boundary: "MainActivity launch root with a seeded signed-in session, the real highlighting sandbox, the shipping draft store and loopback note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "The reopened note still shows the chosen language and colored code"
+
+  - id: J-NOTE-CODE-LANGUAGE-IOS
+    platform: ios
+    description: "Choose a code block's language, leave and reopen the note"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Home
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/EditorCodeLanguageJourneyTests.swift
+    test_method: testAChosenLanguageIsShownAfterSaveAndReopen
+    xcode_selector: "NotesTakingAppiOSUITests/EditorCodeLanguageJourneyTests/testAChosenLanguageIsShownAfterSaveAndReopen"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session and loopback note requests; no live host is verified"
+    post_return_assertion: "The reopened note shows the chosen language in its header"
+
   - id: J-NOTE-CODE-ANDROID
     platform: android
     description: "Add a code block to a note, leave and reopen it"

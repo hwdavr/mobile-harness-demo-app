@@ -16,9 +16,9 @@ US-2, `app-navigation-and-settings.md` in US-3 and `settings-tab.md` in US-4, un
 
 ## US-2 — Highlight code by language
 
-- [ ] T008 [SEC] Confirm the sandbox on the project's emulator and the library's compile level, then bundle highlight.js with its licence and one token script used by both apps (AC-042, AC-044)
-- [ ] T009 [SEC] [OBS] Code is colored on the device within size and time bounds, and stays plain and usable when highlighting fails (AC-042, AC-043, AC-044)
-- [ ] T010 [SUI] [L10N] The user picks one of sixteen languages; unknown and missing languages show Plain Text and are kept (AC-002, AC-041, AC-045, AC-056, AC-003, AC-046)
+- [x] T008 [SEC] Confirm the sandbox on the project's emulator and the library's compile level, then bundle highlight.js with its licence and one token script used by both apps (AC-042, AC-044) — android 092babf, ios 4f4775c
+- [x] T009 [SEC] [OBS] Code is colored on the device within size and time bounds, and stays plain and usable when highlighting fails (AC-042, AC-043, AC-044) — android 092babf, ios 4f4775c
+- [x] T010 [SUI] [L10N] The user picks one of sixteen languages; unknown and missing languages show Plain Text and are kept (AC-002, AC-041, AC-045, AC-056, AC-003, AC-046) — android 092babf, ios 4f4775c
 
 ## US-3 — Use the app in dark theme
 

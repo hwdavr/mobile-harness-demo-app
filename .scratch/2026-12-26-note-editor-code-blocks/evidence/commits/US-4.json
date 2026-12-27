@@ -1,7 +1,7 @@
 {
   "android": {
     "base": "666e0da2f5e83149136ee569c9728085d24e301c",
-    "commit": "7eecd050432589f3279e0899a34322d777ef36b3",
+    "commit": "9bc18299808cf6e23a4bfdefcedef2a8a2599af9",
     "paths": [
       "app/src/androidTest/java/com/example/notesapp/DarkThemeJourneyTest.kt",
       "app/src/androidTest/java/com/example/notesapp/NoteEditorCodeJourneyTest.kt",
@@ -40,12 +40,13 @@
       "app/src/test/java/com/example/notesapp/roborazzi/EditorCodeReviewCaptureTest.kt",
       "app/src/test/java/com/example/notesapp/roborazzi/HomeSearchKeyboardReviewCaptureTest.kt",
       "app/src/test/java/com/example/notesapp/roborazzi/NoteLinkReviewCaptureTest.kt",
-      "app/src/test/java/com/example/notesapp/roborazzi/SettingsThemeReviewCaptureTest.kt"
+      "app/src/test/java/com/example/notesapp/roborazzi/SettingsThemeReviewCaptureTest.kt",
+      "harness/release-config.json"
     ]
   },
   "ios": {
     "base": "bccd5906462027371e1775b5a9e52a6581ac8e1e",
-    "commit": "0b3561695de6e33dc1cf6a418cbcaaa5d0c8721d",
+    "commit": "ace1f2fa68f90aec53325c88809d2b3bff4b5c2e",
     "paths": [
       "NotesTakingAppiOS.xcodeproj/project.pbxproj",
       "NotesTakingAppiOS/Assets.xcassets/onboarding_hero.imageset/Contents.json",
@@ -97,7 +98,8 @@
       "NotesTakingAppiOSUITests/SearchAndSheetReviewCaptureTests.swift",
       "NotesTakingAppiOSUITests/SheetActionsJourneyTests.swift",
       "NotesTakingAppiOSUITests/SheetKeyboardLayoutTests.swift",
-      "NotesTakingAppiOSUITests/ThemeChoiceJourneyTests.swift"
+      "NotesTakingAppiOSUITests/ThemeChoiceJourneyTests.swift",
+      "harness/release-config.json"
     ]
   },
   "common": {

@@ -920,3 +920,4 @@ Not run: the other full UI suites (they need the user's approval) and the review
 - Commits: Android `7eecd05`, iOS `0b35616`.
 - Not verified: physical devices; runtimes other than Android API 34 and iOS 26.5.
 - Known gap: iOS Folders has no `folders_shared_add` button. Accepted layout differences are listed in each app's `AcceptedDifferences` file.
+- The first shared commit (`1d8447d`) listed the commit record and receipt log as reviewed files, which change after each commit. The `common` entry in `evidence/commits/US-4.json` was removed and recorded again without those two files.

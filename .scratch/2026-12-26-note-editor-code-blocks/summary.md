@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2026-12-26 09:09
-**Status**: In Progress — next: US-4 Update State (Blocked)
+**Status**: Complete
 **Feature ID**: note-editor-code-blocks
 **Workspace**: `.scratch/2026-12-26-note-editor-code-blocks/`
 
@@ -47,8 +47,8 @@
 | Implement | US-4 | android, ios | Complete | 2026-12-27 16:20 | run by harness · log evidence/stage-gates/us-4-implement-android.log |
 | Test | US-4 | android, ios | Complete | 2026-12-27 16:22 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2026-12-26-note-editor-cod… |
 | Code Quality Fix | US-4 | android, ios | Complete | 2026-12-27 16:22 | run by harness · log evidence/stage-gates/us-4-code-quality-fix-ios.log |
-| Update State | US-4 | all | Blocked | 2026-12-27 08:57 | conformance review lacks 17 of 83 states (user limited the scope; settings-disconnect-confirm-dark is not bui… |
-| Clean Exit | US-4 | — | Pending | — |  |
+| Update State | US-4 | all | Complete | 2026-12-27 16:26 | bash harness/scripts/check-feature-lifecycle.sh |
+| Clean Exit | US-4 | all | Complete | 2026-12-27 16:27 | .scratch/2026-12-26-note-editor-code-blocks/summary.md |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance
@@ -920,4 +920,4 @@ Not run: the other full UI suites (they need the user's approval) and the review
 - Commits: Android `7eecd05`, iOS `0b35616`.
 - Not verified: physical devices; runtimes other than Android API 34 and iOS 26.5.
 - Known gap: iOS Folders has no `folders_shared_add` button. Accepted layout differences are listed in each app's `AcceptedDifferences` file.
-- The first shared commit (`1d8447d`) listed the commit record and receipt log as reviewed files, which change after each commit. The `common` entry in `evidence/commits/US-4.json` was removed and recorded again without those two files.
+- The first shared commit (`1d8447d`) listed the commit record and receipt log as reviewed files, which change after each commit. The `common` entry in `evidence/commits/US-4.json` was removed and recorded again without those two files and this summary, which stage recording rewrites.

@@ -1,7 +1,7 @@
 # Note Editor
 
 **Capability ID**: `note-editor`
-**Updated**: 2026-12-25
+**Updated**: 2026-12-27
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -372,13 +372,14 @@ The apps SHALL preserve the user's draft and latest saved version when an edit c
 The apps SHALL protect unsupported or ambiguous content from modification, and show the bottom toolbar with only Add, Format, Checklist, Link, Undo and Redo able to act and the remaining actions disabled.
 
 #### Scenario: AC-028 Unsupported document
-- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a web link, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a ticked block that is not a to-do, or a block whose type is not one of the basic block types
+- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a web link, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a ticked block that is not a to-do, a code block that carries anything saving would lose, or a block whose type is neither one of the basic block types nor a code block
 - **THEN** it is read-only, its original content is preserved, and the user is informed that editing is unavailable by the top-bar status "Editing unavailable" of AC-107.
 
 #### Scenario: AC-029 Toolbar actions
 - **WHEN** the editor shows its bottom toolbar
 - **THEN** Mention, Comment and Smile are visible and disabled and cannot change the note.
 - **AND** Add, Format and Checklist are enabled for an editable note, Link is enabled as AC-124 and AC-128 describe, and Undo and Redo are enabled as FR-009 describes, and in a read-only note or during conflict recovery all nine tools are disabled.
+- **AND** while the cursor is in a code block, only Undo and Redo can act, as `code-blocks.md#AC-009` states, and the same holds for text selected inside one (`code-blocks.md#AC-010`).
 
 #### Scenario: AC-030 Keyboard
 - **WHEN** the software keyboard is visible and the body is focused
@@ -387,13 +388,13 @@ The apps SHALL protect unsupported or ambiguous content from modification, and s
 
 #### Scenario: AC-040 Edit supported content
 - **GIVEN** the user has full access to an existing note
-- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are of the basic block types, only a to-do being ticked, whose children carry formulas, including unsupported expressions that can be preserved unchanged, or text and marks limited to bold, italic, underline, strikethrough and code, including text that carries an internal note link
-- **THEN** it opens editable and shows its text line by line with its formatting and block types.
-- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else that cannot be preserved safely, including an unrecognized block or child, any other mark, a repeated or non-text mark entry or a line break inside a span, stays read-only.
+- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are of the basic block types or are code blocks holding unmarked text, only a to-do being ticked, whose other children carry formulas, including unsupported expressions that can be preserved unchanged, or text and marks limited to bold, italic, underline, strikethrough and code, including text that carries an internal note link
+- **THEN** it opens editable and shows its text line by line with its formatting and block types, and each code block as a code card.
+- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else that cannot be preserved safely, including an unrecognized block or child, any other mark, a repeated or non-text mark entry or a line break inside a span of a block that is not a code block, stays read-only.
 
 #### Scenario: AC-041 Save supported content
 - **WHEN** an edit to an editable note is saved
-- **THEN** it is stored as a version-1 document of basic blocks, keeping the identity of each line that was not removed, also when its type changes.
+- **THEN** it is stored as a version-1 document of basic and code blocks, keeping the identity of each line and code block that was not removed, also when a line's type changes.
 - **AND** opening a note without editing it never rewrites its stored content.
 
 ### Requirement: FR-018 Manage a note from More
@@ -438,6 +439,7 @@ The apps SHALL open a text-format row from the toolbar's Format tool in an edita
 #### Scenario: AC-059 Link and formula in the row
 - **WHEN** the format row is shown
 - **THEN** formula is enabled for an editable note and link is enabled as AC-124 and AC-128 describe.
+- **AND** while the cursor or selection is in a code block, every control except collapse is disabled.
 
 #### Scenario: AC-060 Controls keep focus
 - **WHEN** the user uses any enabled format row control
@@ -816,10 +818,10 @@ The apps SHALL let the user set the block type of lines in an editable note with
 
 #### Scenario: AC-187 Advanced blocks are not yet available
 - **WHEN** the panel shows Advanced blocks
-- **THEN** Code, Web bookmark, Mermaid, Bar chart, Line chart and Pie chart are visible, announced as disabled and cannot change the note.
+- **THEN** Code is enabled and acts as `code-blocks.md#FR-001` states, and Web bookmark, Mermaid, Bar chart, Line chart and Pie chart are visible, announced as disabled and cannot change the note.
 
 #### Scenario: AC-163 Add unavailable
-- **WHEN** the note is read-only or in conflict recovery
+- **WHEN** the note is read-only or in conflict recovery, or the cursor or selection is in code
 - **THEN** Add is disabled.
 
 ### Requirement: FR-036 Show each block type

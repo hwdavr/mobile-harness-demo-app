@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "bb391828f31cd6626d228c10a78a961c9b1c3a2f95df2e672647835845d7603f",
+  "frame": {
+    "id": "0:22455",
+    "name": "link-picker-failed-dark",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:22455",
+      "path": "link-picker-failed-dark",
+      "name": "link-picker-failed-dark",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#121212",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#121212",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:26475",
+      "path": "link-picker-failed-dark/system status bar",
+      "name": "system status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 57.25164031982422
+    },
+    {
+      "id": "0:26476",
+      "path": "link-picker-failed-dark/system status bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 14.774617195129395,
+      "y": 19.853391855955124,
+      "width": 29,
+      "height": 18,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14.774617195129395,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:26477",
+      "path": "link-picker-failed-dark/system status bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 20.315098643302917,
+      "width": 60.94529724121094,
+      "height": 16.621444702148438,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:26478",
+      "path": "link-picker-failed-dark/system status bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:26479",
+      "path": "link-picker-failed-dark/system status bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26480",
+      "path": "link-picker-failed-dark/system status bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:26481",
+      "path": "link-picker-failed-dark/system status bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26482",
+      "path": "link-picker-failed-dark/system status bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:26483",
+      "path": "link-picker-failed-dark/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26484",
+      "path": "link-picker-failed-dark/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22456",
+      "path": "link-picker-failed-dark/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 57.25164031982422,
+      "width": 390,
+      "height": 786.7483520507812
+    },
+    {
+      "id": "0:22457",
+      "path": "link-picker-failed-dark/content/link_picker_back",
+      "name": "link_picker_back",
+      "type": "FRAME",
+      "x": 36,
+      "y": 91.25164031982422,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:22458",
+      "path": "link-picker-failed-dark/content/link_picker_back/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 42,
+      "y": 95.25164031982422,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#B0B0B0",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22459",
+      "path": "link-picker-failed-dark/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 73.25164031982422,
+      "width": 200,
+      "height": 26,
+      "text": {
+        "characters": "Link to note",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 18,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#E1E1E1",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22460",
+      "path": "link-picker-failed-dark/content/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 56,
+      "y": 97.25164031982422,
+      "width": 88,
+      "height": 16,
+      "text": {
+        "characters": "Meeting notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#B0B0B0",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22461",
+      "path": "link-picker-failed-dark/content/link_picker_search",
+      "name": "link_picker_search",
+      "type": "FRAME",
+      "x": 16,
+      "y": 129.25164031982422,
+      "width": 358,
+      "height": 37,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          11.080963134765625,
+          0,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#2A2A2A",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 7.39
+      }
+    },
+    {
+      "id": "0:22462",
+      "path": "link-picker-failed-dark/content/link_picker_search/search",
+      "name": "search",
+      "type": "FRAME",
+      "x": 27.080963134765625,
+      "y": 140.33260345458984,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:22463",
+      "path": "link-picker-failed-dark/content/link_picker_search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 37.080963134765625,
+      "y": 150.33260345458984,
+      "width": 3,
+      "height": 3,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#B0B0B0",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.38,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22464",
+      "path": "link-picker-failed-dark/content/link_picker_search/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 29.080963134765625,
+      "y": 142.33260345458984,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#B0B0B0",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.25,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22465",
+      "path": "link-picker-failed-dark/content/link_picker_search/queryBox",
+      "name": "queryBox",
+      "type": "FRAME",
+      "x": 49.242889404296875,
+      "y": 137.71991157531738,
+      "width": 241.65866088867188,
+      "height": 20,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 1,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22466",
+      "path": "link-picker-failed-dark/content/link_picker_search/queryBox/query",
+      "name": "query",
+      "type": "TEXT",
+      "x": 49.242889404296875,
+      "y": 139.71991157531738,
+      "width": 100,
+      "height": 16,
+      "text": {
+        "characters": "Search notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12.927789688110352,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#B0B0B0",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22467",
+      "path": "link-picker-failed-dark/content/link_picker_search/clearButton",
+      "name": "clearButton",
+      "type": "FRAME",
+      "x": 347,
+      "y": 139.71991157531738,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:22468",
+      "path": "link-picker-failed-dark/content/link_picker_search/clearButton/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 351,
+      "y": 143.71991157531738,
+      "width": 8,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22469",
+      "path": "link-picker-failed-dark/content/link_picker_message",
+      "name": "link_picker_message",
+      "type": "TEXT",
+      "x": 20,
+      "y": 461.2516403198242,
+      "width": 350,
+      "height": 15,
+      "text": {
+        "characters": "Couldn\u2019t load notes. Check your connection and try again.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": "auto",
+        "align": "CENTER",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#CF6679",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22470",
+      "path": "link-picker-failed-dark/link_picker_retry",
+      "name": "link_picker_retry",
+      "type": "FRAME",
+      "x": 16,
+      "y": 770,
+      "width": 358,
+      "height": 50,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#9B8CFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 14
+      }
+    },
+    {
+      "id": "0:22471",
+      "path": "link-picker-failed-dark/link_picker_retry/Folder name",
+      "name": "Folder name",
+      "type": "TEXT",
+      "x": 171,
+      "y": 784,
+      "width": 48,
+      "height": 23,
+      "text": {
+        "characters": "Retry",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#121212",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "android": {
+    "base": "092babf8a547b72b1fbc1ce91df8cbbb25a8174b",
+    "commit": "666e0da2f5e83149136ee569c9728085d24e301c",
+    "paths": [
+      "app/src/androidTest/java/com/example/notesapp/DarkThemeJourneyTest.kt",
+      "app/src/androidTest/java/com/example/notesapp/NightModeRule.kt",
+      "app/src/main/AndroidManifest.xml",
+      "app/src/main/java/com/example/notesapp/MainActivity.kt",
+      "app/src/main/java/com/example/notesapp/ui/auth/screen/OnboardingScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/components/Shimmer.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorChecklist.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCodeInput.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorLinkBar.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRecovery.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorStatusBar.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorToolbar.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/LinkPickerScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/folders/screen/CollectionTiles.kt",
+      "app/src/main/java/com/example/notesapp/ui/folders/screen/FoldersSheets.kt",
+      "app/src/main/java/com/example/notesapp/ui/items/screen/ItemActions.kt",
+      "app/src/main/java/com/example/notesapp/ui/items/screen/SheetParts.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/HomeScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/MainTabsScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/tabs/screen/SettingsScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/theme/AppColors.kt",
+      "app/src/main/java/com/example/notesapp/ui/theme/AppTheme.kt",
+      "app/src/main/res/values-night/themes.xml",
+      "app/src/main/res/values/themes.xml",
+      "app/src/test/java/com/example/notesapp/ui/theme/AppColorsContrastTest.kt"
+    ]
+  },
+  "ios": {
+    "base": "4f4775c1f8481446d080fd666aa9f6bf3fefb7af",
+    "commit": "bccd5906462027371e1775b5a9e52a6581ac8e1e",
+    "paths": [
+      "NotesTakingAppiOS.xcodeproj/project.pbxproj",
+      "NotesTakingAppiOS/Assets.xcassets/LaunchBackground.colorset/Contents.json",
+      "NotesTakingAppiOS/DesignSystem/AppColors.swift",
+      "NotesTakingAppiOS/DesignSystem/DesignChrome.swift",
+      "NotesTakingAppiOS/DesignSystem/Shimmer.swift",
+      "NotesTakingAppiOS/DesignSystem/ThemeColors.swift",
+      "NotesTakingAppiOS/Info.plist",
+      "NotesTakingAppiOS/Views/Editor/ChecklistBoxes.swift",
+      "NotesTakingAppiOS/Views/Editor/MarkStyle.swift",
+      "NotesTakingAppiOS/Views/Tabs/FoldersSheets.swift",
+      "NotesTakingAppiOS/Views/Tabs/FoldersTree.swift",
+      "NotesTakingAppiOS/Views/Tabs/HomeScreen.swift",
+      "NotesTakingAppiOS/Views/Tabs/ItemActionSheets.swift",
+      "NotesTakingAppiOS/Views/Tabs/MainTabsScreen.swift",
+      "NotesTakingAppiOS/Views/Tabs/MoveScreen.swift",
+      "NotesTakingAppiOS/Views/Tabs/SettingsScreen.swift",
+      "NotesTakingAppiOSTests/ThemeColorsTests.swift",
+      "NotesTakingAppiOSUITests/DarkThemeJourneyTests.swift",
+      "NotesTakingAppiOSUITests/DarkThemeSheetTests.swift",
+      "NotesTakingAppiOSUITests/DarkThemeSupport.swift"
+    ]
+  },
+  "common": {
+    "base": "91258067aaaabfabe3a6c3065eae108afe5e87af",
+    "commit": "126b22a52cfc028c28a7b03769cb74998986c816",
+    "paths": [
+      ".scratch/2026-12-26-note-editor-code-blocks/tasks.md",
+      "docs/knowledge/pitfalls/jscpd-accepted-clones.md",
+      "docs/product/journey-registry.yaml"
+    ]
+  }
+}

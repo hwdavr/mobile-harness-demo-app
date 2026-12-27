@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "092babf8a547b72b1fbc1ce91df8cbbb25a8174b",
+  "report_content_sha256": "a1473b3915734e6ce083a83743b67800fdbf2aba174fca8606e0ad405c916462",
+  "approved_by": "user",
+  "approved_on": "2026-12-26",
+  "approval_reason": "US-3 dark theme: user answered \"Approve all 16\" to the listed matches.",
+  "exceptions": [
+    {
+      "fingerprint": "c675d32d091431044dee5a004dd89f5993ba05f205beefb3bd4403b7d353f4fb",
+      "reason": "Import and declaration lines that only share a shape.",
+      "first": "EditorFormulaSheet.kt:54-59",
+      "second": "MainTabsScreen.kt:42-48"
+    },
+    {
+      "fingerprint": "c92db763fa0ef56a15941a520f08a779d5a6af2eddda08962d49f895741319d9",
+      "reason": "Layout of the same shape on separate controls; new only because its color lines changed.",
+      "first": "LinkPickerScreen.kt:89-96",
+      "second": "ItemActions.kt:376-379"
+    },
+    {
+      "fingerprint": "670048abd00faf8b9ba31afe6d183269a8ee9bbb8d6bd8b08970ecc0a257fed7",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:10-29",
+      "second": "AppColors.kt:11-30"
+    },
+    {
+      "fingerprint": "665a2883ca70e3e3bf149fd060c338b6cb2279579e2a5f3a9e38448425f8326b",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:35-53",
+      "second": "AppColors.kt:36-54"
+    },
+    {
+      "fingerprint": "2060780fb67bfe7e07a2e3b2f01b8b89359cf895bd3bda177401918144bfe5f4",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:35-44",
+      "second": "AppColors.kt:58-67"
+    },
+    {
+      "fingerprint": "68bf9b1830767a403b4ffd235fd8009dccb00f6895b50f1097701f8a9ee24409",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:35-42",
+      "second": "AppColors.kt:71-78"
+    },
+    {
+      "fingerprint": "67c4275fc7fef80427464e7559459b4b91a92e237215e0dd6650686513bdce8b",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:45-54",
+      "second": "AppColors.kt:68-77"
+    },
+    {
+      "fingerprint": "89da62b1e61a9fd8755e94da7113a653b6e109f50590c24089a2fd88164ef1c5",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:48-55",
+      "second": "AppColors.kt:72-79"
+    },
+    {
+      "fingerprint": "cb0322d34a8491c8f9ba0c4dbdf84bff43f69e85d8bf33f470d434864d33b98f",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:90-101",
+      "second": "AppColors.kt:92-102"
+    },
+    {
+      "fingerprint": "ad2988ce4c0bb964de2cc1408b089befc44e598a49662c492d9716d907b92273",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:102-107",
+      "second": "AppColors.kt:103-108"
+    },
+    {
+      "fingerprint": "bf7e60820c5b6aff147c256d4c7cc61bc8fb9d74871c751fc166e315c68a3b8b",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:111-119",
+      "second": "AppColors.kt:112-120"
+    },
+    {
+      "fingerprint": "655157b2e28a457b7ff7d279a2e5200bdf4af227cf9359cd200bbcc586a0ada8",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.kt:120-125",
+      "second": "AppColors.kt:121-126"
+    }
+  ]
+}

@@ -1,0 +1,3238 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "bb391828f31cd6626d228c10a78a961c9b1c3a2f95df2e672647835845d7603f",
+  "frame": {
+    "id": "0:22515",
+    "name": "folders-search-keyboard",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:22515",
+      "path": "folders-search-keyboard",
+      "name": "folders-search-keyboard",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "stops": [
+              {
+                "color": "#F3F7FF",
+                "opacity": 1,
+                "position": 0
+              },
+              {
+                "color": "#EDF3FF",
+                "opacity": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:26527",
+      "path": "folders-search-keyboard/system status bar",
+      "name": "system status bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 57.25164031982422
+    },
+    {
+      "id": "0:26528",
+      "path": "folders-search-keyboard/system status bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 14.774617195129395,
+      "y": 19.853391855955124,
+      "width": 29,
+      "height": 18,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 14.774617195129395,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:26529",
+      "path": "folders-search-keyboard/system status bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 20.315098643302917,
+      "width": 60.94529724121094,
+      "height": 16.621444702148438,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:26530",
+      "path": "folders-search-keyboard/system status bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:26531",
+      "path": "folders-search-keyboard/system status bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 314.41138100624084,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26532",
+      "path": "folders-search-keyboard/system status bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:26533",
+      "path": "folders-search-keyboard/system status bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 336.5733072757721,
+      "y": 21.23851239681244,
+      "width": 15,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.23,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26534",
+      "path": "folders-search-keyboard/system status bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:26535",
+      "path": "folders-search-keyboard/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:26536",
+      "path": "folders-search-keyboard/system status bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 358.73523354530334,
+      "y": 20.315098643302917,
+      "width": 17,
+      "height": 17,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22516",
+      "path": "folders-search-keyboard/content",
+      "name": "content",
+      "type": "FRAME",
+      "x": 0,
+      "y": 57.25164031982422,
+      "width": 390,
+      "height": 696.2538452148438
+    },
+    {
+      "id": "0:22517",
+      "path": "folders-search-keyboard/content/searchRow",
+      "name": "searchRow",
+      "type": "FRAME",
+      "x": 15,
+      "y": 66.25164031982422,
+      "width": 350,
+      "height": 36.93654251098633,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22518",
+      "path": "folders-search-keyboard/content/searchRow/searchField",
+      "name": "searchField",
+      "type": "FRAME",
+      "x": 15,
+      "y": 66.25164031982422,
+      "width": 309.36981201171875,
+      "height": 36.93654251098633,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          11.080963134765625,
+          0,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 7.39
+      }
+    },
+    {
+      "id": "0:22519",
+      "path": "folders-search-keyboard/content/searchRow/searchField/search",
+      "name": "search",
+      "type": "FRAME",
+      "x": 26.080963134765625,
+      "y": 77.33260345458984,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:22520",
+      "path": "folders-search-keyboard/content/searchRow/searchField/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 36.080963134765625,
+      "y": 87.33260345458984,
+      "width": 3,
+      "height": 3,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.38,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22521",
+      "path": "folders-search-keyboard/content/searchRow/searchField/search/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 28.080963134765625,
+      "y": 79.33260345458984,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#8E959B",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.25,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22522",
+      "path": "folders-search-keyboard/content/searchRow/searchField/queryBox",
+      "name": "queryBox",
+      "type": "FRAME",
+      "x": 48.242889404296875,
+      "y": 74.71991157531738,
+      "width": 241.65866088867188,
+      "height": 20,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 1,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22523",
+      "path": "folders-search-keyboard/content/searchRow/searchField/queryBox/query",
+      "name": "query",
+      "type": "TEXT",
+      "x": 48.242889404296875,
+      "y": 76.71991157531738,
+      "width": 26,
+      "height": 16,
+      "text": {
+        "characters": "plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 12.927789688110352,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22524",
+      "path": "folders-search-keyboard/content/searchRow/searchField/clearButton",
+      "name": "clearButton",
+      "type": "FRAME",
+      "x": 297.2888488769531,
+      "y": 76.71991157531738,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:22525",
+      "path": "folders-search-keyboard/content/searchRow/searchField/clearButton/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 301.2888488769531,
+      "y": 80.71991157531738,
+      "width": 8,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22526",
+      "path": "folders-search-keyboard/content/searchRow/avatar",
+      "name": "avatar",
+      "type": "FRAME",
+      "x": 331.7571105957031,
+      "y": 68.09846687316895,
+      "width": 33.242889404296875,
+      "height": 33.242889404296875,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E8C39D",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 9.23
+      }
+    },
+    {
+      "id": "0:22527",
+      "path": "folders-search-keyboard/content/searchRow/avatar/user",
+      "name": "user",
+      "type": "FRAME",
+      "x": 340.991247177124,
+      "y": 77.33260345458984,
+      "width": 14.774617195129395,
+      "height": 14.774617195129395
+    },
+    {
+      "id": "0:22528",
+      "path": "folders-search-keyboard/content/searchRow/avatar/user/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 343.991247177124,
+      "y": 86.33260345458984,
+      "width": 9,
+      "height": 4,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.31,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22529",
+      "path": "folders-search-keyboard/content/searchRow/avatar/user/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 345.991247177124,
+      "y": 79.33260345458984,
+      "width": 5,
+      "height": 5,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.25,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22530",
+      "path": "folders-search-keyboard/content/collections",
+      "name": "collections",
+      "type": "FRAME",
+      "x": 15,
+      "y": 120.25164031982422,
+      "width": 350,
+      "height": 125.71990966796875,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 11.080963134765625,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22531",
+      "path": "folders-search-keyboard/content/collections/collectionsLabel",
+      "name": "collectionsLabel",
+      "type": "TEXT",
+      "x": 15,
+      "y": 120.25164031982422,
+      "width": 90,
+      "height": 20,
+      "text": {
+        "characters": "Collections",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16.621444702148438,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22532",
+      "path": "folders-search-keyboard/content/collections/collectionTiles",
+      "name": "collectionTiles",
+      "type": "FRAME",
+      "x": 15,
+      "y": 151.33260345458984,
+      "width": 350,
+      "height": 94.63894653320312,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22533",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)",
+      "name": "collection tile All Notes (CollectionTile)",
+      "type": "FRAME",
+      "x": 15,
+      "y": 151.33260345458984,
+      "width": 111.7417984008789,
+      "height": 94.63894653320312,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E6EAF2",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 16.62
+      }
+    },
+    {
+      "id": "0:22534",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 26.080963134765625,
+      "y": 162.41356658935547,
+      "width": 33.242889404296875,
+      "height": 33.242889404296875,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 11.08
+      }
+    },
+    {
+      "id": "0:22535",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/notebook",
+      "name": "notebook",
+      "type": "FRAME",
+      "x": 34.391685485839844,
+      "y": 170.7242889404297,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:22536",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 35.391685485839844,
+      "y": 174.7242889404297,
+      "width": 3,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.42,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22537",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 37.391685485839844,
+      "y": 171.7242889404297,
+      "width": 11,
+      "height": 14,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22538",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/notebook/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 45.391685485839844,
+      "y": 171.7242889404297,
+      "width": 1,
+      "height": 14,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.39,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22539",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 26.080963134765625,
+      "y": 203.04376220703125,
+      "width": 60,
+      "height": 31.846826553344727,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 1.8468271493911743,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22540",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 26.080963134765625,
+      "y": 203.04376220703125,
+      "width": 60,
+      "height": 17,
+      "text": {
+        "characters": "All Notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22541",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile All Notes (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 26.080963134765625,
+      "y": 221.89058876037598,
+      "width": 44,
+      "height": 13,
+      "text": {
+        "characters": "12 notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 11.080963134765625,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22542",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)",
+      "name": "collection tile Favorites (CollectionTile)",
+      "type": "FRAME",
+      "x": 134.1291046142578,
+      "y": 151.33260345458984,
+      "width": 111.7417984008789,
+      "height": 94.63894653320312,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFF1CC",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 16.62
+      }
+    },
+    {
+      "id": "0:22543",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 145.21006774902344,
+      "y": 162.41356658935547,
+      "width": 33.242889404296875,
+      "height": 33.242889404296875,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 11.08
+      }
+    },
+    {
+      "id": "0:22544",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame/star",
+      "name": "star",
+      "type": "FRAME",
+      "x": 153.52079010009766,
+      "y": 170.7242889404297,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:22545",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame/star/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 154.52079010009766,
+      "y": 171.7242889404297,
+      "width": 14,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#D99A00",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.38,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22546",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 145.21006774902344,
+      "y": 203.04376220703125,
+      "width": 61,
+      "height": 31.846826553344727,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 1.8468271493911743,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22547",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 145.21006774902344,
+      "y": 203.04376220703125,
+      "width": 61,
+      "height": 17,
+      "text": {
+        "characters": "Favorites",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22548",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Favorites (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 145.21006774902344,
+      "y": 221.89058876037598,
+      "width": 39,
+      "height": 13,
+      "text": {
+        "characters": "3 items",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 11.080963134765625,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22549",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)",
+      "name": "collection tile Archive (CollectionTile)",
+      "type": "FRAME",
+      "x": 253.25820922851562,
+      "y": 151.33260345458984,
+      "width": 111.7417984008789,
+      "height": 94.63894653320312,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 7.387308597564697,
+        "padding": [
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625,
+          11.080963134765625
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E7E4FF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 16.62
+      }
+    },
+    {
+      "id": "0:22550",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 264.33917236328125,
+      "y": 162.41356658935547,
+      "width": 33.242889404296875,
+      "height": 33.242889404296875,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 11.08
+      }
+    },
+    {
+      "id": "0:22551",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame/archive",
+      "name": "archive",
+      "type": "FRAME",
+      "x": 272.64989471435547,
+      "y": 170.7242889404297,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:22552",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame/archive/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 273.64989471435547,
+      "y": 172.7242889404297,
+      "width": 14,
+      "height": 3,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.3,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22553",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame/archive/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 275.64989471435547,
+      "y": 176.7242889404297,
+      "width": 11,
+      "height": 9,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.38,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22554",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame",
+      "name": "Frame",
+      "type": "FRAME",
+      "x": 264.33917236328125,
+      "y": 203.04376220703125,
+      "width": 51,
+      "height": 31.846826553344727,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 1.8468271493911743,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22555",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 264.33917236328125,
+      "y": 203.04376220703125,
+      "width": 51,
+      "height": 17,
+      "text": {
+        "characters": "Archive",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22556",
+      "path": "folders-search-keyboard/content/collections/collectionTiles/collection tile Archive (CollectionTile)/Frame/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 264.33917236328125,
+      "y": 221.89058876037598,
+      "width": 39,
+      "height": 13,
+      "text": {
+        "characters": "2 items",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 11.080963134765625,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22557",
+      "path": "folders-search-keyboard/content/myNotesSection",
+      "name": "myNotesSection",
+      "type": "FRAME",
+      "x": 15,
+      "y": 263.2516403198242,
+      "width": 350,
+      "height": 366
+    },
+    {
+      "id": "0:22558",
+      "path": "folders-search-keyboard/content/myNotesSection/section_title My Notes (SectionTitle)",
+      "name": "section_title My Notes (SectionTitle)",
+      "type": "FRAME",
+      "x": 15,
+      "y": 263.2516403198242,
+      "width": 350,
+      "height": 29.54923439025879,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:22559",
+      "path": "folders-search-keyboard/content/myNotesSection/section_title My Notes (SectionTitle)/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 15,
+      "y": 268.0262575149536,
+      "width": 77,
+      "height": 20,
+      "text": {
+        "characters": "My Notes",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16.621444702148438,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22560",
+      "path": "folders-search-keyboard/content/myNotesSection/section_title My Notes (SectionTitle)/add folder button",
+      "name": "add folder button",
+      "type": "FRAME",
+      "x": 335.4507751464844,
+      "y": 263.2516403198242,
+      "width": 29.54923439025879,
+      "height": 29.54923439025879,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 10.16
+      }
+    },
+    {
+      "id": "0:22561",
+      "path": "folders-search-keyboard/content/myNotesSection/section_title My Notes (SectionTitle)/add folder button/plus",
+      "name": "plus",
+      "type": "FRAME",
+      "x": 341.91466999053955,
+      "y": 269.7155351638794,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:22562",
+      "path": "folders-search-keyboard/content/myNotesSection/section_title My Notes (SectionTitle)/add folder button/plus/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 345.91466999053955,
+      "y": 273.7155351638794,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22563",
+      "path": "folders-search-keyboard/content/myNotesSection/folders",
+      "name": "folders",
+      "type": "FRAME",
+      "x": 15,
+      "y": 296.2516403198242,
+      "width": 350,
+      "height": 333
+    },
+    {
+      "id": "0:22564",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal",
+      "name": "folder Personal",
+      "type": "FRAME",
+      "x": 15,
+      "y": 296.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22565",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/chevron-right",
+      "name": "chevron-right",
+      "type": "FRAME",
+      "x": 19,
+      "y": 307.2516403198242,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:22566",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/chevron-right/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 25,
+      "y": 311.2516403198242,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22567",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 43,
+      "y": 305.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22568",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 45,
+      "y": 308.2516403198242,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22569",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 70,
+      "y": 306.2516403198242,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "Personal",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22570",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 305.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22571",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 313.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22572",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 313.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22573",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 313.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22574",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 306.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22575",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Personal/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 310.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22576",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans",
+      "name": "folder Travel Plans",
+      "type": "FRAME",
+      "x": 15,
+      "y": 333.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22577",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/chevron-right",
+      "name": "chevron-right",
+      "type": "FRAME",
+      "x": 43,
+      "y": 344.2516403198242,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:22578",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/chevron-right/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 49,
+      "y": 348.2516403198242,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22579",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 67,
+      "y": 342.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22580",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 69,
+      "y": 345.2516403198242,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22581",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 94,
+      "y": 343.2516403198242,
+      "width": 202,
+      "height": 17,
+      "text": {
+        "characters": "Travel Plans",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22582",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 342.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22583",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 350.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22584",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 350.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22585",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 350.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22586",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 343.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22587",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Travel Plans/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 347.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22588",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan",
+      "name": "note Day 1 plan",
+      "type": "FRAME",
+      "x": 15,
+      "y": 370.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22589",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 91,
+      "y": 379.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22590",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 94,
+      "y": 381.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22591",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 97,
+      "y": 381.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22592",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 118,
+      "y": 380.2516403198242,
+      "width": 178,
+      "height": 17,
+      "text": {
+        "characters": "Day 1 plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22593",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 379.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22594",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 387.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22595",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 387.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22596",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 387.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22597",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 380.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22598",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Day 1 plan/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 384.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22599",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary",
+      "name": "note Hong Kong Itinerary",
+      "type": "FRAME",
+      "x": 15,
+      "y": 407.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22600",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 67,
+      "y": 416.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22601",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 70,
+      "y": 418.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22602",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 73,
+      "y": 418.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22603",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 94,
+      "y": 417.2516403198242,
+      "width": 202,
+      "height": 17,
+      "text": {
+        "characters": "Hong Kong Itinerary",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22604",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 416.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22605",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 424.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22606",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 424.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22607",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 424.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22608",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 417.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22609",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Hong Kong Itinerary/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 421.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22610",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work",
+      "name": "folder Work",
+      "type": "FRAME",
+      "x": 15,
+      "y": 444.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22611",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/chevron-right",
+      "name": "chevron-right",
+      "type": "FRAME",
+      "x": 19,
+      "y": 455.2516403198242,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:22612",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/chevron-right/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 25,
+      "y": 459.2516403198242,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22613",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 43,
+      "y": 453.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22614",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 45,
+      "y": 456.2516403198242,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22615",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 70,
+      "y": 454.2516403198242,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "Work",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22616",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 453.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22617",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 461.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22618",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 461.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22619",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 461.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22620",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 454.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22621",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Work/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 458.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22622",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects",
+      "name": "folder Projects",
+      "type": "FRAME",
+      "x": 15,
+      "y": 481.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22623",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/chevron-right",
+      "name": "chevron-right",
+      "type": "FRAME",
+      "x": 43,
+      "y": 492.2516403198242,
+      "width": 15,
+      "height": 15
+    },
+    {
+      "id": "0:22624",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/chevron-right/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 49,
+      "y": 496.2516403198242,
+      "width": 4,
+      "height": 8,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22625",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 67,
+      "y": 490.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22626",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 69,
+      "y": 493.2516403198242,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22627",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 94,
+      "y": 491.2516403198242,
+      "width": 202,
+      "height": 17,
+      "text": {
+        "characters": "Projects",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22628",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 490.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22629",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 498.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22630",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 498.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22631",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 498.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22632",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 491.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22633",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Projects/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 495.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22634",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap",
+      "name": "note Quarterly roadmap",
+      "type": "FRAME",
+      "x": 15,
+      "y": 518.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22635",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 91,
+      "y": 527.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22636",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 94,
+      "y": 529.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22637",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 97,
+      "y": 529.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22638",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 118,
+      "y": 528.2516403198242,
+      "width": 178,
+      "height": 17,
+      "text": {
+        "characters": "Quarterly roadmap",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22639",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 527.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22640",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 535.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22641",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 535.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22642",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 535.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22643",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 528.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22644",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Quarterly roadmap/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 532.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22645",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans",
+      "name": "folder Meal plans",
+      "type": "FRAME",
+      "x": 15,
+      "y": 555.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22646",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/folder",
+      "name": "folder",
+      "type": "FRAME",
+      "x": 43,
+      "y": 564.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22647",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/folder/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 45,
+      "y": 567.2516403198242,
+      "width": 15,
+      "height": 13,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.52,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22648",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 70,
+      "y": 565.2516403198242,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "Meal plans",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22649",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 564.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22650",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 572.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22651",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 572.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22652",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 572.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22653",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 565.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22654",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/folder Meal plans/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 569.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22655",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note",
+      "name": "note Untitled note",
+      "type": "FRAME",
+      "x": 15,
+      "y": 592.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22656",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 43,
+      "y": 601.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22657",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 46,
+      "y": 603.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22658",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 49,
+      "y": 603.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22659",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 70,
+      "y": 602.2516403198242,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "Untitled note",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22660",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 601.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22661",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 609.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22662",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 609.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22663",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 609.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22664",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/Add item",
+      "name": "Add item",
+      "type": "FRAME",
+      "x": 345,
+      "y": 602.2516403198242,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "id": "0:22665",
+      "path": "folders-search-keyboard/content/myNotesSection/folders/note Untitled note/Add item/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 349,
+      "y": 606.2516403198242,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22666",
+      "path": "folders-search-keyboard/content/sharedSection",
+      "name": "sharedSection",
+      "type": "FRAME",
+      "x": 15,
+      "y": 642.2516403198242,
+      "width": 350,
+      "height": 61
+    },
+    {
+      "id": "0:22667",
+      "path": "folders-search-keyboard/content/sharedSection/section_title Shared (SectionTitle)",
+      "name": "section_title Shared (SectionTitle)",
+      "type": "TEXT",
+      "x": 15,
+      "y": 642.2516403198242,
+      "width": 60,
+      "height": 24,
+      "text": {
+        "characters": "Shared",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 16.621444702148438,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22668",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan",
+      "name": "note Release plan",
+      "type": "FRAME",
+      "x": 15,
+      "y": 666.2516403198242,
+      "width": 350,
+      "height": 37
+    },
+    {
+      "id": "0:22669",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/file-text",
+      "name": "file-text",
+      "type": "FRAME",
+      "x": 43,
+      "y": 675.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22670",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 46,
+      "y": 677.2516403198242,
+      "width": 12,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22671",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/file-text/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 49,
+      "y": 677.2516403198242,
+      "width": 9,
+      "height": 12,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.55,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22672",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/Text",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 70,
+      "y": 676.2516403198242,
+      "width": 226,
+      "height": 17,
+      "text": {
+        "characters": "Release plan",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 13.851203918457031,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22673",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/more-horizontal",
+      "name": "more-horizontal",
+      "type": "FRAME",
+      "x": 319,
+      "y": 675.2516403198242,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:22674",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 327,
+      "y": 683.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2.01,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22675",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 683.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22676",
+      "path": "folders-search-keyboard/content/sharedSection/note Release plan/more-horizontal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 322,
+      "y": 683.2516403198242,
+      "width": 2,
+      "height": 2,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 2,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22677",
+      "path": "folders-search-keyboard/content/sharedSection/Add shared item",
+      "name": "Add shared item",
+      "type": "FRAME",
+      "x": 335,
+      "y": 637.2516403198242,
+      "width": 30,
+      "height": 30,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 10.16
+      }
+    },
+    {
+      "id": "0:22678",
+      "path": "folders-search-keyboard/content/sharedSection/Add shared item/plus",
+      "name": "plus",
+      "type": "FRAME",
+      "x": 341.6892776489258,
+      "y": 643.94091796875,
+      "width": 16.621444702148438,
+      "height": 16.621444702148438
+    },
+    {
+      "id": "0:22679",
+      "path": "folders-search-keyboard/content/sharedSection/Add shared item/plus/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 345.6892776489258,
+      "y": 647.94091796875,
+      "width": 10,
+      "height": 10,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.43,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:22680",
+      "path": "folders-search-keyboard/system-ime",
+      "name": "system-ime",
+      "type": "RECTANGLE",
+      "x": 0,
+      "y": 538,
+      "width": 390,
+      "height": 305.9083251953125,
+      "style": {
+        "fills": [
+          {
+            "type": "IMAGE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:22681",
+      "path": "folders-search-keyboard/caret",
+      "name": "caret",
+      "type": "RECTANGLE",
+      "x": 75,
+      "y": 77,
+      "width": 2,
+      "height": 16,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#6E7BFF",
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

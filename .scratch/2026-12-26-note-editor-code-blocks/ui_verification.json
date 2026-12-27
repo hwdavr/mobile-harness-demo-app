@@ -1,0 +1,2669 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-26-note-editor-code-blocks/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review of the new and dark-theme states (the user's limit), plus 16 further states the user asked to have captured: capture at the state's Viewport beside the approved design, approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "matches the design export",
+        "theme": "light and dark, per state",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "Implement": "PASS",
+        "Test": "PASS",
+        "Code Quality Fix": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-ready",
+          "design_image": "design/mockup_editor-code-ready.png",
+          "review_capture": "evidence/android/ui/editor-code-ready.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-ready.png",
+          "capture_sha256": "db5db17bb1d27853dcf4819a5fb5dc70d0a5c2cd2be2632131e67b1c7a3759db",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-empty",
+          "design_image": "design/mockup_editor-code-empty.png",
+          "review_capture": "evidence/android/ui/editor-code-empty.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-empty.png",
+          "capture_sha256": "6bb518709f72cbd91df120a40bbf543d39cc94d4ead721500f9251542faa591a",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: the capture has no visible cursor.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-keyboard",
+          "design_image": "design/mockup_editor-code-keyboard.png",
+          "review_capture": "evidence/android/ui/editor-code-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-keyboard.png",
+          "capture_sha256": "3cbda92268e536e4e8cb79b336798242fd05e605acb59032575707310f7038d7",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-text-keyboard",
+          "design_image": "design/mockup_editor-code-text-keyboard.png",
+          "review_capture": "evidence/android/ui/editor-code-text-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-text-keyboard.png",
+          "capture_sha256": "b70f9ecaa2aa13d48af8e9dd115c7407defa87c0a250711eb89d2bad362cfeb7",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: a gap sits above the first code block, so the note sits lower than in the frame; the keyboard shows its suggestion bar and capital letters.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-format-row",
+          "design_image": "design/mockup_editor-code-format-row.png",
+          "review_capture": "evidence/android/ui/editor-code-format-row.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-format-row.png",
+          "capture_sha256": "2434419b08336c7c670800323b91fdedf9a1ff06205e302e2da543466cfd7361",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-language",
+          "design_image": "design/mockup_editor-code-language.png",
+          "review_capture": "evidence/android/ui/editor-code-language.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-language.png",
+          "capture_sha256": "3db27625cb5be19984364fd30ac0ca97ac5f3c9aa5948702e9dfb872f4cec99b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android (light and dark): the last visible row, HTML, is hidden behind Cancel until the list is scrolled.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-copied",
+          "design_image": "design/mockup_editor-code-copied.png",
+          "review_capture": "evidence/android/ui/editor-code-copied.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-copied.png",
+          "capture_sha256": "7b558951c1fc7f14590da6d6ac8339a1d135b4695d85bef602751d9e0a035315",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-readonly",
+          "design_image": "design/mockup_editor-code-readonly.png",
+          "review_capture": "evidence/android/ui/editor-code-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-readonly.png",
+          "capture_sha256": "d1c8a9a7cd04fcad2227a90cfcbb1308b59b8f65d43d9c845f61e1d05646874f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-code",
+          "design_image": "design/mockup_editor-conflict-draft-code.png",
+          "review_capture": "evidence/android/ui/editor-conflict-draft-code.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-draft-code.png",
+          "capture_sha256": "c6e305c90f623ab16cd6da3a01ddb30ec69db2e48ff1fa918fbe8017cca4138c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-code",
+          "design_image": "design/mockup_editor-blocks-panel-code.png",
+          "review_capture": "evidence/android/ui/editor-blocks-panel-code.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-panel-code.png",
+          "capture_sha256": "8dc768912507b756bcdce5ad1dcbc3aba19ad9659aa05664e7e38b1b53b79c41",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options",
+          "design_image": "design/mockup_editor-code-options.png",
+          "review_capture": "evidence/android/ui/editor-code-options.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-options.png",
+          "capture_sha256": "a578177ae1282f7f4b75279e48733ccf6cc5e099e9573ee395835d2edf416786",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-readonly",
+          "design_image": "design/mockup_editor-code-options-readonly.png",
+          "review_capture": "evidence/android/ui/editor-code-options-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-options-readonly.png",
+          "capture_sha256": "0f256cab3d5f85d49d6e30f1b593102dfecfd49a40008d7bf9e79268b570735f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-empty",
+          "design_image": "design/mockup_editor-code-options-empty.png",
+          "review_capture": "evidence/android/ui/editor-code-options-empty.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-options-empty.png",
+          "capture_sha256": "98f195abab2f8edcb15380ef6cd1572484ff484fb2742bd6c6de9dae1577d9b1",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-ready-dark",
+          "design_image": "design/mockup_editor-code-ready-dark.png",
+          "review_capture": "evidence/android/ui/editor-code-ready-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-ready-dark.png",
+          "capture_sha256": "5ac83118b50cd95707bd8822b184941eba24ee6a852406293cf042d69baf2528",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-row",
+          "design_image": "design/mockup_settings-theme-row.png",
+          "review_capture": "evidence/android/ui/settings-theme-row.png",
+          "comparison_image": "evidence/android/ui/compare/settings-theme-row.png",
+          "capture_sha256": "ff36d4572b19c4b4a02f3b9a6f38ecc7c2e16d381f17f2b7b71d8819c8540c6c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-choices",
+          "design_image": "design/mockup_settings-theme-choices.png",
+          "review_capture": "evidence/android/ui/settings-theme-choices.png",
+          "comparison_image": "evidence/android/ui/compare/settings-theme-choices.png",
+          "capture_sha256": "a098d1728056070edb1fbe8e607c9c1c214c3380356d863af46c77ffa7a3a2bf",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Session restoring",
+          "state_id": "restoring-dark",
+          "design_image": "design/mockup_restoring-dark.png",
+          "review_capture": "evidence/android/ui/restoring-dark.png",
+          "comparison_image": "evidence/android/ui/compare/restoring-dark.png",
+          "capture_sha256": "d1e4f6a099905db38d7dec0cf8d9f38ae2aa28f83e572c454992e31a274c28de",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android: the spinner is caught at the start of its turn and shows as a dot (also in other loading captures).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-ready-dark",
+          "design_image": "design/mockup_onboarding-ready-dark.png",
+          "review_capture": "evidence/android/ui/onboarding-ready-dark.png",
+          "comparison_image": "evidence/android/ui/compare/onboarding-ready-dark.png",
+          "capture_sha256": "ec8e919e67f7024feabc7e468aceccf2740bd23e8cca700c3b0f660c016eaa40",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android: the shadow under the book is a rounded bar, the frame draws an ellipse (same shape in light).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-pending-dark",
+          "design_image": "design/mockup_onboarding-pending-dark.png",
+          "review_capture": "evidence/android/ui/onboarding-pending-dark.png",
+          "comparison_image": "evidence/android/ui/compare/onboarding-pending-dark.png",
+          "capture_sha256": "6224900a242fcc2a16ec4d11b37e0d18f0972f3398c057f17fecdc5938e40bc2",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-error-dark",
+          "design_image": "design/mockup_onboarding-error-dark.png",
+          "review_capture": "evidence/android/ui/onboarding-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/onboarding-error-dark.png",
+          "capture_sha256": "3c6ae4a1fd9fa231b309fab3bda711af712f8fcdd077661bdf3acb456a086653",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-ready-dark",
+          "design_image": "design/mockup_home-ready-dark.png",
+          "review_capture": "evidence/android/ui/home-ready-dark.png",
+          "comparison_image": "evidence/android/ui/compare/home-ready-dark.png",
+          "capture_sha256": "d047cb63e9e2d3132096e05379392107565d3c5d062833b21cfe7ff347a14c7c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-dark",
+          "design_image": "design/mockup_home-search-dark.png",
+          "review_capture": "evidence/android/ui/home-search-dark.png",
+          "comparison_image": "evidence/android/ui/compare/home-search-dark.png",
+          "capture_sha256": "180e72da3082e70817452454d1d0846cce260871ffee379f21752c2851212d87",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-loading-dark",
+          "design_image": "design/mockup_home-loading-dark.png",
+          "review_capture": "evidence/android/ui/home-loading-dark.png",
+          "comparison_image": "evidence/android/ui/compare/home-loading-dark.png",
+          "capture_sha256": "d0c4b6f44febe880977af4a367e55bd716189104e36c8351380a97177181c7f4",
+          "reused_components": [
+            "Shared shimmer"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-empty-dark",
+          "design_image": "design/mockup_home-empty-dark.png",
+          "review_capture": "evidence/android/ui/home-empty-dark.png",
+          "comparison_image": "evidence/android/ui/compare/home-empty-dark.png",
+          "capture_sha256": "bfac01f46be120721a8e40078cb2341ada17aab8d84282af990475a725c5cd0f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-error-dark",
+          "design_image": "design/mockup_home-error-dark.png",
+          "review_capture": "evidence/android/ui/home-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/home-error-dark.png",
+          "capture_sha256": "929de8f2a98d3fac9850b4f308009b8373f8df6e63d5757b39a3a78fe5056e60",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-ready-dark",
+          "design_image": "design/mockup_folders-ready-dark.png",
+          "review_capture": "evidence/android/ui/folders-ready-dark.png",
+          "comparison_image": "evidence/android/ui/compare/folders-ready-dark.png",
+          "capture_sha256": "06b034c74ca9c9f3b2d0eee8e8ae5d4e5e1b087205fe8cea7f76f785a465571f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-loading-dark",
+          "design_image": "design/mockup_folders-loading-dark.png",
+          "review_capture": "evidence/android/ui/folders-loading-dark.png",
+          "comparison_image": "evidence/android/ui/compare/folders-loading-dark.png",
+          "capture_sha256": "2a4117203ff0d1a247164284a200f5aa9a73595dd7b3c4dcf600c3dc3e9e3be1",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-empty-dark",
+          "design_image": "design/mockup_folders-empty-dark.png",
+          "review_capture": "evidence/android/ui/folders-empty-dark.png",
+          "comparison_image": "evidence/android/ui/compare/folders-empty-dark.png",
+          "capture_sha256": "bc7aea11e0d4099ade307d0821274b6eb803db4dd9c5d0a3ee2e9429d85b8f48",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-error-dark",
+          "design_image": "design/mockup_folders-error-dark.png",
+          "review_capture": "evidence/android/ui/folders-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/folders-error-dark.png",
+          "capture_sha256": "fe622928bbae660940578089f06027446e42cb1c5321eb573350e9579437657f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-dark",
+          "design_image": "design/mockup_folders-search-dark.png",
+          "review_capture": "evidence/android/ui/folders-search-dark.png",
+          "comparison_image": "evidence/android/ui/compare/folders-search-dark.png",
+          "capture_sha256": "4457eae59d0ec7becb7d34a68f52b739b7d8cc321752f19b67d986c892c419a4",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Collection list",
+          "state_id": "collection-list-dark",
+          "design_image": "design/mockup_collection-list-dark.png",
+          "review_capture": "evidence/android/ui/collection-list-dark.png",
+          "comparison_image": "evidence/android/ui/compare/collection-list-dark.png",
+          "capture_sha256": "7fef2039c05ef733289c93bf200e3099866e61686a44e2980a27acfae368e009",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-row-dark",
+          "design_image": "design/mockup_settings-theme-row-dark.png",
+          "review_capture": "evidence/android/ui/settings-theme-row-dark.png",
+          "comparison_image": "evidence/android/ui/compare/settings-theme-row-dark.png",
+          "capture_sha256": "1c2125b7dbbaeb4833fdc52ecc8499510075113c9913a32367931c992b4f800e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-choices-dark",
+          "design_image": "design/mockup_settings-theme-choices-dark.png",
+          "review_capture": "evidence/android/ui/settings-theme-choices-dark.png",
+          "comparison_image": "evidence/android/ui/compare/settings-theme-choices-dark.png",
+          "capture_sha256": "56f22cc3ba3d1f5975533f070aa4a4a3d487ad120d4fd0ce2440f3362ddd450f",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Item options",
+          "state_id": "item-options-dark",
+          "design_image": "design/mockup_item-options-dark.png",
+          "review_capture": "evidence/android/ui/item-options-dark.png",
+          "comparison_image": "evidence/android/ui/compare/item-options-dark.png",
+          "capture_sha256": "15c061a1bb5e3a2fe8d9e3b08c10da51c011dff0ff5a40533ac73b9e1524162b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add sheet",
+          "state_id": "add-sheet-dark",
+          "design_image": "design/mockup_add-sheet-dark.png",
+          "review_capture": "evidence/android/ui/add-sheet-dark.png",
+          "comparison_image": "evidence/android/ui/compare/add-sheet-dark.png",
+          "capture_sha256": "322226fd81c62e1ed2fd5a77d18e4beac01e9a6d2b79fb81097310a13889a317",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "add-name-dark",
+          "design_image": "design/mockup_add-name-dark.png",
+          "review_capture": "evidence/android/ui/add-name-dark.png",
+          "comparison_image": "evidence/android/ui/compare/add-name-dark.png",
+          "capture_sha256": "2e4e9078beea4e624f6aff83dcbdea061646b1ab46971f8a222560bb01f63fd4",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "rename-dialog-dark",
+          "design_image": "design/mockup_rename-dialog-dark.png",
+          "review_capture": "evidence/android/ui/rename-dialog-dark.png",
+          "comparison_image": "evidence/android/ui/compare/rename-dialog-dark.png",
+          "capture_sha256": "2053c62cb601c207c321ad543fd09454e1cdcbbc9a6cc7e4146bea32c2aea04d",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "description-dialog-dark",
+          "design_image": "design/mockup_description-dialog-dark.png",
+          "review_capture": "evidence/android/ui/description-dialog-dark.png",
+          "comparison_image": "evidence/android/ui/compare/description-dialog-dark.png",
+          "capture_sha256": "09ce9e1f791c9c294d729a3cdba181f6a83e1e848e01e2167c2b253df995e44f",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Item error",
+          "state_id": "item-error-dialog-dark",
+          "design_image": "design/mockup_item-error-dialog-dark.png",
+          "review_capture": "evidence/android/ui/item-error-dialog-dark.png",
+          "comparison_image": "evidence/android/ui/compare/item-error-dialog-dark.png",
+          "capture_sha256": "8ae5537773abab4a1485c4a53fd812bf033dada54d9406a3a8f0b5efecb46eb0",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Move",
+          "state_id": "move-dark",
+          "design_image": "design/mockup_move-dark.png",
+          "review_capture": "evidence/android/ui/move-dark.png",
+          "comparison_image": "evidence/android/ui/compare/move-dark.png",
+          "capture_sha256": "548de578030e16c1c1f45122741d3c0eb26d7e2003e9d1f1989fd7cfd9e638bf",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-loading-dark",
+          "design_image": "design/mockup_editor-loading-dark.png",
+          "review_capture": "evidence/android/ui/editor-loading-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-loading-dark.png",
+          "capture_sha256": "3fd783d605dfda63111a8e7fdc6df275d614a0b93357dd1befcd08dad869048a",
+          "reused_components": [
+            "Shared shimmer"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-load-error-dark",
+          "design_image": "design/mockup_editor-load-error-dark.png",
+          "review_capture": "evidence/android/ui/editor-load-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-load-error-dark.png",
+          "capture_sha256": "7a48b012bc5e765ce70e569491de4ceb5991761a7e8c81890e1874feb0345512",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-dark",
+          "design_image": "design/mockup_editor-blocks-dark.png",
+          "review_capture": "evidence/android/ui/editor-blocks-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-dark.png",
+          "capture_sha256": "9e6ca3e4f343d4d50aead793ab9d3276d85e0b97cd984a82292327cdfb92e86c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-readonly-dark",
+          "design_image": "design/mockup_editor-readonly-dark.png",
+          "review_capture": "evidence/android/ui/editor-readonly-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-readonly-dark.png",
+          "capture_sha256": "3f626588439e88ba1080c274676db685d9a9be19d4628619470d18fc80a52df5",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None. The frame was redrawn on 2026-12-27 at the user's request to the current design (status in the top bar); both apps match it.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-unsupported-dark",
+          "design_image": "design/mockup_editor-unsupported-dark.png",
+          "review_capture": "evidence/android/ui/editor-unsupported-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-unsupported-dark.png",
+          "capture_sha256": "97fc4e7387f0720149aefcbeb5fe3f58bee46bc56abf6845e1016fce99e5ae87",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None. The frame was redrawn on 2026-12-27 at the user's request to the current design (status in the top bar); both apps match it.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-draft-banner-dark",
+          "design_image": "design/mockup_editor-draft-banner-dark.png",
+          "review_capture": "evidence/android/ui/editor-draft-banner-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-draft-banner-dark.png",
+          "capture_sha256": "643c942d5d342da4420bbf3a14da953e5953182288d3ca91b49fc7333f653f6c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-save-error-dark",
+          "design_image": "design/mockup_editor-save-error-dark.png",
+          "review_capture": "evidence/android/ui/editor-save-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-save-error-dark.png",
+          "capture_sha256": "87201eccb3cc52fec24a76e45a2f5cdf2f87fd33200bae8ababe21a8bea80415",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-conflict-dark",
+          "design_image": "design/mockup_editor-conflict-dark.png",
+          "review_capture": "evidence/android/ui/editor-conflict-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-dark.png",
+          "capture_sha256": "924633358d47b53983fa1a2ef932a81cb562bd1db1b80a0ab2a629ad3ac1dedf",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-dark",
+          "design_image": "design/mockup_editor-conflict-draft-dark.png",
+          "review_capture": "evidence/android/ui/editor-conflict-draft-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-draft-dark.png",
+          "capture_sha256": "c3ef94a2ebb05ef59af7dc961849cb047aa71c869e6c9f1197491a33ec685dde",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-latest-dark",
+          "design_image": "design/mockup_editor-conflict-latest-dark.png",
+          "review_capture": "evidence/android/ui/editor-conflict-latest-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-latest-dark.png",
+          "capture_sha256": "c308e2577380286cffce81b2aa82d6cedc987fa17d3fa8fc9f656e13a0b0f395",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-error-dark",
+          "design_image": "design/mockup_editor-conflict-error-dark.png",
+          "review_capture": "evidence/android/ui/editor-conflict-error-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-error-dark.png",
+          "capture_sha256": "263f6f95af8fad5354721cce19612559ad4fa8c9114a9c4ce8c67a61e74af43c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-format-row-dark",
+          "design_image": "design/mockup_editor-format-row-dark.png",
+          "review_capture": "evidence/android/ui/editor-format-row-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-format-row-dark.png",
+          "capture_sha256": "31daf9ee7fa5c626ff096f00534e7add8feac12a7aa8895d0f76d542cdf2b5ad",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-more-sheet-dark",
+          "design_image": "design/mockup_editor-more-sheet-dark.png",
+          "review_capture": "evidence/android/ui/editor-more-sheet-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-more-sheet-dark.png",
+          "capture_sha256": "09b978e9d7860a9dfa7d6b2261c1a359f074d430389f820f8c4918d6d8e43fdb",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, both: icon shapes differ from the frame.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-sheet-dark",
+          "design_image": "design/mockup_formula-sheet-dark.png",
+          "review_capture": "evidence/android/ui/formula-sheet-dark.png",
+          "comparison_image": "evidence/android/ui/compare/formula-sheet-dark.png",
+          "capture_sha256": "0147a250a5ad4949edb61ab7f788acbc5a2ff8ccc1516d5ec67a893a2c5df3aa",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-link-bar-dark",
+          "design_image": "design/mockup_editor-link-bar-dark.png",
+          "review_capture": "evidence/android/ui/editor-link-bar-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-link-bar-dark.png",
+          "capture_sha256": "69f19dcc865a186250987d7a59a96a7fdf77d948066912b36a67c84a037e329a",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-dark",
+          "design_image": "design/mockup_editor-checklist-dark.png",
+          "review_capture": "evidence/android/ui/editor-checklist-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-checklist-dark.png",
+          "capture_sha256": "bc5ef7d0dc90d693d224e684c54f6477a39738999133ecd5468f46086de0de66",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-formula-dark",
+          "design_image": "design/mockup_editor-formula-dark.png",
+          "review_capture": "evidence/android/ui/editor-formula-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-formula-dark.png",
+          "capture_sha256": "91fdcdcb2bb273842ca66b632ce4dc68106c8183b77a05b07a5c29997ff7a400",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-more-dark",
+          "design_image": "design/mockup_editor-blocks-more-dark.png",
+          "review_capture": "evidence/android/ui/editor-blocks-more-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-more-dark.png",
+          "capture_sha256": "a104cad3401dfb68807481bd17e2ac51f1b757ab1939dce8fd01c663695fcc80",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-language-dark",
+          "design_image": "design/mockup_editor-code-language-dark.png",
+          "review_capture": "evidence/android/ui/editor-code-language-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-language-dark.png",
+          "capture_sha256": "367642359a8d0b87a47e89be4690cbbd2d84939d6a79372f62948f07851fbd5a",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-dark",
+          "design_image": "design/mockup_editor-code-options-dark.png",
+          "review_capture": "evidence/android/ui/editor-code-options-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-code-options-dark.png",
+          "capture_sha256": "f9709f4ce086ef900d6c0677056714654bf02003cbe93c52c586f38f09df6419",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-code-dark",
+          "design_image": "design/mockup_editor-blocks-panel-code-dark.png",
+          "review_capture": "evidence/android/ui/editor-blocks-panel-code-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-blocks-panel-code-dark.png",
+          "capture_sha256": "e36046d25a745ded9c2804227b411b1c8a66c2cd3c0c98fac9e3ab53c10214e4",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: the panel is not scrolled to Advanced blocks in this capture.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-code-dark",
+          "design_image": "design/mockup_editor-conflict-draft-code-dark.png",
+          "review_capture": "evidence/android/ui/editor-conflict-draft-code-dark.png",
+          "comparison_image": "evidence/android/ui/compare/editor-conflict-draft-code-dark.png",
+          "capture_sha256": "d1f830b95f60810816bb180fdb600be50484382345667dc5976b0254e7f865fb",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-results-dark",
+          "design_image": "design/mockup_link-picker-results-dark.png",
+          "review_capture": "evidence/android/ui/link-picker-results-dark.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-results-dark.png",
+          "capture_sha256": "e4518d14a92af43195a1da47deee90b255cc967de43d137be9a99e052a330e2e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-loading-dark",
+          "design_image": "design/mockup_link-picker-loading-dark.png",
+          "review_capture": "evidence/android/ui/link-picker-loading-dark.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-loading-dark.png",
+          "capture_sha256": "0cf2e255e969e81657dc57a6196f911756197d67312884d78375e7ed84204d08",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-empty-dark",
+          "design_image": "design/mockup_link-picker-empty-dark.png",
+          "review_capture": "evidence/android/ui/link-picker-empty-dark.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-empty-dark.png",
+          "capture_sha256": "49cbfe0ff021bb6d0b9886bfa473da7766cc6b518a3ff27a41686c8af60c5ef8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-failed-dark",
+          "design_image": "design/mockup_link-picker-failed-dark.png",
+          "review_capture": "evidence/android/ui/link-picker-failed-dark.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-failed-dark.png",
+          "capture_sha256": "4149002273b70f5d0fd8cfbac1812e2fe801acd32c1ecf26ac903f8bf9152738",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-results",
+          "design_image": "design/mockup_home-search-results.png",
+          "review_capture": "evidence/android/ui/home-search-results.png",
+          "comparison_image": "evidence/android/ui/compare/home-search-results.png",
+          "capture_sha256": "dd4940c4830b8e63e9d095f4a4c8741863198b0c9625da7b3f87ed4f38bf14ed",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Major: the note cards are taller than the design (about 170 against 100) and wrap their titles; the add button sits lower. Present in both apps; this feature does not change the Home list.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-keyboard",
+          "design_image": "design/mockup_home-search-keyboard.png",
+          "review_capture": "evidence/android/ui/home-search-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/home-search-keyboard.png",
+          "capture_sha256": "79a489d3fd072374a34335f291f9436f7c5f0f7520f5c216fe325f660e559c36",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Major: note cards taller than the design, as in home-search-results. Minor: the design shows the add button and the query \"pla\"; the app hides the button while the keyboard is open and the capture types \"plan\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-results",
+          "design_image": "design/mockup_folders-search-results.png",
+          "review_capture": "evidence/android/ui/folders-search-results.png",
+          "comparison_image": "evidence/android/ui/compare/folders-search-results.png",
+          "capture_sha256": "80039eafa0f20fdcf396cf8138a530ca37d8d31fd34c1f0ea142451200eb6960",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-keyboard",
+          "design_image": "design/mockup_folders-search-keyboard.png",
+          "review_capture": "evidence/android/ui/folders-search-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/folders-search-keyboard.png",
+          "capture_sha256": "8b8f455868dbd253cb624a81ca815981fc6a682e8e311eeecc98adec34a0ad78",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: fixture data differs from the design (order of folders, counts).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "folders-add-name-note",
+          "design_image": "design/mockup_folders-add-name-note.png",
+          "review_capture": "evidence/android/ui/folders-add-name-note.png",
+          "comparison_image": "evidence/android/ui/compare/folders-add-name-note.png",
+          "capture_sha256": "85db7f1a1f06813ed974becc5a2d3089e6e20df5ff890747cb9c101b94004f2b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "folders-add-name-keyboard",
+          "design_image": "design/mockup_folders-add-name-keyboard.png",
+          "review_capture": "evidence/android/ui/folders-add-name-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/folders-add-name-keyboard.png",
+          "capture_sha256": "5a979ccda65f2ac2bdae71e66b6fc6a4d8b33da679609fd7fe56483c3b65bae1",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: fixture folder names differ from the design.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "item-rename-sheet",
+          "design_image": "design/mockup_item-rename-sheet.png",
+          "review_capture": "evidence/android/ui/item-rename-sheet.png",
+          "comparison_image": "evidence/android/ui/compare/item-rename-sheet.png",
+          "capture_sha256": "2cb1a082536a6cdf801b458e5195b05dc2fb01862fc525ca3392ea92f61a4ae3",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" where the design shows \"Personal\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "item-rename-keyboard",
+          "design_image": "design/mockup_item-rename-keyboard.png",
+          "review_capture": "evidence/android/ui/item-rename-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/item-rename-keyboard.png",
+          "capture_sha256": "104c7996cd50094ed7a98de3d86fd5a076767ce83714c899cc8023368be7d4f7",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" where the design shows \"Personal\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "item-description-sheet",
+          "design_image": "design/mockup_item-description-sheet.png",
+          "review_capture": "evidence/android/ui/item-description-sheet.png",
+          "comparison_image": "evidence/android/ui/compare/item-description-sheet.png",
+          "capture_sha256": "652b03a38e2c38f905a86f142d51639e0a30668f57d65c3f0e76926c68b758d7",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" with an empty description where the design shows \"Personal\" with text.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "item-description-keyboard",
+          "design_image": "design/mockup_item-description-keyboard.png",
+          "review_capture": "evidence/android/ui/item-description-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/item-description-keyboard.png",
+          "capture_sha256": "119c928395fb925bbcda73e8dda2b0b732fcf905eafa303b8dfecb4eb8486377",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" with an empty description where the design shows \"Personal\" with text.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-ready",
+          "design_image": "design/mockup_editor-ready.png",
+          "review_capture": "evidence/android/ui/editor-ready.png",
+          "comparison_image": "evidence/android/ui/compare/editor-ready.png",
+          "capture_sha256": "1a7b2182047bdb5dcf4c033749ed220f7d3876308d58e813038f42cec3da723b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Major, needs user decision: the toolbar icons are drawn enabled where the design dims them. Minor: the body text is slightly smaller.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-title-kb",
+          "design_image": "design/mockup_editor-title-kb.png",
+          "review_capture": "evidence/android/ui/editor-title-kb.png",
+          "comparison_image": "evidence/android/ui/compare/editor-title-kb.png",
+          "capture_sha256": "079e5229c34ab9ac719df0b8d3522ff44d0e9b32129f669e403995b70d06c75a",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: cursor rendering.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/android/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/android/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "109bf82980b06042851176ac3b54a91df559997316b20bc28d149f8a8b31e67b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: math font differs from the design placeholder.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/android/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "acf8dd787d48d7015d4f7f2d9825745d4cb5ffb8fcefd6b6326553e744736994",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-results",
+          "design_image": "design/mockup_link-picker-results.png",
+          "review_capture": "evidence/android/ui/link-picker-results.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-results.png",
+          "capture_sha256": "dc2120ea7e6ff3b0c29c3ec1a95dbfadec774591fd284214f94c7c848cc06a8e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-search-keyboard",
+          "design_image": "design/mockup_link-picker-search-keyboard.png",
+          "review_capture": "evidence/android/ui/link-picker-search-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/link-picker-search-keyboard.png",
+          "capture_sha256": "ccb524cabb5289d0829f62d0f801d174afc249fe285a2b66fbf917b09d59dda1",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the capture query matches two notes where the design shows three.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-26-note-editor-code-blocks/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review of the new and dark-theme states (the user's limit), plus 16 further states the user asked to have captured: capture at the state's Viewport beside the approved design, approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot and XCUITest on an iPhone 16e simulator",
+        "density": "matches the design export",
+        "theme": "light and dark, per state",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "Implement": "PASS",
+        "Test": "PASS",
+        "Code Quality Fix": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-ready",
+          "design_image": "design/mockup_editor-code-ready.png",
+          "review_capture": "evidence/ios/ui/editor-code-ready.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-ready.png",
+          "capture_sha256": "fda31ffdcd99aa1034f28bc61c5c41a040fdb23d7bd64141f8c0a2fb5b29e545",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-empty",
+          "design_image": "design/mockup_editor-code-empty.png",
+          "review_capture": "evidence/ios/ui/editor-code-empty.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-empty.png",
+          "capture_sha256": "1cc0b1562325fb54111b87bb601e649dfe7e5c95d0e8d92166a30c6d1501e08b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: the capture has no visible cursor.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-keyboard",
+          "design_image": "design/mockup_editor-code-keyboard.png",
+          "review_capture": "evidence/ios/ui/editor-code-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-keyboard.png",
+          "capture_sha256": "6fdebffc321a9ba1dc0dd3285241dd6523ed10e8c6d802cd0a8788d6269865f4",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-text-keyboard",
+          "design_image": "design/mockup_editor-code-text-keyboard.png",
+          "review_capture": "evidence/ios/ui/editor-code-text-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-text-keyboard.png",
+          "capture_sha256": "4c5190cb644c53d4a445adacd216e5ebecd67bc6e026a2253bdf913365bbf1f9",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: a gap sits above the first code block, so the note sits lower than in the frame; the keyboard shows its suggestion bar and capital letters.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-format-row",
+          "design_image": "design/mockup_editor-code-format-row.png",
+          "review_capture": "evidence/ios/ui/editor-code-format-row.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-format-row.png",
+          "capture_sha256": "63dfd7fa35a042cc9fada69cb2b4ef75d03db813f78d075273a1973cef2bdafe",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-language",
+          "design_image": "design/mockup_editor-code-language.png",
+          "review_capture": "evidence/ios/ui/editor-code-language.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-language.png",
+          "capture_sha256": "2cf872160820d0f6aecb4f7183f674b5607fe34b7cd72ef7e39a0fee7a9c62b6",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android (light and dark): the last visible row, HTML, is hidden behind Cancel until the list is scrolled.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-copied",
+          "design_image": "design/mockup_editor-code-copied.png",
+          "review_capture": "evidence/ios/ui/editor-code-copied.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-copied.png",
+          "capture_sha256": "c5cfc60ffa36d03fa27a2fcf479b06a8eca12046197569513c6dca340cbc37a6",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-readonly",
+          "design_image": "design/mockup_editor-code-readonly.png",
+          "review_capture": "evidence/ios/ui/editor-code-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-readonly.png",
+          "capture_sha256": "94dcf9d46f2cb9192ad98b68a8ce60b5c66942a0552ef2ac70daf83cac86bde2",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-code",
+          "design_image": "design/mockup_editor-conflict-draft-code.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-draft-code.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-draft-code.png",
+          "capture_sha256": "fd02490a4dff32ceb88bb13e0ef83c0fe36b1b53c1036c723eced3cc585a757e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-code",
+          "design_image": "design/mockup_editor-blocks-panel-code.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-panel-code.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-panel-code.png",
+          "capture_sha256": "af0b8bc2d411759461f5ed399b929658da78c78af65c08038c72ba0db994351f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options",
+          "design_image": "design/mockup_editor-code-options.png",
+          "review_capture": "evidence/ios/ui/editor-code-options.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-options.png",
+          "capture_sha256": "aa3c752c0de3815407ca571c288a434ff9dce9e5f1455bd01da6c94bb9ac8aba",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-readonly",
+          "design_image": "design/mockup_editor-code-options-readonly.png",
+          "review_capture": "evidence/ios/ui/editor-code-options-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-options-readonly.png",
+          "capture_sha256": "51ec3311c6f2ff1fd09f10d32d13c018b255bf8632120557816f0c3b82fd1d72",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-empty",
+          "design_image": "design/mockup_editor-code-options-empty.png",
+          "review_capture": "evidence/ios/ui/editor-code-options-empty.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-options-empty.png",
+          "capture_sha256": "ca9804f1b13f7ed1c3e7a1f967b1da27a08ed8202048884c6e75573ff6610af0",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-ready-dark",
+          "design_image": "design/mockup_editor-code-ready-dark.png",
+          "review_capture": "evidence/ios/ui/editor-code-ready-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-ready-dark.png",
+          "capture_sha256": "c2708cb87bbd630e05e8a171622a7845f27245a00bde5a158cb1bbc185a056b6",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-row",
+          "design_image": "design/mockup_settings-theme-row.png",
+          "review_capture": "evidence/ios/ui/settings-theme-row.png",
+          "comparison_image": "evidence/ios/ui/compare/settings-theme-row.png",
+          "capture_sha256": "a7553c34ddff58f6b4a0cdf06ca2b437bbf17603d60a0d9366bb9e149faa2606",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-choices",
+          "design_image": "design/mockup_settings-theme-choices.png",
+          "review_capture": "evidence/ios/ui/settings-theme-choices.png",
+          "comparison_image": "evidence/ios/ui/compare/settings-theme-choices.png",
+          "capture_sha256": "673fa5fd54c145a88d0178e34858e3768b46d22d880cd53658c3e85be5c95ea4",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Session restoring",
+          "state_id": "restoring-dark",
+          "design_image": "design/mockup_restoring-dark.png",
+          "review_capture": "evidence/ios/ui/restoring-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/restoring-dark.png",
+          "capture_sha256": "2a4bb3cb144f5f5b4f6cac07d2c487765f5c60ac55c25d1f0b430518bc726ad3",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android: the spinner is caught at the start of its turn and shows as a dot (also in other loading captures).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-ready-dark",
+          "design_image": "design/mockup_onboarding-ready-dark.png",
+          "review_capture": "evidence/ios/ui/onboarding-ready-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/onboarding-ready-dark.png",
+          "capture_sha256": "3bcd7cb82cd5adccfec9c93517dd35f46115d6ca562753022c28da1469e0cc49",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, Android: the shadow under the book is a rounded bar, the frame draws an ellipse (same shape in light).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-pending-dark",
+          "design_image": "design/mockup_onboarding-pending-dark.png",
+          "review_capture": "evidence/ios/ui/onboarding-pending-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/onboarding-pending-dark.png",
+          "capture_sha256": "624d1aa102e1cf3644105b9751978621ad7b049bcff5718b8a18399eb1850ad7",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Onboarding",
+          "state_id": "onboarding-error-dark",
+          "design_image": "design/mockup_onboarding-error-dark.png",
+          "review_capture": "evidence/ios/ui/onboarding-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/onboarding-error-dark.png",
+          "capture_sha256": "efa9e67fc173999f3b95be0ec7752ce88b2421e133bed9a6d5c385873f399c9c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-ready-dark",
+          "design_image": "design/mockup_home-ready-dark.png",
+          "review_capture": "evidence/ios/ui/home-ready-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/home-ready-dark.png",
+          "capture_sha256": "a1a3f02ac49536a35aca29ea88be434b463df61d129700726b6bee90e6b960ef",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-dark",
+          "design_image": "design/mockup_home-search-dark.png",
+          "review_capture": "evidence/ios/ui/home-search-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/home-search-dark.png",
+          "capture_sha256": "5e0824b8010506f954560ec6cc3b3a930fc7f156bc985fbb0bbf47e9fa20ffc2",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-loading-dark",
+          "design_image": "design/mockup_home-loading-dark.png",
+          "review_capture": "evidence/ios/ui/home-loading-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/home-loading-dark.png",
+          "capture_sha256": "12de482efc1d7dd4452dca405fe01bed2185441b39278ad6d090f5ac97496c26",
+          "reused_components": [
+            "Shared shimmer"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-empty-dark",
+          "design_image": "design/mockup_home-empty-dark.png",
+          "review_capture": "evidence/ios/ui/home-empty-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/home-empty-dark.png",
+          "capture_sha256": "347960c68889ab7f3403902468a12c70f3e9a3bb8b75c24d858805bfbb6d50c4",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-error-dark",
+          "design_image": "design/mockup_home-error-dark.png",
+          "review_capture": "evidence/ios/ui/home-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/home-error-dark.png",
+          "capture_sha256": "08bbb1e814206d8d8af1907369b12b1a8c79bfed977731f7af499954f3ad9919",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-ready-dark",
+          "design_image": "design/mockup_folders-ready-dark.png",
+          "review_capture": "evidence/ios/ui/folders-ready-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-ready-dark.png",
+          "capture_sha256": "34abcf52f3d7b262ba5f1d27fcbfa9c682d98931a709e0d199d8deae9160e13e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-loading-dark",
+          "design_image": "design/mockup_folders-loading-dark.png",
+          "review_capture": "evidence/ios/ui/folders-loading-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-loading-dark.png",
+          "capture_sha256": "931963075f258a0888123ba43bffaa8201413e7288c497568dbdb6182b00d18f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-empty-dark",
+          "design_image": "design/mockup_folders-empty-dark.png",
+          "review_capture": "evidence/ios/ui/folders-empty-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-empty-dark.png",
+          "capture_sha256": "0222b31b7ad87a35141f9d17c176063a5a3e3b0e4db018007cd3419ef71a3dfe",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-error-dark",
+          "design_image": "design/mockup_folders-error-dark.png",
+          "review_capture": "evidence/ios/ui/folders-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-error-dark.png",
+          "capture_sha256": "b497cc99841f7a75ceb625ed4aaa15528348ca9711fbff5e7e7c5d7adaefdc87",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-dark",
+          "design_image": "design/mockup_folders-search-dark.png",
+          "review_capture": "evidence/ios/ui/folders-search-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-search-dark.png",
+          "capture_sha256": "6c429b4d12db96e7eed3688545f1c6813f97b91984a570e917f550befe6571b8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Collection list",
+          "state_id": "collection-list-dark",
+          "design_image": "design/mockup_collection-list-dark.png",
+          "review_capture": "evidence/ios/ui/collection-list-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/collection-list-dark.png",
+          "capture_sha256": "5bbf65f278bafbdd5fa911d99a39fb405db15b1f779e78e8bc32cf1dbf2a17e7",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-row-dark",
+          "design_image": "design/mockup_settings-theme-row-dark.png",
+          "review_capture": "evidence/ios/ui/settings-theme-row-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/settings-theme-row-dark.png",
+          "capture_sha256": "d833190e580cbfd6bb8659d353085c1ef781b6e219eb695270c14a0b6888faa3",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Settings",
+          "state_id": "settings-theme-choices-dark",
+          "design_image": "design/mockup_settings-theme-choices-dark.png",
+          "review_capture": "evidence/ios/ui/settings-theme-choices-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/settings-theme-choices-dark.png",
+          "capture_sha256": "aa897072537bf70aa68ee5c531032aa759b67de2669eb91f7a19ddb19d1d4ae7",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-26",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Item options",
+          "state_id": "item-options-dark",
+          "design_image": "design/mockup_item-options-dark.png",
+          "review_capture": "evidence/ios/ui/item-options-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/item-options-dark.png",
+          "capture_sha256": "2baed821597f9eefb5c29b390411cc35b066d759d3a01032c96008f68d546551",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add sheet",
+          "state_id": "add-sheet-dark",
+          "design_image": "design/mockup_add-sheet-dark.png",
+          "review_capture": "evidence/ios/ui/add-sheet-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/add-sheet-dark.png",
+          "capture_sha256": "2c7e3ca05dcc34b690f99ca7703354819c96dac988f8f2651b1ad3719bb279e2",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "add-name-dark",
+          "design_image": "design/mockup_add-name-dark.png",
+          "review_capture": "evidence/ios/ui/add-name-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/add-name-dark.png",
+          "capture_sha256": "92bae9d39ef8d37029994b22fea2fd7e7e7acc913fcc3715010b1da4bd2f7406",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "rename-dialog-dark",
+          "design_image": "design/mockup_rename-dialog-dark.png",
+          "review_capture": "evidence/ios/ui/rename-dialog-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/rename-dialog-dark.png",
+          "capture_sha256": "c4fca7693d468def7317bf0131fa0deef536ac82473c55a739422f2e0f42f5e2",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "description-dialog-dark",
+          "design_image": "design/mockup_description-dialog-dark.png",
+          "review_capture": "evidence/ios/ui/description-dialog-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/description-dialog-dark.png",
+          "capture_sha256": "d1eaa7ad3dfdf96787e0bf7d94c859ec7b3a1a85932c94b1d86d531ea74105fc",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Item error",
+          "state_id": "item-error-dialog-dark",
+          "design_image": "design/mockup_item-error-dialog-dark.png",
+          "review_capture": "evidence/ios/ui/item-error-dialog-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/item-error-dialog-dark.png",
+          "capture_sha256": "f4f506f27334318e39d7742ea21975b7914ae80d92ff726f3903af9130f50e0f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Move",
+          "state_id": "move-dark",
+          "design_image": "design/mockup_move-dark.png",
+          "review_capture": "evidence/ios/ui/move-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/move-dark.png",
+          "capture_sha256": "0fe123480b7a51d1a5c67729f3b5cc0e00b7587baabdfc85bcee96fd54066674",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-loading-dark",
+          "design_image": "design/mockup_editor-loading-dark.png",
+          "review_capture": "evidence/ios/ui/editor-loading-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-loading-dark.png",
+          "capture_sha256": "0774564d9659933fb4802b499f7601a407dd75d35ed974d9a0157604aed0aa98",
+          "reused_components": [
+            "Shared shimmer"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-load-error-dark",
+          "design_image": "design/mockup_editor-load-error-dark.png",
+          "review_capture": "evidence/ios/ui/editor-load-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-load-error-dark.png",
+          "capture_sha256": "4962a1b427c130a16dd4e02001a01981935e608a8e089cec4fba47bc5447e1c5",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-dark",
+          "design_image": "design/mockup_editor-blocks-dark.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-dark.png",
+          "capture_sha256": "12b02e35c4f0191b98588fe9127932c97ce5f1ee64938d5544fa178b5705c39b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-readonly-dark",
+          "design_image": "design/mockup_editor-readonly-dark.png",
+          "review_capture": "evidence/ios/ui/editor-readonly-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-readonly-dark.png",
+          "capture_sha256": "691f20835598b771b24dbf389b09f1d26c4ceeb03b62d676e88985b79222c672",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None. The frame was redrawn on 2026-12-27 at the user's request to the current design (status in the top bar); both apps match it.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-unsupported-dark",
+          "design_image": "design/mockup_editor-unsupported-dark.png",
+          "review_capture": "evidence/ios/ui/editor-unsupported-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-unsupported-dark.png",
+          "capture_sha256": "7dff56cfeaf837c8972ebd3bab8d042c77e301e46d6cb5947fc95f74b262f0e3",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None. The frame was redrawn on 2026-12-27 at the user's request to the current design (status in the top bar); both apps match it.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-draft-banner-dark",
+          "design_image": "design/mockup_editor-draft-banner-dark.png",
+          "review_capture": "evidence/ios/ui/editor-draft-banner-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-draft-banner-dark.png",
+          "capture_sha256": "9d9cc4e3a75c3ce3b655673e3259515f89d72e920cbeb40aab148ec3e8b3d1f8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-save-error-dark",
+          "design_image": "design/mockup_editor-save-error-dark.png",
+          "review_capture": "evidence/ios/ui/editor-save-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-save-error-dark.png",
+          "capture_sha256": "a187cb72dd28fbc1f69ba82c420190856a18f02fa2d351e9854f438b7e5db8c8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-conflict-dark",
+          "design_image": "design/mockup_editor-conflict-dark.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-dark.png",
+          "capture_sha256": "a5f7d2f78eb21d60eacc4e91024ab717f39b8d8df7a3e09fdf727ecaa011a1e9",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-dark",
+          "design_image": "design/mockup_editor-conflict-draft-dark.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-draft-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-draft-dark.png",
+          "capture_sha256": "972b3ca5d0eef6edbd83986069997ecc794acc9e09c2d702c69c2d5ff1f3b464",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-latest-dark",
+          "design_image": "design/mockup_editor-conflict-latest-dark.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-latest-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-latest-dark.png",
+          "capture_sha256": "cb43023e7172e04ff2e564ec9c49ccc804c5bf667ab2cff870de5fad41892eb0",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-error-dark",
+          "design_image": "design/mockup_editor-conflict-error-dark.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-error-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-error-dark.png",
+          "capture_sha256": "9d4fb376338f11bdbc121963cfa4431360c688cf52b4149898fff82bb3764452",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-format-row-dark",
+          "design_image": "design/mockup_editor-format-row-dark.png",
+          "review_capture": "evidence/ios/ui/editor-format-row-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-format-row-dark.png",
+          "capture_sha256": "007fd1cfdc290a953628a51c49439093bcb8651c02bb125f9ae5a8472b116d6f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-more-sheet-dark",
+          "design_image": "design/mockup_editor-more-sheet-dark.png",
+          "review_capture": "evidence/ios/ui/editor-more-sheet-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-more-sheet-dark.png",
+          "capture_sha256": "b1ee54a95d363f9bf29383a9c41ef0784e6d546f798e2dbd72b75f3a85db9de8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, both: icon shapes differ from the frame.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-sheet-dark",
+          "design_image": "design/mockup_formula-sheet-dark.png",
+          "review_capture": "evidence/ios/ui/formula-sheet-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-sheet-dark.png",
+          "capture_sha256": "a9425202ca6b8d20447d275ff4e596e84dc465447e72ad2dc1e933eefea79662",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-link-bar-dark",
+          "design_image": "design/mockup_editor-link-bar-dark.png",
+          "review_capture": "evidence/ios/ui/editor-link-bar-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-link-bar-dark.png",
+          "capture_sha256": "ecc00080d3ef11baca7bbd5fec7d981e39d41f0dd1795c4841d8e3acaa2a7456",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-checklist-dark",
+          "design_image": "design/mockup_editor-checklist-dark.png",
+          "review_capture": "evidence/ios/ui/editor-checklist-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-checklist-dark.png",
+          "capture_sha256": "a27501ebf7ebeb7e0311db34fd62834559e58a3707cf1d82bfeae530fc8c00f5",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-formula-dark",
+          "design_image": "design/mockup_editor-formula-dark.png",
+          "review_capture": "evidence/ios/ui/editor-formula-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-formula-dark.png",
+          "capture_sha256": "53a04e2ece3d859f8f9ea534f18f0a47c7014464d21c65412607190fbbc6b63c",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-more-dark",
+          "design_image": "design/mockup_editor-blocks-more-dark.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-more-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-more-dark.png",
+          "capture_sha256": "e53f0c3b0d8bdd09eceeb0e5acbc10a8da0d570fee72cb2a7ef58495354bdad0",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-language-dark",
+          "design_image": "design/mockup_editor-code-language-dark.png",
+          "review_capture": "evidence/ios/ui/editor-code-language-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-language-dark.png",
+          "capture_sha256": "d10a729731da00b33919a2c493ffcbed3c0ead93955b4f5ce40e276211ae95fe",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-code-options-dark",
+          "design_image": "design/mockup_editor-code-options-dark.png",
+          "review_capture": "evidence/ios/ui/editor-code-options-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-code-options-dark.png",
+          "capture_sha256": "d8f557cefe20da0bdc0705ed00b5274dfef8277b48e810ef44c006e8d4d49caf",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-blocks-panel-code-dark",
+          "design_image": "design/mockup_editor-blocks-panel-code-dark.png",
+          "review_capture": "evidence/ios/ui/editor-blocks-panel-code-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-blocks-panel-code-dark.png",
+          "capture_sha256": "3dbbc0efc5bc48c70671475af44c8f9f266fd3394775931e414bd29a25abd51f",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor, iOS: the panel is not scrolled to Advanced blocks in this capture.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Conflict recovery",
+          "state_id": "editor-conflict-draft-code-dark",
+          "design_image": "design/mockup_editor-conflict-draft-code-dark.png",
+          "review_capture": "evidence/ios/ui/editor-conflict-draft-code-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-conflict-draft-code-dark.png",
+          "capture_sha256": "d0c5998954fcc2009601f017835eca24c9daa19fd10323f632664075ea555d94",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-results-dark",
+          "design_image": "design/mockup_link-picker-results-dark.png",
+          "review_capture": "evidence/ios/ui/link-picker-results-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-results-dark.png",
+          "capture_sha256": "eb0094a53482652906f2532ba1e2a307baf9cf58fcba0f5f767b140db0c0f879",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-loading-dark",
+          "design_image": "design/mockup_link-picker-loading-dark.png",
+          "review_capture": "evidence/ios/ui/link-picker-loading-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-loading-dark.png",
+          "capture_sha256": "fed30e48486426c9439aa1009ee790b4dce23570183a4c832d896a0c2054c4d9",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-empty-dark",
+          "design_image": "design/mockup_link-picker-empty-dark.png",
+          "review_capture": "evidence/ios/ui/link-picker-empty-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-empty-dark.png",
+          "capture_sha256": "994e8d05f7afd6ddc4c4ac5414bc7a4cb1ab5d61097c12b05cf3eadd67954aef",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-failed-dark",
+          "design_image": "design/mockup_link-picker-failed-dark.png",
+          "review_capture": "evidence/ios/ui/link-picker-failed-dark.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-failed-dark.png",
+          "capture_sha256": "3047dcc66d5461774931efa5abf262c7342c956e30f2d39f30e54b3dd47dc2f7",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "None",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-results",
+          "design_image": "design/mockup_home-search-results.png",
+          "review_capture": "evidence/ios/ui/home-search-results.png",
+          "comparison_image": "evidence/ios/ui/compare/home-search-results.png",
+          "capture_sha256": "fe52b1d23b43ec367d2554ba58e0cc8accee36fe5f0ea6b693d81ec0d0fc56a3",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Major: the note cards are taller than the design (about 170 against 100) and wrap their titles; the add button sits lower. Present in both apps; this feature does not change the Home list.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "home-search-keyboard",
+          "design_image": "design/mockup_home-search-keyboard.png",
+          "review_capture": "evidence/ios/ui/home-search-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/home-search-keyboard.png",
+          "capture_sha256": "f610301950c69fe7dfa46e78ea61644c2afcec674e1c2ac17a5a2ba65f75cc2b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Major: note cards taller than the design, as in home-search-results. Minor: the design shows the add button and the query \"pla\"; the app hides the button while the keyboard is open and the capture types \"plan\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-results",
+          "design_image": "design/mockup_folders-search-results.png",
+          "review_capture": "evidence/ios/ui/folders-search-results.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-search-results.png",
+          "capture_sha256": "a608671d2e96fb3f719a4d0a79f83a93b0ef48cf8dc2ed228b203fd054085c09",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Folders",
+          "state_id": "folders-search-keyboard",
+          "design_image": "design/mockup_folders-search-keyboard.png",
+          "review_capture": "evidence/ios/ui/folders-search-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-search-keyboard.png",
+          "capture_sha256": "404b664349545df32457437397d62a3483cc3dded6139146ea1f01e4e64ed99e",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: fixture data differs from the design (order of folders, counts).",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "folders-add-name-note",
+          "design_image": "design/mockup_folders-add-name-note.png",
+          "review_capture": "evidence/ios/ui/folders-add-name-note.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-add-name-note.png",
+          "capture_sha256": "a1333e9ef5d6bc7ef15193ebeb8aa290edb5b3757aa5c9b66a3a9194fa9a04f2",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Add name",
+          "state_id": "folders-add-name-keyboard",
+          "design_image": "design/mockup_folders-add-name-keyboard.png",
+          "review_capture": "evidence/ios/ui/folders-add-name-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/folders-add-name-keyboard.png",
+          "capture_sha256": "417bdfcefe850e4ffc0eb02974952aabb64afd0c01da91f58eddf2d9a326a332",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the capture shows \"New folder\" in Work named \"Projects\" where the design shows \"New note\" in Personal named \"Packing list\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "item-rename-sheet",
+          "design_image": "design/mockup_item-rename-sheet.png",
+          "review_capture": "evidence/ios/ui/item-rename-sheet.png",
+          "comparison_image": "evidence/ios/ui/compare/item-rename-sheet.png",
+          "capture_sha256": "d7eb14599298a1176847f5d154fada89f3180c2473daaa338e290a5586f23b5d",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" where the design shows \"Personal\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Rename",
+          "state_id": "item-rename-keyboard",
+          "design_image": "design/mockup_item-rename-keyboard.png",
+          "review_capture": "evidence/ios/ui/item-rename-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/item-rename-keyboard.png",
+          "capture_sha256": "e6b2ef08681c8c08df13e4402a227577087bf2e48407b74345b5778919c22995",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" where the design shows \"Personal\".",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "item-description-sheet",
+          "design_image": "design/mockup_item-description-sheet.png",
+          "review_capture": "evidence/ios/ui/item-description-sheet.png",
+          "comparison_image": "evidence/ios/ui/compare/item-description-sheet.png",
+          "capture_sha256": "2c12448a36866cf84953d5812fc26700a6546f760269edba3fecadbc53ead1bc",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" with an empty description where the design shows \"Personal\" with text.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Description",
+          "state_id": "item-description-keyboard",
+          "design_image": "design/mockup_item-description-keyboard.png",
+          "review_capture": "evidence/ios/ui/item-description-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/item-description-keyboard.png",
+          "capture_sha256": "9af311412e3ba025b33687638fee453d28db951d987c9870c2d8b6f4d2da07f3",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the fixture folder is \"Work\" with an empty description where the design shows \"Personal\" with text.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-ready",
+          "design_image": "design/mockup_editor-ready.png",
+          "review_capture": "evidence/ios/ui/editor-ready.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-ready.png",
+          "capture_sha256": "a6080e1caea3469e480ad689a26505cfdc30a1410efd719d1215250ca6271732",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the body wraps as one paragraph where the design has two lines.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "editor-title-kb",
+          "design_image": "design/mockup_editor-title-kb.png",
+          "review_capture": "evidence/ios/ui/editor-title-kb.png",
+          "comparison_image": "evidence/ios/ui/compare/editor-title-kb.png",
+          "capture_sha256": "15341a7d775fbc4a1b2c9c4bc632dd07ba70b2a4d9e672697a195ceebe9837b0",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the body wraps as one paragraph where the design has two lines.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-edit-existing",
+          "design_image": "design/mockup_formula-edit-existing.png",
+          "review_capture": "evidence/ios/ui/formula-edit-existing.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-edit-existing.png",
+          "capture_sha256": "903f73cc056bc046acef1f8d9559376e49d77bd203a6bcf520ee1ac6b1f21a4c",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: math font differs from the design placeholder.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "formula-insert-keyboard",
+          "design_image": "design/mockup_formula-insert-keyboard.png",
+          "review_capture": "evidence/ios/ui/formula-insert-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/formula-insert-keyboard.png",
+          "capture_sha256": "344bddae0df91e1c2e68ce44dd17e155a8007148d8710f8dd3f1b8df3b08596b",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the capture types x^2 where the design shows a long matrix formula.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-results",
+          "design_image": "design/mockup_link-picker-results.png",
+          "review_capture": "evidence/ios/ui/link-picker-results.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-results.png",
+          "capture_sha256": "70390a822326842e32f8362d5c5f82ea833da622ed0536bb23b6dcda5e6e6762",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: font rasterization.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Link picker",
+          "state_id": "link-picker-search-keyboard",
+          "design_image": "design/mockup_link-picker-search-keyboard.png",
+          "review_capture": "evidence/ios/ui/link-picker-search-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/link-picker-search-keyboard.png",
+          "capture_sha256": "e3cd1ddd3058a06fc6df8c5bec618e0af1e8b5d5a1b5e324e75e28e8fe9b4dc8",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-27",
+          "review_notes": "Minor: the capture query matches two notes where the design shows three.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

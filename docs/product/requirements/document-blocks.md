@@ -1,7 +1,7 @@
 # Document Blocks
 
 **Capability ID**: `document-blocks`
-**Updated**: 2026-12-25
+**Updated**: 2026-12-27
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -17,7 +17,7 @@ The app SHALL offer the basic and advanced block catalog, enabling the blocks it
 #### Scenario: AC-001 Offer the basic block catalog
 - **WHEN** the user opens the blocks panel
 - **THEN** "Basic blocks" offers Text, headings 1–4, bulleted and numbered lists, to-do, toggle, callout and quote.
-- **AND** "Advanced blocks" shows Code, Web bookmark, Mermaid, Bar chart, Line chart and Pie chart, disabled until each is delivered.
+- **AND** "Advanced blocks" shows Code, which is enabled, and Web bookmark, Mermaid, Bar chart, Line chart and Pie chart, disabled until each is delivered.
 
 ### Requirement: FR-002 Insert relative to focus
 The app SHALL apply a chosen basic block type to the lines touched by the cursor or selection.

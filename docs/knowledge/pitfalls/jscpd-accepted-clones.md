@@ -79,3 +79,9 @@ Follow-up candidate: a shared loading indicator with its label for Home and the 
 | ios | `ThemeColors.swift:17-26` | `ThemeColors.swift:18-27` | Color token tables: parallel data lines, not logic. |
 | ios | `MoveScreen.swift:77-84` | `MoveScreen.swift:198-207` | Layout of the same shape on separate controls; new only because its color lines changed. |
 | ios | `SettingsScreen.swift:56-65` | `SettingsScreen.swift:82-91` | Layout of the same shape on separate controls; new only because its color lines changed. |
+
+## iOS review previews (note-editor-code-blocks US-4, approved 2026-12-27)
+
+93 matches, all between files in `ios/NotesTakingAppiOS/ReviewPreviews/`: fixture declarations and preview tables that
+only feed screenshots. The exact pairs are in
+`.scratch/2026-12-26-note-editor-code-blocks/evidence/jscpd-exceptions-ios.json`.

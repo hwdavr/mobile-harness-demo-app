@@ -28,6 +28,6 @@ US-2, `app-navigation-and-settings.md` in US-3 and `settings-tab.md` in US-4, un
 
 ## US-4 — Choose the theme in Settings
 
-- [ ] T014 [SEC] [OBS] The theme choice is kept on the device, survives restart and sign-out, and falls back to System (AC-018, AC-020, AC-021)
-- [ ] T015 [SUI] [L10N] Settings shows the Theme row and its choices, which apply at once and override the device (AC-014, AC-015, AC-016, AC-017, AC-019)
-- [ ] T016 Final checks: conformance review of every UI_contract state, code quality gates and coverage on both apps, Product Document Update (archive-change.py)
+- [x] T014 [SEC] [OBS] The theme choice is kept on the device, survives restart and sign-out, and falls back to System (AC-018, AC-020, AC-021) — android 7eecd05, ios 0b35616
+- [x] T015 [SUI] [L10N] Settings shows the Theme row and its choices, which apply at once and override the device (AC-014, AC-015, AC-016, AC-017, AC-019) — android 7eecd05, ios 0b35616
+- [x] T016 Final checks: conformance review of every UI_contract state, code quality gates and coverage on both apps, Product Document Update (archive-change.py) — android 7eecd05, ios 0b35616

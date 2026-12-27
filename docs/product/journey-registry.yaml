@@ -469,3 +469,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/DarkThemeJourneyTests/testADeviceThemeChangeKeepsTheScreenAndTypedText"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a seeded signed-in session, the real device appearance and loopback note requests; no live host is verified"
     post_return_assertion: "Home is dark after Back and the typed text was saved once"
+
+  - id: J-THEME-CHOICE-ANDROID
+    platform: android
+    description: "Choose a theme in Settings and keep it through a restart and a sign-out"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Settings
+      - Onboarding
+    test_file: app/src/androidTest/java/com/example/notesapp/ThemeChoiceJourneyTest.kt
+    test_method: theChosenThemeIsKeptAfterRestartAndSignOut
+    gradle_selector: "com.example.notesapp.ThemeChoiceJourneyTest#theChosenThemeIsKeptAfterRestartAndSignOut"
+    boundary: "MainActivity launch root with a fake sign-in provider, the real stored theme preference and device night setting; API 34 emulator; no live host is verified"
+    post_return_assertion: "The chosen theme is still in effect after the restart and the next sign-in"
+
+  - id: J-THEME-CHOICE-IOS
+    platform: ios
+    description: "Choose a theme in Settings and keep it through a restart and a sign-out"
+    introduced_by: note-editor-code-blocks
+    destinations:
+      - Settings
+      - Onboarding
+    test_file: NotesTakingAppiOSUITests/ThemeChoiceJourneyTests.swift
+    test_method: testTheChosenThemeIsKeptAfterRestartAndSignOut
+    xcode_selector: "NotesTakingAppiOSUITests/ThemeChoiceJourneyTests/testTheChosenThemeIsKeptAfterRestartAndSignOut"
+    boundary: "NotesTakingAppiOSApp/ContentView launch root with a fake sign-in provider, the real stored theme and device appearance; no live host is verified"
+    post_return_assertion: "The chosen theme is still in effect after the restart and the next sign-in"

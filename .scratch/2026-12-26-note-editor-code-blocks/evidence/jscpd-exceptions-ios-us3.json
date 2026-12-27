@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "4f4775c1f8481446d080fd666aa9f6bf3fefb7af",
+  "report_content_sha256": "ee0c8657b395365b16e86c390cd4613be73cd37ccc2c99f4fffbb2a977ac8e1d",
+  "approved_by": "user",
+  "approved_on": "2026-12-26",
+  "approval_reason": "US-3 dark theme: user answered \"Approve all 16\" to the listed matches.",
+  "exceptions": [
+    {
+      "fingerprint": "0dec557a411fe8f822e3512f9a0167b26b3ffc2a5357327c358dead854975e4b",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "AppColors.swift:5-14",
+      "second": "AppColors.swift:6-15"
+    },
+    {
+      "fingerprint": "7235e4a5e936230f7fd6c32d2cf0a1a9d2db972611f199eb1747634c609cdc84",
+      "reason": "Color token tables: parallel data lines, not logic.",
+      "first": "ThemeColors.swift:17-26",
+      "second": "ThemeColors.swift:18-27"
+    },
+    {
+      "fingerprint": "104f0f89c918937f2ee6179f442c4bb31edc3f08430de9b0a53d48adafcbda15",
+      "reason": "Layout of the same shape on separate controls; new only because its color lines changed.",
+      "first": "MoveScreen.swift:77-84",
+      "second": "MoveScreen.swift:198-207"
+    },
+    {
+      "fingerprint": "49d30189eb6f8dc782591401e26bc03e5b8ba8b1fb30fc049e84dcd7c2c265d9",
+      "reason": "Layout of the same shape on separate controls; new only because its color lines changed.",
+      "first": "SettingsScreen.swift:56-65",
+      "second": "SettingsScreen.swift:82-91"
+    }
+  ]
+}

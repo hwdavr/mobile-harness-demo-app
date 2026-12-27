@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "bccd5906462027371e1775b5a9e52a6581ac8e1e",
+  "report_content_sha256": "302af37c0ccdca64ffe278bf84211613f70abcd733e944df8417f23cb795fa80",
+  "approved_by": "user",
+  "approved_on": "2026-12-27",
+  "approval_reason": "US-4: user answered \"yes, approve both\" to recording all 93 iOS preview duplicates as exceptions.",
+  "exceptions": [
+    {
+      "fingerprint": "bf8e5e2a886c1925ea15152f8a572c63de7cea5074816b5dfbd9a17d02419944",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:84-96",
+      "second": "SheetActionsReviewPreviews.swift:153-164"
+    },
+    {
+      "fingerprint": "f32eef11490e892a24c759f37164d64be7ac95b3f7f5f8d761c4467361b2000f",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:93-117",
+      "second": "AppTabsReviewPreviews.swift:104-128"
+    },
+    {
+      "fingerprint": "c3b310f957886b697cd5b058bd4aff9903255ea29924c3f80497915e927ee65d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:123-158",
+      "second": "AppTabsReviewPreviews.swift:134-169"
+    },
+    {
+      "fingerprint": "94d14726ab1469fba7a32debb0d155a378180b1b2f7894b73faf8e94e4342c9a",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:126-147",
+      "second": "AppTabsReviewPreviews.swift:175-196"
+    },
+    {
+      "fingerprint": "6dee71bf9279127048193df14624659ccf40be2e8a4480450602e8844ccd961d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:156-171",
+      "second": "AppTabsReviewPreviews.swift:183-198"
+    },
+    {
+      "fingerprint": "61f7704cb6d334641d23c91e1bce0dc6391efc613c7a210bf28c9948fcd1ebea",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:192-204",
+      "second": "SheetActionsReviewPreviews.swift:304-315"
+    },
+    {
+      "fingerprint": "4c1a2d0266e1b733c493b4b0e459363e311e7bcb33eb4b91a16b0b68a490e7f0",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:194-206",
+      "second": "EditorFormulaReviewPreviews.swift:93-103"
+    },
+    {
+      "fingerprint": "90a7cff576ce6a24163610414e4e22f7d3e4b7cbccad5b795d40c5f61dc70182",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:194-209",
+      "second": "FolderCollectionsReviewPreviews.swift:200-213"
+    },
+    {
+      "fingerprint": "3f88cc6ec0173ddda17aa67190203483ef392d34e72db84648e133f985b95069",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:194-205",
+      "second": "SearchReviewPreviews.swift:184-193"
+    },
+    {
+      "fingerprint": "c3ccc779974405a7475a99c7d99f2159ada6a1d0ce0bb735a676b0c85c5155d2",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:194-204",
+      "second": "SettingsThemeReviewPreviews.swift:36-44"
+    },
+    {
+      "fingerprint": "c030dd4e111db778c66e47d16bc8c03825f1f3d5cf13cb5d8f8f4f4c71547b1a",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:200-208",
+      "second": "EditorFormulaReviewPreviews.swift:99-106"
+    },
+    {
+      "fingerprint": "04de52f8ea580ce8303ca2c093d99c7e08962fb8a726a0ac206d6c1831947377",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:200-206",
+      "second": "EditorStateReviewPreviews.swift:27-32"
+    },
+    {
+      "fingerprint": "18efbd97b8e444bac654b2216680d4e9f593e316bf7cad7432e230314ac85e4b",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:202-209",
+      "second": "EditorCodeReviewPreviews.swift:94-101"
+    },
+    {
+      "fingerprint": "650d7579cacde9e5fb8d32e931f90a51324746a787b552ffae11c9f593450710",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:202-209",
+      "second": "SearchReviewPreviews.swift:188-196"
+    },
+    {
+      "fingerprint": "90f8f20948762bfae195e840915c6558810fc91b29682bef7b204870d3aa4d4a",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:202-209",
+      "second": "SearchReviewPreviews.swift:195-202"
+    },
+    {
+      "fingerprint": "59c9993255061d373df2763c39d46cf5a5ee3ba988ae4ea348c3d232661d0856",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:202-209",
+      "second": "SheetActionsReviewPreviews.swift:325-334"
+    },
+    {
+      "fingerprint": "623f05b2edd808158353b5f75deae4b044564662f099a13c3f4291ac99067b71",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:203-211",
+      "second": "AppTabsReviewPreviews.swift:206-214"
+    },
+    {
+      "fingerprint": "ad4fb2f71eed621b1d1437f3b5ba9f0d0ce5a21d975a9e284759414f9d29c831",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:204-211",
+      "second": "EditorBlocksReviewPreviews.swift:97-105"
+    },
+    {
+      "fingerprint": "10c753b6486c0f7fdcc033cc6a4d98587364fd73813751fd0dead28eca25b4cc",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:204-209",
+      "second": "EditorCodeReviewPreviews.swift:92-97"
+    },
+    {
+      "fingerprint": "5e5924b9299983b93adff49f10b6d17585573b534f2aa0e434708256e550ab83",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:204-214",
+      "second": "SheetActionsReviewPreviews.swift:313-323"
+    },
+    {
+      "fingerprint": "28e21f23b68319441cc382c3283fa64c1cc6a8bfd6d51906c96a662c71d3ec04",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:204-212",
+      "second": "SheetActionsReviewPreviews.swift:319-327"
+    },
+    {
+      "fingerprint": "8607d4928159bf28bbb82027844eb80a1f5ab7f0daf97416c4e8284c62765e36",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:205-212",
+      "second": "EditorStateReviewPreviews.swift:55-62"
+    },
+    {
+      "fingerprint": "bc2d4752619bf41fcad6a78ba94c852aa0cec7ddc552cccaa0b5ec751da00810",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:206-211",
+      "second": "FoldersTreeReviewPreviews.swift:124-129"
+    },
+    {
+      "fingerprint": "28c26d92f6e0c29565c480ea1a719b1c0313bab021893c6d0c05bf931ceb74bf",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorBlocksReviewPreviews.swift:91-100",
+      "second": "FolderCollectionsReviewPreviews.swift:199-207"
+    },
+    {
+      "fingerprint": "e5502f6d731a1f544021eaf48aff9a12a422e567e1b0aa369ea5f48b3d962400",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorBlocksReviewPreviews.swift:93-102",
+      "second": "EditorChecklistReviewPreviews.swift:42-51"
+    },
+    {
+      "fingerprint": "06ff9a5bb24f175ea07a967ff5eac01de532da1f637303c74df3b27af49e82d0",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorBlocksReviewPreviews.swift:93-102",
+      "second": "EditorCodeReviewPreviews.swift:85-94"
+    },
+    {
+      "fingerprint": "a007a1f25a600c49ee9990fe3b13ecb59d4d85614c2553e49131df5e987d172c",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorBlocksReviewPreviews.swift:93-102",
+      "second": "FoldersTreeReviewPreviews.swift:109-118"
+    },
+    {
+      "fingerprint": "7bbf317266f3ae5f28ecdadbcda28befbe79c1d333044ceed26cb8003019be0d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorBlocksReviewPreviews.swift:93-103",
+      "second": "HomeFolderFilterReviewPreviews.swift:60-70"
+    },
+    {
+      "fingerprint": "d8a494fba39da03cdab72a1e33f08a6fb68ae5b1ee2d5857490fc563ffa9bb5c",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorChecklistReviewPreviews.swift:42-49",
+      "second": "EditorFormulaReviewPreviews.swift:93-100"
+    },
+    {
+      "fingerprint": "7a2a2ca55145cf664668de8da7bb15c45eeaa8955849cc7d0a6e85cfec5eb373",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:85-96",
+      "second": "EditorLinkReviewPreviews.swift:69-80"
+    },
+    {
+      "fingerprint": "78f4c5e7fd40c9823531bab0662037b27df334c8f808c007f7df0945d274bbd5",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-98",
+      "second": "EditorFormulaReviewPreviews.swift:103-110"
+    },
+    {
+      "fingerprint": "06fcb9dff3664a6031afeff1b9b6a167d9e26bdaad6cd5ba42df9ce707b8b759",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorLinkReviewPreviews.swift:77-82"
+    },
+    {
+      "fingerprint": "89eaaeb32bcea8c9edd15f22e19a38e06ce204b32909d0ee13d919d6e0e825f7",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorLinkReviewPreviews.swift:79-84"
+    },
+    {
+      "fingerprint": "164da82edf43b7cf42a3e40c727946e0ffdca7e6e43639504bf31996fdcd81c8",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorLinkReviewPreviews.swift:81-86"
+    },
+    {
+      "fingerprint": "48109775e479dc0ef14767b631c6071702559b35e271df858440ebd160e00785",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:10-15"
+    },
+    {
+      "fingerprint": "9d42e8157515d0bb5460ab88e361426029fa8717dad900acd72921223a6330c5",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:12-17"
+    },
+    {
+      "fingerprint": "47ad31c67992acd537eb1469b7c5f88d8a6385cd93715531cad2a024f06087dd",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:14-19"
+    },
+    {
+      "fingerprint": "c0d5d752dc25256c95e8ed4a9fba4dee8453c37369fb5db0d9cfe26aecf7fac4",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:16-21"
+    },
+    {
+      "fingerprint": "57f8ed39bf5f14b7eb89ff120b83fad9a67da4e7fa5713102d67b12a13459cb6",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:18-23"
+    },
+    {
+      "fingerprint": "3c9c09557e5c5363f47b1ddf05183840b2da19a624dfbc5ea097b75379556e0b",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:20-25"
+    },
+    {
+      "fingerprint": "aeb96317727b9c17511ce7a0123999d6e3660529901effbb3b52193bd6fc9d43",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "EditorStateReviewPreviews.swift:22-27"
+    },
+    {
+      "fingerprint": "5ca5f1191572de9ba725e480e4f170db81164b0a4d23903b42115b5e0f7d4d44",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-98",
+      "second": "EditorStateReviewPreviews.swift:24-31"
+    },
+    {
+      "fingerprint": "aae7d1893b4fdabf56f0ef7625f0229f57c6e92640e12bee3cb329983e71f990",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "FoldersTreeReviewPreviews.swift:115-120"
+    },
+    {
+      "fingerprint": "160083a3b7eb038d3fa14a74312a4601a70c41ab6b2ceabebfd59dc395aaa5f1",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "FoldersTreeReviewPreviews.swift:117-122"
+    },
+    {
+      "fingerprint": "79cc8982dc9e6781421e5d5311727b924860cd0487003468187eb2111a95fe40",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-96",
+      "second": "FoldersTreeReviewPreviews.swift:119-124"
+    },
+    {
+      "fingerprint": "b5fac108706512599e459151c2acabfe1cc049ce534e6d7ab5a6683ce28c23f5",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:91-97",
+      "second": "FoldersTreeReviewPreviews.swift:121-127"
+    },
+    {
+      "fingerprint": "3248bde79343e1243d41bd73fe00a441b1f7411fa6a57f1857bdfbbe0c93a9dd",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:94-100",
+      "second": "EditorCodeReviewPreviews.swift:98-107"
+    },
+    {
+      "fingerprint": "d6ab3dd8e58ace19c37c1d25a9f69c121ebdffe5857d1abc620f986d99708a3b",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:94-100",
+      "second": "EditorStateReviewPreviews.swift:7-13"
+    },
+    {
+      "fingerprint": "259cdba3b298120251aa121b1d2c3842c25bf76c6e5d265a840d57f63080caf1",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:28-33"
+    },
+    {
+      "fingerprint": "bca7e68fedc0510d64049619f2ea5d420f6851dd65190083c7f719ecb7b65b73",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:29-34"
+    },
+    {
+      "fingerprint": "fd471d92c3ea1e67365b628a8acfb6c3d76382184f6bd2c96bf9533c6443c583",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:30-35"
+    },
+    {
+      "fingerprint": "f4bdd9ad9476a46b6bfae58b2549bf42def58ec7a5dc3b846b08f39e2b9ef0b8",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:31-36"
+    },
+    {
+      "fingerprint": "be1bc9928990dfc9ae437162786f53cc40b7871b6c4102b3fb257804c6d9b16d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:32-37"
+    },
+    {
+      "fingerprint": "fda3586cdb58a540382204796660d4c0f644d90cdbc527e91197aa6defa8d4cc",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:33-38"
+    },
+    {
+      "fingerprint": "dc2db61bbe320f705d644fcd31fa9b4e5ed98e7695fe07e210328f73485940e2",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:34-39"
+    },
+    {
+      "fingerprint": "7deaab189f867474164fa805235a003e1fc72f131e8a023e455a433bf9df6812",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:35-40"
+    },
+    {
+      "fingerprint": "73bb66f252d368b1a4e2c9eb7d9ed1d976a582075ffb46fa6cd1008d16e13c52",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:36-41"
+    },
+    {
+      "fingerprint": "f66907930c221549572996fe137e832465c2e713f14c7a5707d4b2d77ec04498",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:37-42"
+    },
+    {
+      "fingerprint": "dd6d16c0ac36f46234ec354d97f4a9a6deef7b8389f5eb8fdfadb42d5de39719",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:38-43"
+    },
+    {
+      "fingerprint": "f950b32d123f26f648411803c0f7599993aade249f03271a1dcec36aa7c35634",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:39-44"
+    },
+    {
+      "fingerprint": "f46ec4bf4212f62744b2a4346c6c49084b1b6b5a3f6adf61eec61de557d51e7b",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:40-45"
+    },
+    {
+      "fingerprint": "748f7c0ec70bb32299f27051669fbb76aad1c119b7f755cde6036dc426f50548",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:41-46"
+    },
+    {
+      "fingerprint": "43cb422ee23c32431413c535c0cc10d616427c36d243d8168d735c16461358ed",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:42-47"
+    },
+    {
+      "fingerprint": "9780d483f880af434bcb058903d8952e501687df22bbce262042d2ceaa884d60",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:43-48"
+    },
+    {
+      "fingerprint": "5b0d0c270ec8c3af5e0ff14f2087239b8c37e87cb38902cb9e4a4bff8911323f",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:44-49"
+    },
+    {
+      "fingerprint": "166d5cf7f893b549ceb8e7c646851319cba94bc471f9409e08cb2c9470b566a0",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:45-50"
+    },
+    {
+      "fingerprint": "ae6a19b39c1b53247b738fe6d3025d36c90ad222544187617b01366aa450a924",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:46-51"
+    },
+    {
+      "fingerprint": "bffd61be15606bf30b12a881aa7daf618225d55bb44ae1f8610b938fecf5182a",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:47-52"
+    },
+    {
+      "fingerprint": "ee7edde574a63e78b123e99ee8f4ba94f0563ca974514ceb60c35fca31c4a23a",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:48-53"
+    },
+    {
+      "fingerprint": "d505f262741449add0ae617684f0fe1d2faab060ef2248f6b7aa6d991d041c75",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:49-54"
+    },
+    {
+      "fingerprint": "50fe67de2b5982dca80379257c00572044fad660d1ca9fd83dc8971a30d1c6c2",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorStateReviewPreviews.swift:50-55"
+    },
+    {
+      "fingerprint": "2e5d207bcc3a1bfc03134df54adb864bdea13aab41e42c32d06bdbf9c9ee4222",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-106",
+      "second": "EditorStateReviewPreviews.swift:51-58"
+    },
+    {
+      "fingerprint": "652148f5286e20b2e0d4daaae71ecab5abd69a6ad3b137a5d2a34147c84edaa8",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorStateReviewPreviews.swift:27-35",
+      "second": "EditorStateReviewPreviews.swift:59-67"
+    },
+    {
+      "fingerprint": "e885e61a3bb7f0cdaaf3ce765d5e339eb98b4ff0aa0d27d0078c9a29d40a6fe0",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorStateReviewPreviews.swift:27-33",
+      "second": "HomeFolderFilterReviewPreviews.swift:67-73"
+    },
+    {
+      "fingerprint": "80feb55646d115dfb3a0268c54f77eea599d21a5d7757ae71879b421eaef385f",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorStateReviewPreviews.swift:27-41",
+      "second": "OnboardingReviewPreviews.swift:132-147"
+    },
+    {
+      "fingerprint": "1b617d906bfc1ca2741ad7e2bb68e09821a58dec2e77cc844906ad8c5bd6ff79",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorStateReviewPreviews.swift:27-33",
+      "second": "SearchReviewPreviews.swift:193-199"
+    },
+    {
+      "fingerprint": "f021f8a82500366931c80474ddb8ff3b7ae79879587a2d01b5b4a93311987838",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorStateReviewPreviews.swift:27-32",
+      "second": "SheetActionsReviewPreviews.swift:324-330"
+    },
+    {
+      "fingerprint": "20d9f58e2eb643de88cbc7d0f3d18a165fd89d75d232818e3dccbde870e35190",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "FolderCollectionsReviewPreviews.swift:194-199",
+      "second": "FolderCollectionsReviewPreviews.swift:195-200"
+    },
+    {
+      "fingerprint": "f859fe8f02199f1160510e6c0ad436eac748d0d8ec8317901e99b5dc93afd4d3",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "FolderCollectionsReviewPreviews.swift:194-199",
+      "second": "OnboardingReviewPreviews.swift:88-93"
+    },
+    {
+      "fingerprint": "b7704d02adb62489a9c573ff3727db6e183371a187f1a1679c1212ab2f009012",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "FolderCollectionsReviewPreviews.swift:194-199",
+      "second": "OnboardingReviewPreviews.swift:93-99"
+    },
+    {
+      "fingerprint": "f17cecd6bbd668615ec9e9937e2e2974e2e3a11bd7256011dad52bc6e1a5a6dd",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "FoldersTreeReviewPreviews.swift:109-124",
+      "second": "OnboardingReviewPreviews.swift:116-135"
+    },
+    {
+      "fingerprint": "bd54e7cc9127fbb87e694bf81c4fd88e9b3b6053f4b5d8621066b5908c2261a0",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "HomeFolderFilterReviewPreviews.swift:60-67",
+      "second": "SearchReviewPreviews.swift:184-191"
+    },
+    {
+      "fingerprint": "f659a12078166500ef2903d349ff781a135ed92f07dc18083bd692cb2c9847ce",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SettingsThemeReviewPreviews.swift:40-46",
+      "second": "SheetActionsReviewPreviews.swift:311-316"
+    },
+    {
+      "fingerprint": "c31e883ff593dc3487d6c2440f35c0bfa84c87943a9f27ae9c695953ce8029d1",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:162-172",
+      "second": "SheetActionsReviewPreviews.swift:170-180"
+    },
+    {
+      "fingerprint": "fb3e20fda5a9b6f04a5212690fb7d851dd8b2cfec20121b6316a7ad2d9665fc4",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:165-179",
+      "second": "SheetActionsReviewPreviews.swift:277-291"
+    },
+    {
+      "fingerprint": "faac0161aff05395f44abe910169ae30700d4cf806b6cce899c0d0476ceb248d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:173-191",
+      "second": "SheetActionsReviewPreviews.swift:182-200"
+    },
+    {
+      "fingerprint": "394d6a6a085037ea7b979f7eab283c629ab646e08cca793d5eaca380c9515978",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:178-191",
+      "second": "SheetActionsReviewPreviews.swift:243-256"
+    },
+    {
+      "fingerprint": "9c33afde5b228459a0a659fd797e7cf4e2c2cc37d3ec1262aad3b2d0911afc34",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:180-195",
+      "second": "SheetActionsReviewPreviews.swift:292-307"
+    },
+    {
+      "fingerprint": "1534db8b7acd6051227b8069188b74cc80e04084800bbc1a6fbe16d91b3e3e0d",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:181-201",
+      "second": "SheetActionsReviewPreviews.swift:201-221"
+    },
+    {
+      "fingerprint": "c52ce9e2a1c7099065c419c172c5e5524623036b92372c222db1d9508dfada15",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:182-198",
+      "second": "SheetActionsReviewPreviews.swift:268-284"
+    },
+    {
+      "fingerprint": "daad9b7b88ce445ecbb61b334d2f1cb9dce73489294ef11d34725e6546177248",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:201-219",
+      "second": "SheetActionsReviewPreviews.swift:258-276"
+    },
+    {
+      "fingerprint": "fffb73dc0015df9fc5894ec3987539425e00223318cfaaece11a481bef3563ca",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:202-211",
+      "second": "SheetActionsReviewPreviews.swift:222-231"
+    },
+    {
+      "fingerprint": "7a44784aab5f4cf9b6f8a98d95a026677fe84d990bd38a0072c9e90faa22ffbe",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "SheetActionsReviewPreviews.swift:222-233",
+      "second": "SheetActionsReviewPreviews.swift:247-258"
+    }
+  ]
+}

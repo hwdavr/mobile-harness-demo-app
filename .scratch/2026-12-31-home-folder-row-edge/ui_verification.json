@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "platforms": {
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-31-home-folder-row-edge/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each state rendered at its Viewport beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "lintDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "detekt": "PASS",
+        "full_source_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Home",
+          "state_id": "folder-border-populated",
+          "design_image": "design/mockup_folder-border-populated.png",
+          "review_capture": "evidence/android/ui/folder-border-populated.png",
+          "comparison_image": "evidence/android/ui/compare/folder-border-populated.png",
+          "capture_sha256": "c92c966289bbff07cdc92ea0232f6ff0560488efa7631697a33006ed48539426",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "folder-border-plans-selected",
+          "design_image": "design/mockup_folder-border-plans-selected.png",
+          "review_capture": "evidence/android/ui/folder-border-plans-selected.png",
+          "comparison_image": "evidence/android/ui/compare/folder-border-plans-selected.png",
+          "capture_sha256": "7d267742239d4c9c6bf4563d75e21273178ca097524439ff54394fcfbd8a1847",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "folder-border-empty-selected",
+          "design_image": "design/mockup_folder-border-empty-selected.png",
+          "review_capture": "evidence/android/ui/folder-border-empty-selected.png",
+          "comparison_image": "evidence/android/ui/compare/folder-border-empty-selected.png",
+          "capture_sha256": "74df5f8c97529f4c25ed456c429da2a6de622072429ce7ade36f97d9b07de083",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        }
+      ]
+    },
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2026-12-31-home-folder-row-edge/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each state rendered at its Viewport beside the approved design, checked structurally, and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot",
+        "device": "iPhone 16e",
+        "density": "device scale, 390x844 pt",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "build_for_test": "PASS",
+        "swiftlint": "PASS",
+        "full_source_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Home",
+          "state_id": "folder-border-populated",
+          "design_image": "design/mockup_folder-border-populated.png",
+          "review_capture": "evidence/ios/ui/folder-border-populated.png",
+          "comparison_image": "evidence/ios/ui/compare/folder-border-populated.png",
+          "capture_sha256": "f8d531a41e74b703c03be23e898846c172b9dd732e8f2ab45ee3176b78cd0d4b",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "folder-border-plans-selected",
+          "design_image": "design/mockup_folder-border-plans-selected.png",
+          "review_capture": "evidence/ios/ui/folder-border-plans-selected.png",
+          "comparison_image": "evidence/ios/ui/compare/folder-border-plans-selected.png",
+          "capture_sha256": "f079737d30f86d041f08ade8963e403f0af3e857dfb49fd5250706b8c0934c84",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        },
+        {
+          "screen": "Home",
+          "state_id": "folder-border-empty-selected",
+          "design_image": "design/mockup_folder-border-empty-selected.png",
+          "review_capture": "evidence/ios/ui/folder-border-empty-selected.png",
+          "comparison_image": "evidence/ios/ui/compare/folder-border-empty-selected.png",
+          "capture_sha256": "8247f10337b468924c505f9fb0611e70b536e1a55d877644b87cc317a715df26",
+          "reused_components": [
+            "None — no registered common component applies"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2026-12-31",
+          "review_notes": "Minor differences unchanged by this change: see compare/findings.md",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

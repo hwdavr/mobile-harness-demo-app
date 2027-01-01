@@ -1,0 +1,1513 @@
+{
+  "version": 1,
+  "tool": "openpencil",
+  "source": "UX/NotesApp.fig",
+  "source_sha256": "923da9829fe5e4ae8cf453905e2eeb7cadf848c35e301407897dd502c4afe80c",
+  "frame": {
+    "id": "0:25550",
+    "name": "bookmark-unsupported",
+    "width": 390,
+    "height": 844
+  },
+  "nodes": [
+    {
+      "id": "0:25550",
+      "path": "bookmark-unsupported",
+      "name": "bookmark-unsupported",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:29252",
+      "path": "bookmark-unsupported/Status Bar",
+      "name": "Status Bar",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 62
+    },
+    {
+      "id": "0:29253",
+      "path": "bookmark-unsupported/Status Bar/time",
+      "name": "time",
+      "type": "TEXT",
+      "x": 16,
+      "y": 21.5,
+      "width": 32,
+      "height": 19,
+      "text": {
+        "characters": "9:41",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:29254",
+      "path": "bookmark-unsupported/Status Bar/icons",
+      "name": "icons",
+      "type": "FRAME",
+      "x": 308,
+      "y": 22,
+      "width": 66,
+      "height": 18,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:29255",
+      "path": "bookmark-unsupported/Status Bar/icons/signal",
+      "name": "signal",
+      "type": "FRAME",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:29256",
+      "path": "bookmark-unsupported/Status Bar/icons/signal/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 308,
+      "y": 23,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:29257",
+      "path": "bookmark-unsupported/Status Bar/icons/wifi",
+      "name": "wifi",
+      "type": "FRAME",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:29258",
+      "path": "bookmark-unsupported/Status Bar/icons/wifi/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 332,
+      "y": 23,
+      "width": 16,
+      "height": 16,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.33,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:29259",
+      "path": "bookmark-unsupported/Status Bar/icons/battery-full",
+      "name": "battery-full",
+      "type": "FRAME",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "0:29260",
+      "path": "bookmark-unsupported/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:29261",
+      "path": "bookmark-unsupported/Status Bar/icons/battery-full/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 356,
+      "y": 22,
+      "width": 18,
+      "height": 18,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.5,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25551",
+      "path": "bookmark-unsupported/editorChrome",
+      "name": "editorChrome",
+      "type": "FRAME",
+      "x": 0,
+      "y": 62,
+      "width": 390,
+      "height": 782,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25552",
+      "path": "bookmark-unsupported/editorChrome/topBar",
+      "name": "topBar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 62,
+      "width": 390,
+      "height": 56,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          3,
+          0,
+          3
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25553",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_back",
+      "name": "editor_back",
+      "type": "FRAME",
+      "x": 3,
+      "y": 66,
+      "width": 48,
+      "height": 48,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:25554",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_back/chevron-left",
+      "name": "chevron-left",
+      "type": "FRAME",
+      "x": 16,
+      "y": 79,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "0:25555",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_back/chevron-left/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 16,
+      "y": 79,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25556",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_more",
+      "name": "editor_more",
+      "type": "FRAME",
+      "x": 339,
+      "y": 66,
+      "width": 48,
+      "height": 48
+    },
+    {
+      "id": "0:25557",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_more/ellipsis",
+      "name": "ellipsis",
+      "type": "FRAME",
+      "x": 352,
+      "y": 79,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "0:25558",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_more/ellipsis/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 352,
+      "y": 79,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25559",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_more/ellipsis/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 352,
+      "y": 79,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25560",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_more/ellipsis/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 352,
+      "y": 79,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25561",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_sync_status",
+      "name": "editor_sync_status",
+      "type": "FRAME",
+      "x": 99,
+      "y": 62,
+      "width": 288,
+      "height": 56,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 6,
+        "padding": [
+          0,
+          8,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "0:25562",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_sync_status/iconUnavailable",
+      "name": "iconUnavailable",
+      "type": "FRAME",
+      "x": 103,
+      "y": 82,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "0:25563",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_sync_status/iconUnavailable/Vector",
+      "name": "Vector",
+      "type": "VECTOR",
+      "x": 104.60000002384186,
+      "y": 83.60000002384186,
+      "width": 12.800000190734863,
+      "height": 12.800000190734863,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.4,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25564",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_sync_status/iconUnavailable/Vector",
+      "name": "Vector",
+      "type": "VECTOR",
+      "x": 106.5,
+      "y": 85.5,
+      "width": 9,
+      "height": 9,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.4,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25565",
+      "path": "bookmark-unsupported/editorChrome/topBar/editor_sync_status/statusText",
+      "name": "statusText",
+      "type": "TEXT",
+      "x": 125,
+      "y": 82,
+      "width": 254,
+      "height": 16,
+      "text": {
+        "characters": "Editing unavailable",
+        "fontFamily": "Inter",
+        "fontStyle": "Medium",
+        "fontSize": 13,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25566",
+      "path": "bookmark-unsupported/editorChrome/doc",
+      "name": "doc",
+      "type": "FRAME",
+      "x": 0,
+      "y": 118,
+      "width": 390,
+      "height": 666,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 0,
+        "padding": [
+          12,
+          8,
+          0,
+          8
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25567",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage",
+      "name": "documentPage",
+      "type": "FRAME",
+      "x": 8,
+      "y": 130,
+      "width": 374,
+      "height": 197,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 12,
+        "padding": [
+          8,
+          8,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "id": "0:25568",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_title",
+      "name": "editor_title",
+      "type": "TEXT",
+      "x": 16,
+      "y": 138,
+      "width": 144,
+      "height": 29,
+      "text": {
+        "characters": "Field journal",
+        "fontFamily": "Inter",
+        "fontStyle": "Bold",
+        "fontSize": 24,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25569",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body",
+      "name": "editor_body",
+      "type": "FRAME",
+      "x": 16,
+      "y": 179,
+      "width": 358,
+      "height": 140,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:25570",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/intro",
+      "name": "intro",
+      "type": "FRAME",
+      "x": 16,
+      "y": 179,
+      "width": 358,
+      "height": 32
+    },
+    {
+      "id": "0:25571",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/intro/intro-text",
+      "name": "intro-text",
+      "type": "TEXT",
+      "x": 16,
+      "y": 184,
+      "width": 247,
+      "height": 22,
+      "text": {
+        "characters": "Reference for our next field visit.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": 22,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25572",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block",
+      "name": "bookmark_block",
+      "type": "FRAME",
+      "x": 16,
+      "y": 219,
+      "width": 358,
+      "height": 60,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 8,
+        "padding": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#E7E3F6",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1,
+        "strokeAlign": "INSIDE",
+        "cornerRadius": 18
+      }
+    },
+    {
+      "id": "0:25573",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block/bookmark_top_row",
+      "name": "bookmark_top_row",
+      "type": "FRAME",
+      "x": 28,
+      "y": 231,
+      "width": 334,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 10,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:25574",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block/bookmark_top_row/bookmark_badge",
+      "name": "bookmark_badge",
+      "type": "FRAME",
+      "x": 28,
+      "y": 231,
+      "width": 36,
+      "height": 36,
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#E7E4FF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 12
+      }
+    },
+    {
+      "id": "0:25575",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block/bookmark_top_row/bookmark_badge/bookmark_icon",
+      "name": "bookmark_icon",
+      "type": "VECTOR",
+      "x": 41,
+      "y": 242,
+      "width": 10,
+      "height": 15,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#686380",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.65,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25576",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block/bookmark_top_row/bookmark_metadata",
+      "name": "bookmark_metadata",
+      "type": "FRAME",
+      "x": 74,
+      "y": 231,
+      "width": 288,
+      "height": 24,
+      "layout": {
+        "mode": "VERTICAL",
+        "gap": 4,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "0:25577",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/bookmark_block/bookmark_top_row/bookmark_metadata/bookmark_title",
+      "name": "bookmark_title",
+      "type": "TEXT",
+      "x": 74,
+      "y": 231,
+      "width": 288,
+      "height": 24,
+      "text": {
+        "characters": "Bookmark unavailable",
+        "fontFamily": "Inter",
+        "fontStyle": "Semi Bold",
+        "fontSize": 17,
+        "lineHeight": 23,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25578",
+      "path": "bookmark-unsupported/editorChrome/doc/documentPage/editor_body/outro-text",
+      "name": "outro-text",
+      "type": "TEXT",
+      "x": 16,
+      "y": 287,
+      "width": 358,
+      "height": 32,
+      "text": {
+        "characters": "Add trail conditions below.",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": 22,
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25579",
+      "path": "bookmark-unsupported/editorChrome/bottomBar",
+      "name": "bottomBar",
+      "type": "FRAME",
+      "x": 0,
+      "y": 784,
+      "width": 390,
+      "height": 60,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          6,
+          16,
+          6,
+          16
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#F4F7FF",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25580",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar",
+      "name": "toolbar",
+      "type": "FRAME",
+      "x": 16,
+      "y": 790,
+      "width": 358,
+      "height": 48,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          8,
+          0,
+          8
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 16
+      }
+    },
+    {
+      "id": "0:25581",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_add",
+      "name": "editor_tool_add",
+      "type": "FRAME",
+      "x": 24,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25582",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_add/circle-plus",
+      "name": "circle-plus",
+      "type": "FRAME",
+      "x": 31,
+      "y": 803,
+      "width": 22,
+      "height": 22
+    },
+    {
+      "id": "0:25583",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_add/circle-plus/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 31,
+      "y": 803,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25584",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_add/circle-plus/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 31,
+      "y": 803,
+      "width": 22,
+      "height": 22,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.83,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25585",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_format",
+      "name": "editor_tool_format",
+      "type": "FRAME",
+      "x": 64.25,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25586",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_format/formatText",
+      "name": "formatText",
+      "type": "TEXT",
+      "x": 71.75,
+      "y": 804.5,
+      "width": 21,
+      "height": 19,
+      "text": {
+        "characters": "Aa",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 16,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25587",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_checklist",
+      "name": "editor_tool_checklist",
+      "type": "FRAME",
+      "x": 104.5,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25588",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_checklist/square-check",
+      "name": "square-check",
+      "type": "FRAME",
+      "x": 112.5,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "0:25589",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_checklist/square-check/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 112.5,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25590",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_checklist/square-check/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 112.5,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25591",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_link",
+      "name": "editor_tool_link",
+      "type": "FRAME",
+      "x": 144.75,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25592",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_link/link",
+      "name": "link",
+      "type": "FRAME",
+      "x": 152.75,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "0:25593",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_link/link/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 152.75,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25594",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_link/link/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 152.75,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25595",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_mention",
+      "name": "editor_tool_mention",
+      "type": "FRAME",
+      "x": 185,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25596",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_mention/mentionIcon",
+      "name": "mentionIcon",
+      "type": "TEXT",
+      "x": 193,
+      "y": 802,
+      "width": 20,
+      "height": 24,
+      "text": {
+        "characters": "@",
+        "fontFamily": "Inter",
+        "fontStyle": "Regular",
+        "fontSize": 20,
+        "lineHeight": "auto",
+        "color": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "0:25597",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_comment",
+      "name": "editor_tool_comment",
+      "type": "FRAME",
+      "x": 225.25,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25598",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_comment/message-circle",
+      "name": "message-circle",
+      "type": "FRAME",
+      "x": 233.25,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "0:25599",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_comment/message-circle/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 233.25,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25600",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_smile",
+      "name": "editor_tool_smile",
+      "type": "FRAME",
+      "x": 265.5,
+      "y": 796,
+      "width": 36,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25601",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_smile/smile",
+      "name": "smile",
+      "type": "FRAME",
+      "x": 273.5,
+      "y": 804,
+      "width": 20,
+      "height": 20
+    },
+    {
+      "id": "0:25602",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_smile/smile/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 273.5,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25603",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_smile/smile/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 273.5,
+      "y": 804,
+      "width": 20,
+      "height": 20,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.67,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25604",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_undo",
+      "name": "editor_tool_undo",
+      "type": "FRAME",
+      "x": 305.75,
+      "y": 796,
+      "width": 28,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25605",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_undo/undo-2",
+      "name": "undo-2",
+      "type": "FRAME",
+      "x": 309.25,
+      "y": 803.5,
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "0:25606",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_undo/undo-2/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 309.25,
+      "y": 803.5,
+      "width": 21,
+      "height": 21,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.75,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25607",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_undo/undo-2/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 309.25,
+      "y": 803.5,
+      "width": 21,
+      "height": 21,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.75,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25608",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_redo",
+      "name": "editor_tool_redo",
+      "type": "FRAME",
+      "x": 338,
+      "y": 796,
+      "width": 28,
+      "height": 36,
+      "layout": {
+        "mode": "HORIZONTAL",
+        "gap": 0,
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "style": {
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "cornerRadius": 8,
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "0:25609",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_redo/redo-2",
+      "name": "redo-2",
+      "type": "FRAME",
+      "x": 341.5,
+      "y": 803.5,
+      "width": 21,
+      "height": 21
+    },
+    {
+      "id": "0:25610",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_redo/redo-2/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 341.5,
+      "y": 803.5,
+      "width": 21,
+      "height": 21,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.75,
+        "strokeAlign": "CENTER"
+      }
+    },
+    {
+      "id": "0:25611",
+      "path": "bookmark-unsupported/editorChrome/bottomBar/toolbar/editor_tool_redo/redo-2/path",
+      "name": "path",
+      "type": "VECTOR",
+      "x": 341.5,
+      "y": 803.5,
+      "width": 21,
+      "height": 21,
+      "style": {
+        "strokes": [
+          {
+            "type": "SOLID",
+            "color": "#191627",
+            "opacity": 1
+          }
+        ],
+        "strokeWeight": 1.75,
+        "strokeAlign": "CENTER"
+      }
+    }
+  ]
+}

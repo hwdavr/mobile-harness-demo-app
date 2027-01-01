@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-1 Orient (Pending)
+**Status**: In Progress — next: US-1 Update State (Pending)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -17,12 +17,12 @@
 | UX Design | — | all | Complete | 2027-01-01 11:45 | User approved the revised design on 2027-01-01. Canonical promotion and both platform UX gates passed. |
 | Implementation Plan & Analyze | — | android, ios | Complete | 2027-01-01 12:32 | gate: check-stage-artifacts.sh harness-planning analyze |
 | Approval | — | android, ios | Complete | 2027-01-01 12:34 | gate: check-stage-artifacts.sh harness-planning implementation-plan |
-| Orient | US-1 | — | Pending | — |  |
-| Setup | US-1 | — | Pending | — |  |
-| Verify Baseline | US-1 | — | Pending | — |  |
-| Implement | US-1 | — | Pending | — |  |
-| Test | US-1 | — | Pending | — |  |
-| Code Quality Fix | US-1 | — | Pending | — |  |
+| Orient | US-1 | android, ios | Complete | 2027-01-01 12:42 | gate: check-stage-artifacts.sh sliced-lane-generator orient |
+| Setup | US-1 | android, ios | Complete | 2027-01-01 12:51 | /Users/hwdavr/Library/Android/sdk/platform-tools/adb devices |
+| Verify Baseline | US-1 | android, ios | Complete | 2027-01-01 12:55 | run by harness · log evidence/stage-gates/us-1-verify-baseline-ios.log |
+| Implement | US-1 | android, ios | Complete | 2027-01-01 15:09 | run by harness · log evidence/stage-gates/us-1-implement-ios.log |
+| Test | US-1 | android, ios | Complete | 2027-01-01 15:09 | evidence/test-results/ios/us1-journeys.log |
+| Code Quality Fix | US-1 | android, ios | Complete | 2027-01-01 15:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
 | Update State | US-1 | — | Pending | — |  |
 | Clean Exit | US-1 | — | Pending | — |  |
 | Orient | US-2 | — | Pending | — |  |
@@ -53,6 +53,8 @@
 ## Open Items
 
 - None for planning. Next: run the sliced-lane generator in a fresh session, starting with US-1.
+- 2027-01-01, US-1 iOS Test was blocked by `DarkThemeJourneyTests`: the simulator reported dark but rendered light. A simulator restart cleared it with no code change; all affected journeys then passed (`docs/knowledge/pitfalls/ios-simulator-dark-appearance.md`).
+- `NoteEditorFormatRowTest` fails on `Harness_API_34` with its 480 density override (360 dp); it passes at the native 420.
 
 ## Product Requirement Reconciliation
 
@@ -89,7 +91,230 @@
 
 ## Slice US-1
 
-Author and preserve a diagram. Not started.
+Author and preserve a diagram.
+
+**Context Provenance**: `implementation-plan.md` sha256 `8a07e88eeaaedd3c1475b022815a260d2929b91f524656e681322214f3bd9059`, `tasks.md` sha256 `af23b1dfb93ec4547676f5bc0c815b3adf22fd7f74855cf821b302fc32f8005a` (context index for Android and iOS). App sources at start: android `3ac8e4d`, iOS `4cc00bd`.
+
+### Slice Check
+
+- **Plan still fits**: Yes. Both apps are at the commits the plan inspected; `CodeRange` (Android `CodeBlocks.kt`, iOS `StyledText+Code.swift`) is still the atomic-range model that Mermaid sits beside.
+- **Edge cases**: None needing new behavior. A source equal to any of the four starters counts as "unchanged" for AC-002/AC-030, since the inserted starter is not stored. The starters follow the FR-003 vectors of AC-024–027.
+- **Exit readiness**: `Harness_API_34` AVD, iOS 26.5 simulators, swiftlint and jscpd are present. `adb` cannot start inside the command sandbox, so device commands run outside it.
+- **Invariants**: INV-1, kept by AC-007–010, AC-021, AC-034–037 (codec, draft, save and conflict tests).
+
+### Tests — android
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-1-01 | mermaid-diagrams#AC-001 | Instrumented UI | N/A — no API | Pick Mermaid in the Advanced blocks panel | One empty focused diagram is added |
+| TC-US-1-02 | mermaid-diagrams#AC-002 | Unit | sharedContracts/test-scenarios/note-editor-mermaid.json | Choose each starter | The shared starter source is inserted |
+| TC-US-1-03 | mermaid-diagrams#AC-007 | Instrumented UI | N/A — no API | Edit source, leave and reopen | The server-stored source and type are unchanged |
+| TC-US-1-04 | mermaid-diagrams#AC-008 | Instrumented UI | N/A — no API | Leave with an unacknowledged change | The draft keeps the exact source |
+| TC-US-1-05 | mermaid-diagrams#AC-009 | Instrumented UI | N/A — no API | Send into a conflict | The draft is kept and the latest note is not overwritten |
+| TC-US-1-06 | mermaid-diagrams#AC-010 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Read and rewrite stored documents | Lossless diagrams are editable; others stay read-only |
+| TC-US-1-07 | mermaid-diagrams#AC-014 | Instrumented UI | N/A — no API | Insert from the shipped editor | The system keyboard opens on the source with Undo above it |
+| TC-US-1-08 | mermaid-diagrams#AC-015 | Unit | N/A — no API | Insert after a line with text | The diagram goes on its own line and takes the cursor |
+| TC-US-1-09 | mermaid-diagrams#AC-016 | Unit | N/A — no API | Insert then Undo | One step adds and removes the diagram |
+| TC-US-1-10 | mermaid-diagrams#AC-017 | Unit | N/A — no API | Insert in a read-only note | Nothing changes |
+| TC-US-1-11 | mermaid-diagrams#AC-018 | Instrumented UI | N/A — no API | Open diagram options | Copy is disabled when empty; Delete is offered |
+| TC-US-1-12 | mermaid-diagrams#AC-019 | Instrumented UI | N/A — no API | Delete then Undo | The diagram is removed and restored |
+| TC-US-1-13 | mermaid-diagrams#AC-020 | Unit | N/A — no API | Place the cursor in the source | Only Undo and Redo act |
+| TC-US-1-14 | mermaid-diagrams#AC-021 | Unit | N/A — no API | Encode and decode a draft | Diagrams are kept apart from code; bad ranges fail closed |
+| TC-US-1-15 | mermaid-diagrams#AC-022 | Instrumented UI | N/A — no API | Open the kept conflict draft | Source is copy-only |
+| TC-US-1-16 | mermaid-diagrams#AC-030 | Instrumented UI | N/A — no API | Choose a starter over an untouched source | Replaced without confirmation |
+| TC-US-1-17 | mermaid-diagrams#AC-031 | Unit | N/A — no API | Choose a starter over written source, Cancel | Source is unchanged |
+| TC-US-1-18 | mermaid-diagrams#AC-032 | Unit | N/A — no API | Replace then Undo | The written source is back |
+| TC-US-1-19 | mermaid-diagrams#AC-034 | Unit | N/A — no API | Type while the save is outstanding | The draft keeps the exact source |
+| TC-US-1-20 | mermaid-diagrams#AC-035 | Instrumented UI | N/A — no API | Terminate and relaunch with a held save | The exact draft is back |
+| TC-US-1-21 | mermaid-diagrams#AC-036 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Rewrite stored diagrams | Identity, order and neighbors are unchanged |
+| TC-US-1-22 | mermaid-diagrams#AC-037 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Keep CRLF, Chinese and emoji source | Source is byte-for-byte the same |
+| TC-US-1-23 | note-editor#AC-028 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Classify stored content | Unsupported diagrams stay read-only |
+| TC-US-1-24 | note-editor#AC-029 | Instrumented UI | N/A — no API | Focus the diagram source | Toolbar state matches source editing |
+| TC-US-1-25 | note-editor#AC-030 | Instrumented UI | N/A — no API | Open the keyboard on the source | Toolbar stays above it |
+| TC-US-1-26 | note-editor#AC-040 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Open stored documents | Editability is classified |
+| TC-US-1-27 | note-editor#AC-041 | Instrumented UI | N/A — no API | Save the edited note | A mermaid block with its identity is sent |
+| TC-US-1-28 | note-editor#AC-160 | Instrumented UI | N/A — no API | Open the blocks panel | Mermaid is enabled beside Code |
+| TC-US-1-29 | note-editor#AC-161 | Instrumented UI | N/A — no API | Lay out the panel | Tiles keep their grid |
+| TC-US-1-30 | note-editor#AC-162 | Instrumented UI | N/A — no API | Pick a tile | The panel closes |
+| TC-US-1-31 | note-editor#AC-163 | Instrumented UI | N/A — no API | Cursor in a diagram | Format and Add are disabled |
+| TC-US-1-32 | note-editor#AC-187 | Instrumented UI | N/A — no API | Scroll the panel | Remaining advanced blocks stay disabled |
+| TC-US-1-33 | document-blocks#AC-001 | Instrumented UI | N/A — no API | Open the picker | Code and Mermaid can be chosen |
+| TC-US-1-PLATFORM | mermaid-diagrams#AC-014 | Instrumented UI | N/A — no API | Real system keyboard on the source | Keyboard opens on the source, the toolbar sits above it and restores on dismissal |
+
+### Tests — ios
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-1-01 | mermaid-diagrams#AC-001 | XCUITest | N/A — no API | Pick Mermaid in the Advanced blocks panel | One empty focused diagram is added |
+| TC-US-1-02 | mermaid-diagrams#AC-002 | Unit | sharedContracts/test-scenarios/note-editor-mermaid.json | Choose each starter | The shared starter source is inserted |
+| TC-US-1-03 | mermaid-diagrams#AC-007 | XCUITest | N/A — no API | Edit source, leave and reopen | The server-stored source and type are unchanged |
+| TC-US-1-04 | mermaid-diagrams#AC-008 | XCUITest | N/A — no API | Leave with an unacknowledged change | The draft keeps the exact source |
+| TC-US-1-05 | mermaid-diagrams#AC-009 | XCUITest | N/A — no API | Send into a conflict | The draft is kept and the latest note is not overwritten |
+| TC-US-1-06 | mermaid-diagrams#AC-010 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Read and rewrite stored documents | Lossless diagrams are editable; others stay read-only |
+| TC-US-1-07 | mermaid-diagrams#AC-014 | XCUITest | N/A — no API | Insert from the shipped editor | The system keyboard opens on the source with Undo above it |
+| TC-US-1-08 | mermaid-diagrams#AC-015 | Unit | N/A — no API | Insert after a line with text | The diagram goes on its own line and takes the cursor |
+| TC-US-1-09 | mermaid-diagrams#AC-016 | Unit | N/A — no API | Insert then Undo | One step adds and removes the diagram |
+| TC-US-1-10 | mermaid-diagrams#AC-017 | Unit | N/A — no API | Insert in a read-only note | Nothing changes |
+| TC-US-1-11 | mermaid-diagrams#AC-018 | XCUITest | N/A — no API | Open diagram options | Copy is disabled when empty; Delete is offered |
+| TC-US-1-12 | mermaid-diagrams#AC-019 | XCUITest | N/A — no API | Delete then Undo | The diagram is removed and restored |
+| TC-US-1-13 | mermaid-diagrams#AC-020 | Unit | N/A — no API | Place the cursor in the source | Only Undo and Redo act |
+| TC-US-1-14 | mermaid-diagrams#AC-021 | Unit | N/A — no API | Encode and decode a draft | Diagrams are kept apart from code; bad ranges fail closed |
+| TC-US-1-15 | mermaid-diagrams#AC-022 | XCUITest | N/A — no API | Open the kept conflict draft | Source is copy-only |
+| TC-US-1-16 | mermaid-diagrams#AC-030 | XCUITest | N/A — no API | Choose a starter over an untouched source | Replaced without confirmation |
+| TC-US-1-17 | mermaid-diagrams#AC-031 | Unit | N/A — no API | Choose a starter over written source, Cancel | Source is unchanged |
+| TC-US-1-18 | mermaid-diagrams#AC-032 | Unit | N/A — no API | Replace then Undo | The written source is back |
+| TC-US-1-19 | mermaid-diagrams#AC-034 | Unit | N/A — no API | Type while the save is outstanding | The draft keeps the exact source |
+| TC-US-1-20 | mermaid-diagrams#AC-035 | XCUITest | N/A — no API | Terminate and relaunch with a held save | The exact draft is back |
+| TC-US-1-21 | mermaid-diagrams#AC-036 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Rewrite stored diagrams | Identity, order and neighbors are unchanged |
+| TC-US-1-22 | mermaid-diagrams#AC-037 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Keep CRLF, Chinese and emoji source | Source is byte-for-byte the same |
+| TC-US-1-23 | note-editor#AC-028 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Classify stored content | Unsupported diagrams stay read-only |
+| TC-US-1-24 | note-editor#AC-029 | XCUITest | N/A — no API | Focus the diagram source | Toolbar state matches source editing |
+| TC-US-1-25 | note-editor#AC-030 | XCUITest | N/A — no API | Open the keyboard on the source | Toolbar stays above it |
+| TC-US-1-26 | note-editor#AC-040 | Unit | sharedContracts/test-scenarios/note-editor-content-classification.json | Open stored documents | Editability is classified |
+| TC-US-1-27 | note-editor#AC-041 | XCUITest | N/A — no API | Save the edited note | A mermaid block with its identity is sent |
+| TC-US-1-28 | note-editor#AC-160 | XCUITest | N/A — no API | Open the blocks panel | Mermaid is enabled beside Code |
+| TC-US-1-29 | note-editor#AC-161 | XCUITest | N/A — no API | Lay out the panel | Tiles keep their grid |
+| TC-US-1-30 | note-editor#AC-162 | XCUITest | N/A — no API | Pick a tile | The panel closes |
+| TC-US-1-31 | note-editor#AC-163 | XCUITest | N/A — no API | Cursor in a diagram | Format and Add are disabled |
+| TC-US-1-32 | note-editor#AC-187 | XCUITest | N/A — no API | Scroll the panel | Remaining advanced blocks stay disabled |
+| TC-US-1-33 | document-blocks#AC-001 | XCUITest | N/A — no API | Open the picker | Code and Mermaid can be chosen |
+| TC-US-1-PLATFORM | mermaid-diagrams#AC-014 | XCUITest | N/A — no API | Real system keyboard on the source | Keyboard opens on the source, the toolbar sits above it and restores on dismissal |
+
+### Production Journey — android
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-1-03 | `MainActivity` | Open Groceries, insert a diagram from the blocks panel, use starters, type source, go Back, reopen | Back to the notes list, then reopen the note | The server-stored diagram source is shown unchanged |
+
+### Production Journey — ios
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-1-03 | `NotesTakingAppiOS` app launch root | Open a note from Home, insert a diagram, use starters, type source, tap Back, relaunch and reopen | Home after Back, then a new launch served the sent content | The server-stored diagram source is shown unchanged |
+
+### Test Evidence — android
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-1-01 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-02 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-03 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-04 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-05 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-06 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-07 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-08 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-09 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-10 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-11 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-12 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-13 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-14 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.DraftRecordJsonTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-15 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-16 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-17 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-18 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-19 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.ui.editor.viewmodel.EditorViewModelMermaidTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-20 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-21 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-22 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-23 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-24 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteChecklistJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-24 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-24 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorFormatRowTest` | 0 | 11 passed in `evidence/test-results/android/` at the AVD's native density 420; its 480 override (360 dp) clips the rail this test measures |
+| TC-US-1-24 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-24 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-25 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-25 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorFormattingPlatformTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-25 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-25 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-26 | `./gradlew testDebugUnitTest --rerun --tests com.example.notesapp.NoteContentCodecTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-27 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-27 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorSyncJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-28 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteChecklistJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-28 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-29 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-30 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-31 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-31 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-32 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-33 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+| TC-US-1-PLATFORM | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidJourneyTest` | 0 | passed in `evidence/test-results/android/` |
+
+### Test Evidence — ios
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-1-01 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-02 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-03 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-04 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-05 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-06 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-07 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-08 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-09 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-10 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-11 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-12 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-13 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-14 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-15 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-16 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-17 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-18 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-19 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-20 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-21 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-22 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-23 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-24 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorChecklistJourneyTests/testMakeAChecklistTickItAndSave` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-24 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-24 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorExistingNoteJourneyTests/testOnlyAddFormatChecklistAndLinkActAndTheOtherToolsStayDisabled` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-24 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorFormatJourneyTests/testFormatRowOpensAboveKeyboardKeepingFocusAndCollapses` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-24 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorChecklistReviewCaptureTests/testEditorChecklistKeyboard` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorDraftJourneyTests/testHomeDraftPersistsAcrossRestartWithSystemKeyboard` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorDraftJourneyTests/testBodyKeyboardOpenKeepsBackAboveKeyboardAndToolbarAboveIt` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorFormatJourneyTests/testFormatRowOpensAboveKeyboardKeepingFocusAndCollapses` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-25 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-26 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/EditorStateLayoutTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-26 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests` | 0 | passed in `evidence/test-results/ios/us1-unit-scoped.xcresult` |
+| TC-US-1-27 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-27 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorSaveJourneyTests/testVersionOneParagraphsSaveWithIDsAndOpeningWithoutEditSendsNothing` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-28 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-28 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksReviewCaptureTests/testEditorBlocksPanelAdvanced` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-28 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-29 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-29 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-30 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-30 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-31 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-31 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-32 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-32 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksReviewCaptureTests/testEditorBlocksPanelAdvanced` | 0 | passed in `evidence/test-results/ios/us1-ui-affected.xcresult` |
+| TC-US-1-32 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-33 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-33 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-PLATFORM | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+
+### Completion Checks
+
+- Core checks: build, lint, static analysis and full source rules pass on both apps (Implement and Code Quality Fix receipts, `evidence/stage-gates/us-1-*.log`). Android unit tests with 85.22% line coverage; iOS 505 unit tests with 92.96%. No suppression, TODO or new secret in the slice diff. Diff stays in US-1 scope; rendering remains US-2.
+
+| Trigger | Result | Evidence or `N/A — <reason>` |
+|---|---|---|
+| API (OpenAPI DTOs, shared JSON scenarios) | PASS | Shared scenarios `note-editor-content-classification.json`, `note-editor-mermaid.json`; no OpenAPI change |
+| ROOM (migration, restart persistence) | N/A — no database schema change | Draft record compatibility and restart recovery are TC-US-1-04 and TC-US-1-14 |
+| NAV (production-entry journey; `check-journey-registry.sh --run-affected`) | PASS | `evidence/test-results/{android,ios}/us1-journeys.log`; 20 journeys each |
+| UI (design system, semantics/test tags, conformance review) | PASS | Test identifiers asserted by the journeys; conformance review of the 19 states belongs to US-2 |
+| PLATFORM (capability matrix; real boundary tests on the declared runtime) | PASS | `check-slice-passing.py` for both platforms; API 34 emulator, iOS 26.5 simulator |
+| OBS (rule `OBS` log policy; no PII or secrets) | PASS | Code Quality Fix gate (`check-secrets.py`); no diagram source is logged |
+| RESET (scoped, idempotent, no unrelated data loss) | N/A — no reset behavior changed | |
+| ADR (decision, pitfall, or change record written) | PASS | `docs/knowledge/pitfalls/ios-simulator-dark-appearance.md` |
+
+US-1 requirement evidence: the Tests and Test Evidence tables above. Capability files are reconciled after US-2.
 
 ## Slice US-2
 

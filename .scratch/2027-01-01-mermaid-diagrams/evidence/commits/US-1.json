@@ -1,0 +1,63 @@
+{
+  "android": {
+    "base": "3ac8e4d4d08e0e0e5a297a15eda5d52f8c5d4daf",
+    "commit": "7998c5a80c04d62b5386b3e9e871f533a1b71ebd",
+    "paths": [
+      "app/src/androidTest/java/com/example/notesapp/NoteEditorMermaidJourneyTest.kt",
+      "app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftItemJson.kt",
+      "app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftRecordJson.kt",
+      "app/src/main/java/com/example/notesapp/data/notes/local/editor/DraftSyncJson.kt",
+      "app/src/main/java/com/example/notesapp/data/notes/mapper/NoteContentJsonCodec.kt",
+      "app/src/main/java/com/example/notesapp/domain/notes/editor/MermaidTemplate.kt",
+      "app/src/main/java/com/example/notesapp/domain/notes/editor/NoteParagraph.kt",
+      "app/src/main/java/com/example/notesapp/domain/notes/editor/ParagraphCode.kt",
+      "app/src/main/java/com/example/notesapp/domain/notes/editor/richtext/CodeBlocks.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorBlocksPanel.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCallbacks.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCodeCard.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCodeInput.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorCodeSheets.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorMermaidCard.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRecovery.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorRoute.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorScreen.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/EditorSegments.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/screen/UnfinishedWord.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorCodeActions.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorHighlighting.kt",
+      "app/src/main/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModel.kt",
+      "app/src/main/res/values/strings.xml",
+      "app/src/test/java/com/example/notesapp/EditorBlocksPanelTest.kt",
+      "app/src/test/java/com/example/notesapp/NoteContentCodecTest.kt",
+      "app/src/test/java/com/example/notesapp/data/notes/local/editor/DraftRecordJsonTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelCodeTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelHighlightTest.kt",
+      "app/src/test/java/com/example/notesapp/ui/editor/viewmodel/EditorViewModelMermaidTest.kt"
+    ]
+  },
+  "ios": {
+    "base": "4cc00bd3c24f2c67332e1b116328a6301de99eeb",
+    "commit": "98f027bd2ec12a14ce248f92c4365eed14d4f564",
+    "paths": [
+      "NotesTakingAppiOS.xcodeproj/project.pbxproj",
+      "NotesTakingAppiOS/Domain/Notes/EditorNote.swift",
+      "NotesTakingAppiOS/Domain/Notes/NoteSync.swift",
+      "NotesTakingAppiOS/Domain/Notes/Richtext/StyledText+Code.swift",
+      "NotesTakingAppiOS/Domain/Notes/Richtext/StyledText.swift",
+      "NotesTakingAppiOS/Localizable.xcstrings",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel+Code.swift",
+      "NotesTakingAppiOS/ViewModels/EditorViewModel.swift",
+      "NotesTakingAppiOS/Views/Editor/CodeCard.swift",
+      "NotesTakingAppiOS/Views/Editor/CodeField.swift",
+      "NotesTakingAppiOS/Views/Editor/CodeSheets.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorBlocksPanel.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorConflictViews.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorScreen.swift",
+      "NotesTakingAppiOS/Views/Editor/EditorSegments.swift",
+      "NotesTakingAppiOSTests/NoteEditorDocumentCoverageTests.swift",
+      "NotesTakingAppiOSTests/NoteEditorMermaidViewModelTests.swift",
+      "NotesTakingAppiOSUITests/EditorBlocksJourneyTests.swift",
+      "NotesTakingAppiOSUITests/EditorMermaidJourneyTests.swift"
+    ]
+  }
+}

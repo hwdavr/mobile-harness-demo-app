@@ -1,0 +1,10 @@
+{
+  "id": "note-editor-mermaid",
+  "description": "Diagram behavior both apps share (mermaid-diagrams AC-002, AC-030, AC-032): the starter sources, by template name.",
+  "starters": {
+    "FLOWCHART": "flowchart TD\nA[Start]\nB[Finish]\nA --> B",
+    "SEQUENCE": "sequenceDiagram\nparticipant A\nparticipant B\nA->>B: Hello",
+    "CLASS": "classDiagram\nclass A\nclass B\nA --> B",
+    "STATE": "stateDiagram-v2\nstate A\nstate B\n[*] --> A\nA --> B"
+  }
+}

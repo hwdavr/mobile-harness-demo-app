@@ -4,12 +4,12 @@ Scope: [implementation plan](implementation-plan.md) · Resume at the first unch
 
 ## US-1 — Author and preserve a diagram
 
-- [ ] T001 [SEC] Recognize a losslessly preservable Mermaid block while keeping malformed documents protected, and round-trip it without changing neighboring content (mermaid-diagrams#AC-010, AC-036, AC-037; note-editor#AC-028, AC-040, AC-041).
-- [ ] T002 [SUI] [L10N] Use the Advanced blocks picker to insert exactly one editable diagram and regain source focus while preserving ordinary picker behavior (mermaid-diagrams#AC-001, AC-014, AC-015, AC-016, AC-017; document-blocks#AC-001; note-editor#AC-160, AC-161, AC-162, AC-187).
-- [ ] T003 [SUI] Edit source with expected toolbar, IME, selection, history and explicit Delete behavior (mermaid-diagrams#AC-018, AC-019, AC-020; note-editor#AC-029, AC-030, AC-163).
-- [ ] T004 [SUI] [L10N] Select a starter template, keep edits on Cancel, and restore replaced source with Undo (mermaid-diagrams#AC-002, AC-030, AC-031, AC-032).
-- [ ] T005 [NAV] [OBS] Save and reopen encoded source on either platform, or recover the exact pending draft after failure, delayed acknowledgement or restart (mermaid-diagrams#AC-007, AC-008, AC-021, AC-034, AC-035).
-- [ ] T006 [SEC] [OBS] Preserve a conflicting diagram draft without modifying the stored latest note and allow source copy from its protected view (mermaid-diagrams#AC-009, AC-022).
+- [x] T001 [SEC] Recognize a losslessly preservable Mermaid block while keeping malformed documents protected, and round-trip it without changing neighboring content (mermaid-diagrams#AC-010, AC-036, AC-037; note-editor#AC-028, AC-040, AC-041). — android 7998c5a, ios c328469
+- [x] T002 [SUI] [L10N] Use the Advanced blocks picker to insert exactly one editable diagram and regain source focus while preserving ordinary picker behavior (mermaid-diagrams#AC-001, AC-014, AC-015, AC-016, AC-017; document-blocks#AC-001; note-editor#AC-160, AC-161, AC-162, AC-187). — android 7998c5a, ios c328469
+- [x] T003 [SUI] Edit source with expected toolbar, IME, selection, history and explicit Delete behavior (mermaid-diagrams#AC-018, AC-019, AC-020; note-editor#AC-029, AC-030, AC-163). — android 7998c5a, ios c328469
+- [x] T004 [SUI] [L10N] Select a starter template, keep edits on Cancel, and restore replaced source with Undo (mermaid-diagrams#AC-002, AC-030, AC-031, AC-032). — android 7998c5a, ios c328469
+- [x] T005 [NAV] [OBS] Save and reopen encoded source on either platform, or recover the exact pending draft after failure, delayed acknowledgement or restart (mermaid-diagrams#AC-007, AC-008, AC-021, AC-034, AC-035). — android 7998c5a, ios c328469
+- [x] T006 [SEC] [OBS] Preserve a conflicting diagram draft without modifying the stored latest note and allow source copy from its protected view (mermaid-diagrams#AC-009, AC-022). — android 7998c5a, ios c328469
 
 ## US-2 — Inspect and reuse a diagram
 

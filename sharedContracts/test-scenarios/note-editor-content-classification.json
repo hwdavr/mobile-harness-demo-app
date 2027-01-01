@@ -632,7 +632,15 @@
     {
       "name": "advanced block mermaid",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-2\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
-      "editable": false
+      "editable": true,
+      "lines": [
+        "Before",
+        "x"
+      ],
+      "diagrams": [
+        1
+      ],
+      "note": "Was read-only before diagrams were supported."
     },
     {
       "name": "advanced block web_bookmark",
@@ -677,6 +685,79 @@
     {
       "name": "unknown block type",
       "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"divider\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block keeps its source exactly",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"flowchart TD\\n  A[Start]\\r\\nB[终点 🎯]\\nA --> B\\n\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        "flowchart TD\n  A[Start]\r\nB[终点 🎯]\nA --> B\n"
+      ],
+      "diagrams": [
+        0
+      ]
+    },
+    {
+      "name": "mermaid block saved without checked or marks",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"flowchart TD\\n  A[Start]\\r\\nB[终点 🎯]\\nA --> B\\n\"}]}]}",
+      "editable": true,
+      "lines": [
+        "flowchart TD\n  A[Start]\r\nB[终点 🎯]\nA --> B\n"
+      ],
+      "diagrams": [
+        0
+      ]
+    },
+    {
+      "name": "empty mermaid block",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": true,
+      "lines": [
+        ""
+      ],
+      "diagrams": [
+        0
+      ]
+    },
+    {
+      "name": "mermaid block with a language",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"language\":\"mermaid\"}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with an unknown entry",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"theme\":\"dark\"}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with an open flag",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false,\"expanded\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "ticked mermaid block",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":true}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with a mark",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[\"bold\"]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with two runs",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"a\",\"marks\":[]},{\"text\":\"b\",\"marks\":[]}],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with no run",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[],\"checked\":false}]}",
+      "editable": false
+    },
+    {
+      "name": "mermaid block with a repeated identity",
+      "content": "{\"version\":1,\"blocks\":[{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false},{\"id\":\"block-1\",\"type\":\"mermaid\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
       "editable": false
     }
   ],

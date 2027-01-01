@@ -495,3 +495,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/ThemeChoiceJourneyTests/testTheChosenThemeIsKeptAfterRestartAndSignOut"
     boundary: "NotesTakingAppiOSApp/ContentView launch root with a fake sign-in provider, the real stored theme and device appearance; no live host is verified"
     post_return_assertion: "The chosen theme is still in effect after the restart and the next sign-in"
+
+  - id: J-MERMAID-AUTHOR-ANDROID
+    platform: android
+    description: "Insert a diagram in the shipped editor, fill it, leave and reopen the note"
+    introduced_by: mermaid-diagrams
+    destinations:
+      - Note editor
+      - Home
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorMermaidJourneyTest.kt
+    test_method: insertADiagramFillItSaveAndReopen
+    gradle_selector: "com.example.notesapp.NoteEditorMermaidJourneyTest#insertADiagramFillItSaveAndReopen"
+    boundary: "MainActivity launch root, the system keyboard and fake note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "The reopened note shows the saved diagram source unchanged"
+
+  - id: J-MERMAID-AUTHOR-IOS
+    platform: ios
+    description: "Insert a diagram in the shipped editor, fill it, leave and reload the stored note"
+    introduced_by: mermaid-diagrams
+    destinations:
+      - Note editor
+      - Home
+    test_file: NotesTakingAppiOSUITests/EditorMermaidJourneyTests.swift
+    test_method: testADiagramIsAddedFilledSavedAndReopened
+    xcode_selector: "NotesTakingAppiOSUITests/EditorMermaidJourneyTests/testADiagramIsAddedFilledSavedAndReopened"
+    boundary: "NotesTakingAppiOSApp launch root with a seeded session, the system keyboard and loopback note requests; no live host is verified"
+    post_return_assertion: "A new launch served the sent content shows the diagram source unchanged"

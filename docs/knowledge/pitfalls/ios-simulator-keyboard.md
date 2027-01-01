@@ -26,3 +26,12 @@ replaced that word. It is not an app defect.
 helper removes the second that hid this kind of race, so keep the keyboard waits on `waitForExistence`.
 
 **Not explained**: pasting with Command-V failed on repeated simulator runs. Use the Paste menu item in tests.
+
+## Connect Hardware Keyboard hides the software keyboard
+
+**Symptom**: keyboard journeys fail with the keyboard never settling or appearing (2027-01-01, US-2 of `mermaid-diagrams`).
+
+**Cause**: Simulator > I/O > Keyboard > Connect Hardware Keyboard was ticked for that simulator. Unticking it cleared the failures.
+
+**Caught by**: `check-journey-registry.sh` now refuses to run journeys on such a simulator. It reads the saved setting and
+does not change it. Direct `xcodebuild test` runs are not checked.

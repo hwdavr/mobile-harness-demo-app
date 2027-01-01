@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "7998c5a80c04d62b5386b3e9e871f533a1b71ebd",
+  "report_content_sha256": "cb53475c2713780ab39d5eb1afb2f45d65c3107a4b35a2707ab57e68c75e5168",
+  "approved_by": "user",
+  "approved_on": "2027-01-01",
+  "approval_reason": "US-2: user answered \"Approve all 16\" to recording these look-alike blocks as jscpd exceptions.",
+  "exceptions": [
+    {
+      "fingerprint": "8cec2f68e4afd116c912940137d9d3555831e03c5b062fc69b90c8b8867fd0ba",
+      "reason": "The Hilt class header that both script engines declare; the shared work is in SandboxEngine.",
+      "first": "SandboxDiagramRenderer.kt:30-38",
+      "second": "SandboxCodeHighlighter.kt:35-44"
+    },
+    {
+      "fingerprint": "6908fdd5a62595809347a9ab99e6071956fb7af4c0544d89970eb784ee2946ec",
+      "reason": "Import and declaration lines that only share a shape.",
+      "first": "EditorChecklist.kt:36-41",
+      "second": "EditorLinkBar.kt:41-46"
+    },
+    {
+      "fingerprint": "6475a5e34d8945f8aaf18bd39057b9d6b49e6f29908272a5e83bf4213b30e91e",
+      "reason": "Import and declaration lines that only share a shape.",
+      "first": "EditorDiagramViewer.kt:69-75",
+      "second": "EditorScreen.kt:114-121"
+    }
+  ]
+}

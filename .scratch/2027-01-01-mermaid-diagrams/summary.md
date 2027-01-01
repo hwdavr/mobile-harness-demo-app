@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-2 Orient (Pending)
+**Status**: In Progress — next: US-2 Update State (Pending)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -25,12 +25,12 @@
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-01 15:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
 | Update State | US-1 | all | Complete | 2027-01-01 15:13 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | all | Complete | 2027-01-01 15:13 | /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2027-01-01-mermaid-diagrams/su… |
-| Orient | US-2 | — | Pending | — |  |
-| Setup | US-2 | — | Pending | — |  |
-| Verify Baseline | US-2 | — | Pending | — |  |
-| Implement | US-2 | — | Pending | — |  |
-| Test | US-2 | — | Pending | — |  |
-| Code Quality Fix | US-2 | — | Pending | — |  |
+| Orient | US-2 | android, ios | Complete | 2027-01-01 15:24 | gate: check-stage-artifacts.sh sliced-lane-generator orient |
+| Setup | US-2 | android, ios | Complete | 2027-01-01 15:24 | xcrun simctl list devices booted |
+| Verify Baseline | US-2 | android, ios | Complete | 2027-01-01 15:24 | reused by harness: source unchanged since Code Quality Fix [US-1] passed at 2027-01-01T15:11 (source_sha256 3… |
+| Implement | US-2 | android, ios | Complete | 2027-01-01 19:21 | run by harness · log evidence/stage-gates/us-2-implement-android.log |
+| Test | US-2 | android, ios | Complete | 2027-01-01 19:48 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-mermaid-diagram… |
+| Code Quality Fix | US-2 | android, ios | Complete | 2027-01-01 19:51 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | — | Pending | — |  |
 | Clean Exit | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
@@ -60,10 +60,16 @@
 
 | Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
 |---|---|---|---|---|
-| `docs/product/requirements/mermaid-diagrams.md` | FR-001–006 | Replace | FR-001–003 in delta; FR-004–006 retained | Proposed editor integration and bounded syntax; implementation and device verification pending. |
-| `docs/product/requirements/document-blocks.md` | Mermaid disabled in catalog | Replace | FR-001 delta | Specification approved. Implementation and device verification pending. |
-| `docs/product/requirements/note-editor.md` | Unsupported blocks read-only; Mermaid disabled | Replace | FR-017 and FR-035 in delta | Specification approved. Implementation and device verification pending. |
-| `docs/product/requirements/code-blocks.md` | Code behavior and preservation | Confirm unchanged | FR-001–011 | Mermaid integration must not regress code; verification pending. |
+| `docs/product/requirements/mermaid-diagrams.md` | an editable diagram block is inserted in the note. | Replace | FR-001, AC-001 and AC-014–017 | US-1 tests on both platforms |
+| `docs/product/requirements/mermaid-diagrams.md` | the corresponding starter source is placed in the editor. | Replace | FR-002, AC-002 and AC-030–032 | US-1 tests on both platforms |
+| `docs/product/requirements/mermaid-diagrams.md` | valid source renders locally and invalid source displays an error. | Replace | FR-003, AC-003 and AC-023–029 | US-2 shared render vectors and journeys on both platforms |
+| `docs/product/requirements/mermaid-diagrams.md` | the viewer provides zoom and fit controls. | Retain | FR-004, AC-004 | US-2 viewer journeys on both platforms |
+| `docs/product/requirements/mermaid-diagrams.md` | the source can be copied or the diagram shared as SVG. | Retain | FR-005, AC-005 | US-2 journeys; the share sheet was cancelled, not sent to a receiving app |
+| `docs/product/requirements/mermaid-diagrams.md` | the viewer remains available and source edits are disabled. | Retain | FR-006, AC-006; AC-038 added | US-2 view model tests on both platforms |
+| `docs/product/requirements/document-blocks.md` | "Advanced blocks" shows Code, which is enabled, and Web bookmark, Mermaid, Bar chart, Line chart and Pie chart, disabled until each is delivered. | Replace | FR-001, AC-001 | US-1 blocks panel journeys |
+| `docs/product/requirements/note-editor.md` | Code is enabled and acts as `code-blocks.md#FR-001` states, and Web bookmark, Mermaid, Bar chart, Line chart and Pie chart are visible, announced as disabled and cannot change the note. | Replace | FR-035, AC-187 | US-1 journeys |
+| `docs/product/requirements/note-editor.md` | it is stored as a version-1 document of basic and code blocks, keeping the identity of each line and code block that was not removed, also when a line's type changes. | Replace | FR-017, AC-040–041 | US-1 classification and save tests |
+| `docs/product/requirements/code-blocks.md` | add a dedicated code block to an editable note | Confirm unchanged | FR-001–011 | Confirmed because code-block unit, platform and journey tests passed on both platforms with Mermaid integrated. |
 
 ## Stage Evidence
 
@@ -298,6 +304,8 @@ Author and preserve a diagram.
 | TC-US-1-33 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
 | TC-US-1-33 | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
 | TC-US-1-PLATFORM | `xcodebuild test-without-building -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=0AD9B5BE-3772-4386-BABA-851B88D66AF5' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us1-ui.xcresult` |
+| TC-US-1-01 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidReviewCaptureTests` | 0 | passed in `evidence/test-results/ios/us2-review-captures.xcresult` |
+| TC-US-1-16 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidReviewCaptureTests` | 0 | passed in `evidence/test-results/ios/us2-review-captures.xcresult` |
 
 ### Completion Checks
 
@@ -318,4 +326,153 @@ US-1 requirement evidence: the Tests and Test Evidence tables above. Capability 
 
 ## Slice US-2
 
-Inspect and reuse a diagram. Not started.
+Inspect and reuse a diagram.
+
+**Context Provenance**: `implementation-plan.md` sha256 `bd403ff46c8064598e539cf8b6852844611f97b4780afdb3346f93e8a14fe426`, `tasks.md` sha256 `d0fbf7f4f8016b6154c9a7bd1d50cce3f7badc0914198e720d21d37f1833b545` (context index for Android and iOS). App sources at start: android `7998c5a`, iOS `98f027b`.
+
+### Slice Check
+
+- **Plan still fits**: Yes. US-1 left the source-only cards (`EditorMermaidCard.kt`, iOS `EditorSegments.swift`) that the chart view extends, and `SandboxCodeHighlighter.kt` still owns Android's only sandbox connection, as the plan's script engine row assumes.
+- **Edge cases**: One, decided by the user. A read-only note disables Edit Code and diagram options (`mermaid-readonly`), so a diagram that cannot render would leave its source unreachable. Added as mermaid-diagrams#AC-038.
+- **Exit readiness**: `Harness_API_34` AVD (to boot; the running emulator is API 29), iOS 26.5 runtime, Node and the five Mermaid 13.0.0 packages are available. US-1's simulator no longer exists, so this slice creates its own. The 19-state conformance approval needs the user. SVG share destinations on either device are not yet checked; T007 proves the script engine first.
+- **Invariants**: INV-1 (AC-011, AC-012), INV-2 (AC-006, AC-012, AC-038), INV-3 (AC-013, AC-033).
+
+### Key decisions
+
+- 2027-01-01, user: a read-only diagram that cannot render shows its source read-only and selectable through Edit Code (AC-038). A rendering chart in a read-only note stays as designed.
+
+### Tests — android
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-2-01 | mermaid-diagrams#AC-003 | Unit | N/A — no API | View Chart on a saved diagram | The source is drawn and the note is not written |
+| TC-US-2-02 | mermaid-diagrams#AC-004 | Unit | N/A — no API | Open the viewer for a drawn chart, then go back | The viewer closes back to the same note |
+| TC-US-2-03 | mermaid-diagrams#AC-005 | Unit | N/A — no API | Share SVG from the viewer, with and without a failing write | The SVG is shared; a failure leaves the source and says so |
+| TC-US-2-04 | mermaid-diagrams#AC-006 | Unit | N/A — no API | View a diagram in a read-only note | The chart is drawn and the source stays closed |
+| TC-US-2-05 | mermaid-diagrams#AC-011 | Unit | N/A — no API | Move between source and chart | The note is not written |
+| TC-US-2-06 | mermaid-diagrams#AC-012 | Unit | N/A — no API | Fail a render or a share | The failure is reported and can be retried |
+| TC-US-2-07 | mermaid-diagrams#AC-013 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render with the bundled script on the device engine | The largest supported diagram is drawn with no network |
+| TC-US-2-08 | mermaid-diagrams#AC-023 | Unit | N/A — no API | Read an unsupported answer | It is reported as unsupported |
+| TC-US-2-09 | mermaid-diagrams#AC-024 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared flowchart vectors | Status and labels match the vectors |
+| TC-US-2-10 | mermaid-diagrams#AC-025 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared sequence vectors | Status and labels match the vectors |
+| TC-US-2-11 | mermaid-diagrams#AC-026 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared class vector | Status and labels match the vector |
+| TC-US-2-12 | mermaid-diagrams#AC-027 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared state vectors | Status and labels match the vectors |
+| TC-US-2-13 | mermaid-diagrams#AC-028 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render empty source | It is reported as empty and the source is kept |
+| TC-US-2-14 | mermaid-diagrams#AC-029 | Instrumented UI | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render links, styles and directives | Each is unsupported and nothing is fetched or run |
+| TC-US-2-15 | mermaid-diagrams#AC-033 | Unit | N/A — no API | View, zoom, copy and share | No write or request is made |
+| TC-US-2-16 | mermaid-diagrams#AC-038 | Unit | N/A — no API | Ask for the source of a read-only diagram that cannot be drawn | The source opens and cannot be edited |
+| TC-US-2-17 | mermaid-diagrams#AC-004 | Instrumented UI | N/A — no API | Open, zoom, fit, copy and share a diagram in the shipped app | The viewer works and returns to the unchanged note |
+| TC-US-2-PLATFORM | mermaid-diagrams#AC-005 | Instrumented UI | N/A — no API | Draw, copy and share on the device | The real engine, clipboard and share sheet work |
+
+### Tests — ios
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-2-01 | mermaid-diagrams#AC-003 | Unit | N/A — no API | View Chart on a saved diagram | The source is drawn and the note is not written |
+| TC-US-2-02 | mermaid-diagrams#AC-004 | Unit | N/A — no API | Open the viewer for a drawn chart, then go back | The viewer closes back to the same note |
+| TC-US-2-03 | mermaid-diagrams#AC-005 | Unit | N/A — no API | Share SVG from the viewer, with and without a failing write | The SVG is shared; a failure leaves the source and says so |
+| TC-US-2-04 | mermaid-diagrams#AC-006 | Unit | N/A — no API | View a diagram in a read-only note | The chart is drawn and the source stays closed |
+| TC-US-2-05 | mermaid-diagrams#AC-011 | Unit | N/A — no API | Move between source and chart | The note is not written |
+| TC-US-2-06 | mermaid-diagrams#AC-012 | Unit | N/A — no API | Fail a render or a share | The failure is reported and can be retried |
+| TC-US-2-07 | mermaid-diagrams#AC-013 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render with the bundled script on the device engine | The largest supported diagram is drawn with no network |
+| TC-US-2-08 | mermaid-diagrams#AC-023 | Unit | N/A — no API | Read an unsupported answer | It is reported as unsupported |
+| TC-US-2-09 | mermaid-diagrams#AC-024 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared flowchart vectors | Status and labels match the vectors |
+| TC-US-2-10 | mermaid-diagrams#AC-025 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared sequence vectors | Status and labels match the vectors |
+| TC-US-2-11 | mermaid-diagrams#AC-026 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared class vector | Status and labels match the vector |
+| TC-US-2-12 | mermaid-diagrams#AC-027 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render the shared state vectors | Status and labels match the vectors |
+| TC-US-2-13 | mermaid-diagrams#AC-028 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render empty source | It is reported as empty and the source is kept |
+| TC-US-2-14 | mermaid-diagrams#AC-029 | Unit | sharedContracts/test-scenarios/note-editor-mermaid-render.json | Render links, styles and directives | Each is unsupported and nothing is fetched or run |
+| TC-US-2-15 | mermaid-diagrams#AC-033 | Unit | N/A — no API | View, zoom, copy and share | No write or request is made |
+| TC-US-2-16 | mermaid-diagrams#AC-038 | Unit | N/A — no API | Ask for the source of a read-only diagram that cannot be drawn | The source opens and cannot be edited |
+| TC-US-2-17 | mermaid-diagrams#AC-004 | XCUITest | N/A — no API | Open, zoom, fit, copy and share a diagram in the shipped app | The viewer works and returns to the unchanged note |
+| TC-US-2-PLATFORM | mermaid-diagrams#AC-005 | XCUITest | N/A — no API | Draw, copy and share on the device | The real engine, clipboard and share sheet work |
+
+### Production Journey — android
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-2-17 | `MainActivity` | Open a note with a diagram, View Chart, open it fullscreen, zoom, Fit, copy, Share SVG, go back | Back from the share sheet and the viewer to the note | The note shows the same diagram and nothing was written |
+
+### Production Journey — ios
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-2-17 | `NotesTakingAppiOS` app launch root | Open a note with a diagram, View Chart, open it fullscreen, zoom, Fit, copy, Share SVG, go back | Back from the share sheet and the viewer to the note | The note shows the same diagram and nothing was written |
+
+### Test Evidence — android
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-2-01 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-01 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DarkThemeJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-01 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-02 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-02 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DarkThemeJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-02 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-03 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-03 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-04 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-05 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-05 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-06 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-06 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-06 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-06 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramShareErrorPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-07 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-07 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-08 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-08 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-09 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-10 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-11 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-12 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-13 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-13 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-14 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-14 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DiagramRendererPlatformTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-15 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-15 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-16 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-17 | `./gradlew :app:testDebugUnitTest --tests '*EditorViewModelDiagramViewTest' --tests '*DiagramJsonTest'` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-17 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.DarkThemeJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-17 | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+| TC-US-2-PLATFORM | `ANDROID_SERIAL=emulator-5556 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorMermaidViewJourneyTest` | 0 | passed; JUnit XML in `evidence/test-results/android/` |
+
+### Test Evidence — ios
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-2-01 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-01 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-02 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-02 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-03 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-03 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-04 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-05 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-05 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-06 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-06 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-07 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-07 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-08 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-09 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-10 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-11 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-12 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-13 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-14 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-15 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-15 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-16 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-17 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSTests/DiagramRendererPlatformTests -only-testing:NotesTakingAppiOSTests/NoteEditorDiagramViewModelTests` | 0 | passed in `evidence/test-results/ios/us2-unit.xcresult` |
+| TC-US-2-17 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+| TC-US-2-PLATFORM | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=7226A307-A484-452A-A0D7-02BD14534B77' -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests` | 0 | passed in `evidence/test-results/ios/us2-journeys-tagged.xcresult` |
+
+### Exit gate notes
+
+- Duplicate code: 16 look-alike blocks approved by the user, 2027-01-01 (`evidence/jscpd-exceptions-{android,ios}.json`).
+- Android: 21 registered journeys passed (`evidence/test-results/android/us2-journeys.log`); Implement, Test and Code Quality Fix pass.
+- iOS: 21 registered journeys passed (`evidence/test-results/ios/us2-journeys.log`) and the 6 dark-theme tests pass. Earlier failures ("keyboard did not settle", including the dark-theme switching journey) stopped after the user turned off Simulator's Connect Hardware Keyboard for the test device. Some earlier runs also drew a light screen in dark mode (also on starting commit 98f027b); see `docs/knowledge/pitfalls/ios-simulator-dark-appearance.md`.
+
+- Dark theme (T010): the chart card and fullscreen viewer are tested dark on both platforms (`DarkThemeJourneyTest.aDiagramChartAndItsViewerAreDarkWhenTheDeviceIsDark`, `EditorMermaidJourneyTests.testADiagramChartAndItsViewerAreDarkWhenTheDeviceIsDark`); screenshots in `evidence/dark-diagrams.png`.

@@ -1,0 +1,20 @@
+{
+  "name": "notes-mermaid-render",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Mermaid script both apps bundle. Run `npm ci --ignore-scripts && npm run build && npm test`.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@mermaid-js/diagram-class": "13.0.0",
+    "@mermaid-js/diagram-flowchart": "13.0.0",
+    "@mermaid-js/diagram-sequence": "13.0.0",
+    "@mermaid-js/diagram-state": "13.0.0",
+    "@mermaid-js/mermaid-base": "13.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}

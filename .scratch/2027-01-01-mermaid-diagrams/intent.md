@@ -4,7 +4,7 @@
 **Mode override**: rigorous — approved by user, 2027-01-01
 **Mode Reason**: User explicitly requested rigorous mode; product behavior remains uncertain and local rendering's security boundary needs assessment.
 **Author**: planner
-**Status**: Approved — user, 2027-01-01
+**Status**: Archived — 2027-01-01
 **Input**: "Start the next feature using rigorous mode"
 **Selection**: "Mermaid diagrams on Android and iOS" (user selection, 2027-01-01).
 **UI scope**: Yes — note editor, diagram source and chart view, fullscreen viewer.

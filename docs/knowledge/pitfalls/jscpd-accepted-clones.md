@@ -85,3 +85,24 @@ Follow-up candidate: a shared loading indicator with its label for Home and the 
 93 matches, all between files in `ios/NotesTakingAppiOS/ReviewPreviews/`: fixture declarations and preview tables that
 only feed screenshots. The exact pairs are in
 `.scratch/2026-12-26-note-editor-code-blocks/evidence/jscpd-exceptions-ios.json`.
+
+## mermaid-diagrams US-2 (approved by the user, 2027-01-01)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `SandboxDiagramRenderer.kt:30-38` | `SandboxCodeHighlighter.kt:35-44` | The Hilt class header that both script engines declare; the shared work is in SandboxEngine. |
+| android | `EditorChecklist.kt:36-41` | `EditorLinkBar.kt:41-46` | Import and declaration lines that only share a shape. |
+| android | `EditorDiagramViewer.kt:69-75` | `EditorScreen.kt:114-121` | Import and declaration lines that only share a shape. |
+| ios | `AppTabsReviewPreviews.swift:195-206` | `EditorMermaidReviewPreviews.swift:105-115` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorCodeReviewPreviews.swift:85-92` | `EditorMermaidReviewPreviews.swift:105-112` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:111-116` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:112-117` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:113-118` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:114-119` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:115-120` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:116-121` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:117-122` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:118-123` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:119-124` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:120-125` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+| ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:121-126` | Review preview fixtures only: declarations that feed screenshots, not app logic. |

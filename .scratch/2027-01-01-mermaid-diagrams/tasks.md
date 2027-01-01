@@ -13,10 +13,10 @@ Scope: [implementation plan](implementation-plan.md) · Resume at the first unch
 
 ## US-2 — Inspect and reuse a diagram
 
-- [ ] T007 [OBS] Prove the bundled Mermaid script renders the four templates in the real Android sandbox and iOS JavaScriptCore inside the apps, within the heap and time limits; if either fails, stop and return to the user (mermaid-diagrams#AC-013).
-- [ ] T008 [OBS] Let code highlighting and diagrams share Android's single sandbox connection, each unaffected when the other fails.
-- [ ] T009 [SEC] Accept only the approved syntax, and turn Mermaid's result into plain shapes and a self-contained SVG with no links, styles or external content (mermaid-diagrams#AC-023, AC-024, AC-025, AC-026, AC-027, AC-029).
-- [ ] T010 [SUI] [L10N] [SEC] Draw the chart natively in light and dark, with distinct empty, invalid, unsupported and failed results and no network request (mermaid-diagrams#AC-003, AC-011, AC-013, AC-028, AC-033).
-- [ ] T011 [SUI] [NAV] Enlarge and inspect the current chart, use the zoom and Fit controls and return without losing context, including in read-only notes (mermaid-diagrams#AC-004, AC-006).
-- [ ] T012 [L10N] [NAV] [OBS] [SEC] Copy exact source and present a scoped SVG share through the OS with cancellable and recoverable behavior (mermaid-diagrams#AC-005, AC-012).
-- [ ] T013 Complete conformance review for all 19 approved states on both platforms, pass quality and security gates, and archive verified product requirements.
+- [x] T007 [OBS] Prove the bundled Mermaid script renders the four templates in the real Android sandbox and iOS JavaScriptCore inside the apps, within the heap and time limits; if either fails, stop and return to the user (mermaid-diagrams#AC-013). — android b5ca991, ios 95d388f
+- [x] T008 [OBS] Let code highlighting and diagrams share Android's single sandbox connection, each unaffected when the other fails. — android b5ca991, ios 95d388f
+- [x] T009 [SEC] Accept only the approved syntax, and turn Mermaid's result into plain shapes and a self-contained SVG with no links, styles or external content (mermaid-diagrams#AC-023, AC-024, AC-025, AC-026, AC-027, AC-029). — android b5ca991, ios 95d388f
+- [x] T010 [SUI] [L10N] [SEC] Draw the chart natively in light and dark, with distinct empty, invalid, unsupported and failed results and no network request (mermaid-diagrams#AC-003, AC-011, AC-013, AC-028, AC-033). — android b5ca991, ios 95d388f
+- [x] T011 [SUI] [NAV] Enlarge and inspect the current chart, use the zoom and Fit controls and return without losing context, including in read-only notes (mermaid-diagrams#AC-004, AC-006). — android b5ca991, ios 95d388f
+- [x] T012 [L10N] [NAV] [OBS] [SEC] Copy exact source and present a scoped SVG share through the OS with cancellable and recoverable behavior (mermaid-diagrams#AC-005, AC-012). — android b5ca991, ios 95d388f
+- [x] T013 Complete conformance review for all 19 approved states on both platforms, pass quality and security gates, and archive verified product requirements. — android b5ca991, ios 95d388f

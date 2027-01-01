@@ -521,3 +521,29 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorMermaidJourneyTests/testADiagramIsAddedFilledSavedAndReopened"
     boundary: "NotesTakingAppiOSApp launch root with a seeded session, the system keyboard and loopback note requests; no live host is verified"
     post_return_assertion: "A new launch served the sent content shows the diagram source unchanged"
+
+  - id: J-MERMAID-VIEW-ANDROID
+    platform: android
+    description: "View a saved diagram, inspect it fullscreen, copy and share it, and return to the note"
+    introduced_by: mermaid-diagrams
+    destinations:
+      - Note editor
+      - Diagram viewer
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorMermaidViewJourneyTest.kt
+    test_method: viewZoomCopyAndShareADiagramThenReturnToTheNote
+    gradle_selector: "com.example.notesapp.NoteEditorMermaidViewJourneyTest#viewZoomCopyAndShareADiagramThenReturnToTheNote"
+    boundary: "MainActivity launch root, the real diagram engine, clipboard and share sheet, fake note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "Back on the note the diagram is unchanged and nothing was written"
+
+  - id: J-MERMAID-VIEW-IOS
+    platform: ios
+    description: "View a saved diagram, inspect it fullscreen, copy and share it, and return to the note"
+    introduced_by: mermaid-diagrams
+    destinations:
+      - Note editor
+      - Diagram viewer
+    test_file: NotesTakingAppiOSUITests/EditorMermaidJourneyTests.swift
+    test_method: testADiagramIsViewedZoomedCopiedAndSharedWithoutChangingTheNote
+    xcode_selector: "NotesTakingAppiOSUITests/EditorMermaidJourneyTests/testADiagramIsViewedZoomedCopiedAndSharedWithoutChangingTheNote"
+    boundary: "NotesTakingAppiOSApp launch root with a seeded session, the real diagram engine, pasteboard and share sheet, loopback note requests; no live host is verified"
+    post_return_assertion: "Back on the note the diagram is unchanged and nothing was written"

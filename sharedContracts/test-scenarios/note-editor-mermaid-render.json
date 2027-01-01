@@ -1,0 +1,252 @@
+{
+  "id": "note-editor-mermaid-render",
+  "description": "What both apps' bundled renderer answers for a source (mermaid-diagrams AC-003, AC-023 to AC-029). 'texts' lists every drawn label in order.",
+  "cases": [
+    {
+      "id": "flowchart-baseline",
+      "source": "flowchart TD\nA[Start]\nB[Finish]\nA --> B",
+      "status": "ready",
+      "acceptance": [
+        "AC-024"
+      ],
+      "texts": [
+        "Start",
+        "Finish"
+      ]
+    },
+    {
+      "id": "flowchart-left-to-right",
+      "source": "flowchart LR\nA --> B",
+      "status": "ready",
+      "acceptance": [
+        "AC-003"
+      ],
+      "texts": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sequence-baseline",
+      "source": "sequenceDiagram\nparticipant A\nparticipant B\nA->>B: Hello",
+      "status": "ready",
+      "acceptance": [
+        "AC-025"
+      ],
+      "texts": [
+        "A",
+        "A",
+        "B",
+        "B",
+        "Hello"
+      ]
+    },
+    {
+      "id": "sequence-alias-and-reply",
+      "source": "sequenceDiagram\nparticipant A as Ann\nparticipant B\nB-->>A: Hi",
+      "status": "ready",
+      "acceptance": [
+        "AC-025"
+      ],
+      "texts": [
+        "Ann",
+        "Ann",
+        "B",
+        "B",
+        "Hi"
+      ]
+    },
+    {
+      "id": "class-baseline",
+      "source": "classDiagram\nclass A\nclass B\nA --> B",
+      "status": "ready",
+      "acceptance": [
+        "AC-026"
+      ],
+      "texts": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "state-baseline",
+      "source": "stateDiagram-v2\nstate A\nstate B\n[*] --> A\nA --> B",
+      "status": "ready",
+      "acceptance": [
+        "AC-027"
+      ],
+      "texts": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "state-final",
+      "source": "stateDiagram-v2\nstate A\n[*] --> A\nA --> [*]",
+      "status": "ready",
+      "acceptance": [
+        "AC-027"
+      ],
+      "texts": [
+        "A"
+      ]
+    },
+    {
+      "id": "unicode-and-crlf-label",
+      "source": "flowchart TD\r\n\r\n  A[开始 🚀]  \r\nA --> B",
+      "status": "ready",
+      "acceptance": [
+        "AC-037"
+      ],
+      "texts": [
+        "开始 🚀",
+        "B"
+      ]
+    },
+    {
+      "id": "empty",
+      "source": "",
+      "status": "empty",
+      "acceptance": [
+        "AC-028"
+      ]
+    },
+    {
+      "id": "blank-lines",
+      "source": "  \n\n",
+      "status": "empty",
+      "acceptance": [
+        "AC-028"
+      ]
+    },
+    {
+      "id": "unclosed-label",
+      "source": "flowchart TD\nA[Start",
+      "status": "invalid",
+      "acceptance": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "missing-target",
+      "source": "flowchart TD\nA -->",
+      "status": "invalid",
+      "acceptance": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "header-only",
+      "source": "classDiagram",
+      "status": "invalid",
+      "acceptance": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "undeclared-class",
+      "source": "classDiagram\nclass A\nA --> B",
+      "status": "invalid",
+      "acceptance": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "undeclared-participant",
+      "source": "sequenceDiagram\nparticipant A\nA->>B: Hello",
+      "status": "invalid",
+      "acceptance": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "unknown-header",
+      "source": "pie\n\"a\": 1",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-023"
+      ]
+    },
+    {
+      "id": "other-direction",
+      "source": "flowchart BT\nA --> B",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-023"
+      ]
+    },
+    {
+      "id": "click-link",
+      "source": "flowchart TD\nA[Start]\nclick A \"https://example.com\"",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "style",
+      "source": "flowchart TD\nA[Start]\nstyle A fill:#f00",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "class-style",
+      "source": "flowchart TD\nA[Start]:::hot",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "directive",
+      "source": "%%{init: {\"securityLevel\": \"loose\"}}%%\nflowchart TD\nA[Start]",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "front-matter",
+      "source": "---\nconfig:\n  theme: dark\n---\nflowchart TD\nA[Start]",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "markup-label",
+      "source": "flowchart TD\nA[<img src=x>]",
+      "status": "invalid",
+      "acceptance": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "round-shape",
+      "source": "flowchart TD\nA(Round)",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-023"
+      ]
+    },
+    {
+      "id": "edge-label",
+      "source": "flowchart TD\nA -->|yes| B",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-023"
+      ]
+    },
+    {
+      "id": "subgraph",
+      "source": "flowchart TD\nsubgraph one\nA --> B\nend",
+      "status": "unsupported",
+      "acceptance": [
+        "AC-023"
+      ]
+    }
+  ],
+  "scriptSha256": "c9eda9b4cc3bf24317e2c102266374397d24bf962d69a675cc9e548668050899"
+}

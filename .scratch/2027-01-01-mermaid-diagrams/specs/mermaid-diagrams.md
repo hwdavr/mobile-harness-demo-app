@@ -77,6 +77,11 @@ The apps SHALL render diagrams locally and preserve source when rendering or sha
 - **WHEN** a diagram is rendered while network access is available
 - **THEN** no diagram source or note content is sent to a remote rendering service.
 
+#### Scenario: AC-038 Source of an unrenderable read-only diagram
+- **GIVEN** a read-only note whose diagram is invalid, unsupported or failed to render
+- **WHEN** the user chooses Edit Code
+- **THEN** the source is shown, selectable and copyable, and cannot be edited.
+
 
 ## MODIFIED Requirements
 

@@ -5,14 +5,14 @@
 **Workflow**: harness-planning
 **Lane**: sliced
 **Date**: 2027-01-01
-**Status**: Approved — user, 2027-01-01 (plan, decisions 1–3, and shared SVGs in light colors on white)
+**Status**: Approved — user, 2027-01-01 (plan, decisions 1–3, and shared SVGs in light colors on white); amendment approved — user, 2027-01-01 (AC-038: a read-only diagram that cannot render shows its source read-only through Edit Code)
 
 ## Product Requirements
 
 | Artifact | Capability file | Requirement IDs | Approved SHA-256 | Approved by / date |
 |---|---|---|---|---|
 | `intent.md` | — | SC-001–003 | `7e221c6800c92e787feff0b9c5a9fc3cefc54e9708a6736b915ff41dc9bfea0e` | user, 2027-01-01 |
-| `specs/mermaid-diagrams.md` | `docs/product/requirements/mermaid-diagrams.md` | ADDED FR-007–008, MODIFIED FR-001–003, retained FR-004–006 | `8c54991e273ddf1aca63de7b1bd046cb9c8ee22eb287b1a4cf37b4c17b74ab31` | user, 2027-01-01 |
+| `specs/mermaid-diagrams.md` | `docs/product/requirements/mermaid-diagrams.md` | ADDED FR-007–008, MODIFIED FR-001–003, retained FR-004–006 | `466ce2cf81d97f8ae126e34d5623a145099b9a91d33cd5c9cddf5a57089836d7` | user, 2027-01-01 (AC-038 added at US-2 Orient) |
 | `specs/document-blocks.md` | `docs/product/requirements/document-blocks.md` | MODIFIED FR-001 | `5e713b7bd03dfde8368c6b831f7364dc0fc3186795efdb469e0aa3b39b0d47af` | user, 2027-01-01 |
 | `specs/note-editor.md` | `docs/product/requirements/note-editor.md` | MODIFIED FR-017, FR-035 | `562543ec1dbc3407e1f325604faee7d71e477e3095f2c2fdcaae9649018e3c31` | user, 2027-01-01 |
 
@@ -124,7 +124,7 @@ US-1 ships an authorable source view with real insertion, template, copy and del
 | US-2 | Shared render vectors and native canvas UI | `mermaid-diagrams#FR-003, AC-024–027; intent#SC-002` |
 | US-2 | Render script security unit | `mermaid-diagrams#AC-029` |
 | US-2 | Chart presentation integration | `mermaid-diagrams#AC-023` |
-| US-2 | Native chart UI | `mermaid-diagrams#AC-003, AC-028` |
+| US-2 | Native chart UI | `mermaid-diagrams#AC-003, AC-028, AC-038` |
 | US-2 | Fullscreen viewer journey | `mermaid-diagrams#FR-004, FR-006, AC-004, AC-006, AC-012` |
 | US-2 | Clipboard and OS share boundary | `mermaid-diagrams#FR-005, AC-005; intent#SC-003` |
 | US-2 | Offline device boundary | `mermaid-diagrams#FR-008, AC-013` |

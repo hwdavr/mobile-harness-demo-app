@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "98f027bd2ec12a14ce248f92c4365eed14d4f564",
+  "report_content_sha256": "f59606147e22164ccf8a7f7ade53d21b4dd108874bd20bab563a0bc3bb9f694f",
+  "approved_by": "user",
+  "approved_on": "2027-01-01",
+  "approval_reason": "US-2: user answered \"Approve all 16\" to recording these look-alike blocks as jscpd exceptions.",
+  "exceptions": [
+    {
+      "fingerprint": "0e9758335b959f745a274aeedf26834e99d1c4c2d606c7ad0fcc014755eb74df",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "AppTabsReviewPreviews.swift:195-206",
+      "second": "EditorMermaidReviewPreviews.swift:105-115"
+    },
+    {
+      "fingerprint": "f31ab2f2c3eba59173351ea2d85334a7f457f0d36b7fd4bd856701c9e19cf356",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorCodeReviewPreviews.swift:85-92",
+      "second": "EditorMermaidReviewPreviews.swift:105-112"
+    },
+    {
+      "fingerprint": "3722d27039e22c8959df0ba2472951e525be553d18e9a19d13ec2bbb43d9725f",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:111-116"
+    },
+    {
+      "fingerprint": "122eabbb21917ffc25cdb9080cf1a3883a8984591c3224230b5c33f663739ba2",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:112-117"
+    },
+    {
+      "fingerprint": "cb0259df8e57d266d5aecc3e44e70f1f9ffe7052768628adefe5b2d1d9b880e3",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:113-118"
+    },
+    {
+      "fingerprint": "5f2f41b09fdad72fe7ac29dfc65f7634d409ad20b9c385e34284465db12ecf21",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:114-119"
+    },
+    {
+      "fingerprint": "821811e14f7d724b05d2cc16867717356d6b44df70ff4a63d7b1554fe70dfb3f",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:115-120"
+    },
+    {
+      "fingerprint": "87b17c8a160aa2a9ee09e206d63b087216ba0adf878db8972c2e9d1c36767bea",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:116-121"
+    },
+    {
+      "fingerprint": "19b84228098b9cf944a5a6099b52e089bd01c617ab5cbfd576ce23ed19f0d5a4",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:117-122"
+    },
+    {
+      "fingerprint": "8a1ce417c7ff91828b4b86ea7c5130df998b300f32182324fe3d3673043bc249",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:118-123"
+    },
+    {
+      "fingerprint": "d5d772310767ae5941c3bb90544d1cb511e757e63ae4d3d5fe6a9b91c1c5c497",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:119-124"
+    },
+    {
+      "fingerprint": "bc9a458d9dd42997491ed287ae96edf071f3fbeba466a8c0ab7a5ca601b43050",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:120-125"
+    },
+    {
+      "fingerprint": "f3087e0e9704e18aa4467ee4ed61fd82759682e340d60de1800d8f2cd547be8b",
+      "reason": "Review preview fixtures only: declarations that feed screenshots, not app logic.",
+      "first": "EditorFormulaReviewPreviews.swift:99-104",
+      "second": "EditorMermaidReviewPreviews.swift:121-126"
+    }
+  ]
+}

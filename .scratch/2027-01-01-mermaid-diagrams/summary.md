@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-2 Update State (Pending)
+**Status**: In Progress — next: US-2 Update State (Partial)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -31,7 +31,7 @@
 | Implement | US-2 | android, ios | Complete | 2027-01-01 19:21 | run by harness · log evidence/stage-gates/us-2-implement-android.log |
 | Test | US-2 | android, ios | Complete | 2027-01-01 19:48 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-mermaid-diagram… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2027-01-01 19:51 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
-| Update State | US-2 | — | Pending | — |  |
+| Update State | US-2 | android | Partial | 2027-01-01 20:01 | .scratch/2027-01-01-mermaid-diagrams/evidence/logs/us-2-update-state.log |
 | Clean Exit | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
 

@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-2 Update State (Partial)
+**Status**: In Progress — next: US-2 Clean Exit (Pending)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -31,7 +31,7 @@
 | Implement | US-2 | android, ios | Complete | 2027-01-01 19:21 | run by harness · log evidence/stage-gates/us-2-implement-android.log |
 | Test | US-2 | android, ios | Complete | 2027-01-01 19:48 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-mermaid-diagram… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2027-01-01 19:51 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
-| Update State | US-2 | android | Partial | 2027-01-01 20:01 | .scratch/2027-01-01-mermaid-diagrams/evidence/logs/us-2-update-state.log |
+| Update State | US-2 | android, ios | Complete | 2027-01-01 20:01 | .scratch/2027-01-01-mermaid-diagrams/evidence/logs/us-2-update-state.log |
 | Clean Exit | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
 
@@ -476,3 +476,20 @@ Inspect and reuse a diagram.
 - iOS: 21 registered journeys passed (`evidence/test-results/ios/us2-journeys.log`) and the 6 dark-theme tests pass. Earlier failures ("keyboard did not settle", including the dark-theme switching journey) stopped after the user turned off Simulator's Connect Hardware Keyboard for the test device. Some earlier runs also drew a light screen in dark mode (also on starting commit 98f027b); see `docs/knowledge/pitfalls/ios-simulator-dark-appearance.md`.
 
 - Dark theme (T010): the chart card and fullscreen viewer are tested dark on both platforms (`DarkThemeJourneyTest.aDiagramChartAndItsViewerAreDarkWhenTheDeviceIsDark`, `EditorMermaidJourneyTests.testADiagramChartAndItsViewerAreDarkWhenTheDeviceIsDark`); screenshots in `evidence/dark-diagrams.png`.
+
+### Completion Checks
+
+- Core checks: build, lint, static analysis and full source rules pass on both apps (Implement and Code Quality Fix receipts, `evidence/stage-gates/us-2-*.log`). Line coverage 84.98% Android, 94.18% iOS (non-UI). New ViewModel files: `EditorDiagramActions.kt` 98.3%, `EditorViewModel+Diagram.swift` 98.2%. No suppression, TODO or new secret. 16 jscpd clones accepted by the user (`evidence/jscpd-exceptions-{android,ios}.json`). Diff stays in US-2 scope.
+
+| Trigger | Result | Evidence or `N/A — <reason>` |
+|---|---|---|
+| API (OpenAPI DTOs, shared JSON scenarios) | PASS | `note-editor-mermaid-render.json`; no OpenAPI change |
+| ROOM (migration, restart persistence) | N/A — no database schema change | |
+| NAV (production-entry journey; `check-journey-registry.sh --run-affected`) | PASS | `evidence/test-results/{android,ios}/us2-journeys.log`; dark-theme tests added afterwards and run on their own |
+| UI (design system, semantics/test tags, conformance review) | PASS | `ui_verification.json`: 19 states per platform approved by the user |
+| PLATFORM (capability matrix; real boundary tests on the declared runtime) | PASS | `check-slice-passing.py` for both platforms; API 34 emulator, iOS 26.5 simulator. Share sheet opened and cancelled; no file sent to a receiving app |
+| OBS (rule `OBS` log policy; no PII or secrets) | PASS | Code Quality Fix gate (`check-secrets.py`); no diagram source is logged |
+| RESET (scoped, idempotent, no unrelated data loss) | N/A — no reset behavior changed | |
+| ADR (decision, pitfall, or change record written) | PASS | `docs/knowledge/pitfalls/jscpd-accepted-clones.md` |
+
+US-2 requirement evidence: the Tests and Test Evidence tables above; capability files are reconciled in the Product Requirement Reconciliation table.

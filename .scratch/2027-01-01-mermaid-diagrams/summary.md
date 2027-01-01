@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-1 Update State (Pending)
+**Status**: In Progress — next: US-1 Clean Exit (Pending)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -23,7 +23,7 @@
 | Implement | US-1 | android, ios | Complete | 2027-01-01 15:09 | run by harness · log evidence/stage-gates/us-1-implement-ios.log |
 | Test | US-1 | android, ios | Complete | 2027-01-01 15:09 | evidence/test-results/ios/us1-journeys.log |
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-01 15:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
-| Update State | US-1 | — | Pending | — |  |
+| Update State | US-1 | all | Complete | 2027-01-01 15:13 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | — | Pending | — |  |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |

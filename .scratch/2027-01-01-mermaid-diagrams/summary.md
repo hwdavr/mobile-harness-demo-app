@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-2 Clean Exit (Pending)
+**Status**: Complete
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -32,7 +32,7 @@
 | Test | US-2 | android, ios | Complete | 2027-01-01 19:48 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-mermaid-diagram… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2027-01-01 19:51 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | android, ios | Complete | 2027-01-01 20:01 | .scratch/2027-01-01-mermaid-diagrams/evidence/logs/us-2-update-state.log |
-| Clean Exit | US-2 | — | Pending | — |  |
+| Clean Exit | US-2 | all | Complete | 2027-01-01 20:01 | .scratch/2027-01-01-mermaid-diagrams/summary.md |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance

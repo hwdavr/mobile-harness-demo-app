@@ -2,7 +2,7 @@
 
 **Type**: feature
 **Started**: 2027-01-01
-**Status**: In Progress — next: US-1 Clean Exit (Pending)
+**Status**: In Progress — next: US-2 Orient (Pending)
 **Feature ID**: mermaid-diagrams
 **Workspace**: `.scratch/2027-01-01-mermaid-diagrams/`
 
@@ -24,7 +24,7 @@
 | Test | US-1 | android, ios | Complete | 2027-01-01 15:09 | evidence/test-results/ios/us1-journeys.log |
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-01 15:11 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-ios.log |
 | Update State | US-1 | all | Complete | 2027-01-01 15:13 | bash harness/scripts/check-feature-lifecycle.sh |
-| Clean Exit | US-1 | — | Pending | — |  |
+| Clean Exit | US-1 | all | Complete | 2027-01-01 15:13 | /Users/hwdavr/Projects/2026_NotesTakingApp/mobile-harness-engineering/.scratch/2027-01-01-mermaid-diagrams/su… |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
 | Verify Baseline | US-2 | — | Pending | — |  |

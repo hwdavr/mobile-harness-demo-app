@@ -59,5 +59,19 @@
       "NotesTakingAppiOSUITests/EditorBlocksJourneyTests.swift",
       "NotesTakingAppiOSUITests/EditorMermaidJourneyTests.swift"
     ]
+  },
+  "common": {
+    "base": "912f936b7d099feef651ff50b92c4bacfdbec46b",
+    "commit": "b3bcbfc19195e8a4523441da5df1910ae588be2b",
+    "paths": [
+      ".scratch/2027-01-01-mermaid-diagrams/evidence/stage-receipts.jsonl",
+      ".scratch/2027-01-01-mermaid-diagrams/summary.md",
+      ".scratch/2027-01-01-mermaid-diagrams/tasks.md",
+      "docs/knowledge/pitfalls/ios-simulator-dark-appearance.md",
+      "docs/product/journey-registry.yaml",
+      "docs/product/product.md",
+      "sharedContracts/test-scenarios/note-editor-content-classification.json",
+      "sharedContracts/test-scenarios/note-editor-mermaid.json"
+    ]
   }
 }

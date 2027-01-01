@@ -1,0 +1,11 @@
+# UX stage status — 2027-01-01
+
+The user rejected `UX/NotesApp.mermaid-candidate.fig` and requested a fresh candidate using `gpt-6.2-sol` at medium reasoning effort. The observations below are historical evidence for the rejected candidate. The approved specification remains the input to UX Design.
+
+The Skill invocation interface was unavailable; repository skills were read as files. The contract maps 19 screen states, including empty insertion with IME, protected-document status, and empty-source options with Copy disabled and Delete enabled. Android and iOS inventory and full UX artifact gates passed. Explicit user design approval remains pending; the canonical source has not been promoted. The existing unscoped blocked receipt remains in Stage Progress until the design approval is recorded.
+
+The isolated OpenPencil candidate `UX/NotesApp.mermaid-candidate.fig` contains 19 complete top-level frames. Every outcome is a full design under the UX rule: empty, error, overlay, keyboard, and other states differ in content, controls, or layout. No data-only variants qualify. The options sheets use an instance of a candidate Sheet heading component derived from the existing code-options heading; Android's registered reuse and iOS's screen-specific pattern are documented in UI-12 and UI-19, following the code-block contract precedent.
+
+All final frames were exported from a fresh reopen at 390×844 and visually inspected. The confirmation fixture differs from its starter (`A[Begin]`); empty options were inspected with disabled Copy. The candidate bounds check found no overlaps. The diff contains only 19 added screens and one added heading component; archive preservation found all 23,575 original GUIDs preserved. See `design/bounds.json`, `design/reviewed-hunks.json`, `design/verified.log`, and `design/layout-extraction.log`. All 19 source-bound layout extractions passed. OpenPencil required font access outside the sandbox; sandboxed export substituted Roboto Mono and was not used for review.
+
+The planner/orchestrator confirmed that empty editable options follow the existing code-block convention and that read-only copy is provided by the viewer; no separate read-only options state is needed. The contract and candidate await explicit design review. No implementation or canonical source change was made.

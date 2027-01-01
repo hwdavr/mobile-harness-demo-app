@@ -1,0 +1,64 @@
+{
+  "id": "ios-search-reuse",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Expose a canonical search query for reuse",
+  "description": "Add a reusable canonical representation to the shared iOS SearchQuery value.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "ios",
+  "size": "S",
+  "size_rationale": "One public-to-module API derived from the existing token pipeline, with no caller migration.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "moderate",
+  "categories": [
+    "code-reuse",
+    "feature"
+  ],
+  "capabilities": [
+    "skills",
+    "rule-resolver"
+  ],
+  "requirements": [
+    "Add a read-only canonicalText property to SearchQuery.",
+    "Use the existing folded tokens in original order joined by one ASCII space. An empty query returns an empty string.",
+    "Preserve literal matching and existing equivalence and matching behavior."
+  ],
+  "acceptance_criteria": [
+    "Whitespace is collapsed without changing token order.",
+    "Greek sigma, accents and literal punctuation retain existing semantics."
+  ],
+  "environment": {
+    "id": "pilot-ios-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "xcode": "26.6",
+      "simulator_device": "iPhone 16e"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 600,
+    "attempts": 3
+  },
+  "evaluator": "ios-search-reuse",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

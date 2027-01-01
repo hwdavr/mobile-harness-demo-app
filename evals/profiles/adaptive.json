@@ -1,0 +1,14 @@
+{
+  "id": "adaptive",
+  "schema_version": 1,
+  "version": 1,
+  "knowledge": "engineering",
+  "implementation": "overlay",
+  "components": [
+    "skills",
+    "rules",
+    "rule-resolver",
+    "risk-routing",
+    "verification"
+  ]
+}

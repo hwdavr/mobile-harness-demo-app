@@ -1,0 +1,21 @@
+{
+  "id": "full",
+  "schema_version": 1,
+  "version": 1,
+  "knowledge": "engineering",
+  "implementation": "repository",
+  "components": [
+    "skills",
+    "rules",
+    "rule-resolver",
+    "risk-routing",
+    "verification",
+    "structured-planning",
+    "workflow",
+    "policy-engine",
+    "ui-verification",
+    "independent-evaluator",
+    "repair-loop",
+    "harness-state"
+  ]
+}

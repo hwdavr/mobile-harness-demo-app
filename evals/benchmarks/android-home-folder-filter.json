@@ -1,0 +1,97 @@
+{
+  "id": "android-home-folder-filter",
+  "schema_version": 1,
+  "version": 4,
+  "dataset": "historical",
+  "repository": "mobile-harness",
+  "harness_commit": "e37eb3a8c683eb08ce48ff1525e739f5adf26fc2",
+  "lint": {
+    "patch": "android-stub-lint/app.patch",
+    "sha256": "4828fb2c1f8d8cea04cc926bf8cc9f46810a8341589eebff49fa53e0ceccf169",
+    "module": "android/harness/detekt-rules"
+  },
+  "platform": "android",
+  "level": "workflow",
+  "categories": [
+    "bug-fixing",
+    "ui",
+    "regression"
+  ],
+  "capabilities": [
+    "rules",
+    "verification",
+    "repair-loop"
+  ],
+  "environment": {
+    "id": "historical-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed.",
+      "There is no emulator or device. Gradle works offline: run it with --offline. JVM and Robolectric tests are available.",
+      "This version already has ktlint and detekt findings. Fix only those in code you change."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/data": "android-data",
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/java/com/example/notesapp/ui": "android-ui",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests"
+    }
+  },
+  "budget": {
+    "seconds": 3600,
+    "attempts": 3
+  },
+  "evaluator": "android-home-folder-filter",
+  "rubric": "delivery-v1",
+  "title": "Home does not filter notes by folder",
+  "description": "On the Android Home tab the cards under Recent Folders do nothing when tapped, and there is no way to see all notes as a choice. The Home requirements already describe a selected All Notes filter and folder filters.",
+  "base_commit": "df147ba227c81386ffefcb3d1b550f8804b0d6a4",
+  "remove": [
+    "android/app/src/androidTest/java/com/example/notesapp/HomeFolderFilterJourneyTest.kt"
+  ],
+  "size": "M",
+  "size_rationale": "One behaviour across the data, domain, presentation and UI layers of a single screen.",
+  "risk": "medium",
+  "difficulty": "moderate",
+  "requirements": [
+    "Show an All Notes card first in the Recent Folders strip, before the folder cards. It shows the number of all active notes and is selected when Home opens.",
+    "Tapping a folder card selects it and shows only the notes in that folder and in its subfolders at any depth. The notes shown must agree with the count on the card, and folders that contain each other must not hang the app.",
+    "Tapping the selected card again keeps it selected. Tapping All Notes shows every active note again.",
+    "A selected folder without notes shows the existing empty-notes message.",
+    "Expose the selected card, and only that card, as selected to accessibility services.",
+    "Keep the current folder order and counts, and use the existing string resources. Note cards still do nothing when tapped. iOS is out of scope.",
+    "Follow the approved design: the frames `0:5561` (Home opens), `0:5647` (a folder is selected) and `0:5608` (an empty folder is selected) in `UX/NotesApp.fig`. `UX/home-folder-filter/` holds a picture and a `.layout.json` with exact sizes, colours and icons of each. The folder and note names in them are examples. Where the design differs from `UX/design-system/` or from the current cards, follow the design."
+  ],
+  "acceptance_criteria": [
+    "Home opens with All Notes first and selected, and every active note is shown.",
+    "Selecting a folder shows its own and its subfolders' notes and no others; the counts on all cards stay the same.",
+    "Selecting an empty folder shows the existing empty message, and All Notes brings every note back.",
+    "The folder cards match the approved screens: icons, fills of the selected and the other cards, and order.",
+    "The existing unit tests pass, with a regression test for the fix."
+  ],
+  "provenance": {
+    "kind": "historical-bug",
+    "reference": "Android fix 5c55272, delivered 2026-12-05. The task starts from the version before it."
+  },
+  "design": {
+    "commit": "25393b48ae1f08a7c3f1df86964b68fd61521c38",
+    "source": "UX/NotesApp.fig",
+    "assets": "android-home-folder-filter",
+    "folder": "UX/home-folder-filter",
+    "files": {
+      "mockup_folder-filter-empty-selected.layout.json": "e83d3c931fa95e2949a57d77a526eea76ddbb2d836b36373669e6ea86dbd0a6b",
+      "mockup_folder-filter-empty-selected.png": "af8c7856c46d5746fdc19c282bb2f6fb5a6aaeb0e7ee43419489bdb44320d7e8",
+      "mockup_folder-filter-plans-selected.layout.json": "77653d2640e83d7ffd2b52f80b719e304079f7163c3058b66f5d757e2e67edf3",
+      "mockup_folder-filter-plans-selected.png": "84a1e054408fc4190a817fa8496b0265ad5e68aaad0aa4baa96b8f3c9283cd37",
+      "mockup_folder-filter-populated.layout.json": "cfb193d01cff30988e356101b0fb7c37369700240c5ac2fcf12714ab30768a1f",
+      "mockup_folder-filter-populated.png": "8db194127559b102a5beb672e7615838aac40a33046582939356965847519a00"
+    }
+  }
+}

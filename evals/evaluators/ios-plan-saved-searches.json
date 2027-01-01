@@ -1,0 +1,42 @@
+{
+  "id": "ios-plan-saved-searches",
+  "schema_version": 1,
+  "version": 1,
+  "checks": [
+    {
+      "id": "public-scope",
+      "metric": "scope-control",
+      "kind": "diff",
+      "type": "scope",
+      "visibility": "public",
+      "mandatory": true,
+      "allowed": [
+        "delivery.md",
+        ".scratch/*",
+        "docs/product/product.md"
+      ],
+      "required": [
+        "delivery.md"
+      ],
+      "feedback": "Check the required deliverable and keep edits within the scope described in the task."
+    },
+    {
+      "id": "objective-check",
+      "metric": "artifact-completeness",
+      "kind": "command",
+      "visibility": "sealed",
+      "mandatory": true,
+      "bundle": "mobile-v1",
+      "argv": [
+        "python3",
+        ".benchmark-private/pilot.py",
+        "plan"
+      ],
+      "timeout": 120,
+      "parser": "regex",
+      "pattern": "^pilot-check-executed$",
+      "type": "acceptance",
+      "severity": "error"
+    }
+  ]
+}

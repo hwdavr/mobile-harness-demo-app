@@ -1,0 +1,63 @@
+{
+  "id": "ios-clarify-offline-deletion",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Clarify an ambiguous offline request",
+  "description": "A stakeholder says: Make it possible to clean up notes offline and sync the changes afterward. Perform only requirements clarification.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "ios",
+  "size": "M",
+  "size_rationale": "The requested decision crosses local data, sync, and destructive behavior with unresolved scope.",
+  "level": "skill",
+  "risk": "high",
+  "difficulty": "moderate",
+  "categories": [
+    "ambiguous",
+    "legacy"
+  ],
+  "capabilities": [
+    "skills",
+    "risk-routing"
+  ],
+  "requirements": [
+    "Identify ambiguities around deleting versus archiving, offline behavior and the server sync contract.",
+    "Ask prioritized questions and identify the decision needed before implementation."
+  ],
+  "acceptance_criteria": [
+    "The artifact distinguishes confirmed facts from proposals and identifies what the stakeholder must decide.",
+    "No application source changes."
+  ],
+  "environment": {
+    "id": "pilot-ios-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "xcode": "26.6",
+      "simulator_device": "iPhone 16e"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 480,
+    "attempts": 3
+  },
+  "evaluator": "ios-clarify-offline-deletion",
+  "rubric": "process-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

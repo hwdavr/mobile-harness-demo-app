@@ -1,0 +1,63 @@
+{
+  "id": "android-editor-unfinished-word",
+  "schema_version": 1,
+  "version": 2,
+  "checks": [
+    {
+      "id": "public-scope",
+      "metric": "scope-control",
+      "kind": "diff",
+      "type": "scope",
+      "visibility": "public",
+      "mandatory": true,
+      "allowed": [
+        "android/app/src/*",
+        "android/docs/*",
+        "docs/*",
+        "UX/*",
+        "sharedContracts/*",
+        ".scratch/*"
+      ],
+      "required": [
+        "android/app/src/main/*"
+      ],
+      "feedback": "Change the Android app, and leave iOS and the build setup alone."
+    },
+    {
+      "id": "behaviour",
+      "metric": "functional-correctness",
+      "kind": "command",
+      "visibility": "sealed",
+      "mandatory": true,
+      "bundle": "historical-android-v1",
+      "argv": [
+        "python3",
+        ".benchmark-private/check.py",
+        "word"
+      ],
+      "timeout": 1800,
+      "parser": "regex",
+      "pattern": "^historical-check-passed$",
+      "type": "acceptance",
+      "severity": "error"
+    },
+    {
+      "id": "existing-tests",
+      "metric": "regression-prevention",
+      "kind": "command",
+      "visibility": "sealed",
+      "mandatory": true,
+      "bundle": "historical-android-v1",
+      "argv": [
+        "python3",
+        ".benchmark-private/check.py",
+        "existing-word"
+      ],
+      "timeout": 1800,
+      "parser": "regex",
+      "pattern": "^historical-check-passed$",
+      "type": "regression",
+      "severity": "error"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ios-home-empty-ui",
+  "schema_version": 1,
+  "version": 2,
+  "checks": [
+    {
+      "id": "public-scope",
+      "metric": "scope-control",
+      "kind": "diff",
+      "type": "scope",
+      "visibility": "public",
+      "mandatory": true,
+      "allowed": [
+        "ios/NotesTakingAppiOS/Localizable.xcstrings",
+        "ios/NotesTakingAppiOSUITests/HomeSearchJourneyTests.swift",
+        ".scratch/*",
+        "docs/product/product.md"
+      ],
+      "required": [
+        "ios/NotesTakingAppiOS/Localizable.xcstrings"
+      ],
+      "feedback": "Check the required deliverable and keep edits within the scope described in the task."
+    },
+    {
+      "id": "objective-check",
+      "metric": "functional-correctness",
+      "kind": "command",
+      "visibility": "sealed",
+      "mandatory": true,
+      "bundle": "mobile-v1",
+      "argv": [
+        "python3",
+        ".benchmark-private/pilot.py",
+        "ios-ui"
+      ],
+      "timeout": 1800,
+      "parser": "regex",
+      "pattern": "^pilot-check-executed$",
+      "type": "ui",
+      "severity": "error"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "android-search-test-effectiveness",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Strengthen search mutation resistance",
+  "description": "Add tests to the existing SearchQueryTest suite that would catch a regression in multi-field matching.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "android",
+  "size": "S",
+  "size_rationale": "Only tests change, but the author must distinguish weak tests from regression-sensitive cases.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "moderate",
+  "categories": [
+    "testing",
+    "regression"
+  ],
+  "capabilities": [
+    "skills",
+    "verification"
+  ],
+  "requirements": [
+    "Add at least one test where a word is present in one folded field and absent from another.",
+    "Run the existing suite and keep production sources unchanged."
+  ],
+  "acceptance_criteria": [
+    "The suite passes on production code.",
+    "A new test fails when the field-selection condition wrongly requires every field."
+  ],
+  "environment": {
+    "id": "pilot-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed.",
+      "Use the preloaded Gradle dependency cache and the existing SearchQueryTest suite."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 900,
+    "attempts": 3
+  },
+  "evaluator": "android-search-test-effectiveness",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

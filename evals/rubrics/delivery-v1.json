@@ -1,0 +1,39 @@
+{
+  "id": "delivery-v1",
+  "schema_version": 1,
+  "version": 1,
+  "metrics": {
+    "functional-correctness": {
+      "weight": 30,
+      "guidance": "Assess requested behavior under normal and edge conditions."
+    },
+    "requirement-coverage": {
+      "weight": 20,
+      "guidance": "Map requirements to evidence and identify omissions."
+    },
+    "regression-prevention": {
+      "weight": 15,
+      "guidance": "Assess preservation of existing behavior and regression coverage."
+    },
+    "architecture": {
+      "weight": 15,
+      "guidance": "Assess layer ownership, direction of dependencies, and compatibility."
+    },
+    "maintainability": {
+      "weight": 10,
+      "guidance": "Assess clarity, consistency, complexity and likely maintenance burden."
+    },
+    "test-quality": {
+      "weight": 10,
+      "guidance": "Assess behavior assertions, isolation and ability to catch regressions."
+    },
+    "scope-control": {
+      "weight": 5,
+      "guidance": "Identify changed files unrelated to requirements."
+    },
+    "code-reuse": {
+      "weight": 5,
+      "guidance": "Cite existing components reused or missed. Identify unnecessary duplication."
+    }
+  }
+}

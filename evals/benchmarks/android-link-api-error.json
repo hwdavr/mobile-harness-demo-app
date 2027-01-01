@@ -1,0 +1,67 @@
+{
+  "id": "android-link-api-error",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Map note title transport failures",
+  "description": "Make the link-candidate use case robust when an existing repository throws an I/O error.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "android",
+  "size": "S",
+  "size_rationale": "One error boundary and several exception and result variants.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "moderate",
+  "categories": [
+    "api-integration",
+    "bug-fixing",
+    "architecture"
+  ],
+  "capabilities": [
+    "skills",
+    "verification"
+  ],
+  "requirements": [
+    "Map IOException thrown by the preview repository to the existing failed result.",
+    "Propagate cancellation and preserve the returned SessionEnded result.",
+    "Keep self-link exclusion, repository generation forwarding and successful order."
+  ],
+  "acceptance_criteria": [
+    "An offline repository returns a failed result.",
+    "Cancellation still escapes the boundary.",
+    "Success and session-ended behavior are unchanged."
+  ],
+  "environment": {
+    "id": "pilot-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 600,
+    "attempts": 3
+  },
+  "evaluator": "android-link-api-error",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

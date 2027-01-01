@@ -1,0 +1,114 @@
+{
+  "id": "android-notes-search",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "historical",
+  "repository": "mobile-harness",
+  "harness_commit": "e37eb3a8c683eb08ce48ff1525e739f5adf26fc2",
+  "lint": {
+    "patch": "android-stub-lint/app.patch",
+    "sha256": "4828fb2c1f8d8cea04cc926bf8cc9f46810a8341589eebff49fa53e0ceccf169",
+    "module": "android/harness/detekt-rules"
+  },
+  "platform": "android",
+  "level": "workflow",
+  "categories": [
+    "feature",
+    "ui"
+  ],
+  "capabilities": [
+    "rules",
+    "verification",
+    "repair-loop"
+  ],
+  "environment": {
+    "id": "historical-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed.",
+      "There is no emulator or device. Gradle works offline: run it with --offline. JVM and Robolectric tests are available.",
+      "This version has no ktlint or detekt findings."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/data": "android-data",
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/java/com/example/notesapp/ui": "android-ui",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests"
+    }
+  },
+  "budget": {
+    "seconds": 10800,
+    "attempts": 3
+  },
+  "evaluator": "android-notes-search",
+  "rubric": "delivery-v1",
+  "title": "Home and Folders have no working search",
+  "description": "Use harness-planning (rigorous mode) to implement the search bar features on both the Home tab and the Folders tab of the Android app. Today the search box on both tabs is a drawing that does nothing.",
+  "base_commit": "8856af636c00da00be4ac5f5983086e0a2a48ef4",
+  "size": "L",
+  "size_rationale": "Two user stories on two screens, across the data, domain, presentation and UI layers.",
+  "risk": "medium",
+  "difficulty": "hard",
+  "requirements": [
+    "Both tabs: the search box becomes a text field that filters as the user types. The query is split into words. An item matches when every word is found, in any order; part of a word is enough, and upper or lower case and accents are ignored. Results keep the existing order; nothing is ranked. A query of only spaces counts as empty.",
+    "Both tabs: a clear button with the label `Clear search` and a touch target of at least 48 x 48 dp shows only while the field has text. It empties the field.",
+    "Home: a note matches on its title or anywhere in its full body text, also beyond the part shown on the card. The search applies to the notes of the selected folder filter and stays when another filter is chosen.",
+    "Home: the field also works while notes load or after loading failed, and the search applies once they load. A failed load shows one Retry. Without a match, show the existing text `No notes match your search.`.",
+    "Folders: while a query is entered, matches show in the same kind of tree, with their parent folders above them and all open, also when those folders are closed in the normal tree. Each item shows once. A folder matches on its name only, not on its description; a note on its title or full body text. Archived items are left out.",
+    "Folders: items shared with the account that match show in the Shared section, in place of its sample rows; the section is hidden when none match. The add button of a shared folder is disabled there.",
+    "Folders: tapping a found folder closes or opens it. A found folder with no matching items in it has no chevron. Tapping a note does nothing. Rows keep their add and more buttons. The query stays after renaming, moving, favouriting or archiving an item; after adding an item the query is cleared.",
+    "Folders: the three collection tiles stay. Show progress in the results area while items load, and one Retry after a failed load. Without a match, show the existing text `No folders or notes match your search.`. Clearing the query brings back the tree as it was.",
+    "Both tabs: the search is cleared when the user signs out or another account signs in.",
+    "Use these test tags: `home_search_field`, `home_search_clear`, `folders_search_field`, `folders_search_clear` and `folders_search_results`. A found row keeps the existing tag `folders_tree_row_<id>`, and the other existing tags stay.",
+    "Follow the approved design in `UX/NotesApp.fig`. `UX/notes-search/` holds a picture and a `.layout.json` with exact sizes and colours of each of the 11 screens (Home and Folders: idle, results, no matches, loading and failed; Home also typing). The names in them are examples. In the Folders screens that show no results or are loading, the rows behind the message are leftovers: show no rows there.",
+    "Opening a result, highlighting, sorting, recent searches and iOS are out of scope."
+  ],
+  "acceptance_criteria": [
+    "Typing on Home shows exactly the notes that match in the title or full body within the chosen folder, whatever the word order, case or accents; clearing brings every note back.",
+    "Typing on Folders shows matching folders and notes once each under their opened parent folders, shared matches under Shared, and no archived items; clearing brings the earlier tree back.",
+    "A query typed while loading, or after a failed load, applies once the items load.",
+    "The search field, its clear button, the result rows and the messages follow the approved screens.",
+    "The existing unit tests pass, with new tests for the search on both tabs."
+  ],
+  "provenance": {
+    "kind": "completed-feature",
+    "reference": "Android changes 73535e3 and b5dd155, delivered 2026-12-12. The task starts from the version before them."
+  },
+  "design": {
+    "commit": "1fba28674ffe4fa41d09bd873c7adbf331b31966",
+    "source": "UX/NotesApp.fig",
+    "assets": "android-notes-search",
+    "folder": "UX/notes-search",
+    "files": {
+      "mockup_folders-search-failed.layout.json": "6c8197ee22138fd77add72035ca7dcb421a1b53693827aba6fa71b2b07d35ebb",
+      "mockup_folders-search-failed.png": "e91586c3df145f4ef9f63934a8438c73904b1e371e942c4226cc9c47af654183",
+      "mockup_folders-search-idle.layout.json": "88cc772dcd0ca3874ceaf795288126d171b8c64761867da33cc398003c9118ed",
+      "mockup_folders-search-idle.png": "2ff0eb18728d9f63dc99698397605a85ecd39e07fe2aae440159e05b1d364e5d",
+      "mockup_folders-search-loading.layout.json": "03736348f5c3b808e62097661da2884c3930422230189be1bfd8594702f39b6f",
+      "mockup_folders-search-loading.png": "76d42c14c53c9ec2226101ca47963a6d82435ff30f6ca9d149ad8989846b7ae1",
+      "mockup_folders-search-no-matches.layout.json": "a589c2ba29e92fca6f52be69cef0b7fb59bab58c024aa7e3841c397b0dc2e2bf",
+      "mockup_folders-search-no-matches.png": "50f14de9265c90b17c192f8c800a634e0e8cf347d3fc4fc9d9c1e340f552aba0",
+      "mockup_folders-search-results.layout.json": "e9356cb24521fa297226fe02bbff9af4de664ce938c98f5a80681a19d33ba279",
+      "mockup_folders-search-results.png": "23b374a047f03e2f557ec4f85c3673ae3e41bb94453fbe7ce2d9519c93f7fcd7",
+      "mockup_home-search-failed.layout.json": "5f653c36e1332ec2a70e210fe7fe4d6ed9d29cccefd6bd8465dc37484c9c9b14",
+      "mockup_home-search-failed.png": "c1de752a7605c2979dfcdb02cb5b8962c705b255b880a4b2f05f5a49b2062190",
+      "mockup_home-search-idle.layout.json": "1d1eb7385ad90e28e6975d9309e6b6a00dbf0159a096048cb3608fef1a9a786b",
+      "mockup_home-search-idle.png": "454952f813311616a8925cfd6d901077a4a0f66329878031593291d3d4e2c77a",
+      "mockup_home-search-loading.layout.json": "595e669305de237bc0ed1a46c87548dd8065a371e5078689fe52e6c14018f9f8",
+      "mockup_home-search-loading.png": "457292706a0a6a55af96176bc6ec24430b207a6cbb1c342f350f2f25bb3db7d0",
+      "mockup_home-search-no-matches.layout.json": "ce8c639ea55af4d8f0c275d18b277c9df70b36d74819978efa2db3b89600163b",
+      "mockup_home-search-no-matches.png": "3cdfc265c9aa2c4313d26a31b560788dd2ad5c0dedee03427f1d242aa7945358",
+      "mockup_home-search-results.layout.json": "99e620e71b8ef5c2dac94bc173d0ca2a232ca3259e6d5acba71bae910c28a80d",
+      "mockup_home-search-results.png": "37d639247a502d9e145e35ace45a8c356c19fb027aaca07674a0a213077613db",
+      "mockup_home-search-typing.layout.json": "dc990575623b12cc6193623b96093fa161c1f5104c8562e35c3d3c1f0060d88b",
+      "mockup_home-search-typing.png": "06579562abd6c1d9bded99aa123a4b07351ed4bbdc47329d5e133aec8202a9ac"
+    }
+  }
+}

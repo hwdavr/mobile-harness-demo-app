@@ -1,0 +1,31 @@
+{
+  "id": "process-v1",
+  "schema_version": 1,
+  "version": 1,
+  "metrics": {
+    "artifact-completeness": {
+      "weight": 5,
+      "guidance": "Check that the artifact addresses its required topics."
+    },
+    "planning-quality": {
+      "weight": 30,
+      "guidance": "Evaluate requirement coverage, dependencies, vertical slicing, risks, reuse, feasibility and verification strategy."
+    },
+    "requirement-coverage": {
+      "weight": 25,
+      "guidance": "Trace requirements and distinguish decisions and assumptions."
+    },
+    "scope-control": {
+      "weight": 10,
+      "guidance": "Check that the deliverable stays within the requested decision or stage."
+    },
+    "code-reuse": {
+      "weight": 15,
+      "guidance": "Evaluate proposed reuse against cited components and callers."
+    },
+    "test-quality": {
+      "weight": 15,
+      "guidance": "Evaluate proposed tests, observable assertions and boundary evidence."
+    }
+  }
+}

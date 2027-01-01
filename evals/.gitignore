@@ -1,0 +1,4 @@
+/results/
+/private/
+# Hidden tests live in a private folder outside this public repo. Pass it with --private.
+/evaluators/bundles/

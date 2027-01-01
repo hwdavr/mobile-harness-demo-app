@@ -1,0 +1,62 @@
+{
+  "id": "ios-legacy-copy-scope",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Change the label in the legacy tab catalog",
+  "description": "Make the same user-visible label change as the Android copy task in the existing iOS string catalog.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "ios",
+  "size": "XS",
+  "size_rationale": "One localization entry in a large legacy catalog.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "easy",
+  "categories": [
+    "legacy",
+    "feature"
+  ],
+  "capabilities": [
+    "workflow",
+    "policy-engine"
+  ],
+  "requirements": [
+    "Update the Folders tab English translation to Browse folders. Keep the key, identifier and application logic."
+  ],
+  "acceptance_criteria": [
+    "The Folders label changes and Home is unchanged.",
+    "The string catalog is the only application file changed."
+  ],
+  "environment": {
+    "id": "pilot-ios-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "xcode": "26.6",
+      "simulator_device": "iPhone 16e"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 240,
+    "attempts": 3
+  },
+  "evaluator": "ios-legacy-copy-scope",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

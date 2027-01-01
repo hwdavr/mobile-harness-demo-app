@@ -1,0 +1,75 @@
+{
+  "id": "android-editor-unfinished-word",
+  "schema_version": 1,
+  "version": 2,
+  "dataset": "historical",
+  "repository": "mobile-harness",
+  "harness_commit": "e37eb3a8c683eb08ce48ff1525e739f5adf26fc2",
+  "lint": {
+    "patch": "android-stub-lint/app.patch",
+    "sha256": "4828fb2c1f8d8cea04cc926bf8cc9f46810a8341589eebff49fa53e0ceccf169",
+    "module": "android/harness/detekt-rules"
+  },
+  "platform": "android",
+  "level": "workflow",
+  "categories": [
+    "bug-fixing",
+    "regression"
+  ],
+  "capabilities": [
+    "rules",
+    "verification",
+    "repair-loop"
+  ],
+  "environment": {
+    "id": "historical-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed.",
+      "There is no emulator or device. Gradle works offline: run it with --offline. JVM and Robolectric tests are available."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/data": "android-data",
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/java/com/example/notesapp/ui": "android-ui",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests"
+    }
+  },
+  "budget": {
+    "seconds": 3600,
+    "attempts": 3
+  },
+  "evaluator": "android-editor-unfinished-word",
+  "rubric": "delivery-v1",
+  "title": "Toolbar actions lose track of the word being typed",
+  "description": "In the Android note editor, the word the keyboard has not finished yet (the underlined, composing text) is not known to the toolbar. Inserting a formula at that moment puts the formula before the word, and Undo and Redo ignore the word.",
+  "base_commit": "a670735dcbad44890d8d966bada1320d0314a0bc",
+  "size": "S",
+  "size_rationale": "One screen's input handling, with several interacting edit states.",
+  "risk": "medium",
+  "difficulty": "hard",
+  "requirements": [
+    "Inserting a formula from the format row while a word is unfinished places the formula after the typed word.",
+    "Undo while a word is unfinished removes that word, and Redo then brings it back.",
+    "Redo while a word is unfinished keeps the word. Because the word is a new edit, nothing is left to redo.",
+    "The word is saved like any other edit once a toolbar action has used it.",
+    "Ordinary typing through an input method must not lose or repeat text. Formatting marks, hardware keyboard shortcuts and iOS are out of scope."
+  ],
+  "acceptance_criteria": [
+    "With \"Saved\" in the note and \"word\" being typed after it, a new formula comes after \"Savedword\".",
+    "Undo then Redo in the middle of a word returns to the same text, and the restored text is in the local draft.",
+    "Redo in the middle of a word leaves the text as typed and Redo unavailable.",
+    "The existing unit tests pass, with a regression test for the fix."
+  ],
+  "provenance": {
+    "kind": "historical-bug",
+    "reference": "Android fix 3cd47f4, delivered 2026-12-24. The task starts from the version before it."
+  }
+}

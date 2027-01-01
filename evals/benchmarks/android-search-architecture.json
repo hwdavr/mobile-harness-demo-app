@@ -1,0 +1,68 @@
+{
+  "id": "android-search-architecture",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Add a prefix query operator",
+  "description": "Extend shared Home and Folders query semantics in the existing Android domain boundary.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "android",
+  "size": "M",
+  "size_rationale": "The shared query grammar drives both screens and must preserve existing caller behavior.",
+  "level": "workflow",
+  "risk": "medium",
+  "difficulty": "moderate",
+  "categories": [
+    "feature",
+    "architecture",
+    "regression"
+  ],
+  "capabilities": [
+    "rules",
+    "rule-resolver",
+    "verification"
+  ],
+  "requirements": [
+    "A query token starting with ! followed by text matches the start of a Unicode letter-or-digit word in a folded field.",
+    "A doubled initial ! escapes the operator. A single ! is literal.",
+    "Keep ordinary tokens as literal substrings. Keep the shared behavior in SearchQuery without UI or data dependencies."
+  ],
+  "acceptance_criteria": [
+    "!gr matches Grocery and Buy Groceries.",
+    "!ro does not match Grocery.",
+    "Mixed tokens and escaped ! behave as specified."
+  ],
+  "environment": {
+    "id": "pilot-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 600,
+    "attempts": 3
+  },
+  "evaluator": "android-search-architecture",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

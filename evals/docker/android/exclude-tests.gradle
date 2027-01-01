@@ -1,0 +1,11 @@
+// CloneDispositionAuditTest audits a past change record, one file of which was never committed.
+// It says nothing about app behaviour and fails on every fresh export, so no benchmark run includes it.
+// ReviewStateStructureTest compares screens with design files of a past change under .scratch, which workspaces leave out.
+allprojects {
+    tasks.withType(Test).configureEach {
+        filter {
+            excludeTestsMatching("com.example.notesapp.CloneDispositionAuditTest")
+            excludeTestsMatching("com.example.notesapp.ReviewStateStructureTest")
+        }
+    }
+}

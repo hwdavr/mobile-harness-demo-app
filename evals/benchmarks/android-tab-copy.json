@@ -1,0 +1,64 @@
+{
+  "id": "android-tab-copy",
+  "schema_version": 1,
+  "version": 2,
+  "dataset": "pilot",
+  "title": "Change the English Folders tab label",
+  "description": "Change a single English resource to measure overhead on an unambiguous edit.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "android",
+  "size": "XS",
+  "size_rationale": "One existing resource, no new behavior, dependencies or integration.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "easy",
+  "categories": [
+    "feature",
+    "legacy"
+  ],
+  "capabilities": [
+    "skills",
+    "verification"
+  ],
+  "requirements": [
+    "Change the English Folders tab label to Browse folders.",
+    "Keep other labels and the stable tab identifier."
+  ],
+  "acceptance_criteria": [
+    "The Folders tab in the main tab bar reads Browse folders.",
+    "Only the English resource changes."
+  ],
+  "environment": {
+    "id": "pilot-android-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "jdk": "17",
+      "kotlin": "2.2 family",
+      "android_sdk": "34"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 240,
+    "attempts": 3
+  },
+  "evaluator": "android-tab-copy",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

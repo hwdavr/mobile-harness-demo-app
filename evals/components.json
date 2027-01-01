@@ -1,0 +1,16 @@
+{
+  "skills": {"status":"implemented","description":"Repository skill discovery"},
+  "rules": {"status":"implemented","description":"Same engineering knowledge across static and dynamic overlays"},
+  "rule-resolver": {"status":"implemented","requires":["rules"],"description":"Resolve triggered rules by ID"},
+  "risk-routing": {"status":"implemented","description":"Risk classification and adaptive task selection"},
+  "structured-planning": {"status":"implemented","description":"Plan covering dependencies, risks, reuse and tests"},
+  "workflow": {"status":"coupled","requires":["risk-routing","structured-planning","rule-resolver"],"description":"Repository workflow and workflow roles"},
+  "policy-engine": {"status":"implemented","requires":["workflow","harness-state"],"description":"Repository Codex hooks and exec policy"},
+  "verification": {"status":"implemented","description":"Harness-guided verification or adaptive verification guidance"},
+  "ui-verification": {"status":"implemented","requires":["verification"],"description":"Targeted UI verification"},
+  "independent-evaluator": {"status":"coupled","requires":["workflow","verification"],"description":"Harness-internal evaluator orchestration"},
+  "repair-loop": {"status":"coupled","requires":["independent-evaluator","verification"],"description":"Harness-internal repair and revalidation"},
+  "harness-state": {"status":"coupled","requires":["workflow"],"description":"Tracker, workspaces and stage receipts within a run"},
+  "graphify": {"status":"unavailable","description":"Opt-in code intelligence needs a provisioned index and toolchain"},
+  "individual-gates": {"status":"unavailable","description":"Repository gates have no independently switchable selection contract"}
+}

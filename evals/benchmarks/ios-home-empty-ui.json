@@ -1,0 +1,64 @@
+{
+  "id": "ios-home-empty-ui",
+  "schema_version": 1,
+  "version": 1,
+  "dataset": "pilot",
+  "title": "Update the Home search empty-state copy",
+  "description": "Clarify the action for an empty Home search while preserving the existing state layout.",
+  "repository": "mobile-harness",
+  "base_commit": "2df6b731ee3edc3cf2ba85d30ec1e6feaaa8af86",
+  "platform": "ios",
+  "size": "S",
+  "size_rationale": "One localized state with a runtime accessibility assertion through the real app route.",
+  "level": "workflow",
+  "risk": "low",
+  "difficulty": "moderate",
+  "categories": [
+    "ui",
+    "regression"
+  ],
+  "capabilities": [
+    "ui-verification",
+    "verification"
+  ],
+  "requirements": [
+    "Show Try a different search. when an active Home search returns no notes.",
+    "Use the existing localized state, layout, and home_search_empty identifier."
+  ],
+  "acceptance_criteria": [
+    "Home matches still render normally.",
+    "A Simulator accessibility query sees the revised empty-state message."
+  ],
+  "environment": {
+    "id": "pilot-ios-v1",
+    "setup": [
+      "Use the supplied pinned workspace and synthetic data. No account or external service is needed.",
+      "Use the supplied iPhone 16e simulator and targeted Home search journey fixture."
+    ],
+    "versions": {
+      "python": "3.12",
+      "application_dependencies": "Git-pinned build or lock files",
+      "xcode": "26.6",
+      "simulator_device": "iPhone 16e"
+    },
+    "modules": {
+      "android/app/src/main/java/com/example/notesapp/domain": "android-domain",
+      "android/app/src/main/res": "android-resources",
+      "android/app/src/test": "android-unit-tests",
+      "ios/NotesTakingAppiOS/Domain": "ios-domain",
+      "ios/NotesTakingAppiOS/Views": "ios-views",
+      "ios/NotesTakingAppiOS/ViewModels": "ios-presentation",
+      "ios/NotesTakingAppiOS/Localizable.xcstrings": "ios-resources"
+    }
+  },
+  "budget": {
+    "seconds": 900,
+    "attempts": 3
+  },
+  "evaluator": "ios-home-empty-ui",
+  "rubric": "delivery-v1",
+  "provenance": {
+    "kind": "synthetic",
+    "reference": "New development challenge authored for this benchmark against the pinned Notes apps."
+  }
+}

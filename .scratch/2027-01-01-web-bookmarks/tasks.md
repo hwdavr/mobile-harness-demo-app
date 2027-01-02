@@ -4,14 +4,14 @@ Approved scope: [implementation-plan.md](implementation-plan.md) `## Slices` · 
 
 ## US-1 — Save and revisit an address
 
-- [ ] T001 [SEC] Both apps accept, reject and trim the same addresses (web-bookmarks#AC-001, AC-002, AC-028).
-- [ ] T002 [SEC] A stored bookmark round-trips with its identity, details and neighbors unchanged, and unsupported bookmark data keeps the note read-only with a placeholder (web-bookmarks#AC-024, AC-027, AC-033, AC-034; note-editor#AC-028, AC-040, AC-041).
-- [ ] T003 [SUI] [L10N] Choose Web bookmark in the Add panel, enter an address and get one card with its host as title in the right place (web-bookmarks#AC-005, AC-006, AC-018; document-blocks#AC-001; note-editor#AC-160, AC-161, AC-162, AC-187, AC-188).
-- [ ] T004 [SUI] Editing text around a card leaves it intact, with the toolbar and keyboard behaving as approved (web-bookmarks#AC-026; note-editor#AC-029, AC-030, AC-163).
-- [ ] T005 [SUI] [L10N] Edit a bookmark in place or delete it after confirmation, each undone and redone in one step, and never in a read-only note (web-bookmarks#AC-007, AC-009, AC-012, AC-020).
-- [ ] T006 [NAV] An unfinished address survives recreation of the editor and is discarded on Cancel (web-bookmarks#AC-008).
-- [ ] T007 [NAV] [SEC] [L10N] Tapping a card opens the saved address in the browser and returns to the same note, or explains the failure (web-bookmarks#AC-010, AC-011, AC-029).
-- [ ] T008 [OBS] Bookmarks survive restart, failed or uncertain saves and conflicts, and reopen the same on the other platform (web-bookmarks#AC-019, AC-021, AC-022, AC-023).
+- [x] T001 [SEC] Both apps accept, reject and trim the same addresses (web-bookmarks#AC-001, AC-002, AC-028). — android 7a9abaa, ios c1ef04f
+- [x] T002 [SEC] A stored bookmark round-trips with its identity, details and neighbors unchanged, and unsupported bookmark data keeps the note read-only with a placeholder (web-bookmarks#AC-024, AC-027, AC-033, AC-034; note-editor#AC-028, AC-040, AC-041). — android 7a9abaa, ios c1ef04f
+- [x] T003 [SUI] [L10N] Choose Web bookmark in the Add panel, enter an address and get one card with its host as title in the right place (web-bookmarks#AC-005, AC-006, AC-018; document-blocks#AC-001; note-editor#AC-160, AC-161, AC-162, AC-187, AC-188). — android 7a9abaa, ios c1ef04f
+- [x] T004 [SUI] Editing text around a card leaves it intact, with the toolbar and keyboard behaving as approved (web-bookmarks#AC-026; note-editor#AC-029, AC-030, AC-163). — android 7a9abaa, ios c1ef04f
+- [x] T005 [SUI] [L10N] Edit a bookmark in place or delete it after confirmation, each undone and redone in one step, and never in a read-only note (web-bookmarks#AC-007, AC-009, AC-012, AC-020). — android 7a9abaa, ios c1ef04f
+- [x] T006 [NAV] An unfinished address survives recreation of the editor and is discarded on Cancel (web-bookmarks#AC-008). — android 7a9abaa, ios c1ef04f
+- [x] T007 [NAV] [SEC] [L10N] Tapping a card opens the saved address in the browser and returns to the same note, or explains the failure (web-bookmarks#AC-010, AC-011, AC-029). — android 7a9abaa, ios c1ef04f
+- [x] T008 [OBS] Bookmarks survive restart, failed or uncertain saves and conflicts, and reopen the same on the other platform (web-bookmarks#AC-019, AC-021, AC-022, AC-023). — android 7a9abaa, ios c1ef04f
 
 ## US-2 — Recognize a page from its details
 

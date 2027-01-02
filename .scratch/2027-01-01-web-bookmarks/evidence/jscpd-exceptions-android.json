@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "b5ca9914b67bfdffb1b99207804e7e44aa258b49",
+  "report_content_sha256": "43088d2855ae9ff475ed0ef9320647268185fade0ac30be4ec58add843db4f55",
+  "approved_by": "user",
+  "approved_on": "2027-01-02",
+  "approval_reason": "The user authorized recording the five Android US-1 matches after fixing code duplication, with review deferred.",
+  "exceptions": [
+    {
+      "fingerprint": "a078ab273d84f3c27525fac778f07fb2cfb65c4bb23f77aa013829762f32947a",
+      "reason": "Imports followed by unrelated UI constants for panel height and card shape.",
+      "first": "EditorBlocksPanel.kt:46-53",
+      "second": "EditorBookmarkCard.kt:32-39"
+    },
+    {
+      "fingerprint": "8c36cd1257651ee42118efb7b58dec4c9ba6de2bbefe764994c40b42baf03ab7",
+      "reason": "Callback declarations with empty defaults for separate editor and tab actions.",
+      "first": "EditorCallbacks.kt:56-61",
+      "second": "MainTabsScreen.kt:167-172"
+    },
+    {
+      "fingerprint": "57fe9c5d069c09b64546d15306fddce3b85091408f5d5c66b28005e16d56b29a",
+      "reason": "Imports followed by unrelated declarations for a field shape and a dialog data class.",
+      "first": "EditorFormulaSheet.kt:52-57",
+      "second": "EditorRecovery.kt:63-68"
+    },
+    {
+      "fingerprint": "b25d5da540d87e9118b53d3866763eb69444cebcf1ddb490c2c625d9403e3bfe",
+      "reason": "Overlapping enum entries that map separate dialog cases to their own string resources and test identifiers.",
+      "first": "EditorRecovery.kt:85-101",
+      "second": "EditorRecovery.kt:93-103"
+    },
+    {
+      "fingerprint": "efb7ab8d495d2cd7ec46248b5982e572102d0d52d9db9f5295d9938ad6139426",
+      "reason": "Constructor declarations that receive the same editor state callbacks for separate bookmark and link actions.",
+      "first": "EditorBookmarkActions.kt:67-72",
+      "second": "EditorLinkActions.kt:20-25"
+    }
+  ]
+}

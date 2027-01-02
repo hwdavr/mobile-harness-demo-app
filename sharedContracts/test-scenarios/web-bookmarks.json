@@ -1,0 +1,197 @@
+{
+ "id": "web-bookmarks",
+ "description": "Web bookmark address rule and stored-content vectors, shared by the Android and iOS tests. Every host is a reserved or loopback fixture.",
+ "addresses": {
+  "accepted": [
+   {
+    "input": "  https://example.com/a?b=c#d  ",
+    "saved": "https://example.com/a?b=c#d"
+   },
+   {
+    "input": "\thttp://example.com\n",
+    "saved": "http://example.com"
+   },
+   {
+    "input": "HTTPS://Example.COM/Path",
+    "saved": "HTTPS://Example.COM/Path"
+   },
+   {
+    "input": "http://127.0.0.1:8080/notes",
+    "saved": "http://127.0.0.1:8080/notes"
+   },
+   {
+    "input": "http://[::1]:3000/",
+    "saved": "http://[::1]:3000/"
+   },
+   {
+    "input": "https://bücher.example/straße",
+    "saved": "https://bücher.example/straße"
+   },
+   {
+    "input": "https://example.com./",
+    "saved": "https://example.com./"
+   },
+   {
+    "input": "https://localhost:65535",
+    "saved": "https://localhost:65535"
+   },
+   {
+    "input": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "saved": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  ],
+  "rejected": [
+   "",
+   "   ",
+   "example.com",
+   "www.example.com/a",
+   "ftp://example.com",
+   "javascript:alert(1)",
+   "file:///etc/hosts",
+   "intent://scan/#Intent;end",
+   "https://",
+   "https:///path",
+   "http:example.com",
+   "https://user@example.com",
+   "https://user:secret@example.com/",
+   "https://exa mple.com",
+   "https://example.com/a b",
+   "https://example.com\\@evil.example",
+   "https://example.com/\u0007",
+   "https://example.com‮gro.elpmaxe",
+   "https://example.com:0",
+   "https://example.com:65536",
+   "https://example.com:",
+   "https://example.com:port",
+   "https://[::1",
+   "https://a..example.com",
+   "https://exa%6dple.com",
+   "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ]
+ },
+ "stored": [
+  {
+   "name": "bookmark with title and description between lines",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Guide\",\"marks\":[]}],\"checked\":false,\"description\":\"A short guide\"},{\"id\":\"p2\",\"type\":\"paragraph\",\"children\":[{\"text\":\"After\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": true,
+   "bookmarks": [
+    {
+     "id": "b1",
+     "url": "https://example.com/guide",
+     "title": "Guide",
+     "description": "A short guide"
+    }
+   ]
+  },
+  {
+   "name": "bookmark from an earlier version without checked, marks or description",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Guide\"}]}]}",
+   "editable": true,
+   "bookmarks": [
+    {
+     "id": "b1",
+     "url": "https://example.com/guide",
+     "title": "Guide"
+    }
+   ]
+  },
+  {
+   "name": "two bookmarks keep their order",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"One\",\"marks\":[]}],\"checked\":false,\"description\":\"\"},{\"id\":\"b2\",\"type\":\"web_bookmark\",\"url\":\"http://example.org\",\"children\":[{\"text\":\"Two\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": true,
+   "bookmarks": [
+    {
+     "id": "b1",
+     "url": "https://example.com/guide",
+     "title": "One",
+     "description": ""
+    },
+    {
+     "id": "b2",
+     "url": "http://example.org",
+     "title": "Two"
+    }
+   ]
+  },
+  {
+   "name": "no address",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"children\":[{\"text\":\"x\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "address of another scheme",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"javascript:alert(1)\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "address with surrounding space",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\" https://example.com/guide\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "address with credentials",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://user:secret@example.com\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "unknown field",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false,\"image\":\"x.png\"}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "description that is not text",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false,\"description\":7}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "ticked bookmark",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":true}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "marked title",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"x\",\"marks\":[\"bold\"]}]}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "two title runs",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"x\"},{\"text\":\"y\"}]}]}",
+   "editable": false,
+   "placeholder": true
+  },
+  {
+   "name": "repeated identity",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"p1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false}]}",
+   "editable": false,
+   "placeholder": true
+  }
+ ],
+ "client": {
+  "item": {
+   "id": "note-bookmarks",
+   "userId": "fixture-account",
+   "type": "note",
+   "parentId": null,
+   "name": "Links",
+   "content": "{\"version\":1,\"blocks\":[{\"id\":\"p1\",\"type\":\"paragraph\",\"children\":[{\"text\":\"Before\",\"marks\":[]}],\"checked\":false},{\"id\":\"b1\",\"type\":\"web_bookmark\",\"url\":\"https://example.com/guide\",\"description\":\"A short guide\",\"children\":[{\"text\":\"Guide\",\"marks\":[]}],\"checked\":false},{\"id\":\"b2\",\"type\":\"web_bookmark\",\"url\":\"http://example.org\",\"children\":[{\"text\":\"Example\",\"marks\":[]}],\"checked\":false}]}",
+   "sortKey": "a0",
+   "version": 1,
+   "isFavorite": false,
+   "accessRole": "full_access"
+  },
+  "expectedBlocks": [
+   "paragraph:p1:Before, edited",
+   "web_bookmark:b1:https://example.com/guide:Guide:A short guide",
+   "web_bookmark:b2:http://example.org:Example:"
+  ],
+  "editedFirstLine": "Before, edited"
+ }
+}

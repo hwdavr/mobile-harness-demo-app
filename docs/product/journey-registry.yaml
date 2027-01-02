@@ -547,3 +547,27 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/EditorMermaidJourneyTests/testADiagramIsViewedZoomedCopiedAndSharedWithoutChangingTheNote"
     boundary: "NotesTakingAppiOSApp launch root with a seeded session, the real diagram engine, pasteboard and share sheet, loopback note requests; no live host is verified"
     post_return_assertion: "Back on the note the diagram is unchanged and nothing was written"
+
+  - id: J-BOOKMARK-OPEN-ANDROID
+    platform: android
+    description: "Open a saved web bookmark in the device browser and return to the same note"
+    introduced_by: web-bookmarks
+    destinations:
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorBookmarkBrowserTest.kt
+    test_method: aTapOpensTheSystemBrowserAndReturnsOrSaysItCannot
+    gradle_selector: "com.example.notesapp.NoteEditorBookmarkBrowserTest#aTapOpensTheSystemBrowserAndReturnsOrSaysItCannot"
+    boundary: "MainActivity launch root, the device browser and a loopback page, fake note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "Back on the note the card is still shown and nothing was written"
+
+  - id: J-BOOKMARK-OPEN-IOS
+    platform: ios
+    description: "Open a saved web bookmark in the device browser and return to the same note"
+    introduced_by: web-bookmarks
+    destinations:
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/BookmarkJourneyTests.swift
+    test_method: testATapOpensSafariAtTheSavedAddressAndTheNoteIsStillThere
+    xcode_selector: "NotesTakingAppiOSUITests/BookmarkJourneyTests/testATapOpensSafariAtTheSavedAddressAndTheNoteIsStillThere"
+    boundary: "NotesTakingAppiOSApp launch root with a seeded session, Safari and loopback note and page requests; no live host is verified"
+    post_return_assertion: "Back on the note the card is still shown and nothing was written"

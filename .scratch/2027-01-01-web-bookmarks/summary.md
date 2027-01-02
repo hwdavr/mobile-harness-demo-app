@@ -31,7 +31,7 @@
 | Test | US-2 | android, ios | Complete | 2027-01-02 14:50 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-web-bookmarks -… |
 | Code Quality Fix | US-2 | android, ios | Complete | 2027-01-02 14:56 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | android, ios | Complete | 2027-01-02 15:08 | bash harness/scripts/check-feature-lifecycle.sh |
-| Clean Exit | US-2 | — | Pending | — |  |
+| Clean Exit | US-2 | all | Complete | 2027-01-02 15:09 | .scratch/2027-01-01-web-bookmarks/summary.md |
 <!-- STAGE_PROGRESS_END -->
 
 ## Context Provenance

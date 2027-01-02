@@ -24,12 +24,12 @@
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-02 09:30 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-android.log |
 | Update State | US-1 | all | Complete | 2027-01-02 10:10 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | all | Complete | 2027-01-02 10:10 | .scratch/2027-01-01-web-bookmarks/summary.md |
-| Orient | US-2 | — | Pending | — |  |
-| Setup | US-2 | — | Pending | — |  |
-| Verify Baseline | US-2 | — | Pending | — |  |
-| Implement | US-2 | — | Pending | — |  |
-| Test | US-2 | — | Pending | — |  |
-| Code Quality Fix | US-2 | — | Pending | — |  |
+| Orient | US-2 | android, ios | Complete | 2027-01-02 10:49 | gate: check-stage-artifacts.sh sliced-lane-generator orient |
+| Setup | US-2 | android, ios | Complete | 2027-01-02 10:50 | adb devices |
+| Verify Baseline | US-2 | android, ios | Complete | 2027-01-02 10:50 | reused by harness: source unchanged since Code Quality Fix [US-1] passed at 2027-01-02T09:30 (source_sha256 4… |
+| Implement | US-2 | android, ios | Complete | 2027-01-02 13:59 | run by harness · log evidence/stage-gates/us-2-implement-android.log |
+| Test | US-2 | android, ios | Complete | 2027-01-02 14:50 | bash harness/scripts/check-acceptance-test-traceability.sh --platform ios .scratch/2027-01-01-web-bookmarks -… |
+| Code Quality Fix | US-2 | android, ios | Complete | 2027-01-02 14:56 | run by harness · log evidence/stage-gates/us-2-code-quality-fix-ios.log |
 | Update State | US-2 | — | Pending | — |  |
 | Clean Exit | US-2 | — | Pending | — |  |
 <!-- STAGE_PROGRESS_END -->
@@ -251,6 +251,9 @@
 | TC-US-1-34 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=999F57FF-5437-4A93-AB5E-ED71B4BDF53C' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests` | 0 | EditorCodeJourneyTests passed |
 | TC-US-1-35 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=999F57FF-5437-4A93-AB5E-ED71B4BDF53C' -derivedDataPath Build -only-testing:NotesTakingAppiOSUITests/BookmarkJourneyTests` | 0 | BookmarkJourneyTests passed |
 | TC-US-1-PLATFORM | `bash harness/scripts/check-journey-registry.sh --platform ios --run-affected --feature-dir <workspace> --slice US-1` | 0 | 21 journeys passed (full registry: shared inputs changed) |
+| TC-US-1-15 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -only-testing:NotesTakingAppiOSTests/BookmarkStateLayoutTests` | 0 | 11/11, rerun at US-2 |
+| TC-US-1-16 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -only-testing:NotesTakingAppiOSTests/BookmarkStateLayoutTests` | 0 | 11/11, rerun at US-2 |
+| TC-US-1-27 | `run-ios-ui-tests.sh --test EditorBookmarkReviewCaptureTests/testBookmarkTitleKeyboard` | 0 | Passed on a new iPhone 16e, rerun at US-2 |
 
 - The classes above ran in one `xcodebuild` invocation (unit target and eight UI classes: 55 UI tests, 0 failures), result `us-1-slice.xcresult`. Each row above shows the selector for its own class; the command as run was `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination 'platform=iOS Simulator,id=999F57FF-5437-4A93-AB5E-ED71B4BDF53C' -derivedDataPath Build -only-testing:NotesTakingAppiOSTests -only-testing:NotesTakingAppiOSUITests/BookmarkJourneyTests -only-testing:NotesTakingAppiOSUITests/EditorBlocksJourneyTests -only-testing:NotesTakingAppiOSUITests/EditorBlocksReviewCaptureTests -only-testing:NotesTakingAppiOSUITests/EditorChecklistReviewCaptureTests -only-testing:NotesTakingAppiOSUITests/EditorCodeJourneyTests -only-testing:NotesTakingAppiOSUITests/EditorDraftJourneyTests -only-testing:NotesTakingAppiOSUITests/EditorFormatJourneyTests -only-testing:NotesTakingAppiOSUITests/EditorMermaidJourneyTests -resultBundlePath <workspace>/evidence/test-results/ios/us-1-slice.xcresult`. The two earlier attempts at that run failed on a new or rebooted simulator (theme not applied; software keyboard not shown) and are not kept as evidence.
 - Coverage (`check-coverage.sh`, unit and selected UI classes together): 94.75% of non-UI lines; `EditorViewModel+Bookmark.swift` 98.39%.
@@ -312,6 +315,10 @@
 | TC-US-1-34 | `ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorCodeJourneyTest` | 0 | NoteEditorCodeJourneyTest passed |
 | TC-US-1-35 | `ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorBookmarkJourneyTest` | 0 | NoteEditorBookmarkJourneyTest passed |
 | TC-US-1-PLATFORM | `ANDROID_SERIAL=emulator-5554 bash harness/scripts/check-journey-registry.sh --platform android --run-affected --feature-dir <workspace> --slice US-1` | 0 | 21 journeys passed (full registry: shared inputs changed) |
+| TC-US-1-14 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-1-15 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-1-16 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-1-18 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
 
 - Each class ran in a batch: one Gradle invocation for the JVM classes, and one runner invocation per instrumented class. Each JVM row shows its own filter; the command as run was `./gradlew :app:testDebugUnitTest --tests '*BookmarkAddressTest' --tests '*BookmarkClientIntegrationTest' --tests '*BookmarkCodecTest' --tests '*BookmarkRecoveryTest' --tests '*EditorBlocksPanelTest' --tests '*EditorBookmarkScreenTest' --tests '*EditorViewModelBookmarkTest' --tests '*EditorViewModelChecklistTest' --tests '*EditorViewModelMermaidTest' --tests '*NoteContentCodecTest'`, after the full `testDebugUnitTest` run (960 tests).
 - Coverage (`check-coverage.sh`, unit tests): 85.76% overall; `EditorBookmarkActions.kt` 98.41%.
@@ -348,3 +355,161 @@ Evidence is from the recorded US-1 gates and the Test Evidence above; app code h
   - The iOS existing iPhone 16e and some temporary simulators intermittently showed no software keyboard, or ignored a theme change on first boot. Final runs were clean.
   - `AGENTS.md`, `jscpd-accepted-clones.md` and `harness-core` were changed in this checkout by other work during the slice; they are not part of these commits.
 
+
+## Slice US-2
+
+### Context Provenance
+
+- Approved `implementation-plan.md` (`2a989307d7fa5d980870fe75cb612ab1242a1cffc375ef2ae3b76c75681442af`) and `tasks.md` (`5b0dc1878812dc23815277bf4a1f6402db809345df59404ababe4c04a67318b5`), section US-2; `intent.md`, `specs/`, `UI_contract.md`.
+- Context index: `print-context-index.sh --slice US-2` for both platforms; Required ARCH, IMPL, TEST, SUI, L10N, NAV, OBS, SEC.
+- Knowledge: `docs/knowledge/pitfalls/ios-simulator-keyboard.md` (English keyboard, Connect Hardware Keyboard off, wait for the keyboard before a long press); `ios-simulator-dark-appearance.md`; `jscpd-accepted-clones.md` (standing approval).
+- The user asked for the build to be delegated to subagents (2027-01-02).
+
+### Slice Check
+
+- **Plan still fits**: Yes. Both apps are at the US-1 commits (android `7a9abaa`, ios `c1ef04f`), so nothing has changed under the plan. `EditorBookmarkActions.save` and `EditorViewModel.saveBookmark` close the sheet and commit host-only details at once; US-2 puts the lookup between Save and that commit.
+- **Edge cases**: None needing a product decision. An unchanged address must be recognized before a lookup starts (AC-004). The sheet stays open, locked, during the lookup and Cancel stays available (UI-08, AC-031). A lookup is retired by cancel, deadline, access loss and editor recreation, which restores the draft without restarting it (AC-008, AC-017). HTTP and non-public addresses save host-only with no request (AC-014).
+- **Exit readiness**: Producible, with two points. AVD `Harness_API_34` and an iOS 26.5 simulator exist and must be booted; device commands run outside the command sandbox. T009 must first prove TLS to a checked address against a local test certificate in both apps, and stops the slice if either fails. The 15-state conformance review needs the user's decision on the captures.
+- **Invariants**: INV-3 (AC-003, AC-004, AC-014–017, AC-025, AC-030, AC-031), INV-1 (the lookup never changes the note when it fails, is late or is cancelled) and INV-2 (AC-032).
+
+### Tests — android
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-2-01 | web-bookmarks#AC-003 | Unit | sharedContracts/test-scenarios/web-bookmarks-page-details.json | Save a new HTTPS address whose lookup fails or finds nothing usable | The bookmark is saved once with the host as its title and an empty description |
+| TC-US-2-02 | web-bookmarks#AC-004 | Unit | N/A — no API | Save an existing bookmark without changing its address | Title and description are kept, no lookup runs and no history step is added |
+| TC-US-2-03 | web-bookmarks#AC-015 | Unit | N/A — no API | Save when the lookup has not answered after three seconds of virtual time | The wait ends at the deadline and the bookmark is saved host-only |
+| TC-US-2-04 | web-bookmarks#AC-017 | Unit | N/A — no API | A result arrives after the deadline, after Cancel and after the editing session is lost | No bookmark is inserted and no saved or pending details change |
+| TC-US-2-05 | web-bookmarks#AC-025 | Unit | N/A — no API | Submit the same address again while its lookup is pending | One lookup runs and one bookmark edit results |
+| TC-US-2-06 | web-bookmarks#AC-032 | Unit | N/A — no API | Edit access or the account is lost while the lookup is pending | Nothing is committed to this or any other note and no access is granted |
+| TC-US-2-07 | web-bookmarks#AC-014 | Integration | sharedContracts/test-scenarios/web-bookmarks-destinations.json | Look up HTTP addresses and HTTPS addresses with non-public or unverified destinations through the shipped destination rule | No page request is made and the details are host-only |
+| TC-US-2-08 | web-bookmarks#AC-016 | Integration | sharedContracts/test-scenarios/web-bookmarks-responses.json | A page redirects to HTTP or to a non-public or unverified destination | That destination gets no request and the original address is kept with host-only details |
+| TC-US-2-09 | web-bookmarks#AC-030 | Integration | sharedContracts/test-scenarios/web-bookmarks-responses.json | The shipped page client requests a page from a loopback TLS server, following a redirect that sets a cookie | The server receipts hold no note text, identifiers, credentials, cookies or referrer, and captured diagnostics hold no address or page text |
+| TC-US-2-PLATFORM | web-bookmarks#AC-013 | Instrumented UI | sharedContracts/test-scenarios/web-bookmarks-responses.json | Save a public HTTPS address in the production app against a loopback TLS server, leave the note and reopen it | The card shows the entered address with the page title and description after reopening; the request carries no credentials or note data |
+| TC-US-2-11 | web-bookmarks#AC-031 | Instrumented UI | N/A — no API | Save while the controlled page delays its answer | The address sheet shows progress without reporting the note as synced, then the existing note save and sync states follow |
+
+### Tests — ios
+
+| Test ID | Covers AC | Test layer | Shared scenario(s) | Setup and action | Required assertions |
+|---|---|---|---|---|---|
+| TC-US-2-01 | web-bookmarks#AC-003 | Unit | sharedContracts/test-scenarios/web-bookmarks-page-details.json | Save a new HTTPS address whose lookup fails or finds nothing usable | The bookmark is saved once with the host as its title and an empty description |
+| TC-US-2-02 | web-bookmarks#AC-004 | Unit | N/A — no API | Save an existing bookmark without changing its address | Title and description are kept, no lookup runs and no history step is added |
+| TC-US-2-03 | web-bookmarks#AC-015 | Unit | N/A — no API | Save when the lookup has not answered after three seconds of virtual time | The wait ends at the deadline and the bookmark is saved host-only |
+| TC-US-2-04 | web-bookmarks#AC-017 | Unit | N/A — no API | A result arrives after the deadline, after Cancel and after the editing session is lost | No bookmark is inserted and no saved or pending details change |
+| TC-US-2-05 | web-bookmarks#AC-025 | Unit | N/A — no API | Submit the same address again while its lookup is pending | One lookup runs and one bookmark edit results |
+| TC-US-2-06 | web-bookmarks#AC-032 | Unit | N/A — no API | Edit access or the account is lost while the lookup is pending | Nothing is committed to this or any other note and no access is granted |
+| TC-US-2-07 | web-bookmarks#AC-014 | Integration | sharedContracts/test-scenarios/web-bookmarks-destinations.json | Look up HTTP addresses and HTTPS addresses with non-public or unverified destinations through the shipped destination rule | No page request is made and the details are host-only |
+| TC-US-2-08 | web-bookmarks#AC-016 | Integration | sharedContracts/test-scenarios/web-bookmarks-responses.json | A page redirects to HTTP or to a non-public or unverified destination | That destination gets no request and the original address is kept with host-only details |
+| TC-US-2-09 | web-bookmarks#AC-030 | Integration | sharedContracts/test-scenarios/web-bookmarks-responses.json | The shipped page client requests a page from a loopback TLS server, following a redirect that sets a cookie | The server receipts hold no note text, identifiers, credentials, cookies or referrer, and captured diagnostics hold no address or page text |
+| TC-US-2-PLATFORM | web-bookmarks#AC-013 | Instrumented UI | sharedContracts/test-scenarios/web-bookmarks-responses.json | Save a public HTTPS address in the production app against a loopback TLS server, leave the note and reopen it | The card shows the entered address with the page title and description after reopening; the request carries no credentials or note data |
+| TC-US-2-11 | web-bookmarks#AC-031 | Instrumented UI | N/A — no API | Save while the controlled page delays its answer | The address sheet shows progress without reporting the note as synced, then the existing note save and sync states follow |
+
+### Production Journey — android
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-2-PLATFORM | `MainActivity` | Open a note from Home, add a web bookmark with the controlled page's address and save, then leave the note | The address sheet closes after the lookup, and the note is left and opened again from Home | The same card shows the entered address with the looked-up title and description |
+
+### Test Evidence — android
+
+Emulator `emulator-5554`, 2027-01-02, uncommitted source on android `7a9abaa`. Build stage only: no stage is recorded.
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| T009 | `run-android-instrumented-tests.sh --class PageLookupTlsPlatformTest` | 0 | 5/5: fetched over TLS from the checked address; mismatched, expired, untrusted-authority and system-refused certificates send no request |
+| TC-US-2-01 to TC-US-2-09 | `./gradlew testDebugUnitTest koverXmlReportDebug` | 0 | 975 tests, 0 failures; vectors (destinations, page details, responses and wire) pass |
+| TC-US-2-01 to TC-US-2-09 | `check-coverage.sh ... --min-file .../LookUpBookmarkDetailsUseCase.kt=90` | 0 | overall 86.34%, use case 100% |
+| TC-US-2-PLATFORM, TC-US-2-11 | `run-android-instrumented-tests.sh --class PageLookupTlsPlatformTest --class NoteEditorBookmarkLookupJourneyTest --class NoteEditorBookmarkJourneyTest` | 0 | 10/10 (TC-US-2-PLATFORM, TC-US-2-11) |
+| TC-US-2-PLATFORM | `run-android-instrumented-tests.sh --class NoteEditorBookmarkBrowserTest` | 0 | 1/1. It failed once in a four-class run ("No compose hierarchies" after returning from the browser) and passed on both runs alone |
+| US-2 (all acceptance rows) | `check-acceptance-test-traceability.sh --platform android "$FEATURE_DIR" --test US-2` | 0 | 17 rows |
+| Implement gate | `run-stage-gate.py --stage Implement --no-record --jscpd-exceptions evidence/jscpd-exceptions-android-us2.json` | 0 | one constructor-shape clone, recorded under the standing approval |
+| Release and secrets checks | `check-release-config.py --platform android`; `check-secrets.py` | 0 | pass |
+| TC-US-2-PLATFORM | `ANDROID_SERIAL=emulator-5554 bash harness/scripts/check-journey-registry.sh --platform android --run-affected --feature-dir <workspace> --slice US-2` | 0 | 22 journeys passed (full registry: shared inputs changed). An earlier run failed once in the browser journey; its test now sends one Back at a time |
+| TC-US-2-06 | `./gradlew testDebugUnitTest --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed |
+| TC-US-2-07 | `./gradlew testDebugUnitTest --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed |
+| TC-US-2-08 | `./gradlew testDebugUnitTest --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed |
+| TC-US-2-09 | `./gradlew testDebugUnitTest --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed |
+| TC-US-2-PLATFORM | `bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorBookmarkLookupJourneyTest --class com.example.notesapp.PageLookupTlsPlatformTest` | 0 | 7/7 on emulator-5554 |
+| TC-US-2-11 | `bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorBookmarkLookupJourneyTest --class com.example.notesapp.PageLookupTlsPlatformTest` | 0 | 7/7 on emulator-5554 |
+| TC-US-2-01 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-2-02 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-2-03 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-2-04 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-2-05 | `./gradlew testDebugUnitTest --tests "*EditorBookmarkScreenTest" --tests "*EditorViewModelBookmarkLookupTest" --tests "*PageHeadTest" --tests "*PageLookupIntegrationTest"` | 0 | Passed, rerun at US-2 |
+| TC-US-2-PLATFORM | `bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorBookmarkLookupJourneyTest --class com.example.notesapp.PageLookupTlsPlatformTest` | 0 | 7/7 on emulator-5554, rerun at US-2 |
+| TC-US-2-11 | `bash harness/scripts/run-android-instrumented-tests.sh --class com.example.notesapp.NoteEditorBookmarkLookupJourneyTest --class com.example.notesapp.PageLookupTlsPlatformTest` | 0 | 7/7 on emulator-5554, rerun at US-2 |
+
+Visual (android, 2027-01-02): 15 of 15 states captured and compared (`evidence/android/ui/`, findings in `compare/findings.md`); every android entry of `ui_verification.json` is pending the user decision.
+
+| Check | Executed command | Exit status | Result |
+|---|---|---|---|
+| Review captures | `./gradlew testDebugUnitTest --tests "com.example.notesapp.roborazzi.BookmarkReviewCaptureTest" -Proborazzi.test.record=true` | 0 | 15 states |
+| Layout tests and full unit suite | `./gradlew testDebugUnitTest koverXmlReportDebug` | 0 | 998 tests, 0 failures |
+| Real keyboard journeys | `ANDROID_SERIAL=emulator-5554 bash harness/scripts/run-android-instrumented-tests.sh --class ...NoteEditorBookmarkJourneyTest --class ...NoteEditorBookmarkLookupJourneyTest` | 0 | 5 tests OK |
+| Static checks | `./gradlew assembleDebug lintDebug ktlintCheck detekt`, `check-compose-rules.sh` | 0 | PASS |
+| UI contract (runtime) | `check-ui-contract.py UI_contract.md --platform android --runtime` | 0 | 15 states |
+| Implement gate | `run-stage-gate.py ... --stage Implement --no-record` (clone manifest refreshed) | 0 | PASS, not recorded |
+| Visual evidence | `check-visual-evidence-contract.sh --platform android --evaluate` | 1 | Registry name "Sheet cancel button" is not found as a call in a changed file; decisions also pending |
+
+Production changes found by the comparison: surface-colored bookmark sheets (`OptionsBottomSheet` gained `containerColor`), focused and locked address field states, 16dp actions sheet corners, and a neutral unavailable-bookmark placeholder.
+
+Test page network (Hilt replacement) and test certificates exist only in `androidTest`/`test`, so no build of the app holds them.
+
+### Production Journey — ios
+
+| Journey acceptance test ID | Production entry point | User actions | Return boundary | Post-return assertion |
+|---|---|---|---|---|
+| TC-US-2-PLATFORM | `NotesTakingAppiOSApp` | Open a note from Home, add a web bookmark with the controlled page's address and save, then leave the note | The address sheet closes after the lookup, and the note is left and opened again from Home | The same card shows the entered address with the looked-up title and description |
+
+### Test Evidence — ios
+
+2027-01-02, uncommitted source on ios `c1ef04f`. Build stage only: no stage is recorded. Commands run from `ios/`; `...` is `-project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -destination id=<simulator> -derivedDataPath Build`. Final runs used a temporary iPhone 16e, iOS 26.5 (`52812724-5D16-4046-A81A-9CCE481D8FEF`, deleted after): on `FCD67129` the software keyboard did not settle in two US-1 journeys.
+
+| Test ID | Executed command | Exit status | Result |
+|---|---|---|---|
+| TC-US-2-01 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed: every page-details case and a failed lookup through Save |
+| TC-US-2-02 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed |
+| TC-US-2-03 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed (virtual deadline) |
+| TC-US-2-04 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed: after the deadline, Cancel and session end |
+| TC-US-2-05 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed |
+| TC-US-2-06 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed: conflict and leaving |
+| TC-US-2-07 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed: destination vectors through the shipped client |
+| TC-US-2-08 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed: every response and wire case over TLS on loopback |
+| TC-US-2-09 | `xcodebuild test ... -only-testing:NotesTakingAppiOSTests/NoteEditorBookmarkLookupTests -only-testing:NotesTakingAppiOSTests/PageDestinationTests -only-testing:NotesTakingAppiOSTests/PageLookupIntegrationTests` (us-2-suites.xcresult, on `FCD67129`) | 0 | Passed. The app logs no host, path or page text; the system TLS library logs the server name in its own entries |
+| TC-US-2-PLATFORM | `xcodebuild test ... -only-testing:NotesTakingAppiOSUITests/BookmarkJourneyTests -only-testing:NotesTakingAppiOSUITests/BookmarkLookupJourneyTests` (us-2-bookmark-ui.xcresult) | 0 | Passed on the shipped app |
+| TC-US-2-11 | `xcodebuild test ... -only-testing:NotesTakingAppiOSUITests/BookmarkJourneyTests -only-testing:NotesTakingAppiOSUITests/BookmarkLookupJourneyTests` (us-2-bookmark-ui.xcresult) | 0 | Passed: progress shown, no PATCH before the deadline, then saved |
+| TC-US-2-PLATFORM | `HARNESS_IOS_DESTINATION=<prepared iPhone 16e> bash harness/scripts/check-journey-registry.sh --platform ios --run-affected --feature-dir <workspace> --slice US-2` | 0 | 22 journeys passed twice (full registry: shared inputs changed). Earlier runs failed from simulator state: keyboard minimisation flag and first-boot dark appearance (docs/knowledge/pitfalls/ios-simulator-*.md) |
+| TC-US-1-15 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -only-testing:NotesTakingAppiOSTests/BookmarkStateLayoutTests` | 0 | 11/11 passed (test split by state in US-2) |
+| TC-US-1-16 | `xcodebuild test -project NotesTakingAppiOS.xcodeproj -scheme NotesTakingAppiOS -only-testing:NotesTakingAppiOSTests/BookmarkStateLayoutTests` | 0 | 11/11 passed |
+| TC-US-1-27 | `run-ios-ui-tests.sh --test EditorBookmarkReviewCaptureTests/testBookmarkTitleKeyboard` | 0 | Passed on a new iPhone 16e; the usual simulator kept its keyboard minimised |
+
+Conformance run, same date: unit tests 577/577 passed. The 15 captures and `ui_verification.json` ios entries await the
+user's decision. By mistake, one command ran the whole iOS scheme on a temporary iPhone 16e, without approval
+(`us-2-ime.xcresult`): 404 UI tests, 3 skipped, 11 failed. Rerun of the failed tests on the usual simulator: 8 passed;
+`testACodeCardInDarkColorsItsCodeWithTheDarkColors`, `testADeviceThemeChangeKeepsTheScreenAndTypedText` and
+`testEditorLinkBarDark` failed because the keyboard did not settle, so they are unverified.
+Dialog fixes, same date: delete actions 16 below the message; the save-failure Retry is trailing for every failed save
+(supersedes the note-editor centred Retry and its 2026-12-27 dark acceptance). Unit 577/577; `run-ios-ui-tests.sh`:
+`BookmarkJourneyTests` and two `EditorSaveAccountJourneyTests` methods pass, the two keyboard methods on a temporary
+iPhone 16e.
+
+- T009 (`PageConnectionTests`, `FCD67129`, before other work): 4/4; TLS to a checked address; mismatched, expired and untrusted certificates refused.
+- Unit: 573 tests, 0 failures; overall coverage 93.35%; `PageLookup.swift` 100%, `PageDestination.swift` 97.89%, `EditorViewModel+Bookmark.swift` 99.09% (`check-coverage.sh --min-file ...=90`, exit 0). UI: 6/6.
+- `run-stage-gate.py --stage Implement --platform ios --slice US-2 --no-record` → 0; `check-release-config.py --platform ios` → 0; `check-secrets.py` → 0.
+- Release simulator build → 0; its binary holds no `UITestPage`/`PageTestTrust` string or symbol.
+- Not run: full UI suite, review captures (left to the conformance subagent), journey-contract check.
+- Limits: six named HTML entities plus numeric ones are decoded; page text is read as UTF-8.
+
+### Requirement Evidence
+
+- All acceptance rows of US-2 and US-1 pass on both platforms (`check-slice-passing.py`, 2027-01-02).
+
+## Product Requirement Reconciliation
+
+| Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |
+|---|---|---|---|---|
+| `docs/product/requirements/web-bookmarks.md` | `the bookmark is saved with the address host as its title and an empty description` | `Retain` | FR-002 (AC-003, AC-004, AC-013–017, AC-025, AC-030–032) | US-2 TC-US-2-01 to 09, PLATFORM and 11 pass on both platforms |
+| `docs/product/requirements/web-bookmarks.md` | `The app SHALL restore the bookmark address draft when the bookmark editor is recreated` | `Replace` | FR-005 (AC-008, AC-018) | US-1 tests, rerun at US-2 |
+| `docs/product/requirements/web-bookmarks.md` | `The app SHALL offer to open a saved bookmark in an external browser` | `Replace` | FR-007 (AC-010, AC-011, AC-028, AC-029) | US-1 journeys `J-BOOKMARK-OPEN-*`, rerun at US-2 |
+| `docs/product/requirements/document-blocks.md` | `Web bookmark, Bar chart, Line chart and Pie chart disabled until each is delivered` | `Replace` | FR-001 (AC-001) | US-1 tests, rerun at US-2 |
+| `docs/product/requirements/note-editor.md` | `Web bookmark, Bar chart, Line chart and Pie chart are visible, announced as disabled` | `Replace` | FR-035 (AC-187, AC-188), FR-017 | US-1 tests, rerun at US-2 |

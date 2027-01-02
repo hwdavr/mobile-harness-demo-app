@@ -1,0 +1,256 @@
+{
+ "id": "web-bookmarks-page-details",
+ "description": "Page details read from the head of an HTML document (web-bookmarks#AC-003, AC-013), shared by the Android and iOS readers. null means the field was not found. Lengths are Unicode code points, cut after cleaning and then trimmed. Runs of Unicode whitespace become one space; other control characters and U+061C, U+200E-U+200F, U+202A-U+202E, U+2066-U+2069 are removed.",
+ "limits": {
+  "title": 300,
+  "description": 1000
+ },
+ "cases": [
+  {
+   "name": "Open Graph wins over title and meta",
+   "html": "<!doctype html><html><head><title>Plain</title><meta name=\"description\" content=\"Plain text\"><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide\"></head><body></body></html>",
+   "title": "Field notes",
+   "description": "A short guide"
+  },
+  {
+   "name": "title and meta description",
+   "html": "<!doctype html><html><head><title>Field notes</title><meta name=\"description\" content=\"A short guide\"></head><body></body></html>",
+   "title": "Field notes",
+   "description": "A short guide"
+  },
+  {
+   "name": "each field falls back on its own",
+   "html": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><title>Plain</title><meta name=\"description\" content=\"A short guide\"></head><body></body></html>",
+   "title": "Field notes",
+   "description": "A short guide"
+  },
+  {
+   "name": "empty Open Graph values fall back",
+   "html": "<!doctype html><html><head><meta property=\"og:title\" content=\"  \"><meta property=\"og:description\" content=\"\"><title>Field notes</title><meta name=\"description\" content=\"A short guide\"></head><body></body></html>",
+   "title": "Field notes",
+   "description": "A short guide"
+  },
+  {
+   "name": "title only",
+   "html": "<!doctype html><html><head><title>Field notes</title></head><body></body></html>",
+   "title": "Field notes",
+   "description": null
+  },
+  {
+   "name": "description only",
+   "html": "<!doctype html><html><head><meta name=\"description\" content=\"A short guide\"></head><body></body></html>",
+   "title": null,
+   "description": "A short guide"
+  },
+  {
+   "name": "first usable value wins",
+   "html": "<!doctype html><html><head><title></title><title>First</title><title>Second</title><meta name=\"description\" content=\"One\"><meta name=\"description\" content=\"Two\"></head><body></body></html>",
+   "title": "First",
+   "description": "One"
+  },
+  {
+   "name": "names in any case, any quoting and order",
+   "html": "<HTML><HEAD><META CONTENT='A short guide' NAME='Description'/><meta content=\"Field notes\" PROPERTY=og:title></HEAD></HTML>",
+   "title": "Field notes",
+   "description": "A short guide"
+  },
+  {
+   "name": "unquoted content",
+   "html": "<!doctype html><html><head><meta property=og:title content=Notes></head><body></body></html>",
+   "title": "Notes",
+   "description": null
+  },
+  {
+   "name": "angle bracket inside a quoted value",
+   "html": "<!doctype html><html><head><meta property=\"og:title\" content=\"a > b\"><meta name=\"description\" content=\"c </head> d\"></head><body></body></html>",
+   "title": "a > b",
+   "description": "c </head> d"
+  },
+  {
+   "name": "no head tags before the body",
+   "html": "<title>Field notes</title><body></body>",
+   "title": "Field notes",
+   "description": null
+  },
+  {
+   "name": "body is not read",
+   "html": "<!doctype html><html><head></head><body><title>Body title</title><meta property=\"og:title\" content=\"Body\"><meta name=\"description\" content=\"Body\"></body></html>",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "nothing after the end of the head is read",
+   "html": "<head></head><title>Late</title>",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "a comment is not read",
+   "html": "<!doctype html><html><head><!-- <title>Hidden</title> <meta property=\"og:title\" content=\"Hidden\"> --><title>Shown</title></head><body></body></html>",
+   "title": "Shown",
+   "description": null
+  },
+  {
+   "name": "script and style text is not read",
+   "html": "<!doctype html><html><head><script>var a = \"<title>Hidden</title></head>\";</script><style>/* <meta name=\"description\" content=\"Hidden\"> */</style><title>Shown</title><meta name=\"description\" content=\"Seen\"></head><body></body></html>",
+   "title": "Shown",
+   "description": "Seen"
+  },
+  {
+   "name": "markup in a title stays plain text",
+   "html": "<!doctype html><html><head><title><b>Bold</b> <img src=x onerror=alert(1)></title></head><body></body></html>",
+   "title": "<b>Bold</b> <img src=x onerror=alert(1)>",
+   "description": null
+  },
+  {
+   "name": "character references are decoded once",
+   "html": "<!doctype html><html><head><title>A &amp; B &lt;c&gt; &quot;d&quot; &#39;e&#x27; &apos;f&apos; &amp;lt; &#x1F600;</title></head><body></body></html>",
+   "title": "A & B <c> \"d\" 'e' 'f' &lt; 😀",
+   "description": null
+  },
+  {
+   "name": "references in an attribute",
+   "html": "<!doctype html><html><head><meta property=\"og:title\" content=\"&quot;Notes&quot; &amp; more\"></head><body></body></html>",
+   "title": "\"Notes\" & more",
+   "description": null
+  },
+  {
+   "name": "a non-breaking space reference is whitespace",
+   "html": "<!doctype html><html><head><title>a&nbsp;&nbsp;b</title></head><body></body></html>",
+   "title": "a b",
+   "description": null
+  },
+  {
+   "name": "an unknown or bare reference is kept",
+   "html": "<!doctype html><html><head><title>R&D &bogus; 5 & 6</title></head><body></body></html>",
+   "title": "R&D &bogus; 5 & 6",
+   "description": null
+  },
+  {
+   "name": "an impossible numeric reference is replaced",
+   "html": "<!doctype html><html><head><title>a&#0;b&#xD800;c&#x110000;d</title></head><body></body></html>",
+   "title": "a�b�c�d",
+   "description": null
+  },
+  {
+   "name": "whitespace is collapsed and trimmed",
+   "html": "<!doctype html><html><head><title>\n\t  Field \r\n\t notes\u2003\u00a0here  \n</title></head><body></body></html>",
+   "title": "Field notes here",
+   "description": null
+  },
+  {
+   "name": "control characters are removed",
+   "html": "<!doctype html><html><head><title>Fie\u0000ld\u0007 no\u001btes\u007f\u009f</title></head><body></body></html>",
+   "title": "Field notes",
+   "description": null
+  },
+  {
+   "name": "direction controls are removed",
+   "html": "<!doctype html><html><head><title>a\u202ab\u202bc\u202cd\u202de\u202ef\u2066g\u2067h\u2068i\u2069j\u200ek\u200fl\u061cm</title><meta name=\"description\" content=\"x\u202egnp.exe\"></head><body></body></html>",
+   "title": "abcdefghijklm",
+   "description": "xgnp.exe"
+  },
+  {
+   "name": "direction controls written as references are removed",
+   "html": "<!doctype html><html><head><title>a&#x202E;b&#8238;c&#1;d</title></head><body></body></html>",
+   "title": "abcd",
+   "description": null
+  },
+  {
+   "name": "a joiner inside an emoji is kept",
+   "html": "<!doctype html><html><head><title>👩\u200d💻</title></head><body></body></html>",
+   "title": "👩\u200d💻",
+   "description": null
+  },
+  {
+   "name": "a value with nothing left is no value",
+   "html": "<!doctype html><html><head><title> \u202e\u0007 </title><meta name=\"description\" content=\"&nbsp; \"></head><body></body></html>",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "title of 300 code points is kept",
+   "html": "<!doctype html><html><head><title>tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt</title></head><body></body></html>",
+   "title": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+   "description": null
+  },
+  {
+   "name": "title is cut at 300 code points",
+   "html": "<!doctype html><html><head><title>ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt</title></head><body></body></html>",
+   "title": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+   "description": null
+  },
+  {
+   "name": "the cut does not split a character outside the BMP",
+   "html": "<!doctype html><html><head><title>ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt😀😀</title></head><body></body></html>",
+   "title": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt😀",
+   "description": null
+  },
+  {
+   "name": "the cut leaves no trailing space",
+   "html": "<!doctype html><html><head><title>ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt more</title></head><body></body></html>",
+   "title": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+   "description": null
+  },
+  {
+   "name": "the cut counts after cleaning",
+   "html": "<!doctype html><html><head><title>  \u202etttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt     uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu</title></head><body></body></html>",
+   "title": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+   "description": null
+  },
+  {
+   "name": "description of 1000 code points is kept",
+   "html": "<!doctype html><html><head><meta name=\"description\" content=\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"></head><body></body></html>",
+   "title": null,
+   "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  {
+   "name": "description is cut at 1000 code points",
+   "html": "<!doctype html><html><head><meta name=\"description\" content=\"ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"></head><body></body></html>",
+   "title": null,
+   "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  {
+   "name": "empty document",
+   "html": "",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "text that is not HTML",
+   "html": "{\"title\":\"Notes\",\"og:title\":\"Notes\"}",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "no usable tags",
+   "html": "<!doctype html><html><head><meta charset=utf-8><meta name=\"twitter:title\" content=\"x\"><meta property=\"og:title\"><meta name=\"description\"></head><body></body></html>",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "unterminated title",
+   "html": "<head><title>Never closed",
+   "title": null,
+   "description": null
+  },
+  {
+   "name": "unterminated comment keeps what came before",
+   "html": "<head><title>Shown</title><!-- <meta name=\"description\" content=\"Hidden\">",
+   "title": "Shown",
+   "description": null
+  },
+  {
+   "name": "unterminated quoted value",
+   "html": "<head><title>Shown</title><meta name=\"description\" content=\"never closed",
+   "title": "Shown",
+   "description": null
+  },
+  {
+   "name": "stray brackets and broken tags",
+   "html": "<<head>>< > <title>Field notes</title></ ></head",
+   "title": "Field notes",
+   "description": null
+  }
+ ]
+}

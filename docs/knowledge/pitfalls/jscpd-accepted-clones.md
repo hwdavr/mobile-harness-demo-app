@@ -136,3 +136,23 @@ only feed screenshots. The exact pairs are in
 | android | `EditorFormulaSheet.kt:52-57` | `EditorRecovery.kt:63-68` | Imports followed by unrelated declarations for a field shape and a dialog data class. |
 | android | `EditorRecovery.kt:85-101` | `EditorRecovery.kt:93-103` | Overlapping enum entries that map separate dialog cases to their own string resources and test identifiers. |
 | android | `EditorBookmarkActions.kt:67-72` | `EditorLinkActions.kt:20-25` | Constructor declarations that receive the same editor state callbacks for separate bookmark and link actions. |
+
+## web-bookmarks US-2 (recorded under standing user approval, 2027-01-02)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `EditorBookmarkActions.kt:91-97` | `EditorLinkActions.kt:20-25` | Constructor parameters of two separate editor action holders. |
+| ios | `AppTabsReviewPreviews.swift:195-206` | `EditorBookmarkReviewPreviews.swift:90-101` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `AppTabsReviewPreviews.swift:200-206` | `EditorBookmarkReviewPreviews.swift:97-102` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `AppTabsReviewPreviews.swift:202-208` | `EditorFormulaReviewPreviews.swift:100-106` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `AppTabsReviewPreviews.swift:202-212` | `EditorStateReviewPreviews.swift:52-62` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:90-98` | `EditorCodeReviewPreviews.swift:85-92` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:90-98` | `EditorLinkReviewPreviews.swift:69-76` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:90-108` | `EditorMermaidReviewPreviews.swift:105-122` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-107` | `EditorBookmarkReviewPreviews.swift:98-108` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-102` | `EditorFormulaReviewPreviews.swift:99-104` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-106` | `EditorMermaidReviewPreviews.swift:117-126` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-108` | `EditorStateReviewPreviews.swift:28-39` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-108` | `EditorStateReviewPreviews.swift:34-45` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-108` | `EditorStateReviewPreviews.swift:40-51` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |
+| ios | `EditorBookmarkReviewPreviews.swift:97-107` | `EditorStateReviewPreviews.swift:46-56` | Named SwiftUI preview declarations and their state table; capture targets that cannot be merged. |

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "platform": "android",
+  "base_commit": "7a9abaa302b325c23861d5dd72820cecfef4b148",
+  "report_content_sha256": "bb9e2b5e176aa1289cb22314bb30ff677637e7afadd098b2715c7a28df30ece0",
+  "approved_by": "user",
+  "approved_on": "2027-01-02",
+  "approval_reason": "Standing approval of 2027-01-02 (docs/knowledge/pitfalls/jscpd-accepted-clones.md#standing-approval): a false positive left after checking for real duplication.",
+  "exceptions": [
+    {
+      "fingerprint": "3d0ee252219962522928a0de63c5ee9a4ea17e30877ba83299d9440f1a29aaea",
+      "reason": "Constructor parameters of two separate editor action holders; the bookmark and link actions do different jobs.",
+      "first": "EditorBookmarkActions.kt:91-97",
+      "second": "EditorLinkActions.kt:20-25"
+    }
+  ]
+}

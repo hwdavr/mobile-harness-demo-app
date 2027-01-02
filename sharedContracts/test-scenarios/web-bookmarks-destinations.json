@@ -1,0 +1,586 @@
+{
+ "id": "web-bookmarks-destinations",
+ "description": "Which destinations a page lookup may connect to (web-bookmarks#AC-014, AC-016), shared by the Android and iOS tests. Vectors only: nothing here is ever contacted. 'unrecognized' holds strings that are not an address literal; a literal parser must reject them without resolving them.",
+ "addresses": [
+  {
+   "address": "1.0.0.0",
+   "public": true
+  },
+  {
+   "address": "1.1.1.1",
+   "public": true
+  },
+  {
+   "address": "8.8.8.8",
+   "public": true
+  },
+  {
+   "address": "9.255.255.255",
+   "public": true
+  },
+  {
+   "address": "11.0.0.0",
+   "public": true
+  },
+  {
+   "address": "100.63.255.255",
+   "public": true
+  },
+  {
+   "address": "100.128.0.0",
+   "public": true
+  },
+  {
+   "address": "126.255.255.255",
+   "public": true
+  },
+  {
+   "address": "128.0.0.0",
+   "public": true
+  },
+  {
+   "address": "169.253.255.255",
+   "public": true
+  },
+  {
+   "address": "169.255.0.0",
+   "public": true
+  },
+  {
+   "address": "172.15.255.255",
+   "public": true
+  },
+  {
+   "address": "172.32.0.0",
+   "public": true
+  },
+  {
+   "address": "192.167.255.255",
+   "public": true
+  },
+  {
+   "address": "192.169.0.0",
+   "public": true
+  },
+  {
+   "address": "198.17.255.255",
+   "public": true
+  },
+  {
+   "address": "198.20.0.0",
+   "public": true
+  },
+  {
+   "address": "223.255.255.255",
+   "public": true
+  },
+  {
+   "address": "2001:200::1",
+   "public": true
+  },
+  {
+   "address": "2001:4860:4860::8888",
+   "public": true
+  },
+  {
+   "address": "2400:cb00::1",
+   "public": true
+  },
+  {
+   "address": "2606:4700:4700::1111",
+   "public": true
+  },
+  {
+   "address": "2a00:1450:4001::1",
+   "public": true
+  },
+  {
+   "address": "::ffff:8.8.8.8",
+   "public": true
+  },
+  {
+   "address": "64:ff9b::808:808",
+   "public": true
+  },
+  {
+   "address": "0.0.0.0",
+   "public": false
+  },
+  {
+   "address": "0.1.2.3",
+   "public": false
+  },
+  {
+   "address": "10.0.0.0",
+   "public": false
+  },
+  {
+   "address": "10.255.255.255",
+   "public": false
+  },
+  {
+   "address": "100.64.0.0",
+   "public": false
+  },
+  {
+   "address": "100.127.255.255",
+   "public": false
+  },
+  {
+   "address": "127.0.0.1",
+   "public": false
+  },
+  {
+   "address": "127.255.255.254",
+   "public": false
+  },
+  {
+   "address": "169.254.0.1",
+   "public": false
+  },
+  {
+   "address": "169.254.169.254",
+   "public": false
+  },
+  {
+   "address": "172.16.0.0",
+   "public": false
+  },
+  {
+   "address": "172.31.255.255",
+   "public": false
+  },
+  {
+   "address": "192.0.0.1",
+   "public": false
+  },
+  {
+   "address": "192.0.0.170",
+   "public": false
+  },
+  {
+   "address": "192.0.2.1",
+   "public": false
+  },
+  {
+   "address": "192.88.99.1",
+   "public": false
+  },
+  {
+   "address": "192.168.0.1",
+   "public": false
+  },
+  {
+   "address": "192.168.255.255",
+   "public": false
+  },
+  {
+   "address": "198.18.0.0",
+   "public": false
+  },
+  {
+   "address": "198.19.255.255",
+   "public": false
+  },
+  {
+   "address": "198.51.100.7",
+   "public": false
+  },
+  {
+   "address": "203.0.113.9",
+   "public": false
+  },
+  {
+   "address": "224.0.0.1",
+   "public": false
+  },
+  {
+   "address": "239.255.255.250",
+   "public": false
+  },
+  {
+   "address": "240.0.0.1",
+   "public": false
+  },
+  {
+   "address": "255.255.255.255",
+   "public": false
+  },
+  {
+   "address": "::",
+   "public": false
+  },
+  {
+   "address": "::1",
+   "public": false
+  },
+  {
+   "address": "::ffff:127.0.0.1",
+   "public": false
+  },
+  {
+   "address": "::ffff:10.0.0.1",
+   "public": false
+  },
+  {
+   "address": "::ffff:a9fe:a9fe",
+   "public": false
+  },
+  {
+   "address": "::ffff:192.168.0.1",
+   "public": false
+  },
+  {
+   "address": "::8.8.8.8",
+   "public": false
+  },
+  {
+   "address": "::127.0.0.1",
+   "public": false
+  },
+  {
+   "address": "::ffff:0:8.8.8.8",
+   "public": false
+  },
+  {
+   "address": "64:ff9b::7f00:1",
+   "public": false
+  },
+  {
+   "address": "64:ff9b::a00:1",
+   "public": false
+  },
+  {
+   "address": "64:ff9b::a9fe:a9fe",
+   "public": false
+  },
+  {
+   "address": "64:ff9b:1::808:808",
+   "public": false
+  },
+  {
+   "address": "100::1",
+   "public": false
+  },
+  {
+   "address": "1fff::1",
+   "public": false
+  },
+  {
+   "address": "2001::1",
+   "public": false
+  },
+  {
+   "address": "2001:2::1",
+   "public": false
+  },
+  {
+   "address": "2001:20::1",
+   "public": false
+  },
+  {
+   "address": "2001:1ff:ffff::1",
+   "public": false
+  },
+  {
+   "address": "2001:db8::1",
+   "public": false
+  },
+  {
+   "address": "2002:808:808::1",
+   "public": false
+  },
+  {
+   "address": "2002:7f00:1::1",
+   "public": false
+  },
+  {
+   "address": "3fff::1",
+   "public": false
+  },
+  {
+   "address": "4000::1",
+   "public": false
+  },
+  {
+   "address": "5f00::1",
+   "public": false
+  },
+  {
+   "address": "e000::1",
+   "public": false
+  },
+  {
+   "address": "fc00::1",
+   "public": false
+  },
+  {
+   "address": "fd12:3456:789a::1",
+   "public": false
+  },
+  {
+   "address": "fe80::1",
+   "public": false
+  },
+  {
+   "address": "fe80::1%en0",
+   "public": false
+  },
+  {
+   "address": "fec0::1",
+   "public": false
+  },
+  {
+   "address": "ff02::1",
+   "public": false
+  },
+  {
+   "address": "ff0e::1",
+   "public": false
+  }
+ ],
+ "unrecognized": [
+  "",
+  "not-an-address",
+  "example.com",
+  "256.1.1.1",
+  "1.2.3",
+  "1.2.3.4.5",
+  " 8.8.8.8",
+  "8.8.8.8:443",
+  "::g",
+  "1::2::3",
+  "[::1]"
+ ],
+ "hosts": [
+  {
+   "host": "guide.example",
+   "result": "resolve"
+  },
+  {
+   "host": "example.com",
+   "result": "resolve"
+  },
+  {
+   "host": "example.com.",
+   "result": "resolve"
+  },
+  {
+   "host": "a.b.c.example.org",
+   "result": "resolve"
+  },
+  {
+   "host": "bücher.example",
+   "result": "resolve"
+  },
+  {
+   "host": "localhost.example.com",
+   "result": "resolve"
+  },
+  {
+   "host": "mylocal.example",
+   "result": "resolve"
+  },
+  {
+   "host": "local.example.com",
+   "result": "resolve"
+  },
+  {
+   "host": "123.example",
+   "result": "resolve"
+  },
+  {
+   "host": "127.0.0.1",
+   "result": "literal"
+  },
+  {
+   "host": "8.8.8.8",
+   "result": "literal"
+  },
+  {
+   "host": "[::1]",
+   "result": "literal"
+  },
+  {
+   "host": "[2606:4700:4700::1111]",
+   "result": "literal"
+  },
+  {
+   "host": "[::ffff:127.0.0.1]",
+   "result": "literal"
+  },
+  {
+   "host": "localhost",
+   "result": "never"
+  },
+  {
+   "host": "LOCALHOST",
+   "result": "never"
+  },
+  {
+   "host": "localhost.",
+   "result": "never"
+  },
+  {
+   "host": "app.localhost",
+   "result": "never"
+  },
+  {
+   "host": "intranet",
+   "result": "never"
+  },
+  {
+   "host": "router",
+   "result": "never"
+  },
+  {
+   "host": "printer.local",
+   "result": "never"
+  },
+  {
+   "host": "Printer.LOCAL",
+   "result": "never"
+  },
+  {
+   "host": "printer.local.",
+   "result": "never"
+  },
+  {
+   "host": "db.internal",
+   "result": "never"
+  },
+  {
+   "host": "box.home.arpa",
+   "result": "never"
+  },
+  {
+   "host": "nas.lan",
+   "result": "never"
+  },
+  {
+   "host": "tv.home",
+   "result": "never"
+  },
+  {
+   "host": "host.corp",
+   "result": "never"
+  },
+  {
+   "host": "wiki.intranet",
+   "result": "never"
+  },
+  {
+   "host": "files.private",
+   "result": "never"
+  },
+  {
+   "host": "hidden.onion",
+   "result": "never"
+  },
+  {
+   "host": "name.invalid",
+   "result": "never"
+  },
+  {
+   "host": "name.alt",
+   "result": "never"
+  },
+  {
+   "host": "2130706433",
+   "result": "never"
+  },
+  {
+   "host": "0x7f000001",
+   "result": "never"
+  },
+  {
+   "host": "127.1",
+   "result": "never"
+  },
+  {
+   "host": "0x7f.0.0.1",
+   "result": "never"
+  },
+  {
+   "host": "0177.0.0.1",
+   "result": "never"
+  },
+  {
+   "host": "127.0.0.01",
+   "result": "never"
+  },
+  {
+   "host": "256.1.1.1",
+   "result": "never"
+  },
+  {
+   "host": "1.2.3.4.5",
+   "result": "never"
+  },
+  {
+   "host": "127.0.0.1.",
+   "result": "never"
+  }
+ ],
+ "resolutions": [
+  {
+   "name": "one public address",
+   "resolved": [
+    "8.8.8.8"
+   ],
+   "eligible": true
+  },
+  {
+   "name": "public IPv4 and IPv6",
+   "resolved": [
+    "8.8.8.8",
+    "2606:4700:4700::1111"
+   ],
+   "eligible": true
+  },
+  {
+   "name": "no address",
+   "resolved": [],
+   "eligible": false
+  },
+  {
+   "name": "one private address",
+   "resolved": [
+    "10.0.0.1"
+   ],
+   "eligible": false
+  },
+  {
+   "name": "public then private",
+   "resolved": [
+    "8.8.8.8",
+    "192.168.1.1"
+   ],
+   "eligible": false
+  },
+  {
+   "name": "private then public",
+   "resolved": [
+    "127.0.0.1",
+    "8.8.8.8"
+   ],
+   "eligible": false
+  },
+  {
+   "name": "public IPv4 with unique local IPv6",
+   "resolved": [
+    "8.8.8.8",
+    "fd00::1"
+   ],
+   "eligible": false
+  },
+  {
+   "name": "public with mapped loopback",
+   "resolved": [
+    "8.8.8.8",
+    "::ffff:127.0.0.1"
+   ],
+   "eligible": false
+  }
+ ]
+}

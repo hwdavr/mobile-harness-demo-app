@@ -3,7 +3,7 @@
 **Mode**: rigorous
 **Mode Reason**: Untrusted web addresses are opened through the operating system and used for external HTTPS requests. Rule `SEC` applies.
 **Author**: Codex
-**Status**: Approved — user, 2027-01-01; amendment (tapping the card opens the website, no Open button) approved — user, 2027-01-02
+**Status**: Archived — 2027-01-02
 **Input**: “Use harness-router to implement the next feature”
 **Selection**: “And select web bookmark” — Web bookmarks on Android and iOS.
 **UI scope**: Yes — note editor, Advanced blocks panel, bookmark editor, bookmark card and actions, and browser-opening feedback.

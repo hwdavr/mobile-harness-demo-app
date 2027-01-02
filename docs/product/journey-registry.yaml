@@ -571,3 +571,27 @@ journeys:
     xcode_selector: "NotesTakingAppiOSUITests/BookmarkJourneyTests/testATapOpensSafariAtTheSavedAddressAndTheNoteIsStillThere"
     boundary: "NotesTakingAppiOSApp launch root with a seeded session, Safari and loopback note and page requests; no live host is verified"
     post_return_assertion: "Back on the note the card is still shown and nothing was written"
+
+  - id: J-BOOKMARK-LOOKUP-ANDROID
+    platform: android
+    description: "Save a web bookmark, have its page's title and description read, and find them after leaving the note"
+    introduced_by: web-bookmarks
+    destinations:
+      - Note editor
+    test_file: app/src/androidTest/java/com/example/notesapp/NoteEditorBookmarkLookupJourneyTest.kt
+    test_method: theLookedUpDetailsStayWithTheNoteAfterItIsReopened
+    gradle_selector: "com.example.notesapp.NoteEditorBookmarkLookupJourneyTest#theLookedUpDetailsStayWithTheNoteAfterItIsReopened"
+    boundary: "MainActivity launch root, the shipped page client against a loopback TLS server, fake note requests; API 34 emulator; no live host is verified"
+    post_return_assertion: "The same card shows the entered address with the looked-up title and description"
+
+  - id: J-BOOKMARK-LOOKUP-IOS
+    platform: ios
+    description: "Save a web bookmark, have its page's title and description read, and find them after leaving the note"
+    introduced_by: web-bookmarks
+    destinations:
+      - Note editor
+    test_file: NotesTakingAppiOSUITests/BookmarkLookupJourneyTests.swift
+    test_method: testLookedUpDetailsAreStillThereAfterTheNoteIsLeftAndOpenedAgain
+    xcode_selector: "NotesTakingAppiOSUITests/BookmarkLookupJourneyTests/testLookedUpDetailsAreStillThereAfterTheNoteIsLeftAndOpenedAgain"
+    boundary: "NotesTakingAppiOSApp launch root with a seeded session, the shipped page client against a loopback TLS server and loopback note requests; no live host is verified"
+    post_return_assertion: "The same card shows the entered address with the looked-up title and description"

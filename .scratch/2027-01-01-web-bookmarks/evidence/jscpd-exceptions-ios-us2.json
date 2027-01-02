@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "platform": "ios",
+  "base_commit": "c1ef04f9349dab495e1cf3f85c0004486e5ac98a",
+  "report_content_sha256": "d7600d9e5724ae178c6b9674155970099ad5c581cc9549d82855e90b0f734cb8",
+  "approved_by": "user",
+  "approved_on": "2027-01-02",
+  "approval_reason": "Standing approval of 2027-01-02 (docs/knowledge/pitfalls/jscpd-accepted-clones.md#standing-approval): a false positive left after checking for real duplication.",
+  "exceptions": [
+    {
+      "fingerprint": "644e98d7c66dd4cbd49cf90f44672e6b84b4e5982aa9a8f5aa2dab31db175a92",
+      "kind": "renamed",
+      "lines": 12,
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:195-206",
+      "second": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:93-104",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "30b755ed89fdc08213bde78a9f3bb4afb46b23b41c2273873aaf0eeac2f056fd",
+      "kind": "renamed",
+      "lines": 7,
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:200-206",
+      "second": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-105",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "37d1ffd7c13ae1f80f51ea19d10457a3ac77636cd40491a47cbb75f2f50f695d",
+      "kind": "renamed",
+      "lines": 7,
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:202-208",
+      "second": "ReviewPreviews/EditorFormulaReviewPreviews.swift:100-106",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "71b557700d37c1cf68254da904f57f4b54201a1e7b41f526e796f3ba46d7661e",
+      "kind": "renamed",
+      "lines": 11,
+      "first": "ReviewPreviews/AppTabsReviewPreviews.swift:202-212",
+      "second": "ReviewPreviews/EditorStateReviewPreviews.swift:52-62",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "3b5cf054c6d8174acc1598bb7c074e714f00f255fde536520a18375ac3960f29",
+      "kind": "renamed",
+      "lines": 9,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:93-101",
+      "second": "ReviewPreviews/EditorCodeReviewPreviews.swift:85-92",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "9c69d758826c652378e6b6e30c7ae883b97c6f5750d425ea548629e5f00511c8",
+      "kind": "renamed",
+      "lines": 9,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:93-101",
+      "second": "ReviewPreviews/EditorLinkReviewPreviews.swift:69-76",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "dd1cc5330baece3b2910302af2977c234261b5d6710901ce5ec90538bb51adaa",
+      "kind": "renamed",
+      "lines": 19,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:93-111",
+      "second": "ReviewPreviews/EditorMermaidReviewPreviews.swift:105-122",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "a6aad500d0aacc59c39ac4b662c8835d342a1c46d4b413458da9648be923acfc",
+      "kind": "renamed",
+      "lines": 11,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-110",
+      "second": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:101-111",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "f24bac75cb0c229ebf3c0cc97c902bae92a3f6ce42aabfa35461d3354f42b173",
+      "kind": "renamed",
+      "lines": 6,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-105",
+      "second": "ReviewPreviews/EditorFormulaReviewPreviews.swift:99-104",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "e0dbfeea5d35746ce3fcde8eb9c3fb34783d2707c1045c9e672bb030843a8a1a",
+      "kind": "renamed",
+      "lines": 10,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-109",
+      "second": "ReviewPreviews/EditorMermaidReviewPreviews.swift:117-126",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "f899314c80cfad35c9ef507270ec97c1a77c0130bbb10d1c3ebbdcef648eeb70",
+      "kind": "renamed",
+      "lines": 12,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-111",
+      "second": "ReviewPreviews/EditorStateReviewPreviews.swift:28-39",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "540a207711ad208e4c463a032dc37506d65549634eeedae8a7079cb491d621f4",
+      "kind": "renamed",
+      "lines": 12,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-111",
+      "second": "ReviewPreviews/EditorStateReviewPreviews.swift:34-45",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "163178a3aed3914ef13a26730bac0ca4eaff19891f838472e85f58312821bb63",
+      "kind": "renamed",
+      "lines": 12,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-111",
+      "second": "ReviewPreviews/EditorStateReviewPreviews.swift:40-51",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    },
+    {
+      "fingerprint": "a71926a6f90ca9f662c9e13568c6139aadf65081f861c8835ac149761f78f997",
+      "kind": "renamed",
+      "lines": 11,
+      "first": "ReviewPreviews/EditorBookmarkReviewPreviews.swift:100-110",
+      "second": "ReviewPreviews/EditorStateReviewPreviews.swift:46-56",
+      "reason": "Named SwiftUI #Preview declarations and the state table that feeds them are capture targets; fixtures and scene setup are already shared."
+    }
+  ]
+}

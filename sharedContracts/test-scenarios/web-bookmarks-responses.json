@@ -1,0 +1,1517 @@
+{
+ "id": "web-bookmarks-responses",
+ "description": "Page lookups from Save to the saved title and description (web-bookmarks#AC-003, AC-013-016, AC-030), shared by the Android and iOS tests. Hosts are reserved names; 'resolves' is what the test's resolver returns, and the test composition must send every connection to its loopback TLS server. 'expected.requested' lists the requests the server may receive, in order; exchanges not listed there are never served. 'padding' adds a comment of that many bytes at the start of the head; 'bodyPadding' adds bytes after the body starts; 'delayMs' delays the answer. The deadline is three seconds from Save.",
+ "request": {
+  "method": "GET",
+  "forbiddenHeaders": [
+   "Authorization",
+   "Cookie",
+   "Proxy-Authorization",
+   "Referer"
+  ],
+  "maxRedirects": 5,
+  "maxBytes": 524288,
+  "deadlineMs": 3000
+ },
+ "cases": [
+  {
+   "name": "title and description",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "title only",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><title>Field notes</title></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "Field notes",
+    "description": ""
+   }
+  },
+  {
+   "name": "description only",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta name=\"description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "no usable details",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "media type in another case",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "TEXT/HTML"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "another 2xx status",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 203,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "query is sent and fragment is not",
+   "address": "https://guide.example/a?q=1#part",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a?q=1",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a?q=1"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "status 404",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 404,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "status 500",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 500,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "content type application/json",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "application/json"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "content type text/plain",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/plain"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "content type image/png",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "image/png"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "content type None",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {},
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect 301 to another public host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 301,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "redirect 302 to another public host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "redirect 303 to another public host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 303,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "redirect 307 to another public host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 307,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "redirect 308 to another public host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 308,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "relative redirect",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://guide.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "host title after a redirect is the entered host",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://other.example/b"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://other.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta name=\"description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://other.example/b"
+    ],
+    "title": "guide.example",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "a cookie set by a redirect is not sent back",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "/b",
+      "Set-Cookie": "session=1; Path=/; Secure"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://guide.example/b"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "five redirects are followed",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/1"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/1",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/2"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/2",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/3"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/3",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/4"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/4",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/5"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/5",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>"
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://guide.example/1",
+     "https://guide.example/2",
+     "https://guide.example/3",
+     "https://guide.example/4",
+     "https://guide.example/5"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "a sixth redirect is not followed",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/1"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/1",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/2"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/2",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/3"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/3",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/4"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/4",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/5"
+     },
+     "body": ""
+    },
+    {
+     "url": "https://guide.example/5",
+     "status": 302,
+     "headers": {
+      "Location": "https://guide.example/6"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://guide.example/1",
+     "https://guide.example/2",
+     "https://guide.example/3",
+     "https://guide.example/4",
+     "https://guide.example/5"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect without a location",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {},
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to an unusable location",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://user:secret@other.example/"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to HTTP is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "http://guide.example/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a loopback literal is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://127.0.0.1/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a link-local literal is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://169.254.169.254/latest"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a mapped loopback literal is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://[::ffff:127.0.0.1]/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a single-label name is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://intranet/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a local-use name is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://printer.local/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a name with a private address is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ],
+    "inside.example": [
+     "10.0.0.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://inside.example/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to a name with public and private addresses is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ],
+    "inside.example": [
+     "8.8.8.8",
+     "10.0.0.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "https://inside.example/b"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirect to another scheme is not requested",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "file:///etc/hosts"
+     },
+     "body": ""
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for an HTTP address",
+   "address": "http://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a loopback literal",
+   "address": "https://127.0.0.1/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "127.0.0.1",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a private IPv6 literal",
+   "address": "https://[fd00::1]/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "[fd00::1]",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a single-label name",
+   "address": "https://intranet/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "intranet",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a local-use name",
+   "address": "https://printer.local/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "printer.local",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a name with a private address",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "192.168.0.10"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a name with public and private addresses",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8",
+     "127.0.0.1"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "no request for a name with no address",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [],
+   "expected": {
+    "requested": [],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "details after 512 KiB are not read",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>",
+     "padding": 524288
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "head ends before a body over 512 KiB",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body>x</body></html>",
+     "bodyPadding": 524288
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "Field notes",
+    "description": "A short guide to recording observations outdoors."
+   }
+  },
+  {
+   "name": "answer after the deadline",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>",
+     "delayMs": 4000
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "redirects that together pass the deadline",
+   "address": "https://guide.example/a",
+   "resolves": {
+    "guide.example": [
+     "8.8.8.8"
+    ],
+    "other.example": [
+     "1.1.1.1"
+    ]
+   },
+   "exchanges": [
+    {
+     "url": "https://guide.example/a",
+     "status": 302,
+     "headers": {
+      "Location": "/b"
+     },
+     "body": "",
+     "delayMs": 2000
+    },
+    {
+     "url": "https://guide.example/b",
+     "status": 200,
+     "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+     },
+     "body": "<!doctype html><html><head><meta property=\"og:title\" content=\"Field notes\"><meta property=\"og:description\" content=\"A short guide to recording observations outdoors.\"></head><body></body></html>",
+     "delayMs": 2000
+    }
+   ],
+   "expected": {
+    "requested": [
+     "https://guide.example/a",
+     "https://guide.example/b"
+    ],
+    "title": "guide.example",
+    "description": ""
+   }
+  }
+ ],
+ "wire": [
+  {
+   "name": "body split into chunks",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNCkNvbm5lY3Rpb246IGNsb3NlDQoNCjkNCjxoZWFkPjx0aQ0KMWUNCnRsZT5GaWVsZCBub3RlczwvdGl0bGU+PC9oZWFkPg0KMA0KDQo=",
+   "expected": {
+    "title": "Field notes",
+    "description": ""
+   }
+  },
+  {
+   "name": "body ended by closing the connection",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KQ29ubmVjdGlvbjogY2xvc2UNCg0KPGhlYWQ+PHRpdGxlPkZpZWxkIG5vdGVzPC90aXRsZT48L2hlYWQ+",
+   "expected": {
+    "title": "Field notes",
+    "description": ""
+   }
+  },
+  {
+   "name": "a byte that is not UTF-8 is replaced",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KQ29udGVudC1MZW5ndGg6IDQxDQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo8aGVhZD48dGl0bGU+RmllbGQg/yBub3RlczwvdGl0bGU+PC9oZWFkPg==",
+   "expected": {
+    "title": "Field � notes",
+    "description": ""
+   }
+  },
+  {
+   "name": "nothing before the connection closes",
+   "responseBase64": "",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "bytes that are not HTTP",
+   "responseBase64": "AAECIG5vdCBhIHJlc3BvbnNlDQoNCg==",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "status code that is not a number",
+   "responseBase64": "SFRUUC8xLjEgYWJjIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KDQo8aGVhZD48dGl0bGU+RmllbGQgbm90ZXM8L3RpdGxlPjwvaGVhZD4=",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "headers cut off",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KQ29udGVudC1MZW4=",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "chunk size that is not a number",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNCkNvbm5lY3Rpb246IGNsb3NlDQoNCnp6DQo8aGVhZD48dGl0bGU+RmllbGQgbm90ZXM8L3RpdGxlPjwvaGVhZD4NCjANCg0K",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  },
+  {
+   "name": "body cut off inside the title",
+   "responseBase64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IHRleHQvaHRtbA0KQ29udGVudC1MZW5ndGg6IDUwMA0KQ29ubmVjdGlvbjogY2xvc2UNCg0KPGhlYWQ+PHRpdGxlPkZpZWxkIG5v",
+   "expected": {
+    "title": "guide.example",
+    "description": ""
+   }
+  }
+ ]
+}

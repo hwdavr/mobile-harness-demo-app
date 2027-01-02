@@ -35,3 +35,15 @@ helper removes the second that hid this kind of race, so keep the keyboard waits
 
 **Caught by**: `check-journey-registry.sh` now refuses to run journeys on such a simulator. It reads the saved setting and
 does not change it. Direct `xcodebuild test` runs are not checked.
+
+## A hardware-key journey leaves the software keyboard minimized
+
+**Symptom**: "The keyboard did not settle", with the keyboard frame below the screen (y 844 or 922), although Connect
+Hardware Keyboard is unticked (2027-01-02).
+
+**Cause**: `testHistoryToolsAndHardwareShortcutsAndReopen` uses `typeKey`. It leaves `AutomaticMinimizationEnabled` true
+in the simulator's `com.apple.keyboard.preferences`. The next boot starts with the keyboard minimized until a test calls
+`typeText`, so a journey run passes on a clean device and breaks the next run on it. It is not an app defect.
+
+**Fix**: before a run, on the booted simulator, then shut it down or run:
+`xcrun simctl spawn <udid> defaults delete com.apple.keyboard.preferences AutomaticMinimizationEnabled`

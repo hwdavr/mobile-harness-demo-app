@@ -1,7 +1,7 @@
 # Note Editor
 
 **Capability ID**: `note-editor`
-**Updated**: 2027-01-01
+**Updated**: 2027-01-02
 
 > Approved by the user on 2026-11-30. Reconstructed from Android source; consult the product tracker for feature review status and verification limits.
 
@@ -372,7 +372,7 @@ The apps SHALL preserve the user's draft and latest saved version when an edit c
 The apps SHALL protect unsupported or ambiguous content from modification, and show the bottom toolbar with only Add, Format, Checklist, Link, Undo and Redo able to act and the remaining actions disabled.
 
 #### Scenario: AC-028 Unsupported document
-- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including a web link, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a ticked block that is not a to-do, a code or Mermaid block that carries anything saving would lose, or a block whose type is neither one of the basic block types nor a code block nor a safely preservable Mermaid block
+- **WHEN** an existing document contains rich, unknown, malformed or ambiguous content that cannot be safely edited without loss, including an inline web link, an inline mention, a mark other than bold, italic, underline, strikethrough or code, a ticked block that is not a to-do, a code, Mermaid or Web bookmark block with data that saving would lose, or a block whose type is unrecognized
 - **THEN** it is read-only, its original content is preserved, and the user is informed that editing is unavailable by the top-bar status "Editing unavailable" of AC-107.
 
 #### Scenario: AC-029 Toolbar actions
@@ -388,13 +388,14 @@ The apps SHALL protect unsupported or ambiguous content from modification, and s
 
 #### Scenario: AC-040 Edit supported content
 - **GIVEN** the user has full access to an existing note
-- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document whose blocks are of the basic block types or are code or Mermaid blocks holding unmarked text, only a to-do being ticked, whose other children carry formulas, including unsupported expressions that can be preserved unchanged, or text and marks limited to bold, italic, underline, strikethrough and code, including text that carries an internal note link
-- **THEN** it opens editable and shows its text line by line with its formatting and block types, and each code block as a code card and each Mermaid block as a diagram block.
-- **AND** content that begins like a JSON object or array but cannot be read as one, or has anything else that cannot be preserved safely, including an unrecognized block or child, any other mark, a repeated or non-text mark entry or a line break inside a span of a block that is neither a code block nor a Mermaid block, stays read-only.
+- **WHEN** its content is empty, text that is not a JSON object or array, or a version-1 document containing only supported blocks: basic blocks, code or Mermaid blocks holding unmarked text, and Web bookmark blocks as described in `web-bookmarks.md#FR-009`
+- **AND** only to-do blocks are ticked, and basic blocks hold formulas that can be preserved or text with supported marks and optional internal note links
+- **THEN** it opens editable. Basic blocks display their text and formatting, and code, Mermaid and Web bookmark blocks display as code cards, diagrams and bookmark cards respectively.
+- **AND** content that begins like a JSON object or array but cannot be read as one, or has content that cannot be safely preserved, stays read-only. This includes unrecognized blocks or children, marks other than bold, italic, underline, strikethrough or code, repeated or non-text mark entries, and line breaks within a basic block's text span.
 
 #### Scenario: AC-041 Save supported content
 - **WHEN** an edit to an editable note is saved
-- **THEN** it is stored as a version-1 document of basic, code and Mermaid blocks, keeping the identity of each line, code block and Mermaid block that was not removed, also when a line's type changes.
+- **THEN** it is stored as a version-1 document of basic, code, Mermaid and Web bookmark blocks, keeping the identity of each line, code block, Mermaid block and Web bookmark block that was not removed, also when a line's type changes.
 - **AND** opening a note without editing it never rewrites its stored content.
 
 ### Requirement: FR-018 Manage a note from More
@@ -816,13 +817,17 @@ The apps SHALL let the user set the block type of lines in an editable note with
 - **WHEN** the panel is open and the user chooses Add again, presses Back, taps the note's text or chooses another tool
 - **THEN** the panel closes and no block changes; Back stays in the editor, a tap on the text places the cursor, and the other tool acts.
 
-#### Scenario: AC-187 Advanced blocks are not yet available
+#### Scenario: AC-187 Offer advanced blocks
 - **WHEN** the panel shows Advanced blocks
-- **THEN** Code and Mermaid are enabled and act as `code-blocks.md#FR-001` and `mermaid-diagrams.md#FR-001` state, and Web bookmark, Bar chart, Line chart and Pie chart are visible, announced as disabled and cannot change the note.
+- **THEN** Code, Mermaid and Web bookmark are enabled. The tiles act as `code-blocks.md#FR-001`, `mermaid-diagrams.md#FR-001` and `web-bookmarks.md#FR-003` specify. Bar chart, Line chart and Pie chart are visible, announced as disabled and cannot change the note.
 
 #### Scenario: AC-163 Add unavailable
 - **WHEN** the note is read-only or in conflict recovery, or the cursor or selection is in code or Mermaid source
 - **THEN** Add is disabled.
+
+#### Scenario: AC-188 Open the Web bookmark editor
+- **WHEN** the user chooses the Web bookmark tile in an editable note
+- **THEN** the blocks panel closes and the address editor opens. The note changes only after a successful bookmark submission.
 
 ### Requirement: FR-036 Show each block type
 The apps SHALL draw each line according to its block type, keeping its text marks, links and formulas.

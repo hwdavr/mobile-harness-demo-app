@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "platforms": {
+    "ios": {
+      "version": 1,
+      "workspace": ".scratch/2027-01-01-web-bookmarks/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each UI_contract.md state beside the approved design, checked structurally and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "swiftshot (iPhone 16e); keyboard states and the scrolled blocks panel by XCUITest on a temporary iPhone 16e simulator",
+        "density": "3x",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "build": "PASS",
+        "unitTests": "PASS",
+        "source_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-panel",
+          "design_image": "design/mockup_bookmark-panel.png",
+          "review_capture": "evidence/ios/ui/bookmark-panel.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-panel.png",
+          "capture_sha256": "2d72ec3c4241da2fb4f25201c1291630881cf08ba2c8b068cd0d267309916150",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-add-empty-keyboard",
+          "design_image": "design/mockup_bookmark-add-empty-keyboard.png",
+          "review_capture": "evidence/ios/ui/bookmark-add-empty-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-add-empty-keyboard.png",
+          "capture_sha256": "5a06c77f7478870a4b72b4fff01872ff42e27c65cf8c6b630c54f122b7017871",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-address-invalid-keyboard",
+          "design_image": "design/mockup_bookmark-address-invalid-keyboard.png",
+          "review_capture": "evidence/ios/ui/bookmark-address-invalid-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-address-invalid-keyboard.png",
+          "capture_sha256": "13c54cfb85d34e0ab514aa93c95840d2fe4c25c97a70ece12068bd2e17be96ff",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-address-ready",
+          "design_image": "design/mockup_bookmark-address-ready.png",
+          "review_capture": "evidence/ios/ui/bookmark-address-ready.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-address-ready.png",
+          "capture_sha256": "f6a77cde25a9d3521197025a843548dc620c50cf784d9eee1832f2e7a682d133",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-preview",
+          "design_image": "design/mockup_bookmark-preview.png",
+          "review_capture": "evidence/ios/ui/bookmark-preview.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-preview.png",
+          "capture_sha256": "de19984231bc63e2cda481e5254b86d50323c94b41dbd167ffc80156da037c2a",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-card-saved",
+          "design_image": "design/mockup_bookmark-card-saved.png",
+          "review_capture": "evidence/ios/ui/bookmark-card-saved.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-card-saved.png",
+          "capture_sha256": "5a3e8d8584af12558c1aef6a225dfeb35ce679025d94d4d83a9a19d82a07a9c2",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-actions",
+          "design_image": "design/mockup_bookmark-actions.png",
+          "review_capture": "evidence/ios/ui/bookmark-actions.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-actions.png",
+          "capture_sha256": "efe5734962e1767b8b09fbe9fc040fc106b63f1f03e874c4da4d6bbb27f0f1d3",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-delete",
+          "design_image": "design/mockup_bookmark-delete.png",
+          "review_capture": "evidence/ios/ui/bookmark-delete.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-delete.png",
+          "capture_sha256": "dc46c6cd1d1adac5883d98a15bf2ee06558b04f8a75bd1c66776598dfc9762f4",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-readonly",
+          "design_image": "design/mockup_bookmark-readonly.png",
+          "review_capture": "evidence/ios/ui/bookmark-readonly.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-readonly.png",
+          "capture_sha256": "2231ff83177ae53ac44d803d42ea8c31379ec75efe4ef302d1a22716ef454601",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-browser-error",
+          "design_image": "design/mockup_bookmark-browser-error.png",
+          "review_capture": "evidence/ios/ui/bookmark-browser-error.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-browser-error.png",
+          "capture_sha256": "a8fc3106e45dab461a37f6ec60e349c70d8ea1a1ade006f92cb6f27ba3951ddf",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-unsupported",
+          "design_image": "design/mockup_bookmark-unsupported.png",
+          "review_capture": "evidence/ios/ui/bookmark-unsupported.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-unsupported.png",
+          "capture_sha256": "fff7447a108f261e17faabc7d5dce6106ca239697c49cbe089ab5d0ad04805cd",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-body-keyboard",
+          "design_image": "design/mockup_bookmark-body-keyboard.png",
+          "review_capture": "evidence/ios/ui/bookmark-body-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-body-keyboard.png",
+          "capture_sha256": "7b0561f49254029540444af50239b40319ecfcb4628c9a9af20c74e11f147521",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-title-keyboard",
+          "design_image": "design/mockup_bookmark-title-keyboard.png",
+          "review_capture": "evidence/ios/ui/bookmark-title-keyboard.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-title-keyboard.png",
+          "capture_sha256": "efd2083025dbfc15c5df2c6d0b99a8906abf31ae30df00680b0ae3786814c801",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-save-error",
+          "design_image": "design/mockup_bookmark-save-error.png",
+          "review_capture": "evidence/ios/ui/bookmark-save-error.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-save-error.png",
+          "capture_sha256": "045465a0e6db507f0a9ee1732c2efe5caab898d3e32869afb4b2fbf81a0c1600",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-conflict",
+          "design_image": "design/mockup_bookmark-conflict.png",
+          "review_capture": "evidence/ios/ui/bookmark-conflict.png",
+          "comparison_image": "evidence/ios/ui/compare/bookmark-conflict.png",
+          "capture_sha256": "1ac3338d4227d9ad73e9d595b56d33b8abd4f3128b7ac2a2fad0acb7dfbee5f6",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/ios/ui/compare/findings.md (actions-sheet row inset). Retry sits trailing on every failed save; this replaces the earlier centred-Retry acceptance.",
+          "result": "PASS"
+        }
+      ]
+    },
+    "android": {
+      "version": 1,
+      "workspace": ".scratch/2027-01-01-web-bookmarks/",
+      "design_system": "UX/design-system/README.md",
+      "method": "Conformance review: each UI_contract.md state beside the approved design, checked structurally and approved by the user. No screenshot golden.",
+      "capture": {
+        "renderer": "robolectric",
+        "density": "mdpi (390x844, 1x)",
+        "theme": "light",
+        "locale": "en-US",
+        "font_scale": 1.0
+      },
+      "build_and_static_checks": {
+        "assembleDebug": "PASS",
+        "lintDebug": "PASS",
+        "ktlintCheck": "PASS",
+        "compose_rules": "PASS"
+      },
+      "state_results": [
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-panel",
+          "design_image": "design/mockup_bookmark-panel.png",
+          "review_capture": "evidence/android/ui/bookmark-panel.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-panel.png",
+          "capture_sha256": "386669d2a9a8595c1d2f640da6dc87e165924a6f24e8ec7ddc2931c74962543c",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-add-empty-keyboard",
+          "design_image": "design/mockup_bookmark-add-empty-keyboard.png",
+          "review_capture": "evidence/android/ui/bookmark-add-empty-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-add-empty-keyboard.png",
+          "capture_sha256": "58484cf4290e5eb5f3dff99def07e80c7dd37baae6cdcbb57b05e64b8e929534",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-address-invalid-keyboard",
+          "design_image": "design/mockup_bookmark-address-invalid-keyboard.png",
+          "review_capture": "evidence/android/ui/bookmark-address-invalid-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-address-invalid-keyboard.png",
+          "capture_sha256": "55457f311f650d3cdbe55cabb9dbe3a734c492a4cd0ce8b943a343239b33c6c8",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-address-ready",
+          "design_image": "design/mockup_bookmark-address-ready.png",
+          "review_capture": "evidence/android/ui/bookmark-address-ready.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-address-ready.png",
+          "capture_sha256": "38d19c19a95a25f500ae56eb7a2ced0619ac4cb6d44d9b8827603dcfbc8d5259",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark address sheet",
+          "state_id": "bookmark-preview",
+          "design_image": "design/mockup_bookmark-preview.png",
+          "review_capture": "evidence/android/ui/bookmark-preview.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-preview.png",
+          "capture_sha256": "04968a7bb6636afedb57fbf2819e451261181467ba75ace2a5b49658d927ff6f",
+          "reused_components": [
+            "Sheet cancel button"
+          ],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-card-saved",
+          "design_image": "design/mockup_bookmark-card-saved.png",
+          "review_capture": "evidence/android/ui/bookmark-card-saved.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-card-saved.png",
+          "capture_sha256": "199a445a94dc37e16c6229d67fe442ce92221089b8d9c7a672ee9d94d0c77548",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-actions",
+          "design_image": "design/mockup_bookmark-actions.png",
+          "review_capture": "evidence/android/ui/bookmark-actions.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-actions.png",
+          "capture_sha256": "1f5dfe5dd734eac3456517f2f0b6967efed60ec960b9a01369d0a65ed381b714",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-delete",
+          "design_image": "design/mockup_bookmark-delete.png",
+          "review_capture": "evidence/android/ui/bookmark-delete.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-delete.png",
+          "capture_sha256": "02c0ec2b0633ef678a7b64525652e0468ecddf5eb02ab1b417056b4fef112cd2",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-readonly",
+          "design_image": "design/mockup_bookmark-readonly.png",
+          "review_capture": "evidence/android/ui/bookmark-readonly.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-readonly.png",
+          "capture_sha256": "357ce72cf5843a0adaa43bcfd6ebe2d2afe4aff668cb1e51278770a8bb4846e3",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Bookmark card",
+          "state_id": "bookmark-browser-error",
+          "design_image": "design/mockup_bookmark-browser-error.png",
+          "review_capture": "evidence/android/ui/bookmark-browser-error.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-browser-error.png",
+          "capture_sha256": "c519578e5d41aa98fc04072a6a472554d4087fc4ebb96c1212d4b851bb5e9abe",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-unsupported",
+          "design_image": "design/mockup_bookmark-unsupported.png",
+          "review_capture": "evidence/android/ui/bookmark-unsupported.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-unsupported.png",
+          "capture_sha256": "105a5afee62969fce08d545de084a63dc450e61704060966a62b926f7c458237",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-body-keyboard",
+          "design_image": "design/mockup_bookmark-body-keyboard.png",
+          "review_capture": "evidence/android/ui/bookmark-body-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-body-keyboard.png",
+          "capture_sha256": "3d2bf8096b179f4191ee14a2c943a980b53775e2d8199378f239332c4ff25717",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-title-keyboard",
+          "design_image": "design/mockup_bookmark-title-keyboard.png",
+          "review_capture": "evidence/android/ui/bookmark-title-keyboard.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-title-keyboard.png",
+          "capture_sha256": "2e73e9fe55dd55a27523aad267a2ab9bc6488937641f160421cac24452fbe1ea",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-save-error",
+          "design_image": "design/mockup_bookmark-save-error.png",
+          "review_capture": "evidence/android/ui/bookmark-save-error.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-save-error.png",
+          "capture_sha256": "920e8d913d2698994579220d2d11fd142f180700cee4f25a3f3e45e649e4762e",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        },
+        {
+          "screen": "Editor",
+          "state_id": "bookmark-conflict",
+          "design_image": "design/mockup_bookmark-conflict.png",
+          "review_capture": "evidence/android/ui/bookmark-conflict.png",
+          "comparison_image": "evidence/android/ui/compare/bookmark-conflict.png",
+          "capture_sha256": "7026014cbb0d8f5d50c2955840a3d75d585b65f8dce79c43be40ec3f13685aff",
+          "reused_components": [],
+          "review_decision": "approved",
+          "approved_by": "hwdavr",
+          "approved_on": "2027-01-02",
+          "review_notes": "Approved by the user in chat, with the differences in evidence/android/ui/compare/findings.md.",
+          "result": "PASS"
+        }
+      ]
+    }
+  }
+}

@@ -15,9 +15,9 @@ Approved scope: [implementation-plan.md](implementation-plan.md) `## Slices` · 
 
 ## US-2 — Recognize a page from its details
 
-- [ ] T009 [SEC] Prove in both apps that a page can be fetched over TLS from an address the app has checked, and that bad certificates are refused; if either fails, stop and return to the user (web-bookmarks#AC-013).
-- [ ] T010 [SEC] No page request reaches an HTTP, non-public or unverified destination, directly or through a redirect (web-bookmarks#AC-014, AC-016).
-- [ ] T011 [SEC] [OBS] Page text becomes bounded plain-text details, and neither requests nor logs reveal private data (web-bookmarks#AC-003, AC-030).
-- [ ] T012 [SUI] [L10N] [OBS] Saving a new or changed address shows progress and commits exactly once within three seconds, and never after cancel or access loss (web-bookmarks#AC-004, AC-015, AC-017, AC-025, AC-031, AC-032).
-- [ ] T013 [NAV] Looked-up details persist after the sheet closes and the note is reopened (web-bookmarks#AC-013).
-- [ ] T014 Complete the conformance review of all 15 states on both platforms, pass the quality and security gates, and archive the verified requirements.
+- [x] T009 [SEC] Prove in both apps that a page can be fetched over TLS from an address the app has checked, and that bad certificates are refused; if either fails, stop and return to the user (web-bookmarks#AC-013). — android 094f366, ios 966fe21
+- [x] T010 [SEC] No page request reaches an HTTP, non-public or unverified destination, directly or through a redirect (web-bookmarks#AC-014, AC-016). — android 094f366, ios 966fe21
+- [x] T011 [SEC] [OBS] Page text becomes bounded plain-text details, and neither requests nor logs reveal private data (web-bookmarks#AC-003, AC-030). — android 094f366, ios 966fe21
+- [x] T012 [SUI] [L10N] [OBS] Saving a new or changed address shows progress and commits exactly once within three seconds, and never after cancel or access loss (web-bookmarks#AC-004, AC-015, AC-017, AC-025, AC-031, AC-032). — android 094f366, ios 966fe21
+- [x] T013 [NAV] Looked-up details persist after the sheet closes and the note is reopened (web-bookmarks#AC-013). — android 094f366, ios 966fe21
+- [x] T014 Complete the conformance review of all 15 states on both platforms, pass the quality and security gates, and archive the verified requirements. — android 094f366, ios 966fe21

@@ -504,6 +504,30 @@ iPhone 16e.
 
 - All acceptance rows of US-2 and US-1 pass on both platforms (`check-slice-passing.py`, 2027-01-02).
 
+### Completion Checks
+
+Evidence is from the recorded US-2 gates and the Test Evidence above. Commits: android `094f366`, ios `966fe21`.
+
+- Core checks:
+  - Build passes on both apps (Implement receipts).
+  - Lint, static analysis and unit tests pass on both apps (Code Quality Fix receipts). The first iOS gate run failed once in `EditorFormulaLinkLayoutTests.shortFormulaStaysInlineWithItsText`; the suite passed alone and the gate passed on rerun.
+  - 22 registered journeys pass on each platform.
+  - Coverage: Android 86.34% overall, `LookUpBookmarkDetailsUseCase.kt` 100%; iOS 93.35% overall, `PageLookup.swift` 100%, `PageDestination.swift` 97.89%, `EditorViewModel+Bookmark.swift` 99.09%.
+  - No suppression, placeholder, dummy code or secret added. jscpd clones are recorded under the standing approval.
+- Conditional checks:
+  - ARCH, IMPL, TEST: source rules and tests above.
+  - SUI: 15 states captured and approved by the user on 2027-01-02 (`ui_verification.json`), including the trailing save-failure Retry, which replaces the note editor's earlier centred one.
+  - L10N: strings in `strings.xml` and `Localizable.xcstrings`.
+  - NAV: journeys `J-BOOKMARK-LOOKUP-ANDROID` / `-IOS`.
+  - OBS, SEC: requests carry no note data or credentials and app diagnostics hold no address or page text (TC-US-2-09).
+  - API, ANL: N/A — no API or analytics change.
+- Noted for the evaluator:
+  - The iOS TLS library logs the server name in its own entries, which the app cannot suppress. Judge this against AC-030.
+  - iOS journeys need a prepared simulator: see `docs/knowledge/pitfalls/ios-simulator-keyboard.md` and `ios-simulator-dark-appearance.md`.
+  - `NoteLinkJourneyTest.linkANoteOpenItAndComeBack` (Android, unrelated to this slice) timed out once in a group run; cause not investigated.
+  - Decisions made while writing the shared vectors, beyond the plan: local-use suffixes (localhost, local, internal, home.arpa, lan, home, corp, intranet, private, onion, invalid, alt) and non-canonical numeric hosts are never looked up; 6to4 is non-public; mapped and NAT64 addresses are judged by the embedded IPv4; only the common named and numeric HTML entities are decoded; an unterminated title gives none; text is read as UTF-8 and other charsets are untested.
+  - The harness fixes made during this slice (platform signal inherited from a base class, targeted iOS runner accepted as evidence) are in `harness-core`, not in these commits.
+
 ## Product Requirement Reconciliation
 
 | Capability file | Existing claim reviewed | Disposition | Current requirement location or retired status | Evidence / qualification |

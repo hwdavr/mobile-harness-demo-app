@@ -98,7 +98,7 @@
   },
   "common": {
     "base": "bbb5f8a0547670b29aae9553437f87ce2307d228",
-    "commit": "cf875488e1b94a1242f5b677a6ff342aee0592bc",
+    "commit": "cbd6ecf2c810e084360efdf2d1c545379497e56e",
     "paths": [
       ".scratch/2027-01-01-web-bookmarks/evidence/android/ui/compare/bookmark-actions.png",
       ".scratch/2027-01-01-web-bookmarks/evidence/android/ui/compare/bookmark-add-empty-keyboard.png",

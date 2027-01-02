@@ -22,7 +22,7 @@
 | Implement | US-1 | android, ios | Complete | 2027-01-02 09:26 | run by harness · log evidence/stage-gates/us-1-implement-android.log |
 | Test | US-1 | android, ios | Complete | 2027-01-02 09:28 | bash harness/scripts/check-acceptance-test-traceability.sh --platform android .scratch/2027-01-01-web-bookmar… |
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-02 09:30 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-android.log |
-| Update State | US-1 | — | Pending | — |  |
+| Update State | US-1 | all | Complete | 2027-01-02 10:10 | bash harness/scripts/check-feature-lifecycle.sh |
 | Clean Exit | US-1 | — | Pending | — |  |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
@@ -323,4 +323,28 @@
 
 - US-1 behavior is proven on both platforms by the rows above; the living capability files are unchanged until both slices pass (`product-docs-close`).
 - Not yet delivered: page details on Save (US-2). Every US-1 bookmark shows its host as title.
+
+### Completion Checks
+
+Evidence is from the recorded US-1 gates and the Test Evidence above; app code has not changed since. Commits: android `7a9abaa`, ios `c1ef04f`, common `5dc8efe`.
+
+- Core checks:
+  - Build passes on both apps (Implement receipts).
+  - Lint and static analysis pass: `ktlintCheck`, `detekt`, Android Lint, `swiftlint` on the slice's files (Code Quality Fix receipts).
+  - `check-full-source-rules.sh` passes on both complete trees.
+  - Tests ran with non-zero counts. Coverage: Android 85.76%, `EditorBookmarkActions.kt` 98.41%; iOS 94.75%, `EditorViewModel+Bookmark.swift` 98.39%.
+  - No suppression, placeholder, dummy code or secret added. jscpd: five Android clones approved by the user on 2027-01-02.
+  - The diff stays within US-1. Small refactors of the existing code, formula and folder sheets let the bookmark sheets reuse their parts.
+  - No orphan artifact in either app. Temporary simulators were deleted.
+- Conditional checks:
+  - ARCH, IMPL, TEST: source rules and tests above.
+  - SUI: stable identifiers, real keyboard journeys on both platforms. Screen conformance review: N/A — US-2 reviews all states.
+  - L10N: strings in `strings.xml` and `Localizable.xcstrings`.
+  - NAV: browser handoff and return, TC-US-1-PLATFORM and journeys `J-BOOKMARK-OPEN-ANDROID` / `-IOS`.
+  - OBS: only the error type is logged when a browser cannot open; no address or note text.
+  - SEC: one address rule for save, decode and open, on shared accepted and rejected vectors. US-1 makes no page request.
+  - API, ANL: N/A — no API or analytics change.
+- Noted for the evaluator:
+  - The iOS existing iPhone 16e and some temporary simulators intermittently showed no software keyboard, or ignored a theme change on first boot. Final runs were clean.
+  - `AGENTS.md`, `jscpd-accepted-clones.md` and `harness-core` were changed in this checkout by other work during the slice; they are not part of these commits.
 

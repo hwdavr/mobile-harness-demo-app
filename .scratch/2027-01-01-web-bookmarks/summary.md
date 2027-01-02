@@ -23,7 +23,7 @@
 | Test | US-1 | android, ios | Complete | 2027-01-02 09:28 | bash harness/scripts/check-acceptance-test-traceability.sh --platform android .scratch/2027-01-01-web-bookmar… |
 | Code Quality Fix | US-1 | android, ios | Complete | 2027-01-02 09:30 | run by harness · log evidence/stage-gates/us-1-code-quality-fix-android.log |
 | Update State | US-1 | all | Complete | 2027-01-02 10:10 | bash harness/scripts/check-feature-lifecycle.sh |
-| Clean Exit | US-1 | — | Pending | — |  |
+| Clean Exit | US-1 | all | Complete | 2027-01-02 10:10 | .scratch/2027-01-01-web-bookmarks/summary.md |
 | Orient | US-2 | — | Pending | — |  |
 | Setup | US-2 | — | Pending | — |  |
 | Verify Baseline | US-2 | — | Pending | — |  |

@@ -1,13 +1,22 @@
 # Accepted duplicate-code matches (jscpd)
 
-Look-alike code the user accepted rather than merged, kept so it is not argued again.
+Look-alike code recorded as exceptions for later review.
+
+## Standing approval
+
+On 2027-01-02 the repository owner authorized recording remaining jscpd false positives after fixing
+real duplication. For either app, inspect both sides of each match, fix duplicated logic, then rerun
+the scan. Record each remaining false positive and its reason in the change's
+`evidence/jscpd-exceptions-<platform>.json` and in this registry. Cite this dated standing approval
+in the manifest and rerun the gate with it. Record qualifying exceptions directly for later review
+without a separate approval prompt.
 
 ## Why they are not flagged again
 
 The new-clone gate reports only matches **added** since a change's base commit, so an accepted match is
 part of the baseline for every later change. It comes back only if a later change edits one of the two
 blocks enough to make a new match; check this list first, and merge it if the two now do the same job.
-This file is a record: the tool does not read it. The one-off approval the gate reads is
+This file is a record: the tool does not read it. The report-bound approval the gate reads is
 `evidence/jscpd-exceptions-<platform>.json` in the change workspace. No `jscpd:ignore` comment or
 ignore pattern is used, because either would also hide real duplication added later.
 
@@ -106,3 +115,24 @@ only feed screenshots. The exact pairs are in
 | ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:119-124` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
 | ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:120-125` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
 | ios | `EditorFormulaReviewPreviews.swift:99-104` | `EditorMermaidReviewPreviews.swift:121-126` | Review preview fixtures only: declarations that feed screenshots, not app logic. |
+
+## web-bookmarks US-1 (approved by the user, 2027-01-02)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `EditorBlocksPanel.kt:46-53` | `EditorBookmarkCard.kt:32-39` | Import list running into the first declaration. |
+| android | `EditorFormulaSheet.kt:52-57` | `EditorRecovery.kt:63-68` | Import list running into the first declaration. |
+| android | `EditorCallbacks.kt:56-61` | `MainTabsScreen.kt:167-172` | Unrelated lists of callback properties with default values. |
+| android | `EditorRecovery.kt:85-101` | `EditorRecovery.kt:93-103` | Dialog enum entries: data, not logic. |
+| android | `EditorBookmarkActions.kt:67-72` | `EditorLinkActions.kt:20-25` | Constructor parameters of two separate editor action holders. |
+
+
+## web-bookmarks US-1 (recorded under standing user approval, 2027-01-02)
+
+| App | First | Second | Why it stays |
+|---|---|---|---|
+| android | `EditorBlocksPanel.kt:46-53` | `EditorBookmarkCard.kt:32-39` | Imports followed by unrelated UI constants for panel height and card shape. |
+| android | `EditorCallbacks.kt:56-61` | `MainTabsScreen.kt:167-172` | Callback declarations with empty defaults for separate editor and tab actions. |
+| android | `EditorFormulaSheet.kt:52-57` | `EditorRecovery.kt:63-68` | Imports followed by unrelated declarations for a field shape and a dialog data class. |
+| android | `EditorRecovery.kt:85-101` | `EditorRecovery.kt:93-103` | Overlapping enum entries that map separate dialog cases to their own string resources and test identifiers. |
+| android | `EditorBookmarkActions.kt:67-72` | `EditorLinkActions.kt:20-25` | Constructor declarations that receive the same editor state callbacks for separate bookmark and link actions. |

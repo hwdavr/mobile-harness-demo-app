@@ -85,7 +85,7 @@ Before any task, identify its type and platform(s), then read the matching workf
 - **Validate lifecycle state** — run `bash harness/scripts/check-feature-lifecycle.sh` before selecting tracked work and after each tracker transition.
 - **Completion requires executed evidence** — in `intent.md` `## Result` (fast, standard) or `summary.md` per stage (rigorous); do not duplicate matrices or acceptance criteria.
 - **Wait once, don't poll** — run any command over a minute in the background and wait for it to finish; without notifications, check at most every 3 minutes. Never probe with `du`, `ps`, or `tail`.
-- **Fix root causes; no suppressions** without explicit user approval of a documented false positive.
+- **Fix root causes; no suppressions** without explicit user approval of a documented false positive. For jscpd, follow the [standing approval for this repository](docs/knowledge/pitfalls/jscpd-accepted-clones.md#standing-approval) and record qualifying matches without asking again.
 - **Instruction-file changes require approval** — before editing `.agents/rules/`, `.agents/workflows/`, or `.agents/skills/`, present the exact file list and proposed changes and get explicit user approval. Approval applies only to listed files; ask again if scope changes. This covers the apps' `.agents/` too. Hooks block these edits only in unattended runs.
 - **Fix instruction mismatches through a PR** to the authoritative source (common here, platform in the app repo). Fix harness bugs immediately; log recurring risks in `docs/knowledge/pitfalls/`.
 - **Product docs** — invoke `product-docs-start` before specifying or planning and `product-docs-close` after verified delivery; only verified behavior enters living capability files.
